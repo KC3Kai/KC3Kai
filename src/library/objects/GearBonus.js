@@ -4479,6 +4479,11 @@
 						multiple: { "houg": 1, "houm": 1, "houk": 1 },
 					},
 					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "houg": 2, "houm": 2, "houk": 3, "saku": 3 },
+					},
+					{
 						// Nisshin, Chitose, Chiyoda, Akitsushima
 						origins: [581, 102, 103, 445],
 						multiple: { "houg": 1, "houm": 1,  "tyku": 2, "houk": 2, "saku": 1 },
@@ -7607,8 +7612,8 @@
 						},
 					},
 					{
-						// Aoba Kai, extra +1 fp, +1 aa
-						ids: [264],
+						// Aoba Kai+, extra +1 fp, +1 aa
+						ids: [264, 753],
 						multiple: { "houg": 1, "tyku": 1 },
 					},
 					{
@@ -8779,6 +8784,11 @@
 						ids: [593],
 						multiple: { "raig": -1, "houk": -1 },
 					},
+					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "houg": 2, "raig": 4, "houk": 5, "houm": 1 },
+					},
 				],
 			},
 			// 53cm Twin Torpedo Mount Kai (Oxygen)
@@ -8806,6 +8816,15 @@
 						// Yura Kai Ni
 						ids: [488],
 						multiple: { "houg": 3, "raig": 8, "houk": 6, "houm": 2 },
+					},
+					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "houg": 3, "raig": 8, "houk": 7, "houm": 3 },
+						synergy: {
+							flags: [ "surfaceRadar" ],
+							single: { "raig": 2, "houk": 1, "houm": 1 },
+						},
 					},
 					{
 						// Haruna K2B
@@ -10318,6 +10337,15 @@
 						],
 					},
 					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "tyku": 3, "houk": 1 },
+						synergy: {
+							flags: [ "surfaceRadar" ],
+							single: { "houg": 3, "houk": 3, "houm": 1 },
+						},
+					},
+					{
 						// Yura Kai Ni
 						ids: [488],
 						minStars: 7,
@@ -10551,6 +10579,21 @@
 						// Fujinami K2, Tamanami K2, Suzunami K2+
 						ids: [981, 1033, 1034, 745],
 						multiple: { "tais": 1 },
+					},
+					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "tais": 1, "tyku": 1, "houk": 1, "houm": 1 },
+						synergy: [
+							{
+								flags: [ "surfaceRadar" ],
+								single: { "houg": 2, "houk": 3, "houm": 2 },
+							},
+							{
+								flags: [ "airRadar" ],
+								single: { "houg": 2, "tyku": 3 },
+							},
+						],
 					},
 					{
 						// Yura K2, Tang Yang, Yukikaze K2, Shigure K3, Fubuki K3+, Kitakami K3
@@ -10943,6 +10986,21 @@
 						multiple: { "tais": 1 },
 					},
 					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "tais": 1, "tyku": 4, "houm": 1 },
+						synergy: [
+							{
+								flags: [ "surfaceRadar" ],
+								single: { "houg": 1, "houk": 2, "houm": 2 },
+							},
+							{
+								flags: [ "airRadar" ],
+								single: { "tyku": 3, "houk": 1 },
+							},
+						],
+					},
+					{
 						// Tenryuu K2, Tatsuta K2, Yuubari K2D, Tamanami K2 extra +2 asw
 						ids: [477,     478,        624,        1033],
 						multiple: { "tais": 2 },
@@ -11115,8 +11173,8 @@
 						multiple: { "tyku": 1 },
 					},
 					{
-						// Yura Kai, Naka Kai, Kinu Kai
-						ids: [220, 224, 289],
+						// Yura Kai, Naka Kai, Kinu Kai, Yura Kai Ni Tei, Sendai Kai Ni Tei
+						ids: [220, 224, 289, 750, 751],
 						multiple: { "houk": 1 },
 					},
 					{
@@ -11131,6 +11189,21 @@
 							{
 								flags: [ "airRadar" ],
 								single: { "tyku": 2, "houk": 2 },
+							},
+						],
+					},
+					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "tais": 1, "tyku": 1, "houk": 1 },
+						synergy: [
+							{
+								flags: [ "surfaceRadar" ],
+								single: { "houg": 1, "houk": 1, "houm": 1 },
+							},
+							{
+								flags: [ "airRadar" ],
+								single: { "tyku": 2, "houk": 1 },
 							},
 						],
 					},
@@ -11228,8 +11301,8 @@
 						multiple: { "tyku": 1 },
 					},
 					{
-						// Yura Kai, Naka Kai, Kinu Kai
-						ids: [220, 224, 289],
+						// Yura Kai, Naka Kai, Kinu Kai, Yura Kai Ni Tei, Sendai Kai Ni Tei
+						ids: [220, 224, 289, 750, 751],
 						multiple: { "houk": 1 },
 					},
 					{
@@ -11244,6 +11317,21 @@
 							{
 								flags: [ "airRadar" ],
 								single: { "tyku": 2, "houk": 2 },
+							},
+						],
+					},
+					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "tais": 1, "tyku": 1, "houk": 1 },
+						synergy: [
+							{
+								flags: [ "surfaceRadar" ],
+								single: { "houg": 1, "houk": 1, "houm": 1 },
+							},
+							{
+								flags: [ "airRadar" ],
+								single: { "tyku": 2, "houk": 1 },
 							},
 						],
 					},
@@ -11338,32 +11426,32 @@
 						multiple: { "tyku": 1 },
 					},
 					{
-						ids: [488, 656, 145, 961],
+						ids: [488, 656, 145, 961, 750],
 						minStars: 1,
 						multiple: { "tyku": 1 },
 					},
 					{
-						ids: [488, 656, 145, 961],
+						ids: [488, 656, 145, 961, 750],
 						minStars: 2,
 						multiple: { "houk": 2 },
 					},
 					{
-						ids: [488, 656, 145, 961],
+						ids: [488, 656, 145, 961, 750],
 						minStars: 4,
 						multiple: { "houg": 1 },
 					},
 					{
-						ids: [488, 656, 145, 961],
+						ids: [488, 656, 145, 961, 750],
 						minStars: 6,
 						multiple: { "tyku": 1 },
 					},
 					{
-						ids: [488, 656, 145, 961],
+						ids: [488, 656, 145, 961, 750],
 						minStars: 8,
 						multiple: { "houm": 1 },
 					},
 					{
-						ids: [488, 656, 145, 961],
+						ids: [488, 656, 145, 961, 750],
 						minStars: 10,
 						multiple: { "tyku": 1 },
 					},
@@ -12236,8 +12324,8 @@
 						],
 					},
 					{
-						// Takanami K2
-						ids: [649],
+						// Takanami K2+
+						ids: [649, 752],
 						multiple: { "houg": 1 },
 					},
 					{
@@ -12416,8 +12504,8 @@
 						],
 					},
 					{
-						// Takanami K2
-						ids: [649],
+						// Takanami K2+
+						ids: [649, 752],
 						multiple: { "houg": 1 },
 					},
 					{
@@ -12433,6 +12521,32 @@
 							flags: [ "surfaceRadar" ],
 							single: { "houg": 1, "raig": -1  },
 						},
+					},
+					{
+						// Naganami/Asashimo/Suzunami K2Ho, Takanami K2Tei
+						ids: [743, 744, 745, 752],
+						minStars: 2,
+						multiple: { "tyku": 1 },
+					},
+					{
+						ids: [743, 744, 745, 752],
+						minStars: 4,
+						multiple: { "houg": 1 },
+					},
+					{
+						ids: [743, 744, 745, 752],
+						minStars: 5,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [743, 744, 745, 752],
+						minStars: 8,
+						multiple: { "houg": 1 },
+					},
+					{
+						ids: [743, 744, 745, 752],
+						minStars: 10,
+						multiple: { "houm": 1 },
 					},
 				],
 			},
@@ -13468,6 +13582,11 @@
 				count: 0,
 				byShip: [
 					{
+						// Yura/Sendai/Takanami Kai Ni Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "houg": 1, "tyku": 3, "houk": 3, "houm": 1 },
+					},
+					{
 						// Kitakami Kai San
 						ids: [1071],
 						multiple: { "houg": 2, "tyku": 6, "houk": 4, "houm": 2, "souk": 2 },
@@ -13596,6 +13715,31 @@
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
+					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+					{
+						ids: [750, 751, 752, 753],
+						multiple: { "houg": 1, "houk": 1, "houm": 1, "saku": 2 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 7,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 8,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 9,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 10,
+						multiple: { "houg": 1 },
+					},
 				],
 			},
 			// Type 22 Surface Radar Kai 4
@@ -13619,6 +13763,31 @@
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
+					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+					{
+						ids: [750, 751, 752, 753],
+						multiple: { "houg": 1, "houk": 1, "houm": 1, "saku": 2 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 7,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 8,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 9,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 10,
+						multiple: { "houg": 1 },
+					},
 				],
 			},
 			// Type 22 Surface Radar Kai 4 (Calibrated Late Model)
@@ -13639,6 +13808,31 @@
 					},
 					{
 						origins: [44, 583],
+						minStars: 10,
+						multiple: { "houg": 1 },
+					},
+					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+					{
+						ids: [750, 751, 752, 753],
+						multiple: { "houg": 1, "houk": 1, "houm": 1, "saku": 2 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 7,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 8,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 9,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
@@ -13677,6 +13871,31 @@
 					},
 					{
 						origins: [44, 583],
+						minStars: 10,
+						multiple: { "houg": 1 },
+					},
+					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+					{
+						ids: [750, 751, 752, 753],
+						multiple: { "houg": 1, "houk": 1, "houm": 1, "saku": 2 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 7,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 8,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 9,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
@@ -13805,6 +14024,31 @@
 					},
 					{
 						origins: [44, 583],
+						minStars: 10,
+						multiple: { "houg": 1 },
+					},
+					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+					{
+						ids: [750, 751, 752, 753],
+						multiple: { "houg": 1, "houk": 1, "houm": 1, "saku": 2 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 7,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 8,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 9,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
@@ -14907,6 +15151,11 @@
 						single: { "houk": 1, "tais": 1 },
 					},
 					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						single: { "houk": 3, "tais": 1, "saku": 2 },
+					},
+					{
 						// Shigure K2+, Harukaze Kai, Kamikaze Kai, Asashimo K2+, Yamakaze K2+, Kitakami K3
 						ids: [145, 961, 363, 476, 578, 744, 588, 667, 1071],
 						minStars: 4,
@@ -15011,6 +15260,11 @@
 						ids: [662, 1071],
 						single: { "tais": 2, "houk": 4 },
 					},
+					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						single: { "tais": 1, "houk": 1 },
+					},
 				],
 			},
 			// Type 94 Depth Charge Projector
@@ -15050,6 +15304,11 @@
 						multiple: { "houk": 1, "tais": 1 },
 					},
 					{
+						// Yura K2Tei, Sendai K2Tei, Takanami K2Tei
+						ids: [750, 751, 752],
+						multiple: { "houk": 2, "tais": 2 },
+					},
+					{
 						// Noshiro K2, Shigure K3
 						ids: [662, 961],
 						multiple: { "tais": 3 },
@@ -15081,6 +15340,11 @@
 						ids: [141, 160, 488, 656],
 						minStars: 10,
 						multiple: { "tais": 1 },
+					},
+					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "houk": 2, "tais": 2 },
 					},
 					{
 						// Yuubari K2D
@@ -15833,16 +16097,33 @@
 					// Tone Class
 					"31": "7",
 				},
-				byShip: {
-					// All ship classes above
-					classes: [
-						66, 28, 12, 1, 5, 10, 23, 18, 30, 38, 22, 54, 101,
-						21, 4, 20, 16, 34, 56, 41, 52,
-						7, 13, 29, 8, 9, 31
-					],
-					minStars: 10,
-					single: { "houm": 1 },
-				},
+				byShip: [
+					{
+						// All ship classes above
+						classes: [
+							66, 28, 12, 1, 5, 10, 23, 18, 30, 38, 22, 54, 101,
+							21, 4, 20, 16, 34, 56, 41, 52,
+							7, 13, 29, 8, 9, 31
+						],
+						minStars: 10,
+						single: { "houm": 1 },
+					},
+					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "houg": 1, "tyku": 1, "tais": 1, "houk": 1, "houm": 1, "saku": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 8,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 10,
+						multiple: { "houg": 1 },
+					},
+				],
 			},
 			// Torpedo Squadron Skilled Lookouts
 			"412": {
@@ -15944,6 +16225,38 @@
 					// Tone Class
 					"31": "7",
 				},
+				byShip: [
+					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "houg": 1, "tyku": 1, "houk": 1, "houm": 1, "tais": 1, "saku": 2 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 2,
+						multiple: { "houg": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 4,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 6,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 8,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 10,
+						multiple: { "houg": 1 },
+					},
+				],
 			},
 			// Elite Torpedo Squadron Command Facility
 			"413": {
@@ -16073,6 +16386,11 @@
 						multiple: { "houk": 4 },
 					},
 					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "houk": 2, "houm": 1 },
+					},
+					{
 						// All remodels of Johnston, Samuel B.Robers, Sendai, Harukaze, Kamikaze, Shikinami, Uranami, Aoba
 						origins: [562, 561, 54, 473, 471, 14, 486, 61],
 						multiple: { "houk": 3 },
@@ -16092,6 +16410,11 @@
 						// Miyuki K2
 						ids: [959],
 						multiple: { "houk": 4 },
+					},
+					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						multiple: { "houk": 2, "houm": 1 },
 					},
 					{
 						// All remodels of Johnston, Samuel B.Robers, Sendai, Harukaze, Kamikaze, Shikinami, Uranami, Aoba
