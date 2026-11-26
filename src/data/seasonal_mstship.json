@@ -10662,35 +10662,35 @@
 	},
 	"6332": {
 		"api_id": 6332,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
+		"api_name": "浴衣日枝丸",
+		"api_yomi": "ひえまる",
+		"api_stype": 20,
+		"api_soku": 5,
 		"api_slot_num": 2
 	},
 	"6333": {
 		"api_id": 6333,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
-		"api_slot_num": 2
+		"api_name": "浴衣日枝丸改",
+		"api_yomi": "ひえまる",
+		"api_stype": 20,
+		"api_soku": 5,
+		"api_slot_num": 3
 	},
 	"6334": {
 		"api_id": 6334,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "浴衣Vautour",
+		"api_yomi": "ヴァトール",
 		"api_stype": 2,
 		"api_soku": 10,
 		"api_slot_num": 2
 	},
 	"6335": {
 		"api_id": 6335,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "浴衣Vautour改",
+		"api_yomi": "ヴァトール",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6336": {
 		"api_id": 6336,
@@ -10710,27 +10710,27 @@
 	},
 	"6338": {
 		"api_id": 6338,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
-		"api_slot_num": 2
+		"api_name": "浴衣Béarn",
+		"api_yomi": "ベアルン",
+		"api_stype": 11,
+		"api_soku": 5,
+		"api_slot_num": 3
 	},
 	"6339": {
 		"api_id": 6339,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
-		"api_slot_num": 2
+		"api_name": "浴衣Béarn改",
+		"api_yomi": "ベアルン",
+		"api_stype": 11,
+		"api_soku": 5,
+		"api_slot_num": 4
 	},
 	"6340": {
 		"api_id": 6340,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
-		"api_slot_num": 2
+		"api_name": "浴衣Béarn amélioration ",
+		"api_yomi": "ベアルン",
+		"api_stype": 11,
+		"api_soku": 5,
+		"api_slot_num": 4
 	},
 	"6341": {
 		"api_id": 6341,
@@ -10766,27 +10766,27 @@
 	},
 	"6345": {
 		"api_id": 6345,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "浴衣綾波改二",
+		"api_yomi": "あやなみ",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6346": {
 		"api_id": 6346,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "浴衣敷波改二",
+		"api_yomi": "しきなみ",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6347": {
 		"api_id": 6347,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "浴衣秋月改二",
+		"api_yomi": "あきづき",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 4
 	},
 	"6348": {
 		"api_id": 6348,
@@ -10902,9 +10902,9 @@
 	},
 	"6362": {
 		"api_id": 6362,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
+		"api_name": "浴衣伊203改",
+		"api_yomi": "い203",
+		"api_stype": 13,
 		"api_soku": 10,
 		"api_slot_num": 2
 	},
@@ -11062,8 +11062,8 @@
 	},
 	"6382": {
 		"api_id": 6382,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "ハロウィン樫",
+		"api_yomi": "かし",
 		"api_stype": 2,
 		"api_soku": 10,
 		"api_slot_num": 2
@@ -11107,5 +11107,13 @@
 		"api_stype": 7,
 		"api_soku": 5,
 		"api_slot_num": 4
+	},
+	"6388": {
+		"api_id": 6388,
+		"api_name": "法被朝霜改二",
+		"api_yomi": "あさしも",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
 	}
 }

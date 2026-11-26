@@ -16418,9 +16418,9 @@
 						],
 					},
 					{
-						// Fast Group B1: Amatsukaze, Iowa, Souryuu, Hiryuu, Unryuu, Amagi, Kongou, Haruna, Kirishima, Hiei, Agano, Noshiro, Yahagi, Sakawa, Yamato Kai Ni, Fubuki Kai San, Kitakami Kai San
-						origins: [181, 440, 90, 91, 404, 331, 78, 79, 85, 86, 137, 138, 139, 140, 131, 9, 25],
-						excludes: [662, 131, 136, 916, 951, 1031, 9, 201, 426, 1040, 25, 58, 119],
+						// Fast Group B1: Amatsukaze, Iowa, Souryuu, Hiryuu, Unryuu, Amagi, Kongou, Haruna, Kirishima, Hiei, Agano, Noshiro, Yahagi, Sakawa, Yamato Kai Ni, Fubuki Kai San, Kitakami Kai San, Yura Kai Ni Tei, Sendai Kai Ni Tei, Aoba Kai Tei, Takanami Kai Ni Tei
+						origins: [181, 440, 90, 91, 404, 331, 78, 79, 85, 86, 137, 138, 139, 140, 131, 9, 25, 23, 54, 61, 424],
+						excludes: [662, 131, 136, 916, 951, 1031, 9, 201, 426, 1040, 25, 58, 119, 23, 220, 488, 54, 222, 158, 61, 264, 424, 345, 649],
 						speedCap: 10,
 						synergy: [
 							{
@@ -16455,7 +16455,7 @@
 								59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 123, 176, 448, 449, 595, 655, 923, 1005, 1051,
 								74, 76, 116, 102, 103, 184, 925, 1023
 							],
-						excludes: [115, 293, 623, 138, 306, 102, 103, 104, 105, 106, 107, 184, 185, 318, 883, 877, 1071],
+						excludes: [115, 293, 623, 138, 306, 102, 103, 104, 105, 106, 107, 184, 185, 318, 883, 877, 1071, 750, 751, 753],
 						speedCap: 10,
 						synergy: [
 							{
@@ -16486,8 +16486,8 @@
 						// Fast Group B2 for all fast DDs
 						stypes: [2],
 						// Except slow DDs(see Slow Group B special below) and DDs in other groups:
-						//   Samuel B.Roberts, Shimakaze, Tashkent, Amatsukaze, Fubuki K3+, Vautour, Visby
-						excludes: [561, 681, 920, 50, 229, 516, 395, 181, 316, 951, 1035, 1040, 1053, 1058, 1062, 1067],
+						//   Samuel B.Roberts, Shimakaze, Tashkent, Amatsukaze, Fubuki K3+, Vautour, Visby, Takanami K2Tei
+						excludes: [561, 681, 920, 50, 229, 516, 395, 181, 316, 951, 1035, 1040, 1053, 1058, 1062, 1067, 752],
 						speedCap: 10,
 						synergy: [
 							{

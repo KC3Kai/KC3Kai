@@ -700,9 +700,21 @@ Provides access to data on built-in JSON files
 		},
 		
 		useItemName :function(id){
-			// Yamato remodel consumes [87] New Model Boiler mapped to 899 (former 902),
-			// directly return slotitem name here to avoid 800+ empty string elements in json
-			if(id == 899) return this.gearNameById(87);
+			// Yamato remodel consumes [87] New Model Boiler mapped to 701 (previously 902 -> 899 -> 701),
+			// directly return slotitem name here to avoid 800+ empty string elements in json,
+			// 3 more gears added as useitem for 'Tei Remodel' since 2026-11-24
+			// see main.js#getItemName in KaizoRequireItemMessage
+			const useitemIdToGear = ({
+				"701": { mstId: 87 },
+				"702": { mstId: 129, stars: 10 },
+				"703": { mstId: 30, stars: 4 },
+				"704": { mstId: 28, stars: 4 },
+			})[id];
+			if(useitemIdToGear) {
+				const gearName = this.gearNameById(useitemIdToGear.mstId);
+				const gearStars = useitemIdToGear.stars > 0 ? "\u2605{0}".format(useitemIdToGear.stars) : "";
+				return [gearName, gearStars].join(" ").trim();
+			}
 			return this._useitems[id] || (KC3Master.useitem(id) || {}).api_name || "";
 		},
 		

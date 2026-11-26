@@ -3,7 +3,7 @@
 
 	window.WhoCallsTheFleetDb = {
 		db: {},
-		expectedShipCount: 869,
+		expectedShipCount: 873,
 		expectedItemCount: 523,
 		init: function(repo) {
 			var self = this;

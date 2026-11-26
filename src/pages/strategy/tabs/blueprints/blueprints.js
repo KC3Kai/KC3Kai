@@ -137,7 +137,9 @@
 				const remodelInfo = allRemodelInfo[key];
 				if(remodelInfo.blueprint || remodelInfo.catapult || remodelInfo.report
 					|| remodelInfo.gunmat || remodelInfo.airmat || remodelInfo.armmat
-					|| remodelInfo.boiler || remodelInfo.techmat || remodelInfo.arsenalmat) {
+					|| remodelInfo.boiler || remodelInfo.slosmax
+					|| remodelInfo.t21radars4 || remodelInfo.t22radars4
+					|| remodelInfo.techmat || remodelInfo.arsenalmat) {
 					const shipMaster = KC3Master.ship(remodelInfo.ship_id_from);
 					const shipData = {
 						id: remodelInfo.ship_id_from,
@@ -240,7 +242,7 @@
 					}
 					if(remodelInfo.boiler) {
 						mappedObj.materials.push({
-							icon: 899,
+							icon: 701,
 							info: remodelInfo,
 							used: isUsed
 						});
@@ -249,6 +251,30 @@
 					if(remodelInfo.arsenalmat) {
 						mappedObj.materials.push({
 							icon: 104,
+							info: remodelInfo,
+							used: isUsed
+						});
+						mappedObj.materialsUsed += isUsed;
+					}
+					if(remodelInfo.slosmax) {
+						mappedObj.materials.push({
+							icon: 702,
+							info: remodelInfo,
+							used: isUsed
+						});
+						mappedObj.materialsUsed += isUsed;
+					}
+					if(remodelInfo.t21radars4) {
+						mappedObj.materials.push({
+							icon: 703,
+							info: remodelInfo,
+							used: isUsed
+						});
+						mappedObj.materialsUsed += isUsed;
+					}
+					if(remodelInfo.t22radars4) {
+						mappedObj.materials.push({
+							icon: 704,
 							info: remodelInfo,
 							used: isUsed
 						});
@@ -322,7 +348,10 @@
 									m.icon === 94 ? m.info.armmat :
 									m.icon === 100 ? m.info.techmat :
 									m.icon === 104 ? m.info.arsenalmat :
-									m.icon === 899 ? m.info.boiler :
+									m.icon === 701 ? m.info.boiler :
+									m.icon === 702 ? m.info.slosmax :
+									m.icon === 703 ? m.info.t21radars4 :
+									m.icon === 704 ? m.info.t22radars4 :
 									1).fill(m.icon)
 				))).map(iconArr => {
 					const icon = iconArr[0];
@@ -384,8 +413,17 @@
 					case 78:
 						appendOwnedItem(iconImg, PlayerManager.consumables.actionReport);
 						break;
-					case 899: // a slotitem mapped to 899 (former 902) as a special useitem
+					case 701: // a slotitem mapped to 701 (former 899/902) as a special useitem
 						appendOwnedItem(iconImg, KC3GearManager.count(g => g.masterId === 87));
+						break;
+					case 702: // mapped skilled lookouts stars +10
+						appendOwnedItem(iconImg, KC3GearManager.count(g => g.masterId === 129 && g.stars >= 10));
+						break;
+					case 703: // mapped T21 air radar stars >=4
+						appendOwnedItem(iconImg, KC3GearManager.count(g => g.masterId === 30 && g.stars >= 4));
+						break;
+					case 704: // mapped T22 surface radar stars >=4
+						appendOwnedItem(iconImg, KC3GearManager.count(g => g.masterId === 28 && g.stars >= 4));
 						break;
 				}
 			}
@@ -518,12 +556,42 @@
 			}
 			if(remodelInfo.boiler) {
 				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(899))
+					.attr("src", KC3Meta.useitemIcon(701))
 					.width(15).height(15).css("margin-right", 2)
 					.css("vertical-align", "top")
 					.appendTo(line);
 				$("<span></span>").css("margin-right", 10)
 					.text(remodelInfo.boiler)
+					.appendTo(line);
+			}
+			if(remodelInfo.slosmax) {
+				$("<img />")
+					.attr("src", KC3Meta.useitemIcon(702))
+					.width(15).height(15).css("margin-right", 2)
+					.css("vertical-align", "top")
+					.appendTo(line);
+				$("<span></span>").css("margin-right", 10)
+					.text(remodelInfo.slosmax)
+					.appendTo(line);
+			}
+			if(remodelInfo.t21radars4) {
+				$("<img />")
+					.attr("src", KC3Meta.useitemIcon(703))
+					.width(15).height(15).css("margin-right", 2)
+					.css("vertical-align", "top")
+					.appendTo(line);
+				$("<span></span>").css("margin-right", 10)
+					.text(remodelInfo.t21radars4)
+					.appendTo(line);
+			}
+			if(remodelInfo.t22radars4) {
+				$("<img />")
+					.attr("src", KC3Meta.useitemIcon(704))
+					.width(15).height(15).css("margin-right", 2)
+					.css("vertical-align", "top")
+					.appendTo(line);
+				$("<span></span>").css("margin-right", 10)
+					.text(remodelInfo.t22radars4)
 					.appendTo(line);
 			}
 			if(remodelInfo.arsenalmat) {
