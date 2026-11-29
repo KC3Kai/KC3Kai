@@ -44,7 +44,7 @@
 }
 .tab_ships .filter_cards {
 	display:grid;
-	grid-template-columns:1.95fr 1.4fr 0.95fr;
+	grid-template-columns:1.95fr 1.5fr 0.8fr;
 	gap:4px;
 	align-items:stretch;
 	font-size:12px;
@@ -138,7 +138,7 @@
 
 @container (max-width:1100px) {
 	.tab_ships .filter_cards {
-		grid-template-columns:1fr 1fr;
+		grid-template-columns:1.35fr 0.85fr;
 	}
 	.tab_ships .filter_cards > .filter_card[data-group="status"] {
 		grid-column:1 / -1;
