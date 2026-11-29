@@ -9,7 +9,9 @@ To be dynamically used on the settings page
 	window.SettingsBox = function( info ){
 		var self = this;
 		this.config = info.id;
-		this.element = $("#factory .settingBox").clone().appendTo("#wrapper .settings");
+		this.element = $("#factory .settingBox").clone()
+			.attr("data-id", info.id)
+			.appendTo("#wrapper .settings");
 		$(".title", this.element).text( KC3Meta.term( info.name ) );
 		if(info.options && info.options.tooltip){
 			$(".title", this.element).attr("title", KC3Meta.term(info.options.tooltip));
@@ -171,6 +173,7 @@ To be dynamically used on the settings page
 				.clone()
 				.addClass( choiceClass )
 				.addClass( (options.choices[ctr][0]==ConfigManager[ self.config ])?"active":"" )
+				.attr("data-id", options.choices[ctr][0] )
 				.data("class", choiceClass )
 				.data("value", options.choices[ctr][0] )
 				.html( KC3Meta.term( options.choices[ctr][1] ) )
