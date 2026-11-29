@@ -219,10 +219,12 @@
 					$(".build_result", buildBox).text(resultShipName)
 						.attr("title", resultShipName);
 					
+					const buildDate = new Date(thisBuild.time * 1000);
 					$(".build_time", buildBox).text(
-						new Date(thisBuild.time * 1000)
-							// format date time following KC3 global language setting
-							.toLocaleString(this.locale, this.dateTimeOptions)
+						// local time only, format follows the datetime_format setting
+						ConfigManager.datetime_format === "iso"
+							? buildDate.format("yyyy-mm-dd HH:MM:ss")
+							: buildDate.toLocaleString(this.locale, this.dateTimeOptions)
 					);
 				}
 			}).catch(error => {

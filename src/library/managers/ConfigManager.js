@@ -26,6 +26,7 @@ Retrieves when needed to apply on components
 				hqExpDetail          : 1,
 				rankPtsMode          : 1,
 				timerDisplayType     : 1,
+				datetime_format      : "default",
 				checkLiveQuests      : true,
 				devOnlyPages         : false,
 				forceDMMLogin        : false,

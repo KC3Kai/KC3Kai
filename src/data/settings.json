@@ -53,6 +53,18 @@
 				}
 			},
 			{
+				"id": "datetime_format",
+				"name": "SettingsDatetimeFormat",
+				"type": "dropdown",
+				"options" : {
+					"tooltip": "SettingsDatetimeFormatTip",
+					"choices" : [
+						[ "default", "SettingsDatetimeFormatDefault" ],
+						[ "iso", "SettingsDatetimeFormatISO" ]
+					]
+				}
+			},
+			{
 				"id": "checkLiveQuests",
 				"name": "SettingsCheckLiveQuests",
 				"type": "check"

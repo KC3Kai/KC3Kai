@@ -89,7 +89,8 @@
 				start: $("#startDate").val(),
 				end: $("#endDate").val(),
 				interval: $("#graphInterval").val(),
-				delta: $("#deltaMode").prop("checked")
+				delta: $("#deltaMode").prop("checked"),
+				isoFormat: ConfigManager.datetime_format === "iso"
 			});
 		}
 		
@@ -116,11 +117,14 @@
 		// Re-draw the graph and date title
 		refreshGraph(data){
 			$(".loading").hide();
-			// Show graph title dates
+			// Show graph title dates, local time only
+			const formatDate = date => ConfigManager.datetime_format === "iso"
+				? date.format("yyyy-mm-dd")
+				: date.toLocaleString(this.locale, this.dateOptions);
 			$(".graph_title").text(
-				new Date($("#startDate").val()).toLocaleString(this.locale, this.dateOptions)
+				formatDate(new Date($("#startDate").val()))
 				+" ~ "
-				+new Date($("#endDate").val() + " 00:00:00").toLocaleString(this.locale, this.dateOptions)
+				+formatDate(new Date($("#endDate").val() + " 00:00:00"))
 			);
 			
 			// Ability to hide types
