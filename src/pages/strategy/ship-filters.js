@@ -720,6 +720,7 @@
       if (!nameCriteria.length && !levelStart.length && !levelEnd.length) {
         this.root.find(".ship_list .ship_item").removeClass("hidden_by_name");
         this.nameInput.removeClass("error");
+        this.updateVisibleCount();
         return;
       }
       let nameToSearch = nameCriteria;
@@ -751,6 +752,13 @@
         const hiddenByLevel = !shipLevel.inside(levelStart, levelEnd);
         shipRow.toggleClass("hidden_by_name", hiddenByName || hiddenByLevel);
       });
+      this.updateVisibleCount();
+    }
+
+    updateVisibleCount() {
+      const count = this.root.find(".ship_list .ship_item")
+        .not(".hidden_by_name").length;
+      this.root.find(".filters_label .ship_count_value").text(count);
     }
 
     bindFold() {

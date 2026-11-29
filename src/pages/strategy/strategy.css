@@ -107,30 +107,54 @@ Shared by the ship list and the locking planner
 	font-weight:bold;
 	margin:0 0 2px 0;
 }
+.ship_filter_panel .filters_actions {
+	display:flex;
+	align-items:center;
+	gap:8px;
+	float:right;
+	margin-right:8px;
+}
 .ship_filter_panel .fold_button {
 	float:right;
 	margin-right:8px;
 }
-.ship_filter_panel .glyph_plus {
-	position:relative;
-	height:12px;
-	width:4px;
+.ship_filter_panel .filters_label .fold_button {
+	float:none;
+	margin-right:0;
 }
-.ship_filter_panel .glyph_plus:after {
-	content:"";
-	background:inherit;
-	position:absolute;
-	width:12px;
-	height:4px;
-	top:4px;
-	left:-4px;
+.ship_filter_panel .ship_count_value {
+	font-weight:normal;
 }
+.ship_filter_panel .glyph_plus,
 .ship_filter_panel .glyph_minus {
 	position:relative;
 	width:12px;
+	height:12px;
+}
+.ship_filter_panel .glyph_plus::before,
+.ship_filter_panel .glyph_plus::after,
+.ship_filter_panel .glyph_minus::before {
+	content:"";
+	position:absolute;
+	background:currentColor;
+}
+.ship_filter_panel .glyph_plus::before {
+	width:4px;
+	height:12px;
+	top:0;
+	left:4px;
+}
+.ship_filter_panel .glyph_plus::after {
+	width:12px;
 	height:4px;
 	top:4px;
-	left:4px;
+	left:0;
+}
+.ship_filter_panel .glyph_minus::before {
+	width:12px;
+	height:4px;
+	top:4px;
+	left:0;
 }
 .ship_filter_panel .filters_main {
 	margin:0 0 2px 0;

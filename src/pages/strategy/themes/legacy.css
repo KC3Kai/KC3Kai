@@ -738,7 +738,7 @@ body.menu_top #menu .submenu:has(li.active) .title {
 
 /* Ship List */
 .ship_filter_panel .fold_button {
-	background:#333;
+	color:#333;
 }
 .ship_filter_panel .massSelect .hover,
 .tab_ships .ship_export .hover {
