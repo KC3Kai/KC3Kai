@@ -585,14 +585,13 @@
     }
 
     bindCardResets() {
-      this.root.find(".filters .filter_group_reset").on("click", (event) => {
+      this.root.find(".filters .filter_card .filter_group_reset").on("click", (event) => {
         event.stopPropagation();
         this.resetGroup($(event.currentTarget).closest(".filter_card").data("group"));
       });
     }
 
-    /* Reset every filter of one card to its default value. */
-    resetGroup(groupName) {
+    resetGroupValues(groupName) {
       const group = this.layout.find(item => item.group === groupName);
       if (!group) return;
       [].concat.apply([], group.columns).forEach(filterName => {
@@ -616,12 +615,44 @@
         }
         this.onResetRow(filterName);
       });
+    }
+
+    /* Reset every filter of one card to its default value. */
+    resetGroup(groupName) {
+      this.resetGroupValues(groupName);
       this.refreshViewChoices();
       if (this.onReset) {
         this.onReset(groupName);
       } else {
         this.onFilterChange();
       }
+    }
+
+    /* Reset all filters, views, and name and level inputs to their defaults. */
+    resetAll() {
+      this.layout.forEach(group => {
+        this.resetGroupValues(group.group);
+      });
+      // the ship type card is not part of the layout groups
+      const stypeRep = this.reps.stype;
+      if (stypeRep) {
+        const value = [];
+        this.stypes.forEach(stype => {
+          value[stype] = true;
+        });
+        stypeRep.curValue = value;
+        this.refreshTypeChecks(stypeRep);
+      }
+      this.showNameFilter = "";
+      this.shipLevelFilter = [
+        "",
+        "",
+      ];
+      this.nameInput.val("").removeClass("error");
+      this.levelStartInput.val("").removeClass("error");
+      this.levelEndInput.val("").removeClass("error");
+      this.applyInputFilters();
+      this.refreshViewChoices();
     }
 
     bindInputs() {

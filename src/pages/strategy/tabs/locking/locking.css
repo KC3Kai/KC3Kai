@@ -351,7 +351,11 @@ real menu and header heights, so the top-menu mode needs no extra rules. */
 /* Fields: Basic */
 .tab_locking .ship_item .ship_id {
 	width: 44px;
-	text-align: center;
+	min-width: 44px;
+	text-align: right;
+	padding-right: 1px;
+	overflow: hidden;
+	direction: rtl;
 }
 
 .tab_locking .ship_item .ship_img {

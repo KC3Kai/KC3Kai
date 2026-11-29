@@ -111,6 +111,7 @@
                 }
             });
             $(".clearAllPlans", this.tab).on("click", this.clearAllPlannedLocks.bind(this));
+            $(".resetFilters", this.tab).on("click", () => this.resetAllFilters());
             $(".toggleShipLevel", this.tab).on("click", (e) => {
                 this.showShipLevel = !this.showShipLevel;
                 $(".ships_area .lship .level", this.tab).toggle(this.showShipLevel);
@@ -527,6 +528,14 @@
                     equipicons: this.showEquipIcons,
                 },
             });
+        }
+
+        resetAllFilters() {
+            this.equipMode = 0;
+            this.showEquipIcons = false;
+            localStorage.removeItem("srLocking");
+            this.filterPanel.resetAll();
+            this.showListGrid();
         }
 
         loadShipLockPlan() {

@@ -278,6 +278,7 @@
 			<div class="control selectTab tab_all hover left bscolor3 i18n" data-tab="all">LockingPlannerOperationTypeAll</div>
 			<div class="control selectTab tab_mo hover left bscolor3 i18n" data-tab="mo">LockingPlannerOperationTypeMain</div>
 			<div class="control selectTab tab_eo hover left bscolor3 i18n" data-tab="eo">LockingPlannerOperationTypeExtra</div>
+			<div class="control resetFilters hover right bscolor1 i18n">LockingPlannerResetFilterButton</div>
 			<div class="control clearAllPlans hover right bscolor1 i18n">LockingPlannerClearLocksButton</div>
 			<div class="control toggleShipLevel hover right bscolor1 i18n">LockingPlannerLevelToggleButton</div>
 			<div class="control toggleFixedScroll hover right bscolor1 i18n">LockingPlannerScrollToggleButton</div>
@@ -293,7 +294,8 @@
 		<div class="shiplist_box">
 			<div class="ship_header">
 				<div class="ship_item">
-					<div class="ship_field hover ship_img i18n_title" data-type="id" title="ShipListGridTitleId"></div>
+					<div class="ship_field hover ship_id i18n" data-type="id">ShipListGridTitleId</div>
+					<div class="ship_field ship_img"></div>
 					<div class="ship_field hover ship_name i18n" data-type="name">ShipListGridTitleName</div>
 					<div class="ship_field hover ship_sortno i18n i18n_title" data-type="sortno" title="ShipListGridTitleSClassTip">ShipListGridTitleSClassShort</div>
 					<div class="ship_field hover ship_sally i18n" data-type="sally">ShipListGridTitleTag</div>
@@ -342,6 +344,7 @@
 	<!-- Ship List Grid Item -->
 	<div class="ship_item">
 
+		<div class="ship_field ship_id"></div>
 		<div class="ship_field ship_img hover"><img class="ship_icon shipiconimg"/></div>
 		<div class="ship_field ship_name"></div>
 		<div class="ship_field ship_stat_icon ship_ribbon"><img src="/assets/img/client/ribbons/1.png" /></div>
