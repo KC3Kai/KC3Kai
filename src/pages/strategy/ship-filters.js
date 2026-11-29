@@ -546,11 +546,12 @@
       );
     }
 
-    /* Mark the selected option of the view rows (Equip Stats, Equip Icons). */
+    /* Mark the selected option of the view rows (Equip Stats, Equip Icons, Lock Icons). */
     refreshViewChoices() {
       [
         "equip",
         "equipicons",
+        "lock",
       ].forEach(name => {
         const row = this.root.find(".filters .filter_row[data-filter='" + name + "']");
         if (!row.length) return;
@@ -572,6 +573,7 @@
       [
         "equip",
         "equipicons",
+        "lock",
       ].forEach(name => {
         const row = this.root.find(".filters .filter_row[data-filter='" + name + "']");
         if (!row.length) return;

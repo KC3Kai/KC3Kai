@@ -538,15 +538,6 @@ real menu and header heights, so the top-menu mode needs no extra rules. */
 	-webkit-user-select: text;
 	user-select: text;
 }
-/* the locking planner has two filter cards, the ship list has three */
-.tab_locking .filter_cards {
-	grid-template-columns:1.95fr 1.5fr;
-}
-@container (max-width:1100px) {
-	.tab_locking .filter_cards {
-		grid-template-columns:1fr;
-	}
-}
 .tab_locking .ship_list .ship_item.hidden_by_name {
 	display: none;
 }

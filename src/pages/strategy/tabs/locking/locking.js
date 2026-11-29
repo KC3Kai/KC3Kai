@@ -73,6 +73,14 @@
                         ],
                     ],
                 },
+                {
+                    group: "display",
+                    columns: [
+                        [
+                            "lock",
+                        ],
+                    ],
+                },
             ];
         }
 
@@ -156,6 +164,13 @@
                 getViewValue: (name) => {
                     if (name === "equip") return this.equipMode ? "yes" : "no";
                     if (name === "equipicons") return this.showEquipIcons ? "yes" : "no";
+                    if (name === "lock") {
+                        return [
+                            "none",
+                            "yes",
+                            "no",
+                        ][this.heartLockMode];
+                    }
                     return "";
                 },
                 setViewValue: (name, value) => {
@@ -163,6 +178,12 @@
                         this.equipMode = value === "yes" ? 1 : 0;
                     } else if (name === "equipicons") {
                         this.showEquipIcons = value === "yes";
+                    } else if (name === "lock") {
+                        this.heartLockMode = [
+                            "none",
+                            "yes",
+                            "no",
+                        ].indexOf(value);
                     }
                 },
                 onFilterChange: () => {
@@ -173,6 +194,7 @@
                 onResetRow: (name) => {
                     if (name === "equip") this.equipMode = 0;
                     if (name === "equipicons") this.showEquipIcons = false;
+                    if (name === "lock") this.heartLockMode = 2;
                 },
                 onFold: () => this.adjustHeight(),
                 getShipList: () => this.shipList,
@@ -518,6 +540,9 @@
             this.filterSettings = saved.filters || {};
             this.equipMode = saved.views && saved.views.equip ? 1 : 0;
             this.showEquipIcons = !!(saved.views && saved.views.equipicons);
+            this.heartLockMode = saved.views && typeof saved.views.lock === "number"
+                ? saved.views.lock
+                : 2;
         }
 
         saveFilterSettings() {
@@ -526,6 +551,7 @@
                 views: {
                     equip: this.equipMode,
                     equipicons: this.showEquipIcons,
+                    lock: this.heartLockMode,
                 },
             });
         }
@@ -533,6 +559,7 @@
         resetAllFilters() {
             this.equipMode = 0;
             this.showEquipIcons = false;
+            this.heartLockMode = 2;
             localStorage.removeItem("srLocking");
             this.filterPanel.resetAll();
             this.showListGrid();

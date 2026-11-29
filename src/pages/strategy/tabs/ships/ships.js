@@ -172,27 +172,6 @@
 				}
 				KC3StrategyTabs.reloadTab(undefined, false);
 			});
-			$(".lock_none").on("click", function(){
-				$(".ship_list .ship_lock").hide();
-				if(!!self.heartLockMode){
-					self.heartLockMode = 0;
-					self.saveSettings();
-				}
-			});
-			$(".lock_yes").on("click", function(){
-				if(self.heartLockMode !== 1){
-					self.heartLockMode = 1;
-					self.saveSettings();
-				}
-				KC3StrategyTabs.reloadTab(undefined, false);
-			});
-			$(".lock_no").on("click", function(){
-				if(self.heartLockMode !== 2){
-					self.heartLockMode = 2;
-					self.saveSettings();
-				}
-				KC3StrategyTabs.reloadTab(undefined, false);
-			});
 			$(".class_yes").on("click", function(){
 				if(!self.className){
 					self.className = true;
@@ -360,12 +339,28 @@
 				saved: this.settings.filters || {},
 				exslotGears: this.exslotGearsByType,
 				getEquipMode: () => self.equipMode,
-				getViewValue: (name) => name === "equip"
-					? (self.equipMode ? "yes" : "no")
-					: "",
+				getViewValue: (name) => {
+					if (name === "equip") {
+						return self.equipMode ? "yes" : "no";
+					}
+					if (name === "lock") {
+						return [
+							"none",
+							"yes",
+							"no",
+						][self.heartLockMode];
+					}
+					return "";
+				},
 				setViewValue: (name, value) => {
 					if (name === "equip") {
 						self.equipMode = value === "yes" ? 1 : 0;
+					} else if (name === "lock") {
+						self.heartLockMode = [
+							"none",
+							"yes",
+							"no",
+						].indexOf(value);
 					}
 				},
 				onFilterChange: () => self.refreshTable(),
