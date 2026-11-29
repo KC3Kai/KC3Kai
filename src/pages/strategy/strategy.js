@@ -52,6 +52,10 @@
 			$("head").append(widerCSS);
 		}
 
+		if(ConfigManager.sr_width_max > 0){
+			$("#wrapper").css("max-width", ConfigManager.sr_width_max + "px");
+		}
+
 		if(ConfigManager.sr_menu_top){
 			$("body").addClass("menu_top");
 			// show full text when a top menu cell is too narrow

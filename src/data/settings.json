@@ -1936,6 +1936,20 @@
 				}
 			},
 			{
+				"id" : "sr_width_max",
+				"name" : "SettingsWidthMax",
+				"type" : "small_text",
+				"bound" : {
+					"min" : 0,
+					"max" : 10000,
+					"type" : "Integer"
+				},
+				"options" : {
+					"label" : "px",
+					"tooltip" : "SettingsWidthMaxTip"
+				}
+			},
+			{
 				"id" : "sr_menu_top",
 				"name" : "SettingsMenuTop",
 				"type" : "check",
