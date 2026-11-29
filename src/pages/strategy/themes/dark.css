@@ -963,7 +963,11 @@ body.menu_top #menu .submenu:has(li.active) .title {
 	background:#ffffff;
 }
 .tab_ships .ship_header {
-	margin:10px 0px 5px 0px;
+	/* padding, not margin: the sticky header must cover the whole gap;
+	   content-box keeps the 22px field row, bootstrap defaults to border-box */
+	margin:0px;
+	padding:10px 0px 5px 0px;
+	box-sizing:content-box;
 }
 .tab_ships .ship_list {
 	margin:0px 0px 5px 0px;
@@ -977,7 +981,7 @@ body.menu_top #menu .submenu:has(li.active) .title {
 .tab_ships .ship_item.even .ship_field {
 	background:#303030;
 }
-.tab_ships .ship_item:hover .ship_field {
+.tab_ships .ship_list .ship_item:hover .ship_field {
 	background:#000000;
 }
 .tab_ships .page_help .ship_onfleet-color1 {
