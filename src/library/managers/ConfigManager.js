@@ -250,6 +250,7 @@ Retrieves when needed to apply on components
 				sr_theme               : "legacy",
 				sr_show_new_shipstate  : true,
 				sr_auto_width          : false,
+				sr_menu_top            : false,
 				sr_custom_css          : "",
 				sr_locktag_max         : 0,
 				sr_dexmark             : true,

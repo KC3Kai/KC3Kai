@@ -52,6 +52,20 @@
 			$("head").append(widerCSS);
 		}
 
+		if(ConfigManager.sr_menu_top){
+			$("body").addClass("menu_top");
+			// show full text when a top menu cell is too narrow
+			$("#menu .submenu ul.menulist li").attr("title", function(){ return $(this).text(); });
+			// extend all dropdown columns to the tallest one when the panel opens
+			$("#menu").on("mouseenter", function(){
+				const lists = $(this).find(".submenu ul.menulist");
+				const panelHeight = Math.max.apply(null, lists.map(function(){
+					return $(this).outerHeight();
+				}).get());
+				lists.css("min-height", panelHeight);
+			});
+		}
+
 		if(ConfigManager.sr_custom_css !== ""){
 			var customCSS = document.createElement("style");
 			customCSS.id = "customCSS";
@@ -76,10 +90,12 @@
 			"legacy": 270,
 			"dark": 210,
 		}[themeName] || 210;
-		$("#content").css("min-height", baseHeight
-			+ (ConfigManager.devOnlyPages ? 190 : 0)
-			+ 25 * $("#menu ul li").length
+		const contentMinHeight = baseHeight + (
+			ConfigManager.sr_menu_top
+				? 0
+				: (ConfigManager.devOnlyPages ? 190 : 0) + 25 * $("#menu ul li").length
 		);
+		$("#content").css("min-height", contentMinHeight);
 
 		// Click a menu item
 		$("#menu .submenu ul.menulist li").on("click", function(){

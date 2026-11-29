@@ -1924,6 +1924,14 @@
 				}
 			},
 			{
+				"id" : "sr_menu_top",
+				"name" : "SettingsMenuTop",
+				"type" : "check",
+				"options" : {
+					"tooltip" : "SettingsMenuTopTip"
+				}
+			},
+			{
 				"id" : "sr_locktag_max",
 				"name" : "SettingsMaxEventTags",
 				"type" : "dropdown",

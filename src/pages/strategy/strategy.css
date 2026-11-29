@@ -26,3 +26,72 @@ Things like colors, border radiuses, text-shadows should be defined in theme CSS
 .tcn_fonts {
 	font-family: "Microsoft JhengHei UI", "Microsoft JhengHei", "Heiti TC", "LiHei Pro Medium", sans-serif;
 }
+
+/* TOP MENU MODE
+Only the layout lives here, colors are defined in each theme CSS */
+body.menu_top #menu {
+	width:100%;
+	float:none;
+	position:sticky;
+	top:0;
+	z-index:100;
+	display:flex;
+	align-items:stretch;
+}
+body.menu_top #menu .logo {
+	width:auto;
+	height:auto;
+	flex:0 0 auto;
+	display:flex;
+	align-items:center;
+	padding:0 6px;
+}
+body.menu_top #menu .logo img {
+	width:32px;
+	height:32px;
+	margin:0;
+}
+body.menu_top #menu .submenu {
+	position:relative;
+	width:auto;
+	flex:1 1 0;
+	min-width:0;
+	margin:0;
+}
+body.menu_top #menu .submenu .title {
+	width:auto;
+	height:32px;
+	line-height:32px;
+	font-size:13px;
+	margin:0;
+	padding:0 4px;
+	overflow:hidden;
+	text-overflow:ellipsis;
+	white-space:nowrap;
+}
+body.menu_top #menu .submenu:has(li.active) .title {
+	text-decoration:underline;
+}
+body.menu_top #menu .submenu ul.menulist {
+	display:none;
+	position:absolute;
+	top:100%;
+	left:0;
+	right:0;
+	padding:4px 0;
+	box-sizing:border-box;
+}
+body.menu_top #menu:hover .submenu ul.menulist {
+	display:block;
+}
+body.menu_top #menu .submenu ul.menulist li,
+body.menu_top #menu .submenu ul.menulist li.active {
+	width:auto;
+	margin:0 4px 3px 4px;
+	overflow:hidden;
+	text-overflow:ellipsis;
+}
+body.menu_top #content {
+	width:100%;
+	float:none;
+}

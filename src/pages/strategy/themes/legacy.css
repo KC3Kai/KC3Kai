@@ -405,6 +405,24 @@ body {
 	width:calc(100% + 2px);
 }
 
+/* TOP MENU MODE
+-------------------------------*/
+body.menu_top #menu {
+	background:#def;
+	box-shadow:0 1px 3px #888;
+}
+body.menu_top #menu .submenu ul.menulist {
+	background:#f0f0f0;
+	border:1px solid #ace;
+	box-shadow:0 2px 4px #888;
+}
+body.menu_top #menu .submenu ul.menulist li {
+	border-radius:0;
+}
+body.menu_top #menu .submenu:has(li.active) .title {
+	color:#000;
+}
+
 /* COMMONS
 -------------------------------*/
 .page_title {

@@ -426,6 +426,21 @@ button, input, select, textarea {
 	width:calc(100% + 2px);
 }
 
+/* TOP MENU MODE
+-------------------------------*/
+body.menu_top #menu {
+	background:#2e2e2e;
+	box-shadow:0 1px 3px #000;
+}
+body.menu_top #menu .submenu ul.menulist {
+	background:#414141;
+	border:1px solid #000;
+	box-shadow:0 2px 4px #000;
+}
+body.menu_top #menu .submenu:has(li.active) .title {
+	color:#ffcc00;
+}
+
 /* COMMONS: TITLE
 -------------------------------*/
 .page_title {
