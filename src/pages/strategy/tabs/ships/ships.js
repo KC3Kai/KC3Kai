@@ -46,12 +46,15 @@
 						"marriage",
 						"sparkle",
 						"fleet",
+						"range",
+						"speed",
 					],
 					[
 						"remodel",
 						"modernization",
-						"range",
-						"speed",
+						"hp_mod",
+						"asw_mod",
+						"hp_4n",
 						"opatk",
 					],
 				],
@@ -1051,6 +1054,42 @@
 					return (curVal === 0)
 						|| (curVal === 1 && ship.fleet)
 						|| (curVal === 2 && !ship.fleet);
+				});
+
+			self.defineShipFilter(
+				"hp_4n",
+				savedFilterValues.hp_4n || 0,
+				["all", "n0", "n1", "n2", "n3"],
+				function(curVal, ship) {
+					// max HP class, the same value used by overkillTaihaRate
+					return (curVal === 0)
+						|| ((ship.hp[0] % 4) === (curVal - 1));
+				});
+
+			self.defineShipFilter(
+				"hp_mod",
+				savedFilterValues.hp_mod || 0,
+				["all", "yes", "no", "max"],
+				function(curVal, ship) {
+					// extra max HP from HP modernization, marriage bonus excluded
+					const mod = ship.hp[0] - ship.hp[3];
+					return (curVal === 0)
+						|| (curVal === 1 && mod > 0)
+						|| (curVal === 2 && mod === 0)
+						|| (curVal === 3 && mod >= KC3Ship.getMaxHpModernize());
+				});
+
+			self.defineShipFilter(
+				"asw_mod",
+				savedFilterValues.asw_mod || 0,
+				["all", "yes", "no", "max"],
+				function(curVal, ship) {
+					// extra ASW from ASW modernization
+					const mod = ship.as[0] - ship.as[2];
+					return (curVal === 0)
+						|| (curVal === 1 && mod > 0)
+						|| (curVal === 2 && mod === 0)
+						|| (curVal === 3 && mod >= KC3Ship.getMaxAswModernize());
 				});
 
 			self.defineShipFilter(
