@@ -32,9 +32,14 @@
 .tab_builds .build_list, .tab_builds .build_item,
 .tab_lscs .build_list, .tab_lscs .build_item,
 .tab_crafts .build_list, .tab_crafts .build_item { width: 100%; }
-.tab_builds .build_item .build_flag { width: calc(100% - 562px); }
-.tab_lscs .build_item .build_flag { width: calc(100% - 580px); }
-.tab_crafts .build_item .build_flag { width: calc(100% - 577px); }
+.tab_builds, .tab_lscs { --result-name-width: 240px; }
+.tab_crafts { --equip-name-width: 300px; }
+.tab_builds .build_item .build_flag { width: calc(100% - 447px - var(--result-name-width)); }
+.tab_lscs .build_item .build_flag { width: calc(100% - 480px - var(--result-name-width)); }
+.tab_builds .build_item .build_result,
+.tab_lscs .build_item .build_result { width: var(--result-name-width); }
+.tab_crafts .build_item .build_flag { width: calc(100% - 447px - var(--equip-name-width)); }
+.tab_crafts .build_item .build_result { width: var(--equip-name-width); }
 }
 
 @media screen and (min-width:1440px) {
