@@ -118,9 +118,8 @@
 		refreshGraph(data){
 			$(".loading").hide();
 			// Show graph title dates, local time only
-			const formatDate = date => ConfigManager.datetime_format === "iso"
-				? date.format("yyyy-mm-dd")
-				: date.toLocaleString(this.locale, this.dateOptions);
+			const formatDate = date => KC3StrategyTabs.formatDate(
+				date, "yyyy-mm-dd", this.locale, this.dateOptions);
 			$(".graph_title").text(
 				formatDate(new Date($("#startDate").val()))
 				+" ~ "

@@ -222,13 +222,10 @@
 						$(".build_result", buildBox).html(KC3Meta.term("DevelopmentFailureOption"));
 					}
 
-					const buildDate = new Date(thisBuild.time * 1000);
-					$(".build_time", buildBox).text(
-						// local time only, format follows the datetime_format setting
-						ConfigManager.datetime_format === "iso"
-							? buildDate.format("yyyy-mm-dd HH:MM:ss")
-							: buildDate.toLocaleString(this.locale, this.dateTimeOptions)
-					);
+					$(".build_time", buildBox).text(KC3StrategyTabs.formatDate(
+						new Date(thisBuild.time * 1000), "yyyy-mm-dd HH:MM:ss",
+						this.locale, this.dateTimeOptions
+					));
 
 				}
 			}).catch(error => {
