@@ -95,3 +95,230 @@ body.menu_top #content {
 	width:100%;
 	float:none;
 }
+
+/* SHIP FILTER PANEL
+Shared by the ship list and the locking planner
+------------------------------*/
+.ship_filter_panel {
+	container-type: inline-size;
+}
+.ship_filter_panel .filters_label {
+	font-size:12px;
+	font-weight:bold;
+	margin:0 0 2px 0;
+}
+.ship_filter_panel .fold_button {
+	float:right;
+	margin-right:8px;
+}
+.ship_filter_panel .glyph_plus {
+	position:relative;
+	height:12px;
+	width:4px;
+}
+.ship_filter_panel .glyph_plus:after {
+	content:"";
+	background:inherit;
+	position:absolute;
+	width:12px;
+	height:4px;
+	top:4px;
+	left:-4px;
+}
+.ship_filter_panel .glyph_minus {
+	position:relative;
+	width:12px;
+	height:4px;
+	top:4px;
+	left:4px;
+}
+.ship_filter_panel .filters_main {
+	margin:0 0 2px 0;
+}
+.ship_filter_panel .filter_cards {
+	display:grid;
+	grid-template-columns:1.95fr 1.5fr 0.8fr;
+	gap:4px;
+	align-items:stretch;
+	font-size:12px;
+	line-height:16px;
+	margin:0 0 4px 0;
+}
+.ship_filter_panel .filter_card {
+	padding:4px 7px 5px 7px;
+	border-radius:8px;
+	min-width:0;
+}
+.ship_filter_panel .filter_card_head {
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	margin:0 0 2px 0;
+}
+.ship_filter_panel .filter_group_title {
+	font-size:10px;
+	text-transform:uppercase;
+	letter-spacing:.09em;
+	font-weight:bold;
+}
+.ship_filter_panel .filter_group_reset {
+	font-size:10.5px;
+	line-height:15px;
+	padding:0 4px;
+	border-radius:3px;
+	cursor:pointer;
+}
+.ship_filter_panel .filter_columns {
+	display:grid;
+	grid-auto-flow:column;
+	grid-auto-columns:1fr;
+	column-gap:10px;
+}
+.ship_filter_panel .filter_column {
+	display:flex;
+	flex-direction:column;
+	gap:1px;
+}
+.ship_filter_panel .filter_row {
+	display:flex;
+	align-items:center;
+	min-height:18px;
+}
+.ship_filter_panel .filter_row_label {
+	flex:0 0 90px;
+	font-weight:bold;
+	padding-right:4px;
+}
+.ship_filter_panel .filter_row_options {
+	display:flex;
+	flex-wrap:wrap;
+	gap:1px;
+	align-items:center;
+	line-height:16px;
+	min-width:0;
+}
+.ship_filter_panel .filter_row_options .hover {
+	padding:2px 6px;
+	border-radius:3px;
+	cursor:pointer;
+	white-space:nowrap;
+}
+.ship_filter_panel .massSelect .massLabel {
+	font-weight:bold;
+}
+.ship_filter_panel .filter_cards > .typecard {
+	grid-column:1 / -1;
+}
+.ship_filter_panel .type_controls {
+	display:flex;
+	gap:4px;
+}
+.ship_filter_panel .type_controls .hover {
+	padding:0 8px;
+	border-radius:4px;
+	line-height:16px;
+	font-size:11.5px;
+	cursor:pointer;
+}
+.ship_filter_panel .ship_types {
+	display:grid;
+	grid-template-columns:repeat(auto-fill, minmax(80px, 1fr));
+	column-gap:4px;
+	width:100%;
+	min-height:17px;
+	margin:0;
+}
+.ship_filter_panel .ship_filter_type {
+	width:auto;
+	height:17px;
+	line-height:17px;
+	margin:0;
+}
+.ship_filter_panel .show_name_filter {
+	float:left;
+	height:18px;
+	margin:0 2px 2px 0;
+}
+.ship_filter_panel .show_name_filter .name_label {
+	float:left;
+	font-weight:bold;
+	font-size:12px;
+	padding-right:5px;
+	line-height:18px;
+}
+.ship_filter_panel .show_name_filter .name_criteria {
+	float:left;
+	font-size:12px;
+	width:322px;
+	height:18px;
+	padding:1px 3px;
+	line-height:18px;
+}
+.ship_filter_panel .show_name_filter .name_criteria.error {
+	color:#f00;
+}
+.ship_filter_panel .ship_level_filter {
+	float:left;
+	height:18px;
+	margin:0 2px 2px 24px;
+}
+.ship_filter_panel .ship_level_filter .level_start_label,
+.ship_filter_panel .ship_level_filter .level_end_label {
+	float:left;
+	font-weight:bold;
+	font-size:12px;
+	padding-right:5px;
+	line-height:18px;
+}
+.ship_filter_panel .ship_level_filter .level_end_label {
+	margin:0 0 0 4px;
+}
+.ship_filter_panel .ship_level_filter .level_start_input,
+.ship_filter_panel .ship_level_filter .level_end_input {
+	float:left;
+	font-size:12px;
+	width:30px;
+	height:18px;
+	padding:1px 3px;
+	line-height:18px;
+}
+.ship_filter_panel .ship_level_filter .level_start_input.error,
+.ship_filter_panel .ship_level_filter .level_end_input.error {
+	color:#f00;
+}
+.ship_filter_panel .ship_filter_type .filter_box {
+	width:10px;
+	height:10px;
+	margin:3px 7px 0 3px;
+	float:left;
+}
+.ship_filter_panel .ship_filter_type .filter_check {
+	width:6px;
+	height:6px;
+	margin:1px;
+}
+.ship_filter_panel .ship_filter_type .filter_name {
+	width:55px;
+	height:18px;
+	float:left;
+}
+@container (max-width:1100px) {
+	.ship_filter_panel .filter_cards {
+		grid-template-columns:1.35fr 0.85fr;
+	}
+	.ship_filter_panel .filter_cards > .filter_card[data-group="status"] {
+		grid-column:1 / -1;
+	}
+}
+@container (max-width:700px) {
+	.ship_filter_panel .filter_cards {
+		grid-template-columns:1fr;
+	}
+	.ship_filter_panel .filter_cards > .filter_card {
+		grid-column:auto;
+	}
+	.ship_filter_panel .filter_columns {
+		grid-auto-flow:row;
+		grid-auto-columns:auto;
+	}
+}

@@ -737,45 +737,45 @@ body.menu_top #menu .submenu:has(li.active) .title {
 }
 
 /* Ship List */
-.tab_ships .filters .fold_button {
+.ship_filter_panel .fold_button {
 	background:#333;
 }
-.tab_ships .massSelect .hover,
+.ship_filter_panel .massSelect .hover,
 .tab_ships .ship_export .hover {
 	border-radius: 4px;
 	color:#00f;
 }
-.tab_ships .massSelect .hover.on {
+.ship_filter_panel .massSelect .hover.on {
 	color:#fff;
 	background: hsl(220, 100%, 60%);
 }
-.tab_ships .filters .massSelect .hover:hover,
-.tab_ships .filters .ship_filter_type:hover,
+.ship_filter_panel .massSelect .hover:hover,
+.ship_filter_panel .ship_filter_type:hover,
 .tab_ships .ship_export .hover:hover,
 .tab_ships .advanced_sorter .hover:hover,
 .tab_ships .control_buttons .hover:hover {
 	background:#cfc;
 }
-.tab_ships .filter_card {
+.ship_filter_panel .filter_card {
 	background:#f8faff;
 	border:1px solid #ccd6e8;
 }
-.tab_ships .filter_group_title {
+.ship_filter_panel .filter_group_title {
 	color:#778899;
 }
-.tab_ships .massSelect .filter_group_reset {
+.ship_filter_panel .massSelect .filter_group_reset {
 	color:#8899aa;
 }
-.tab_ships .massSelect .filter_group_reset:hover {
+.ship_filter_panel .massSelect .filter_group_reset:hover {
 	color:#000000;
 	background:#e2e8f5;
 }
-.tab_ships .filters .massSelect .type_controls .hover {
+.ship_filter_panel .massSelect .type_controls .hover {
 	color:#334455;
 	border:1px solid #aabbcc;
 	border-radius:4px;
 }
-.tab_ships .filters .massSelect .type_controls .hover:hover {
+.ship_filter_panel .massSelect .type_controls .hover:hover {
 	color:#000000;
 	background:#e2e8f5;
 }
@@ -788,8 +788,8 @@ body.menu_top #menu .submenu:has(li.active) .title {
 .tab_ships .stats_table .stats_row_label {
 	color:#334455;
 }
-.tab_ships .show_name_filter .name_criteria,
-.tab_ships .ship_level_filter input {
+.ship_filter_panel .show_name_filter .name_criteria,
+.ship_filter_panel .ship_level_filter input {
 	border:1px solid #000;
 }
 .tab_ships .advanced_sorter .filter_box {
@@ -798,10 +798,10 @@ body.menu_top #menu .submenu:has(li.active) .title {
 .tab_ships .advanced_sorter .filter_check {
 	background:#000;
 }
-.tab_ships .ship_filter_type .filter_box {
+.ship_filter_panel .ship_filter_type .filter_box {
 	border:1px solid #000;
 }
-.tab_ships .ship_filter_type .filter_check {
+.ship_filter_panel .ship_filter_type .filter_check {
 	background:#000;
 }
 .tab_ships .ship_item.odd .ship_field {

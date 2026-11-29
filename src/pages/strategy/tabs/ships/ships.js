@@ -22,14 +22,8 @@
 			heartLockMode: 0,
 			className: false,
 			showTooltip: false,
-			// a special filter for quick search by show name
-			showNameFilter: "",
-			// a special filter for quick limit ships by level range
-			shipLevelFilter: ["", ""],
-			// default values of filters are defined at `prepareFilters`
+			// default values of filters are defined at `ship-filters.js`
 		},
-		// All pre-defined filters instances
-		newFilterRep: {},
 		/**
 		 * Layout of the filter cards. One entry per card, each with one or more
 		 * columns of filter ids. Edit this table to move or reorder filters or
@@ -88,7 +82,6 @@
 		// All pre-defined sorters instances
 		sorters: {},
 		sorterDescCtrl: null,
-		viewElements: {},
 		tooltipLimiter: undefined,
 
 		/* INIT
@@ -141,15 +134,6 @@
 			const self = this;
 
 			// Binding click event starts
-			$(".filters_label").on("click", function(){
-				$(".filters .filters_main").slideToggle(300, function(){
-					$(".filters_label .fold_button").toggleClass("glyph_minus", $(this).is(":visible"));
-					$(".filters_label .fold_button").toggleClass("glyph_plus", !$(this).is(":visible"));
-					if(self.scrollList){
-						self.toggleTableScrollbar(true);
-					}
-				});
-			});
 			$(".fleet_stats_label").on("click", function(){
 				$(".filters .fleet_stats").slideToggle(300, function(){
 					$(".fleet_stats_label .fold_button").toggleClass("glyph_minus", $(this).is(":visible"));
@@ -164,14 +148,14 @@
 					self.pageNo = true;
 					self.saveSettings();
 				}
-				self.refreshInputFilter();
+				self.refreshInputStats();
 			});
 			$(".pages_no").on("click", function(){
 				if(self.pageNo){
 					self.pageNo = false;
 					self.saveSettings();
 				}
-				self.refreshInputFilter();
+				self.refreshInputStats();
 			});
 			$(".scroll_fix").on("click", function(){
 				self.toggleTableScrollbar(true);
@@ -322,10 +306,6 @@
 				delete localStorage.srShiplist;
 				KC3StrategyTabs.reloadTab(undefined, true);
 			});
-			$(".filters .filter_group_reset").on("click", function(e){
-				e.stopPropagation();
-				self.resetFilterGroup($(this).closest(".filter_card").data("group"));
-			});
 			// Keep the selected look in sync for the plain display toggles
 			$(".filter_card[data-group='display'] .filter_row:not([data-filter='dupe'])")
 				.on("click", ".hover", function(){
@@ -352,44 +332,6 @@
 				$(img).attr("src", KC3Meta.statIcon($(img).parent().data("stat")));
 			});
 			
-			// Add gear name/type tooltip for shorten filter names
-			$(".massSelect [type2id]").each((_, elm) => {
-				$(elm).attr("title", KC3Meta.gearTypeName(2, $(elm).attr("type2id")));
-			});
-			$(".massSelect [type3id]").each((_, elm) => {
-				$(elm).attr("title", KC3Meta.gearTypeName(3, $(elm).attr("type3id")));
-			});
-			$(".massSelect [gearid]").each((_, elm) => {
-				const ids = $(elm).attr("gearid");
-				$(elm).attr("title", ids.substr(0, 1) === "{" ?
-					(this.exslotGearsByType[ids.slice(1, -1)] || []).map(id => KC3Meta.gearNameById(id)).join(", ") :
-					ids.substr(0, 1) === "[" ?
-					JSON.parse(ids).map(id => KC3Meta.gearNameById(id)).join(", ") :
-					KC3Meta.gearNameById(parseInt(ids)) + (ids.substr(-1) === "." ? "..." : "")
-				);
-			});
-
-			// Add filter elements of ship types before `prepareFilters` executed
-			$.each(KC3Meta.sortedStypes(), (idx, stype) => {
-				// stype 12, 15 not used by shipgirl, marked as order 999
-				// stype 1 is used from 2017-05-02
-				if(stype.id && stype.order < 999){
-					const cElm = $(".tab_ships .factory .ship_filter_type").clone()
-						.appendTo(".tab_ships .filters .ship_types");
-					cElm.data("id", stype.id);
-					$(".filter_name", cElm).text(stype.name);
-				}
-			});
-
-			// Cap at 11 columns on wide screens; narrower screens use every column that fits.
-			const $typeGrid = $(".tab_ships .filters .ship_types");
-			const typeCount = $typeGrid.children().length;
-			if (typeCount) {
-				const typeCols = Math.min(typeCount, 11);
-				$typeGrid.css("max-width",
-					(typeCols * 80 + (typeCols - 1) * 4) + "px");
-			}
-
 			// Update multi sorter elements
 			const multiKeyCtrl = $( ".advanced_sorter .adv_sorter" );
 			const updateSorterControl = function() {
@@ -412,88 +354,41 @@
 			this.sorterDescCtrl = $(".advanced_sorter .sorter_desc");
 			this.updateSorterDescription();
 			updateSorterControl();
-			this.buildFilterGroups();
-			this.prepareFilters();
+			this.filterPanel = new KC3ShipFilterPanel(this, {
+				root: $(".tab_ships"),
+				layout: this.filterLayout,
+				saved: this.settings.filters || {},
+				exslotGears: this.exslotGearsByType,
+				getEquipMode: () => self.equipMode,
+				getViewValue: (name) => name === "equip"
+					? (self.equipMode ? "yes" : "no")
+					: "",
+				setViewValue: (name, value) => {
+					if (name === "equip") {
+						self.equipMode = value === "yes" ? 1 : 0;
+					}
+				},
+				onFilterChange: () => self.refreshTable(),
+				onInputFilter: () => self.refreshInputStats(),
+				onReset: () => {
+					self.saveSettings();
+					KC3StrategyTabs.reloadTab(undefined, false);
+				},
+				onFold: () => {
+					if (self.scrollList) {
+						self.toggleTableScrollbar(true);
+					}
+				},
+				onResetRow: (filterName) => self.resetViewRow(filterName),
+				getShipList: () => self.shipCache,
+			});
+			this.filterPanel.init();
 			this.shipList = $(".tab_ships .ship_list");
 			this.showFilters();
-
-			// Ship show name quick filter
-			$(".show_name_filter .name_criteria").on("keyup", () => {
-				this.refreshInputFilter();
-			}).on("focus", () => {
-				$(".show_name_filter .name_criteria").select();
-			}).val(this.showNameFilter);
-
-			// Ship level range quick filter
-			const lvStartInput = $(".ship_level_filter .level_start_input");
-			const lvEndInput = $(".ship_level_filter .level_end_input");
-			const validateLevelString = (str) => {
-				const v = Number(str);
-				return str === "" || (
-					!isNaN(v) && Number.isInteger(v) && v > 0 && v <= KC3Ship.getMaxLevel()
-				);
-			};
-			lvStartInput.on("keyup", () => {
-				const isValid = validateLevelString(lvStartInput.val());
-				lvStartInput.toggleClass("error", !isValid);
-				if(isValid) this.refreshInputFilter();
-			}).on("focus", () => {
-				lvStartInput.select();
-			}).val(this.shipLevelFilter[0]);
-			lvEndInput.on("keyup", () => {
-				const isValid = validateLevelString(lvEndInput.val());
-				lvEndInput.toggleClass("error", !isValid);
-				if(isValid) this.refreshInputFilter();
-			}).on("focus", () => {
-				lvEndInput.select();
-			}).val(this.shipLevelFilter[1]);
 		},
 
-		refreshInputFilter: function() {
+		refreshInputStats: function() {
 			const self = this;
-			let hiddenShips = 0;
-
-			const newNameCriteria = $(".show_name_filter .name_criteria").val();
-			const levelStartCriteria = $(".ship_level_filter .level_start_input").val();
-			const levelEndCriteria = $(".ship_level_filter .level_end_input").val();
-			if (newNameCriteria.length || levelStartCriteria.length || levelEndCriteria.length) {
-				let nameToSearch = newNameCriteria,
-					isValidRegex = false;
-				if (newNameCriteria.length) {
-					try {
-						nameToSearch = new RegExp(newNameCriteria, 'iu');
-						isValidRegex = true;
-					} catch (e) {
-						// Ignore regexp syntax error, will fall-back to substring matching
-						isValidRegex = false;
-					}
-					$(".show_name_filter .name_criteria").toggleClass("error", !isValidRegex);
-				}
-				$(".ship_list .ship_item").each(function() {
-					const shipNameElm = $(".ship_name", this);
-					// also search for JP name and kana yomi and romaji (useful for JP users)
-					const shipName = (self.className ?
-							shipNameElm.data("full-name") :
-							shipNameElm.data("ship-name")),
-						shipNameJp = (shipNameElm.data("jpname") || ""),
-						shipNameKana = (shipNameElm.data("jpname-kana") || ""),
-						shipNameRomaji = (shipNameElm.data("jpname-romaji") || "");
-					const shipLevel = Number($(".ship_lv", this).data("level"));
-					const isHiddenByName = newNameCriteria.length &&
-						![shipName, shipNameJp, shipNameKana, shipNameRomaji]
-							.some(v => isValidRegex ? nameToSearch.test(v) : v.includes(nameToSearch));
-					// function `inside` will treat invalid number (like "") as -/+Infinity,
-					// and it will auto swap min and max values if min > max
-					const isHiddenByLevel = !shipLevel.inside(levelStartCriteria, levelEndCriteria);
-					const isToHide = isHiddenByName || isHiddenByLevel;
-					hiddenShips += isToHide & 1;
-					$(this).toggleClass("hidden_by_name", isToHide);
-				});
-			} else {
-				$(".ship_list .ship_item").removeClass("hidden_by_name");
-				$(".show_name_filter .name_criteria").removeClass("error");
-			}
-
 			$(".ingame_page").remove();
 
 			let visibleShips = 0;
@@ -535,28 +430,10 @@
 			$(".fleet_stats .average_exp").text(getAvarageDisplay(sumExp));
 
 			// update listed ship counter
-			// have to take filtered list by data into account since hidden rows are still in list
-			const filteredBefore = $(".ship_count .count_value .listed").data("filtered") || 0;
-			$(".ship_count .count_value .listed").text(filteredBefore - hiddenShips);
+			$(".ship_count .count_value .listed").text(visibleShips);
 
-			// save criteria values to settings
-			let toUpdateSettings = false;
-			if (this.showNameFilter !== newNameCriteria) {
-				this.showNameFilter = newNameCriteria;
-				toUpdateSettings = true;
-			}
-			if (this.shipLevelFilter[0] !== levelStartCriteria) {
-				this.shipLevelFilter[0] = levelStartCriteria;
-				toUpdateSettings = true;
-			}
-			if (this.shipLevelFilter[1] !== levelEndCriteria) {
-				this.shipLevelFilter[1] = levelEndCriteria;
-				toUpdateSettings = true;
-			}
-			if (toUpdateSettings) {
-				this.saveSettings();
-			}
-			return hiddenShips;
+			this.saveSettings();
+			return visibleShips;
 		},
 		
 		getLastCurrentSorter: function() {
@@ -788,198 +665,28 @@
 			return cached;
 		},
 
-		// default UI actions for options that are mutually exclusive
-		// NOTE: this function is supposed to be a shared callback function
-		// and should not be called directly.
-		_mutualExclusiveOnToggle: function(selectedInd,optionRep,initializing) {
-			// mutual exclusive options use just value indices
-			// as the option value
-			const oldVal = optionRep.curValue;
-			if (oldVal === selectedInd)
-				return;
-			// first update value
-			optionRep.curValue = selectedInd;
-			// then update UI accordingly
-			$.each(optionRep.options, function(thisInd, optionObj) {
-				optionObj.view.toggleClass('on', thisInd === selectedInd);
-			});
-			// only trigger update when it's not the first time
-			// first time we just need to give it a initial value (default value)
-			// and then update UI.
-			if (!initializing)
-				this.refreshTable();
-		},
-
-		// findView given filter's name and this option
-		// NOTE: this function is supposed to be a shared callback function
-		// and should not be called directly.
-		_commonFindView: function(filterName, option) {
-			return $(".tab_ships .filters .massSelect"
-					 +" ." + filterName
-					 + "_" + option);
-		},
-
-		/*
-		   defineShipFilter defines a filter that has UI controls.
-		   see comments on each arguments for detail.
-		 */
-		defineShipFilter: function(
-			// a string name for this filter
-			filterName,
-			// ship filters can hold a piece of value
-			// which represents its state.
-			// (e.g. true / false for keeping track of whether
-			//  this filter is enabled or disable)
-			defValue,
-			// an array of arbitrary values, each of the option should
-			// correspond to a toggle / control on UI
-			options,
-			// a callback function testShip(curVal,ship)
-			// that does the actual filtering:
-			// returning a falsy value means
-			// the ship should be filtered out from the list.
-			// curVal is the current state of the filter.
-			testShip,
-			// findView(filterName,option) should return
-			// a jQuery object that represents the UI control specified by
-			// "filterName" and "option", where "option" is one value from "options"
-			// note that the length of the jquery object has to be exactly one,
-			// otherwise you'll see assertion failures in the console.
-			findView,
-			// onToggle(newVal,optionRep,initializing) that triggers either when initializing
-			// or when user has changed something on UI.
-			// optionRep is the runtime representation of this filter:
-			// * optionRep.curValue represents the current value
-			//   held by this filter, when initializing, this value is set to "null".
-			// * optionRep.options is the runtime representation of
-			//   all options you have passed to this function.
-			//   for all valid options indices ind
-			//   * optionRep.options[ind].name is set to options[ind]
-			//   * optionRep.options[ind].view is set to the jQuery object returned
-			//     by your "findView".
-			// * initializing: newly added to help indicate whether we are initializing
-			// your onToggle is responsible for 2 things:
-			// * when initalizing a filter, "optionRep.curValue" is set to "null",
-			//   in this case "newVal" is "defValue" you passed to this function,
-			//   you should do something like "optionRep.curValue = newVal"
-			//   to complete initializing filter state. and update UI accordingly
-			//   (but avoid refreshing ship list, since we are just initalizing)
-			// * when user does something on UI, your onToggle function will be triggered.
-			//   in this case "newVal" is set to an index of "options" to indicate
-			//   which option triggers this function. in this case you are responsible
-			//   for updating "optionRep.curValue" accordingly, updating UI to reflect the change
-			//   and finally refresh ship list to execute all filters.
-			onToggle) {
-			const self = this;
-			// as most filters are groups of mutually exclusive controls
-			// it makes sense setting them as defaults
-			if (! findView)
-				findView = this._commonFindView;
-			if (! onToggle)
-				onToggle = this._mutualExclusiveOnToggle;
-
-			const newOptions = [];
-			$.each(options, function(ind, optionName) {
-				const thisOption = {};
-				const view = findView(filterName,optionName);
-				thisOption.name = optionName;
-				thisOption.view = view;
-				thisOption.view.on('click', function(e) {
-					const curRep = self.newFilterRep[filterName];
-					const selectedInd = ind;
-					curRep.onToggle.call(self,selectedInd,curRep,false,e);
-				});
-				console.assert(
-					thisOption.view.length === 1,
-					"expecting exactly one result of findView on "
-						+ filterName  + "," + optionName,
-					"but " + thisOption.view.length + " found");
-				newOptions.push( thisOption );
-			});
-
-			const optionRep = {
-				curValue: null,
-				options: newOptions,
-				onToggle: onToggle,
-				testShip: function (ship) {
-					return testShip(optionRep.curValue,ship);
-				}
-			};
-
-			this.newFilterRep[filterName] = optionRep;
-			optionRep.onToggle.call(self,defValue,optionRep,true);
-		},
-
-		/* Build the filter cards from filterLayout.
-		Each card has one or more columns, built from the config. */
-		buildFilterGroups: function() {
-			const $mass = $(".tab_ships .filters .massSelect");
-			const $rows = $mass.find(".filter_row");
-			$rows.each(function() {
-				$(this).data("group", $(this).closest(".filter_card").data("group"));
-			});
-			// detach keeps the click handlers bound to the options
-			$rows.detach();
-			this.filterLayout.forEach(group => {
-				const $card = $mass.find(".filter_card[data-group='" + group.group + "']");
-				const $columns = $card.find(".filter_columns").empty();
-				group.columns.forEach(column => {
-					const $col = $("<div/>").addClass("filter_column").appendTo($columns);
-					column.forEach(filterName => {
-						$col.append($rows.filter("[data-filter='" + filterName + "']"));
-					});
-				});
-			});
-			// Append any row missing from the layout to its original card,
-			// so a wrong id never hides a filter.
-			$rows.each(function() {
-				const $row = $(this);
-				if (!$row.parent().is(".filter_column")) {
-					$mass.find(".filter_card[data-group='" + $row.data("group") + "'] .filter_columns")
-						.append($row);
-				}
-			});
-			// Apply the card order from the layout; Ship Type stays last.
-			this.filterLayout.forEach(group => {
-				$mass.append($mass.find(".filter_card[data-group='" + group.group + "']"));
-			});
-			$mass.append($mass.find(".filter_card.typecard"));
-		},
-
-		/* Reset every filter of one card to its default value. */
-		resetFilterGroup: function(groupName) {
-			const group = this.filterLayout.find(g => g.group === groupName);
-			if (!group) return;
-			[].concat.apply([], group.columns).forEach(filterName => {
-				const rep = this.newFilterRep[filterName];
-				if (rep) {
-					// every filter of the groups defaults to its first option
-					rep.curValue = 0;
-					return;
-				}
-				switch (filterName) {
-					case "equip":
-						this.equipMode = this.defaultSettings.equipMode;
-						break;
-					case "pages":
-						this.pageNo = this.defaultSettings.pageNo;
-						break;
-					case "scroll":
-						this.scrollList = this.defaultSettings.scrollList;
-						break;
-					case "lock":
-						this.heartLockMode = this.defaultSettings.heartLockMode;
-						break;
-					case "class":
-						this.className = this.defaultSettings.className;
-						break;
-					case "tooltip":
-						this.showTooltip = this.defaultSettings.showTooltip;
-						break;
-				}
-			});
-			this.saveSettings();
-			KC3StrategyTabs.reloadTab(undefined, false);
+		/* Reset a view row of the Display card to its default value. */
+		resetViewRow: function(filterName) {
+			switch (filterName) {
+				case "equip":
+					this.equipMode = this.defaultSettings.equipMode;
+					break;
+				case "pages":
+					this.pageNo = this.defaultSettings.pageNo;
+					break;
+				case "scroll":
+					this.scrollList = this.defaultSettings.scrollList;
+					break;
+				case "lock":
+					this.heartLockMode = this.defaultSettings.heartLockMode;
+					break;
+				case "class":
+					this.className = this.defaultSettings.className;
+					break;
+				case "tooltip":
+					this.showTooltip = this.defaultSettings.showTooltip;
+					break;
+			}
 		},
 
 		/* Mark the selected option of the plain display toggles. */
@@ -998,301 +705,17 @@
 			$filters.find(".tooltip_no").toggleClass("on", !this.showTooltip);
 		},
 
-		prepareFilters: function() {
-			const self = this;
-			const savedFilterValues = this.settings.filters || {};
-			self.defineShipFilter(
-				"marriage",
-				savedFilterValues.marriage || 0,
-				[ "in","on","ex" ],
-				function(curVal, ship) {
-					return (curVal === 0)
-						|| (curVal === 1 && ship.isMarried)
-						|| (curVal === 2 && !ship.isMarried);
-				});
-
-			self.defineShipFilter(
-				"remodel",
-				savedFilterValues.remodel || 0,
-				["all","max","nomax"],
-				function(curVal, ship) {
-					return (curVal === 0)
-						|| (curVal === 1 && ship.remodel)
-						|| (curVal === 2 && !ship.remodel);
-				});
-
-			self.defineShipFilter(
-				"modernization",
-				savedFilterValues.modernization || 0,
-				["all","max","nomax", "extra"],
-				function(curVal, ship) {
-					return (curVal === 0)
-						|| (curVal === 1 && ship.statmax)
-						|| (curVal === 2 && !ship.statmax)
-						|| (curVal === 3 && ship.statspmod);
-				});
-
-			self.defineShipFilter(
-				"heartlock",
-				savedFilterValues.heartlock || 0,
-				["all","yes","no"],
-				function(curVal, ship) {
-					return (curVal === 0)
-						|| (curVal === 1 && ship.locked === 1)
-						|| (curVal === 2 && ship.locked === 0);
-				});
-
-			self.defineShipFilter(
-				"speed",
-				savedFilterValues.speed || 0,
-				["all","slow","fast","faster","fastest"],
-				function(curVal,ship) {
-					const spd = [ship.isp, ship.sp][self.equipMode];
-					return (curVal === 0)
-						|| (curVal === 1 && spd > 0   && spd < 10)
-						|| (curVal === 2 && spd >= 10 && spd < 15)
-						|| (curVal === 3 && spd >= 15 && spd < 20)
-						|| (curVal === 4 && spd >= 20);
-				});
-
-			self.defineShipFilter(
-				"fleet",
-				savedFilterValues.fleet || 0,
-				["all", "yes","no"],
-				function(curVal,ship) {
-					return (curVal === 0)
-						|| (curVal === 1 && ship.fleet)
-						|| (curVal === 2 && !ship.fleet);
-				});
-
-			self.defineShipFilter(
-				"hp_4n",
-				savedFilterValues.hp_4n || 0,
-				["all", "n0", "n1", "n2", "n3"],
-				function(curVal, ship) {
-					// max HP class, the same value used by overkillTaihaRate
-					return (curVal === 0)
-						|| ((ship.hp[0] % 4) === (curVal - 1));
-				});
-
-			self.defineShipFilter(
-				"hp_mod",
-				savedFilterValues.hp_mod || 0,
-				["all", "yes", "no", "max"],
-				function(curVal, ship) {
-					// extra max HP from HP modernization, marriage bonus excluded
-					const mod = ship.hp[0] - ship.hp[3];
-					return (curVal === 0)
-						|| (curVal === 1 && mod > 0)
-						|| (curVal === 2 && mod === 0)
-						|| (curVal === 3 && mod >= KC3Ship.getMaxHpModernize());
-				});
-
-			self.defineShipFilter(
-				"asw_mod",
-				savedFilterValues.asw_mod || 0,
-				["all", "yes", "no", "max"],
-				function(curVal, ship) {
-					// extra ASW from ASW modernization
-					const mod = ship.as[0] - ship.as[2];
-					return (curVal === 0)
-						|| (curVal === 1 && mod > 0)
-						|| (curVal === 2 && mod === 0)
-						|| (curVal === 3 && mod >= KC3Ship.getMaxAswModernize());
-				});
-
-			self.defineShipFilter(
-				"sparkle",
-				savedFilterValues.sparkle || 0,
-				["all", "yes","no"],
-				function(curVal, ship) {
-					return (curVal === 0)
-						|| (curVal === 1 && ship.morale >= 50)
-						|| (curVal === 2 && ship.morale < 50);
-				});
-
-			self.defineShipFilter(
-				"opatk",
-				savedFilterValues.opatk || 0,
-				["all", "yes1","yes2", "both"],
-				function(curVal, ship) {
-					return (curVal === 0)
-						|| (curVal === 1 && ship.canOAsw)
-						|| (curVal === 2 && ship.canOTorp)
-						|| (curVal === 3 && ship.canOAsw && ship.canOTorp);
-				});
-
-			self.defineShipFilter(
-				"daihatsu",
-				savedFilterValues.daihatsu || 0,
-				["all", "dlc", "dlconly", "tank", "tankonly", "both", "either", "neither"],
-				function(curVal, ship) {
-					return (curVal === 0)
-						|| (curVal === 1 &&  ship.canEquipDaihatsu)
-						|| (curVal === 2 &&  ship.canEquipDaihatsu && !ship.canEquipTank)
-						|| (curVal === 3 &&                            ship.canEquipTank)
-						|| (curVal === 4 && !ship.canEquipDaihatsu &&  ship.canEquipTank)
-						|| (curVal === 5 &&  ship.canEquipDaihatsu &&  ship.canEquipTank)
-						|| (curVal === 6 &&  (ship.canEquipDaihatsu || ship.canEquipTank))
-						|| (curVal === 7 && !(ship.canEquipDaihatsu || ship.canEquipTank));
-				});
-
-			self.defineShipFilter(
-				"spgear",
-				savedFilterValues.spgear || 0,
-				["all", "fcf", "spf", "spb", "lfb", "bulge", "minisub"],
-				function(curVal, ship) {
-					return (curVal === 0)
-						|| (curVal === 1 && ship.canEquipFCF)
-						|| (curVal === 2 && ship.canEquipSPF)
-						|| (curVal === 3 && ship.canEquipSPB)
-						|| (curVal === 4 && ship.canEquipLFB)
-						|| (curVal === 5 && ship.canEquipBulge)
-						|| (curVal === 6 && ship.canEquipMinisub);
-				});
-
-			self.defineShipFilter(
-				"exspgear",
-				savedFilterValues.exspgear || 0,
-				["all", "secgun", "radar", "dcharge", "landing", "etsfcf", "boiler", "exids"],
-				function(curVal, ship) {
-					return (curVal === 0)
-						|| (curVal === 1 && ship.canExslotEquipSecGun)
-						|| (curVal === 2 && ship.canExslotEquipRadar)
-						|| (curVal === 3 && ship.canExslotEquipDcharge)
-						|| (curVal === 4 && ship.canExslotEquipLanding)
-						|| (curVal === 5 && ship.canExslotEquipEtsFcf)
-						|| (curVal === 6 && ship.canExslotEquipBoiler)
-						|| (curVal === 7 && ship.canExslotEquipSpec);
-				});
-
-			self.defineShipFilter(
-				"exslot",
-				savedFilterValues.exslot || 0,
-				["all", "yes","no"],
-				function(curVal, ship) {
-					return (curVal === 0)
-						|| (curVal === 1 && (ship.exSlot > 0 || ship.exSlot === -1))
-						|| (curVal === 2 && ship.exSlot === 0);
-				});
-
-			self.defineShipFilter(
-				"dupe",
-				savedFilterValues.dupe || 0,
-				["all", "yes","no"],
-				function(curVal, ship) {
-					if(curVal === 0) return true;
-					const dupeShips = self.shipCache.filter(s =>
-						(RemodelDb.originOf(ship.bid) === RemodelDb.originOf(s.bid)
-							&& s.id !== ship.id)
-					);
-					return (curVal === 1 && dupeShips.length > 0)
-							|| (curVal === 2 && dupeShips.length === 0);
-				});
-
-			self.defineShipFilter(
-				"range",
-				savedFilterValues.range || 0,
-				["all","short","medium","long","verylong"],
-				function(curVal, ship) {
-					return (curVal === 0)
-						|| (curVal === [ship.irange, ship.range][self.equipMode]);
-				});
-
-			const stypes = Object.keys(KC3Meta.allStypes())
-				.map(id => parseInt(id, 10))
-				.filter(id => [12, 15].indexOf(id) < 0)
-				.sort((a, b) => a - b);
-			console.assert(stypes[0] === 0, "stype array should start with element 0");
-			// remove initial "0", which is invalid
-			stypes.shift();
-			const stypeDefValue = [];
-			$.each(stypes, function(ignore, stype) {
-				stypeDefValue[stype] = true;
-			});
-
-			self.defineShipFilter(
-				"stype",
-				savedFilterValues.stype || stypeDefValue,
-				// valid ship types and additionally 3 controls
-				stypes.concat(["all","none","invert"]),
-				// testShip
-				function(curVal, ship) {
-					return curVal[ship.stype];
-				},
-				// find view
-				function (filterName, option) {
-					if (typeof option === "number") {
-						// this is a ship type toggle
-						return $(".tab_ships .filters .ship_types .ship_filter_type")
-							.filter( function() { return $(this).data("id") == option; } );
-					} else {
-						// one of: all / none / invert
-						return $(".tab_ships .filters .massSelect ." + option);
-					}
-				},
-				// onToggle
-				function(selectedInd, optionRep, initializing, event) {
-					if (initializing) {
-						// the variable name is a bit misleading..
-						// but at this point we should set the initial value
-						optionRep.curValue = selectedInd;
-					} else {
-						const selected = optionRep.options[selectedInd];
-						if (typeof selected.name === 'number') {
-							if(event && event.altKey){
-								// only select this ship type if Alt key held
-								$.each(stypes, function(ignore, stype) {
-									optionRep.curValue[stype] = false;
-								});
-								optionRep.curValue[selected.name] = true;
-							} else {
-								// this is a ship type toggle
-								optionRep.curValue[selected.name] = !optionRep.curValue[selected.name];
-							}
-						} else {
-							$.each(stypes, function(ignore, stype) {
-								optionRep.curValue[stype] =
-									(selected.name === "all")
-									? true
-									: (selected.name === "none")
-									? false
-									: ! optionRep.curValue[stype];
-							});
-						}
-					}
-					// update UI
-					$.each(optionRep.options, function(ignored, x) {
-						if (typeof x.name === "number") {
-							$( ".filter_check", x.view ).toggle( optionRep.curValue[x.name] );
-						}
-					});
-					if (!initializing)
-						self.refreshTable();
-				}
-			);
-		},
-
 		// execute all registered filters on a ship
 		executeFilters: function(ship) {
-			for(const key in this.newFilterRep) {
-				const filter = this.newFilterRep[key].testShip;
-				if (!filter(ship)) return false;
-			}
-			return true;
+			return this.filterPanel.executeFilters(ship);
 		},
 
 		saveSettings: function() {
 			const shrinkedSettings = {
 				sorters: this.currentSorters,
-				filters: {},
+				filters: this.filterPanel.getSavedFilters(),
 				views: {}
 			};
-			for(const key in this.newFilterRep) {
-				shrinkedSettings.filters[key] = this.newFilterRep[key].curValue;
-			}
-			shrinkedSettings.filters.showname = this.showNameFilter;
-			shrinkedSettings.filters.levelrange = this.shipLevelFilter;
 			shrinkedSettings.views.equip = this.equipMode;
 			shrinkedSettings.views.page = this.pageNo;
 			shrinkedSettings.views.scroll = this.scrollList;
@@ -1310,10 +733,6 @@
 				if(this.currentSorters.length > 1)
 					this.multiKey = true;
 			}
-			if(this.settings.filters){
-				this.showNameFilter = this.settings.filters.showname || "";
-				this.shipLevelFilter = this.settings.filters.levelrange || ["", ""];
-		}
 			if(this.settings.views){
 				this.equipMode = this.settings.views.equip || 0;
 				this.pageNo = this.settings.views.page || false;
@@ -1329,30 +748,6 @@
 		---------------------------------*/
 		showFilters :function(){
 			const self = this;
-
-			// Equip Stats: Yes
-			self.viewElements.equip_yes = $(".tab_ships .filters .massSelect .equip_yes")
-			.on("click", function(){
-				self.equipMode = 1;
-				self.refreshTable();
-				self.viewElements.equip_yes.addClass('on');
-				self.viewElements.equip_no.removeClass('on');
-			});
-
-			// Equip Stats: No
-			self.viewElements.equip_no = $(".tab_ships .filters .massSelect .equip_no")
-			.on("click", function(){
-				self.equipMode = 0;
-				self.refreshTable();
-				self.viewElements.equip_yes.removeClass('on');
-				self.viewElements.equip_no.addClass('on');
-			});
-
-			// Default status
-			if( self.equipMode )
-				self.viewElements.equip_yes.addClass('on');
-			else
-				self.viewElements.equip_no.addClass('on');
 
 			self.refreshDisplayChoices();
 
@@ -1636,7 +1031,8 @@
 				$(".ship_count .count_value .total").text(self.shipCache.length);
 				$(".ship_count .count_value").show();
 
-				self.refreshInputFilter();
+				self.filterPanel.applyInputFilters();
+				self.refreshInputStats();
 				self.toggleTableScrollbar(self.scrollList);
 				self.isLoading = false;
 				const elapsed = Date.now() - self.startTime;

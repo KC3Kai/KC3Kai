@@ -81,12 +81,18 @@
 						.attr("alt", ship.masterId)
 						.click(this.shipClickFunc);
 					$(".ship_name", shipRow).text(isFullUsed ? fullName : ship.name)
-						.toggleClass("ship_kekkon-color", ship.level >= 100);
+						.toggleClass("ship_kekkon-color", ship.level >= 100)
+						.attr("data-ship-name", ship.name)
+						.attr("data-full-name", fullName)
+						.attr("data-jpname", ship.jpName || "")
+						.attr("data-jpname-kana", ship.jpNameKana || "")
+						.attr("data-jpname-romaji", ship.jpNameRomaji || "");
 					$(".ship_type", shipRow).text(
 						KC3Meta.stype(ship.stype, ConfigManager.info_stype_cve && ship.isCve)
 					);
 					$(".ship_lv .value", shipRow).text(ship.level)
 						.addClass(ship.levelClass);
+					$(".ship_lv", shipRow).attr("data-level", ship.level);
 					$(".ship_lock img", shipRow).attr("src",
 						"../../assets/img/client/heartlock{0}.png".format(!ship.locked ? "-x" : "")
 					);
@@ -169,6 +175,9 @@
 				sortno: shipMaster.api_sortno,
 				sortId: shipMaster.api_sort_id,
 				name: shipObj.name(),
+				jpName: shipMaster.api_name,
+				jpNameKana: shipMaster.api_yomi,
+				jpNameRomaji: wanakana.toRomaji(shipMaster.api_yomi),
 				level: shipObj.level,
 				levelClass: shipObj.levelClass(),
 				morale: shipObj.morale,

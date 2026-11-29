@@ -527,60 +527,24 @@ real menu and header heights, so the top-menu mode needs no extra rules. */
 
 /* FILTERS
 ------------------------------*/
-
-.tab_locking .filters_panel {
-	flex: none;
-	width: 88px;
-	min-height: 65px;
-	/* aligns the reset button with the ship list header */
-	margin: 5px 0 5px 0;
-	padding: 0 0 0 2px;
-	display: flex;
-	flex-direction: column;
-	/* stick below the sticky header, `--plannerBodyTop` is set by JavaScript */
-	position: sticky;
-	top: var(--plannerBodyTop, 0px);
-	max-height: calc(100vh - var(--plannerBodyTop, 0px) - var(--plannerBottomSlack, 0px) - 5px);
-	z-index: 10;
-}
 .tab_locking .filters {
-	flex: 0 1 auto;
-	min-height: 0;
-	overflow-x: hidden;
-	overflow-y: auto;
-	font-size: 12px;
+	margin: 5px 0 0 0;
 }
-
-.tab_locking .filters .filter_name {
-	width: 55px;
-	height: 18px;
-	float: left;
+.tab_locking .filters input {
+	-webkit-user-select: text;
+	user-select: text;
 }
-
-.tab_locking .filters .filter_box {
-	width: 10px;
-	height: 10px;
-	margin: 3px 7px 0 3px;
-	float: left;
+/* the locking planner has two filter cards, the ship list has three */
+.tab_locking .filter_cards {
+	grid-template-columns:1.95fr 1.5fr;
 }
-
-.tab_locking .filters .filter_box input {
-	margin: 0;
-}
-
-.tab_locking .filters .filter_group {
-	margin-bottom: 2px;
-	float: left;
-}
-
-@media only screen and (min-height: 640px) {
-	.tab_locking .filters .filter_group {
-		margin-bottom: 5px;
+@container (max-width:1100px) {
+	.tab_locking .filter_cards {
+		grid-template-columns:1fr;
 	}
 }
-
-.tab_locking .ship_filter_type .filter_check {
-	background: #000;
+.tab_locking .ship_list .ship_item.hidden_by_name {
+	display: none;
 }
 
 .tab_locking .scroll_fix {
@@ -597,27 +561,6 @@ real menu and header heights, so the top-menu mode needs no extra rules. */
 	background: #666;
 }
 
-.tab_locking .filters_panel .reset_filters {
-	flex: none;
-	height: 20px;
-	line-height: 20px;
-	margin-bottom: 2px;
-	text-align: center;
-	font-weight: bold;
-}
-.tab_locking .filters_panel .reset_filters:hover {
-	text-decoration: underline;
-}
-
-.tab_locking .filters label {
-	font-weight: normal;
-	cursor: pointer;
-}
-
-.tab_locking .filters .filter_header {
-	font-weight: bold;
-	margin-left: 5px;
-}
 
 .tab_locking .planner_area .ship_icon_dragged {
 	width: 28px;
