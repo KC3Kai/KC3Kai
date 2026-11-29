@@ -47,81 +47,88 @@
 
 <div class="page_padding planner_area">
 	
-	<!-- Control buttons -->
-	<div class="controls">
-		<div class="control selectTab tab_all hover left bscolor3 i18n" data-tab="all">LockingPlannerOperationTypeAll</div>
-		<div class="control selectTab tab_mo hover left bscolor3 i18n" data-tab="mo">LockingPlannerOperationTypeMain</div>
-		<div class="control selectTab tab_eo hover left bscolor3 i18n" data-tab="eo">LockingPlannerOperationTypeExtra</div>
-		<div class="control clearAllPlans hover right bscolor1 i18n">LockingPlannerClearLocksButton</div>
-		<div class="control toggleShipLevel hover right bscolor1 i18n">LockingPlannerLevelToggleButton</div>
-		<div class="control toggleFixedScroll hover right bscolor1 i18n">LockingPlannerScrollToggleButton</div>
-	</div>
-	
-	<!-- Lock modes -->
-	<div class="lock_modes"></div>
-	<div class="clear"></div>
-
-	<!-- Ship List Grid -->
-	<div class="shiplist_box">
-		<div class="ship_header">
-			<div class="ship_item">
-				<div class="ship_field hover ship_img i18n_title" data-type="id" title="ShipListGridTitleId"></div>
-				<div class="ship_field hover ship_name i18n" data-type="name">ShipListGridTitleName</div>
-				<div class="ship_field hover ship_sortno i18n i18n_title" data-type="sortno" title="ShipListGridTitleSClassTip">ShipListGridTitleSClassShort</div>
-				<div class="ship_field hover ship_sally i18n" data-type="sally">ShipListGridTitleTag</div>
-				<div class="ship_field hover ship_type i18n" data-type="type">ShipListGridTitleSType</div>
-				<!-- <div class="ship_field hover ship_nation i18n i18n_title" data-type="nation" title="ShipListGridTitleNation">ShipListGridTitleNationShort</div> -->
-				<div class="ship_field hover ship_lv sorted i18n i18n_title" data-type="lv" title="ShipListGridTitleLevel">ShipListGridTitleLevelShort</div>
-
-				<div class="ship_field hover ship_stat ship_hp i18n_title" title="ShipHp" data-type="hp"><img src="../../assets/img/stats/hp.png" /></div>
-				<div class="ship_field hover ship_stat ship_stat_mod ship_fp i18n_title" title="ShipFire" data-type="fp"><img src="../../assets/img/stats/fp.png" /></div>
-				<div class="ship_field hover ship_stat ship_stat_mod ship_tp i18n_title" title="ShipTorpedo" data-type="tp"><img src="../../assets/img/stats/tp.png" /></div>
-				<div class="ship_field hover ship_stat ship_stat_mod ship_aa i18n_title" title="ShipAntiAir" data-type="aa"><img src="../../assets/img/stats/aa.png" /></div>
-				<div class="ship_field hover ship_stat ship_stat_mod ship_ar i18n_title" title="ShipArmor" data-type="ar"><img src="../../assets/img/stats/ar.png" /></div>
-				<div class="ship_field hover ship_stat ship_as i18n_title" title="ShipAsw" data-type="as"><img src="../../assets/img/stats/as.png" /></div>
-				<div class="ship_field hover ship_stat ship_ev i18n_title" title="ShipEvasion" data-type="ev"><img src="../../assets/img/stats/ev.png" /></div>
-				<div class="ship_field hover ship_stat ship_ls i18n_title" title="ShipLos" data-type="ls"><img src="../../assets/img/stats/ls.png" /></div>
-				<div class="ship_field hover ship_stat ship_lk i18n_title" title="ShipLuck" data-type="lk"><img src="../../assets/img/stats/lk.png" /></div>
-				<div class="ship_field hover ship_stat ship_stat_mod ship_yasen i18n_title" title="ShipYasenFp" data-type="yasen"><img src="../../assets/img/stats/yasen.png" /></div>
-
-				<div class="ship_field ship_equip i18n">ShipListGridTitleEquipment</div>
-				<div class="ship_field ship_lock"></div>
-				<div class="clear"></div>
-			</div>
+	<!-- Sticky header: controls and lock modes -->
+	<div class="planner_header">
+		<!-- Control buttons -->
+		<div class="controls">
+			<div class="control selectTab tab_all hover left bscolor3 i18n" data-tab="all">LockingPlannerOperationTypeAll</div>
+			<div class="control selectTab tab_mo hover left bscolor3 i18n" data-tab="mo">LockingPlannerOperationTypeMain</div>
+			<div class="control selectTab tab_eo hover left bscolor3 i18n" data-tab="eo">LockingPlannerOperationTypeExtra</div>
+			<div class="control clearAllPlans hover right bscolor1 i18n">LockingPlannerClearLocksButton</div>
+			<div class="control toggleShipLevel hover right bscolor1 i18n">LockingPlannerLevelToggleButton</div>
+			<div class="control toggleFixedScroll hover right bscolor1 i18n">LockingPlannerScrollToggleButton</div>
 		</div>
-		<div class="ship_list vscroll scroll_fix"></div>
+
+		<!-- Lock modes -->
+		<div class="lock_modes"></div>
 		<div class="clear"></div>
 	</div>
 
-	<!-- Filter controls -->
-	<div class="filters vscroll scroll_fix">
+	<div class="planner_body">
+		<!-- Ship List Grid -->
+		<div class="shiplist_box">
+			<div class="ship_header">
+				<div class="ship_item">
+					<div class="ship_field hover ship_img i18n_title" data-type="id" title="ShipListGridTitleId"></div>
+					<div class="ship_field hover ship_name i18n" data-type="name">ShipListGridTitleName</div>
+					<div class="ship_field hover ship_sortno i18n i18n_title" data-type="sortno" title="ShipListGridTitleSClassTip">ShipListGridTitleSClassShort</div>
+					<div class="ship_field hover ship_sally i18n" data-type="sally">ShipListGridTitleTag</div>
+					<div class="ship_field hover ship_type i18n" data-type="type">ShipListGridTitleSType</div>
+					<!-- <div class="ship_field hover ship_nation i18n i18n_title" data-type="nation" title="ShipListGridTitleNation">ShipListGridTitleNationShort</div> -->
+					<div class="ship_field hover ship_lv sorted i18n i18n_title" data-type="lv" title="ShipListGridTitleLevel">ShipListGridTitleLevelShort</div>
 
-		<div class="filter_group">
-			<div class="filter_header i18n">LockingPlannerFilterSpeedLabel</div>
-			<div class="ship_filter_speed"></div>
-		</div>
+					<div class="ship_field hover ship_stat ship_hp i18n_title" title="ShipHp" data-type="hp"><img src="../../assets/img/stats/hp.png" /></div>
+					<div class="ship_field hover ship_stat ship_stat_mod ship_fp i18n_title" title="ShipFire" data-type="fp"><img src="../../assets/img/stats/fp.png" /></div>
+					<div class="ship_field hover ship_stat ship_stat_mod ship_tp i18n_title" title="ShipTorpedo" data-type="tp"><img src="../../assets/img/stats/tp.png" /></div>
+					<div class="ship_field hover ship_stat ship_stat_mod ship_aa i18n_title" title="ShipAntiAir" data-type="aa"><img src="../../assets/img/stats/aa.png" /></div>
+					<div class="ship_field hover ship_stat ship_stat_mod ship_ar i18n_title" title="ShipArmor" data-type="ar"><img src="../../assets/img/stats/ar.png" /></div>
+					<div class="ship_field hover ship_stat ship_as i18n_title" title="ShipAsw" data-type="as"><img src="../../assets/img/stats/as.png" /></div>
+					<div class="ship_field hover ship_stat ship_ev i18n_title" title="ShipEvasion" data-type="ev"><img src="../../assets/img/stats/ev.png" /></div>
+					<div class="ship_field hover ship_stat ship_ls i18n_title" title="ShipLos" data-type="ls"><img src="../../assets/img/stats/ls.png" /></div>
+					<div class="ship_field hover ship_stat ship_lk i18n_title" title="ShipLuck" data-type="lk"><img src="../../assets/img/stats/lk.png" /></div>
+					<div class="ship_field hover ship_stat ship_stat_mod ship_yasen i18n_title" title="ShipYasenFp" data-type="yasen"><img src="../../assets/img/stats/yasen.png" /></div>
 
-		<div class="filter_group">
-			<div class="filter_header i18n">LockingPlannerFilterCanEquipLabel</div>
-			<div class="ship_filter_daihatsu"></div>
-		</div>
-
-		<div class="filter_group">
-			<div class="filter_header i18n">LockingPlannerFilterLockedLabel</div>
-			<div class="ship_filter_taglocked"></div>
-		</div>
-
-		<div class="filter_group">
-			<div class="filter_header i18n">LockingPlannerFilterEquipLabel</div>
-			<div class="ship_filter_equipstats"></div>
-			<div class="ship_filter_equipicons"></div>
-			<div class="ship_filter_exslotopen"></div>
-		</div>
-
-		<div class="filter_group">
-			<div class="filter_header i18n">LockingPlannerFilterStypeLabel</div>
-			<div class="ship_types"></div>
+					<div class="ship_field ship_equip i18n">ShipListGridTitleEquipment</div>
+					<div class="ship_field ship_lock"></div>
+					<div class="clear"></div>
+				</div>
+			</div>
+			<div class="ship_list vscroll scroll_fix"></div>
 			<div class="clear"></div>
+		</div>
+
+		<!-- Filter controls -->
+		<div class="filters_panel">
+			<div class="reset_filters hover i18n">ShipListResetAll</div>
+			<div class="filters vscroll scroll_fix">
+				<div class="filter_group">
+					<div class="filter_header i18n">LockingPlannerFilterSpeedLabel</div>
+					<div class="ship_filter_speed"></div>
+				</div>
+
+				<div class="filter_group">
+					<div class="filter_header i18n">LockingPlannerFilterCanEquipLabel</div>
+					<div class="ship_filter_daihatsu"></div>
+				</div>
+
+				<div class="filter_group">
+					<div class="filter_header i18n">LockingPlannerFilterLockedLabel</div>
+					<div class="ship_filter_taglocked"></div>
+				</div>
+
+				<div class="filter_group">
+					<div class="filter_header i18n">LockingPlannerFilterEquipLabel</div>
+					<div class="ship_filter_equipstats"></div>
+					<div class="ship_filter_equipicons"></div>
+					<div class="ship_filter_exslotopen"></div>
+				</div>
+
+				<div class="filter_group">
+					<div class="filter_header i18n">LockingPlannerFilterStypeLabel</div>
+					<div class="ship_types"></div>
+					<div class="clear"></div>
+				</div>
+			</div>
 		</div>
 	</div>
 	<div class="clear"></div>

@@ -388,14 +388,16 @@ body {
 /* CONTENT
 -------------------------------*/
 #content {
+	--content-bg:#ffffff;
 	width:calc(100% - 100px);
 	min-height:960px;
 	float:left;
-	background:#fff;
+	background:var(--content-bg);
 	border-radius:10px;
 	border:1px solid #369;
 	box-shadow:-1px 1px 3px #888;
-	overflow:hidden;
+	/* clip, not hidden: overflow:hidden makes this a scroll container and breaks position:sticky */
+	overflow:clip;
 	margin:0px 0px 60px 0px;
 }
 #content.dev-only {

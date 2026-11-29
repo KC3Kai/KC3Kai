@@ -413,10 +413,12 @@ button, input, select, textarea {
 /* CONTENT
 -------------------------------*/
 #content {
+	--content-bg:#222222;
 	width:calc(100% - 100px);
 	float:left;
-	background:#222222;
-	overflow:hidden;
+	background:var(--content-bg);
+	/* clip, not hidden: overflow:hidden makes this a scroll container and breaks position:sticky */
+	overflow:clip;
 	margin:0px 0px 60px 0px;
 }
 #content.dev-only {

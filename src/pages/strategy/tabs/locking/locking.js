@@ -62,6 +62,7 @@
                 }
             });
             $(".clearAllPlans", this.tab).on("click", this.clearAllPlannedLocks.bind(this));
+            $(".reset_filters", this.tab).on("click", () => this.resetFilters());
             $(".toggleShipLevel", this.tab).on("click", (e) => {
                 this.showShipLevel = !this.showShipLevel;
                 $(".ships_area .lship .level", this.tab).toggle(this.showShipLevel);
@@ -192,6 +193,18 @@
         adjustHeight() {
             this.setStyleVar("--shipListOffsetTop",
                 $(".ship_list", this.tab).offset().top + "px");
+            // sticky positions measured from the viewport:
+            // header sticks below the top menu, list header and filters stick below the header
+            const menuHeight = $("body").hasClass("menu_top") ? ($("#menu").outerHeight() || 0) : 0;
+            const headerHeight = $(".planner_header", this.tab).outerHeight() || 0;
+            const bodyBottom = $(".planner_body", this.tab).offset().top
+                + $(".planner_body", this.tab).outerHeight();
+            this.setStyleVar("--plannerStickyTop", menuHeight + "px");
+            this.setStyleVar("--plannerBodyTop", (menuHeight + headerHeight) + "px");
+            // space below the body (page margins): the sticky panel must not poke into it
+            // when the page is scrolled to the bottom, or its top would hide under the header
+            this.setStyleVar("--plannerBottomSlack",
+                Math.max(0, $(document).height() - bodyBottom) + "px");
             this.updateLockCount();
         }
 
@@ -451,6 +464,14 @@
                 stypes : $(".filters .ship_types input[type='checkbox']:checked", this.tab)
                     .toArray().map( el => Number($(el).data("typeId")) )
             };
+        }
+
+        resetFilters() {
+            $(".filters input", this.tab).prop("checked", false);
+            $("input[name='filter_speed'][value='0']", this.tab).prop("checked", true);
+            $("input[name='filter_daihatsu'][value='0']", this.tab).prop("checked", true);
+            this.updateFilters();
+            this.showListGrid();
         }
 
         prepareFilters() {
