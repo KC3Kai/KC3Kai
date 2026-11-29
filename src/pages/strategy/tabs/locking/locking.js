@@ -31,7 +31,7 @@
             this.currentTab = "all";
             this.isAutoWidthName = true;
             this.equipMode = 0;
-            this.showEquipIcons = false;
+            this.showEquipIcons = true;
             /**
              * Layout of the filter cards. One entry per card, each with one or
              * more columns of filter ids.
@@ -63,12 +63,12 @@
                     group: "equipment",
                     columns: [
                         [
-                            "equip",
                             "equipicons",
+                            "equip",
                             "daihatsu",
                             "spgear",
-                            "exspgear",
                             "exslot",
+                            "exspgear",
                         ],
                     ],
                 },
@@ -76,8 +76,8 @@
                     group: "display",
                     columns: [
                         [
-                            "lock",
                             "taglocked",
+                            "lock",
                         ],
                     ],
                 },
@@ -88,6 +88,7 @@
         Loads latest player or game data if needed.
         ---------------------------------*/
         reload() {
+            PlayerManager.loadFleets();
             KC3ShipManager.load();
             KC3GearManager.load();
             this.exslotGearsByType = {
@@ -197,7 +198,7 @@
                 onInputFilter: () => this.saveFilterSettings(),
                 onResetRow: (name) => {
                     if (name === "equip") this.equipMode = 0;
-                    if (name === "equipicons") this.showEquipIcons = false;
+                    if (name === "equipicons") this.showEquipIcons = true;
                     if (name === "lock") this.heartLockMode = 2;
                 },
                 onFold: () => this.adjustHeight(),
@@ -354,6 +355,7 @@
 
                 slotCount: shipObj.slotnum,
                 slotMaxSize: shipObj.slotsMax || shipMaster.api_maxeq,
+                mstSlots: shipMaster.api_maxeq,
                 exSlot: shipObj.ex_item,
                 sp: shipObj.speed,
                 isp: shipMaster.api_soku,
@@ -501,40 +503,69 @@
                 .addClass("flags flag-" + KC3Meta.codeByCountryName(ship.nation));
             [0,1,2,3,4].forEach(i => {
                 this.showEquipSlot(shipRow, i + 1, ship.slotCount,
-                    ship.slotMaxSize[i], ship.slots[i], ship.equip[i]);
+                    [ship.slotMaxSize[i], ship.mstSlots[i]],
+                    ship.slots[i], ship.equip[i], ship.id);
             });
-            // for ex-slot, although it's hidden
-            this.showEquipSlot(shipRow, 6, ship.slotCount, 0, 0, ship.exSlot);
+            if (ship.exSlot !== 0) {
+                this.showEquipSlot(shipRow, "ex", ship.slotCount, [0, 0], -2, ship.exSlot, ship.id);
+            }
+            $(".ship_equip", shipRow).toggleClass("slot5",
+                ship.slotCount + ((ship.exSlot !== 0) & 1) > 5);
+            KC3QueueManager.deferTooltip(() => {
+                $(".ship_equip", shipRow).lazyInitTooltip();
+            }, 5);
         }
 
-        showEquipSlot(rowElem, index, slotCount, slotMaxSize, slotCurrentSize, equipId) {
-            const element = $(".ship_equip_" + (index > 5 ? "ex" : index), rowElem);
-            const isShowCurrent = !!this.showEquipIcons;
-            if(equipId > 0 && isShowCurrent) {
-                const gear = KC3GearManager.get(equipId);
-                if(gear.exists()) {
-                    $("img", element)
-                        .attr("src", KC3Meta.itemIcon(gear.master().api_type[3]))
+        showEquipSlot(rowElem, index, slotCount, maxSize, slotSize, equipId, shipId) {
+            const element = $(".ship_equip_" + (index === "ex" ? "ex" : index), rowElem);
+            const sizeSpan = $("span", element);
+            if (this.showEquipIcons) {
+                if (maxSize[0] > 0 && slotSize !== undefined) {
+                    sizeSpan.text(slotSize);
+                }
+                if (equipId > 0) {
+                    const gear = KC3GearManager.get(equipId);
+                    if (gear.isDummy()) {
+                        element.hide();
+                        return;
+                    }
+                    const img = $("img", element);
+                    img.attr("src", KC3Meta.itemIcon(gear.master().api_type[3]))
                         .attr("alt", gear.master().api_id)
                         .click(this.gearClickFunc)
                         .error(function() {
                             $(this).unbind("error").attr("src", "/assets/img/ui/empty.png");
                         });
-                    $("span", element).hide();
-                    element.addClass("hover");
-                } else {
-                    equipId = 0;
+                    const ship = shipId > 0 ? KC3ShipManager.get(shipId) : undefined;
+                    KC3QueueManager.deferTooltip(() => {
+                        img.attr("titlealt", gear.htmlTooltip(slotSize, ship));
+                        img.show().css("display", "inline");
+                    }, 7);
+                    sizeSpan.addClass("sub").toggle(maxSize[0] > 0);
+                    sizeSpan.toggleClass("expand", maxSize[0] > maxSize[1]);
+                    element.addClass("hover").show();
+                    return;
                 }
+                if (index === "ex" || index <= Math.max(4, slotCount)) {
+                    $("img", element).hide();
+                    sizeSpan.toggleClass("empty", slotSize === -2)
+                        .toggle(slotSize === -2 || maxSize[0] > 0)
+                        .toggleClass("expand", maxSize[0] > maxSize[1]);
+                    element.show();
+                    return;
+                }
+                element.hide();
+                return;
             }
-            if(equipId <= 0 || !isShowCurrent) {
-                $("img", element).hide();
-                const slotSize = isShowCurrent ? slotCurrentSize : slotMaxSize;
-                $("span", element).text(slotSize).toggle(slotMaxSize > 0);
-                element.toggleClass("slot_open", index <= slotCount);
+            // slot size mode
+            $("img", element).hide();
+            sizeSpan.removeClass("sub expand empty")
+                .text(maxSize[0])
+                .toggle(maxSize[0] > 0);
+            element.toggleClass("slot_open", index <= slotCount);
+            if (index > slotCount) {
+                element.hide();
             }
-            if(slotCount > 4) element.parent().addClass("slot5");
-            // hide ex-slot or closed-slot elements
-            if(index > slotCount) element.hide();
         }
 
         executeFilters(ship) {
@@ -543,18 +574,18 @@
 
         loadFilterSettings() {
             const saved = JSON.parse(localStorage.srLocking || "{}");
+            const views = saved.views || {};
             this.filterSettings = saved.filters || {};
-            this.equipMode = saved.views && saved.views.equip ? 1 : 0;
-            this.showEquipIcons = !!(saved.views && saved.views.equipicons);
-            this.heartLockMode = saved.views && typeof saved.views.lock === "number"
-                ? saved.views.lock
-                : 2;
+            this.equipMode = views.equip ? 1 : 0;
+            this.showEquipIcons = views.version >= 2 ? !!views.equipicons : true;
+            this.heartLockMode = typeof views.lock === "number" ? views.lock : 2;
         }
 
         saveFilterSettings() {
             localStorage.srLocking = JSON.stringify({
                 filters: this.filterPanel.getSavedFilters(),
                 views: {
+                    version: 2,
                     equip: this.equipMode,
                     equipicons: this.showEquipIcons,
                     lock: this.heartLockMode,
@@ -564,7 +595,7 @@
 
         resetAllFilters() {
             this.equipMode = 0;
-            this.showEquipIcons = false;
+            this.showEquipIcons = true;
             this.heartLockMode = 2;
             localStorage.removeItem("srLocking");
             this.filterPanel.resetAll();

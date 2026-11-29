@@ -1497,9 +1497,6 @@ body.menu_top #menu .submenu:has(li.active) .title {
 
 /* LOCKING
 --------------------------------*/
-.tab_locking .ship_list .ship_item .ship_equip span {
-	color:#333;
-}
 .tab_locking .ship_list .ship_item .ship_equip .slot_open {
 	background:#b7b7b7;
 }

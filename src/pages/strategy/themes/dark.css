@@ -1897,9 +1897,6 @@ body.menu_top #menu .submenu:has(li.active) .title {
 	border: 3px dotted #303030;
 }
 
-.tab_locking .ship_list .ship_item .ship_equip span {
-	color:#cccccc;
-}
 .tab_locking .ship_list .ship_item .ship_equip .slot_open {
 	background: #5a5a5a;
 }
