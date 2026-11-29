@@ -43,7 +43,6 @@
                     columns: [
                         [
                             "heartlock",
-                            "taglocked",
                             "marriage",
                             "sparkle",
                             "fleet",
@@ -78,6 +77,7 @@
                     columns: [
                         [
                             "lock",
+                            "taglocked",
                         ],
                     ],
                 },
