@@ -30,6 +30,58 @@
 		},
 		// All pre-defined filters instances
 		newFilterRep: {},
+		/**
+		 * Layout of the filter cards. One entry per card, each with one or more
+		 * columns of filter ids. Edit this table to move or reorder filters or
+		 * cards, no HTML change is needed. The Ship Type card is separate and
+		 * always stays last.
+		 * @type {Array<{group: string, columns: Array<Array<string>>}>}
+		 */
+		filterLayout: [
+			{
+				group: "status",
+				columns: [
+					[
+						"heartlock",
+						"marriage",
+						"sparkle",
+						"fleet",
+					],
+					[
+						"remodel",
+						"modernization",
+						"range",
+						"speed",
+						"opatk",
+					],
+				],
+			},
+			{
+				group: "equipment",
+				columns: [
+					[
+						"equip",
+						"daihatsu",
+						"spgear",
+						"exslot",
+						"exspgear",
+					],
+				],
+			},
+			{
+				group: "display",
+				columns: [
+					[
+						"pages",
+						"scroll",
+						"lock",
+						"class",
+						"tooltip",
+						"dupe",
+					],
+				],
+			},
+		],
 		// All pre-defined sorters instances
 		sorters: {},
 		sorterDescCtrl: null,
@@ -87,9 +139,7 @@
 
 			// Binding click event starts
 			$(".filters_label").on("click", function(){
-				$(".filters .ship_types").slideToggle(300);
-				$(".filters .input_filter").slideToggle(300);
-				$(".filters .massSelect").slideToggle(300, function(){
+				$(".filters .filters_main").slideToggle(300, function(){
 					$(".filters_label .fold_button").toggleClass("glyph_minus", $(this).is(":visible"));
 					$(".filters_label .fold_button").toggleClass("glyph_plus", !$(this).is(":visible"));
 					if(self.scrollList){
@@ -269,6 +319,16 @@
 				delete localStorage.srShiplist;
 				KC3StrategyTabs.reloadTab(undefined, true);
 			});
+			$(".filters .filter_group_reset").on("click", function(e){
+				e.stopPropagation();
+				self.resetFilterGroup($(this).closest(".filter_card").data("group"));
+			});
+			// Keep the selected look in sync for the plain display toggles
+			$(".filter_card[data-group='display'] .filter_row:not([data-filter='dupe'])")
+				.on("click", ".hover", function(){
+					$(this).siblings(".hover").removeClass("on");
+					$(this).addClass("on");
+				});
 			$(".control_buttons .show_hidden_columns").on("click", function(){
 				$(".page_padding").toggleClass("more_columns");
 				const hiddenColumns = $(".factory .ship_item .ship_field.hidden"),
@@ -290,13 +350,13 @@
 			});
 			
 			// Add gear name/type tooltip for shorten filter names
-			$(".massSelect dd[type2id]").each((_, elm) => {
+			$(".massSelect [type2id]").each((_, elm) => {
 				$(elm).attr("title", KC3Meta.gearTypeName(2, $(elm).attr("type2id")));
 			});
-			$(".massSelect dd[type3id]").each((_, elm) => {
+			$(".massSelect [type3id]").each((_, elm) => {
 				$(elm).attr("title", KC3Meta.gearTypeName(3, $(elm).attr("type3id")));
 			});
-			$(".massSelect dd[gearid]").each((_, elm) => {
+			$(".massSelect [gearid]").each((_, elm) => {
 				const ids = $(elm).attr("gearid");
 				$(elm).attr("title", ids.substr(0, 1) === "{" ?
 					(this.exslotGearsByType[ids.slice(1, -1)] || []).map(id => KC3Meta.gearNameById(id)).join(", ") :
@@ -340,6 +400,7 @@
 			this.sorterDescCtrl = $(".advanced_sorter .sorter_desc");
 			this.updateSorterDescription();
 			updateSorterControl();
+			this.buildFilterGroups();
 			this.prepareFilters();
 			this.shipList = $(".tab_ships .ship_list");
 			this.showFilters();
@@ -456,10 +517,10 @@
 			const getSumDisplay = n => n.toLocaleString();
 			const getAvarageDisplay = n => visibleShips ? (n / visibleShips).toLocaleString(undefined, localeOptions) : 0;
 			// $(".fleet_stats_label .sum_ships").text(visibleShips);
-			$(".fleet_stats .fleet_stat .sum_level").text(getSumDisplay(sumLevel));
-			$(".fleet_stats .fleet_stat .average_level").text(getAvarageDisplay(sumLevel));
-			$(".fleet_stats .fleet_stat .sum_exp").text(getSumDisplay(sumExp));
-			$(".fleet_stats .fleet_stat .average_exp").text(getAvarageDisplay(sumExp));
+			$(".fleet_stats .sum_level").text(getSumDisplay(sumLevel));
+			$(".fleet_stats .average_level").text(getAvarageDisplay(sumLevel));
+			$(".fleet_stats .sum_exp").text(getSumDisplay(sumExp));
+			$(".fleet_stats .average_exp").text(getAvarageDisplay(sumExp));
 
 			// update listed ship counter
 			// have to take filtered list by data into account since hidden rows are still in list
@@ -837,6 +898,94 @@
 			optionRep.onToggle.call(self,defValue,optionRep,true);
 		},
 
+		/* Build the filter cards from filterLayout.
+		Each card has one or more columns, built from the config. */
+		buildFilterGroups: function() {
+			const $mass = $(".tab_ships .filters .massSelect");
+			const $rows = $mass.find(".filter_row");
+			$rows.each(function() {
+				$(this).data("group", $(this).closest(".filter_card").data("group"));
+			});
+			// detach keeps the click handlers bound to the options
+			$rows.detach();
+			this.filterLayout.forEach(group => {
+				const $card = $mass.find(".filter_card[data-group='" + group.group + "']");
+				const $columns = $card.find(".filter_columns").empty();
+				group.columns.forEach(column => {
+					const $col = $("<div/>").addClass("filter_column").appendTo($columns);
+					column.forEach(filterName => {
+						$col.append($rows.filter("[data-filter='" + filterName + "']"));
+					});
+				});
+			});
+			// Append any row missing from the layout to its original card,
+			// so a wrong id never hides a filter.
+			$rows.each(function() {
+				const $row = $(this);
+				if (!$row.parent().is(".filter_column")) {
+					$mass.find(".filter_card[data-group='" + $row.data("group") + "'] .filter_columns")
+						.append($row);
+				}
+			});
+			// Apply the card order from the layout; Ship Type stays last.
+			this.filterLayout.forEach(group => {
+				$mass.append($mass.find(".filter_card[data-group='" + group.group + "']"));
+			});
+			$mass.append($mass.find(".filter_card.typecard"));
+		},
+
+		/* Reset every filter of one card to its default value. */
+		resetFilterGroup: function(groupName) {
+			const group = this.filterLayout.find(g => g.group === groupName);
+			if (!group) return;
+			[].concat.apply([], group.columns).forEach(filterName => {
+				const rep = this.newFilterRep[filterName];
+				if (rep) {
+					// every filter of the groups defaults to its first option
+					rep.curValue = 0;
+					return;
+				}
+				switch (filterName) {
+					case "equip":
+						this.equipMode = this.defaultSettings.equipMode;
+						break;
+					case "pages":
+						this.pageNo = this.defaultSettings.pageNo;
+						break;
+					case "scroll":
+						this.scrollList = this.defaultSettings.scrollList;
+						break;
+					case "lock":
+						this.heartLockMode = this.defaultSettings.heartLockMode;
+						break;
+					case "class":
+						this.className = this.defaultSettings.className;
+						break;
+					case "tooltip":
+						this.showTooltip = this.defaultSettings.showTooltip;
+						break;
+				}
+			});
+			this.saveSettings();
+			KC3StrategyTabs.reloadTab(undefined, false);
+		},
+
+		/* Mark the selected option of the plain display toggles. */
+		refreshDisplayChoices: function() {
+			const $filters = $(".tab_ships .filters");
+			$filters.find(".pages_yes").toggleClass("on", !!this.pageNo);
+			$filters.find(".pages_no").toggleClass("on", !this.pageNo);
+			$filters.find(".scroll_fix").toggleClass("on", !!this.scrollList);
+			$filters.find(".scroll_none").toggleClass("on", !this.scrollList);
+			$filters.find(".lock_none").toggleClass("on", this.heartLockMode === 0);
+			$filters.find(".lock_yes").toggleClass("on", this.heartLockMode === 1);
+			$filters.find(".lock_no").toggleClass("on", this.heartLockMode === 2);
+			$filters.find(".class_yes").toggleClass("on", !!this.className);
+			$filters.find(".class_no").toggleClass("on", !this.className);
+			$filters.find(".tooltip_yes").toggleClass("on", !!this.showTooltip);
+			$filters.find(".tooltip_no").toggleClass("on", !this.showTooltip);
+		},
+
 		prepareFilters: function() {
 			const self = this;
 			const savedFilterValues = this.settings.filters || {};
@@ -1156,6 +1305,8 @@
 				self.viewElements.equip_yes.addClass('on');
 			else
 				self.viewElements.equip_no.addClass('on');
+
+			self.refreshDisplayChoices();
 
 			// Column header sorting
 			$(".tab_ships .ship_header .ship_field.hover").on("click", function(){

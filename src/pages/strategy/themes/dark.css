@@ -908,20 +908,40 @@ body.menu_top #menu .submenu:has(li.active) .title {
 	background:#5f5f5f;
 	border-radius:0px;
 }
-.tab_ships .massSelect dl {
-	width: calc(33% - 2px);
+.tab_ships .filter_card {
+	background:#202020;
+	border:1px solid #2d2d2d;
 }
-.tab_ships .massSelect dl.halfwide {
-	width: calc(50% - 4px);
+.tab_ships .filter_group_title {
+	color:#8f8f8f;
 }
-.tab_ships .massSelect dl.fullwide {
-	width: calc(100% - 4px);
+.tab_ships .massSelect .filter_group_reset {
+	color:#7f7f7f;
 }
-.tab_ships .massSelect dl.halfwide .hover.on {
-	padding: 0 2px;
+.tab_ships .massSelect .filter_group_reset:hover {
+	color:#ffffff;
+	background:#2e2e2e;
+}
+.tab_ships .filters .massSelect .type_controls .hover {
+	color:#d4d4d4;
+	border:1px solid #3a3a3a;
+	border-radius:4px;
+}
+.tab_ships .filters .massSelect .type_controls .hover:hover {
+	color:#ffffff;
+	background:#2e2e2e;
 }
 .tab_ships .filters .ship_types {
-	width: calc(100% + 18px);
+	width:100%;
+}
+.tab_ships .stats_table th {
+	color:#8f8f8f;
+}
+.tab_ships .stats_table td {
+	color:#e0e0e0;
+}
+.tab_ships .stats_table .stats_row_label {
+	color:#c6c6c6;
 }
 .tab_ships .ship_list.scroll_fix::-webkit-scrollbar-track {
 	background: #303030;

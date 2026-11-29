@@ -5,6 +5,7 @@
 /* FILTERS
 ------------------------------*/
 .tab_ships .filters {
+	container-type: inline-size;
 }
 .tab_ships .filters .filters_label,
 .tab_ships .filters .fleet_stats_label {
@@ -38,52 +39,122 @@
 	top:4px;
 	left:4px;
 }
-.tab_ships .massSelect {
-	line-height:20px;
-	margin:0 0 5px 0;
+.tab_ships .filters_main {
+	margin:0 0 2px 0;
+}
+.tab_ships .filter_cards {
+	display:grid;
+	grid-template-columns:1.95fr 1.4fr 0.95fr;
+	gap:4px;
+	align-items:stretch;
 	font-size:12px;
+	line-height:16px;
+	margin:0 0 4px 0;
 }
-.tab_ships .massSelect dl {
-	width: calc(33% - 1px);
-	display: inline-block;
-	vertical-align: top;
-	margin: 0 0 5px 0;
-	overflow: hidden;
+.tab_ships .filter_card {
+	padding:4px 7px 5px 7px;
+	border-radius:8px;
+	min-width:0;
 }
-.tab_ships .massSelect dl.halfwide {
-	width: calc(50% - 3px);
+.tab_ships .filter_card_head {
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	margin:0 0 2px 0;
 }
-.tab_ships .massSelect dl.fullwide {
-	width: calc(100% - 3px);
+.tab_ships .filter_group_title {
+	font-size:10px;
+	text-transform:uppercase;
+	letter-spacing:.09em;
+	font-weight:bold;
 }
-.tab_ships .massSelect dl dt,
-.tab_ships .massSelect dl dd{
-	float: left;
-	line-height:inherit;
+.tab_ships .filter_group_reset {
+	font-size:10.5px;
+	line-height:15px;
+	padding:0 4px;
+	border-radius:3px;
+	cursor:pointer;
+}
+.tab_ships .filter_columns {
+	display:grid;
+	grid-auto-flow:column;
+	grid-auto-columns:1fr;
+	column-gap:10px;
+}
+.tab_ships .filter_row {
+	display:flex;
+	align-items:center;
+	min-height:18px;
+}
+.tab_ships .filter_row_label {
+	flex:0 0 90px;
+	font-weight:bold;
+	padding-right:4px;
+}
+.tab_ships .filter_row_options {
+	display:flex;
+	flex-wrap:wrap;
+	align-items:center;
+	line-height:16px;
+	min-width:0;
+}
+.tab_ships .filter_row_options .hover {
+	margin:0 2px 1px 0;
+	padding:0 4px;
+	border-radius:3px;
+	cursor:pointer;
+	white-space:nowrap;
 }
 .tab_ships .massSelect .massLabel {
 	font-weight:bold;
 }
-.tab_ships .massSelect .hover {
-	margin:0 0 0 4px;
-	padding: 0 3px;
-	border-radius: 4px;
+.tab_ships .filter_cards > .typecard {
+	grid-column:1 / -1;
 }
-.tab_ships .massSelect .hover.on {
-	
+.tab_ships .type_controls {
+	display:flex;
+	gap:4px;
+}
+.tab_ships .type_controls .hover {
+	padding:0 8px;
+	border-radius:4px;
+	line-height:16px;
+	font-size:11.5px;
+	cursor:pointer;
 }
 .tab_ships .filters .ship_types {
 	display:flex;
 	flex-flow:row wrap;
 	width:100%;
-	min-height:20px;
-	margin:0 0 5px 0;
+	min-height:17px;
+	margin:0;
 }
 .tab_ships .filters .ship_filter_type {
-	width:80px;
-	height:18px;
-	line-height:18px;
-	margin:0 5px 2px 0;
+	width:76px;
+	height:17px;
+	line-height:17px;
+	margin:0 4px 0 0;
+}
+
+@container (max-width:1100px) {
+	.tab_ships .filter_cards {
+		grid-template-columns:1fr 1fr;
+	}
+	.tab_ships .filter_cards > .filter_card[data-group="status"] {
+		grid-column:1 / -1;
+	}
+}
+@container (max-width:700px) {
+	.tab_ships .filter_cards {
+		grid-template-columns:1fr;
+	}
+	.tab_ships .filter_cards > .filter_card {
+		grid-column:auto;
+	}
+	.tab_ships .filter_columns {
+		grid-auto-flow:row;
+		grid-auto-columns:auto;
+	}
 }
 
 .tab_ships .show_name_filter {
@@ -128,7 +199,7 @@
 	font-size: 12px;
 	padding-right: 5px;
 	line-height: 18px;
-	margin: 0 0 0 6px;
+	margin: 0 0 0 4px;
 }
 .tab_ships .ship_level_filter .level_start_input {
 	float: left;
@@ -186,11 +257,7 @@
 }
 
 .tab_ships .fleet_stats_label {
-	line-height:18px;
-}
-.tab_ships .fleet_stats_label .sum_ships {
-	font-weight:normal;
-	padding-left:2px;
+	line-height:17px;
 }
 .tab_ships .fleet_stats {
 	display:none;
@@ -199,22 +266,33 @@
 	margin:0 0 2px 0;
 	padding:0 10px 0 10px;
 }
-.tab_ships .fleet_stats .fleet_stat .stats_label,
-.tab_ships .fleet_stats .fleet_stat .stats_value {
-	display:inline-block;
-	margin-bottom:0;
-	line-height:18px;
+.tab_ships .stats_table {
+	border-collapse:collapse;
 }
-.tab_ships .fleet_stats .fleet_stat .stats_label {
+.tab_ships .stats_table th {
+	text-align:left;
+	font-size:10px;
+	line-height:15px;
+	text-transform:uppercase;
+	letter-spacing:.08em;
 	font-weight:bold;
 }
-.tab_ships .fleet_stats .fleet_stat {
-	width:33%;
-	display:inline-block;
-	height:18px;
-	vertical-align:top;
-	margin:0 0 0 0;
-	overflow:hidden;
+.tab_ships .stats_table td {
+	height:16px;
+	line-height:16px;
+}
+.tab_ships .stats_table th:first-child,
+.tab_ships .stats_table td:first-child {
+	width:96px;
+}
+.tab_ships .stats_table .stats_total,
+.tab_ships .stats_table .stats_average {
+	text-align:right;
+	min-width:130px;
+	padding-right:28px;
+}
+.tab_ships .stats_table .stats_row_label {
+	font-weight:bold;
 }
 
 .tab_ships .ship_export {

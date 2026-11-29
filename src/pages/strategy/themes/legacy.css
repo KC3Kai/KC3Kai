@@ -756,6 +756,38 @@ body.menu_top #menu .submenu:has(li.active) .title {
 .tab_ships .control_buttons .hover:hover {
 	background:#cfc;
 }
+.tab_ships .filter_card {
+	background:#f8faff;
+	border:1px solid #ccd6e8;
+}
+.tab_ships .filter_group_title {
+	color:#778899;
+}
+.tab_ships .massSelect .filter_group_reset {
+	color:#8899aa;
+}
+.tab_ships .massSelect .filter_group_reset:hover {
+	color:#000000;
+	background:#e2e8f5;
+}
+.tab_ships .filters .massSelect .type_controls .hover {
+	color:#334455;
+	border:1px solid #aabbcc;
+	border-radius:4px;
+}
+.tab_ships .filters .massSelect .type_controls .hover:hover {
+	color:#000000;
+	background:#e2e8f5;
+}
+.tab_ships .stats_table th {
+	color:#778899;
+}
+.tab_ships .stats_table td {
+	color:#223344;
+}
+.tab_ships .stats_table .stats_row_label {
+	color:#334455;
+}
 .tab_ships .show_name_filter .name_criteria,
 .tab_ships .ship_level_filter input {
 	border:1px solid #000;
