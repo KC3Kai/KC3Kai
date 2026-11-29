@@ -81,6 +81,11 @@
 	grid-auto-columns:1fr;
 	column-gap:10px;
 }
+.tab_ships .filter_column {
+	display:flex;
+	flex-direction:column;
+	gap:1px;
+}
 .tab_ships .filter_row {
 	display:flex;
 	align-items:center;
@@ -94,12 +99,12 @@
 .tab_ships .filter_row_options {
 	display:flex;
 	flex-wrap:wrap;
+	gap:1px;
 	align-items:center;
 	line-height:16px;
 	min-width:0;
 }
 .tab_ships .filter_row_options .hover {
-	margin:0 1px 1px 0;
 	padding:2px 6px;
 	border-radius:3px;
 	cursor:pointer;
@@ -123,17 +128,18 @@
 	cursor:pointer;
 }
 .tab_ships .filters .ship_types {
-	display:flex;
-	flex-flow:row wrap;
+	display:grid;
+	grid-template-columns:repeat(auto-fill, minmax(80px, 1fr));
+	column-gap:4px;
 	width:100%;
 	min-height:17px;
 	margin:0;
 }
 .tab_ships .filters .ship_filter_type {
-	width:76px;
+	width:auto;
 	height:17px;
 	line-height:17px;
-	margin:0 4px 0 0;
+	margin:0;
 }
 
 @container (max-width:1100px) {

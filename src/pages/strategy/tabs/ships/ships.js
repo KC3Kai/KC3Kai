@@ -381,6 +381,15 @@
 				}
 			});
 
+			// Cap at 11 columns on wide screens; narrower screens use every column that fits.
+			const $typeGrid = $(".tab_ships .filters .ship_types");
+			const typeCount = $typeGrid.children().length;
+			if (typeCount) {
+				const typeCols = Math.min(typeCount, 11);
+				$typeGrid.css("max-width",
+					(typeCols * 80 + (typeCols - 1) * 4) + "px");
+			}
+
 			// Update multi sorter elements
 			const multiKeyCtrl = $( ".advanced_sorter .adv_sorter" );
 			const updateSorterControl = function() {
