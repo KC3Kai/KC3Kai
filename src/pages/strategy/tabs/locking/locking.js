@@ -158,12 +158,16 @@
             this.filterPanel = new KC3ShipFilterPanel(this, {
                 root: this.tab,
                 layout: this.filterLayout,
-                saved: this.filterSettings,
+                savedFilters: this.filterSettings,
                 exslotGears: this.exslotGearsByType,
                 getEquipMode: () => this.equipMode,
                 getViewValue: (name) => {
-                    if (name === "equip") return this.equipMode ? "yes" : "no";
-                    if (name === "equipicons") return this.showEquipIcons ? "yes" : "no";
+                    if (name === "equip") {
+                        return this.equipMode ? "yes" : "no";
+                    }
+                    if (name === "equipicons") {
+                        return this.showEquipIcons ? "yes" : "no";
+                    }
                     if (name === "lock") {
                         return [
                             "none",
@@ -262,7 +266,9 @@
         }
 
         clearAllPlannedLocks() {
-            if (!confirm(KC3Meta.term("LockingPlannerClearLocksConfirm"))) return;
+            if (!confirm(KC3Meta.term("LockingPlannerClearLocksConfirm"))) {
+                return;
+            }
             localStorage.removeItem("lock_plan");
             $(".ships_area .plannedlock", this.tab).remove();
             this.shipList.forEach(ship => {

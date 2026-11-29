@@ -336,7 +336,7 @@
 			this.filterPanel = new KC3ShipFilterPanel(this, {
 				root: $(".tab_ships"),
 				layout: this.filterLayout,
-				saved: this.settings.filters || {},
+				savedFilters: this.settings.filters || {},
 				exslotGears: this.exslotGearsByType,
 				getEquipMode: () => self.equipMode,
 				getViewValue: (name) => {

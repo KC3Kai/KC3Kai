@@ -3,7 +3,7 @@
 
   /*
     Shared filter panel for the ship list and the locking planner.
-    The owner tab provides the root element, the card layout, the saved
+    The owner tab provides the root element, the card layout, the saved filter
     values, and the callbacks that apply the filters to its own ship list.
   */
   class KC3ShipFilterPanel {
@@ -12,7 +12,7 @@
       this.owner = owner;
       this.root = options.root;
       this.layout = options.layout || [];
-      this.saved = options.saved || {};
+      this.savedFilters = options.savedFilters || {};
       this.exslotGears = options.exslotGears || {};
       this.onFilterChange = options.onFilterChange || (() => {});
       this.onInputFilter = options.onInputFilter || (() => {});
@@ -23,10 +23,10 @@
       this.getEquipMode = options.getEquipMode || (() => 0);
       this.getViewValue = options.getViewValue || (() => "");
       this.setViewValue = options.setViewValue || (() => {});
-      this.reps = {};
+      this.filterStates = {};
       this.stypes = [];
-      this.showNameFilter = this.saved.showname || "";
-      this.shipLevelFilter = this.saved.levelrange || [
+      this.showNameFilter = this.savedFilters.showname || "";
+      this.shipLevelFilter = this.savedFilters.levelrange || [
         "",
         "",
       ];
@@ -134,51 +134,53 @@
           view: view,
         };
         view.on("click", (event) => {
-          const rep = this.reps[filterName];
-          resolvedOnToggle.call(this, index, rep, false, event);
+          const filterState = this.filterStates[filterName];
+          resolvedOnToggle.call(this, index, filterState, false, event);
         });
         options.push(option);
       });
-      const rep = {
+      const filterState = {
         curValue: null,
         options: options,
-        testShip: (ship) => testShip(rep.curValue, ship),
+        testShip: (ship) => testShip(filterState.curValue, ship),
       };
-      this.reps[filterName] = rep;
-      resolvedOnToggle.call(this, defValue, rep, true);
+      this.filterStates[filterName] = filterState;
+      resolvedOnToggle.call(this, defValue, filterState, true);
     }
 
     /* Default toggle callback for mutually exclusive options. */
-    mutualExclusiveOnToggle(selectedInd, rep, initializing) {
-      if (rep.curValue === selectedInd) return;
-      rep.curValue = selectedInd;
-      rep.options.forEach((option, index) => {
+    mutualExclusiveOnToggle(selectedInd, filterState, initializing) {
+      if (filterState.curValue === selectedInd) {
+        return;
+      }
+      filterState.curValue = selectedInd;
+      filterState.options.forEach((option, index) => {
         option.view.toggleClass("on", index === selectedInd);
       });
       if (!initializing) this.onFilterChange();
     }
 
-    refreshTypeChecks(rep) {
-      rep.options.forEach(option => {
+    refreshTypeChecks(filterState) {
+      filterState.options.forEach(option => {
         if (typeof option.name === "number") {
-          option.view.find(".filter_check").toggle(!!rep.curValue[option.name]);
+          option.view.find(".filter_check").toggle(!!filterState.curValue[option.name]);
         }
       });
     }
 
-    setAllShipTypes(rep, value) {
+    setAllShipTypes(filterState, value) {
       this.stypes.forEach(stype => {
-        rep.curValue[stype] = value;
+        filterState.curValue[stype] = value;
       });
-      this.refreshTypeChecks(rep);
+      this.refreshTypeChecks(filterState);
     }
 
     prepareFilters() {
-      const saved = this.saved;
+      const savedFilters = this.savedFilters;
 
       this.defineFilter(
         "marriage",
-        saved.marriage || 0,
+        savedFilters.marriage || 0,
         [
           "in",
           "on",
@@ -191,7 +193,7 @@
 
       this.defineFilter(
         "remodel",
-        saved.remodel || 0,
+        savedFilters.remodel || 0,
         [
           "all",
           "max",
@@ -204,7 +206,7 @@
 
       this.defineFilter(
         "modernization",
-        saved.modernization || 0,
+        savedFilters.modernization || 0,
         [
           "all",
           "max",
@@ -219,7 +221,7 @@
 
       this.defineFilter(
         "heartlock",
-        saved.heartlock || 0,
+        savedFilters.heartlock || 0,
         [
           "all",
           "yes",
@@ -232,7 +234,7 @@
 
       this.defineFilter(
         "speed",
-        saved.speed || 0,
+        savedFilters.speed || 0,
         [
           "all",
           "slow",
@@ -255,7 +257,7 @@
 
       this.defineFilter(
         "fleet",
-        saved.fleet || 0,
+        savedFilters.fleet || 0,
         [
           "all",
           "yes",
@@ -268,7 +270,7 @@
 
       this.defineFilter(
         "hp_4n",
-        saved.hp_4n || 0,
+        savedFilters.hp_4n || 0,
         [
           "all",
           "n0",
@@ -285,7 +287,7 @@
 
       this.defineFilter(
         "hp_mod",
-        saved.hp_mod || 0,
+        savedFilters.hp_mod || 0,
         [
           "all",
           "yes",
@@ -304,7 +306,7 @@
 
       this.defineFilter(
         "asw_mod",
-        saved.asw_mod || 0,
+        savedFilters.asw_mod || 0,
         [
           "all",
           "yes",
@@ -323,7 +325,7 @@
 
       this.defineFilter(
         "sparkle",
-        saved.sparkle || 0,
+        savedFilters.sparkle || 0,
         [
           "all",
           "yes",
@@ -336,7 +338,7 @@
 
       this.defineFilter(
         "opatk",
-        saved.opatk || 0,
+        savedFilters.opatk || 0,
         [
           "all",
           "yes1",
@@ -351,7 +353,7 @@
 
       this.defineFilter(
         "daihatsu",
-        saved.daihatsu || 0,
+        savedFilters.daihatsu || 0,
         [
           "all",
           "dlc",
@@ -374,7 +376,7 @@
 
       this.defineFilter(
         "spgear",
-        saved.spgear || 0,
+        savedFilters.spgear || 0,
         [
           "all",
           "fcf",
@@ -395,7 +397,7 @@
 
       this.defineFilter(
         "exspgear",
-        saved.exspgear || 0,
+        savedFilters.exspgear || 0,
         [
           "all",
           "secgun",
@@ -418,7 +420,7 @@
 
       this.defineFilter(
         "exslot",
-        saved.exslot || 0,
+        savedFilters.exslot || 0,
         [
           "all",
           "yes",
@@ -431,7 +433,7 @@
 
       this.defineFilter(
         "range",
-        saved.range || 0,
+        savedFilters.range || 0,
         [
           "all",
           "short",
@@ -449,7 +451,7 @@
       if (this.root.find(".taglocked_all").length) {
         this.defineFilter(
           "taglocked",
-          saved.taglocked || 0,
+          savedFilters.taglocked || 0,
           [
             "all",
             "hide",
@@ -462,14 +464,16 @@
       if (this.root.find(".dupe_all").length) {
         this.defineFilter(
           "dupe",
-          saved.dupe || 0,
+          savedFilters.dupe || 0,
           [
             "all",
             "yes",
             "no",
           ],
           (curVal, ship) => {
-            if (curVal === 0) return true;
+            if (curVal === 0) {
+              return true;
+            }
             const dupeShips = this.getShipList().filter(other =>
               RemodelDb.originOf(ship.bid) === RemodelDb.originOf(other.bid)
                 && other.id !== ship.id
@@ -498,7 +502,7 @@
 
       this.defineFilter(
         "stype",
-        saved.stype || stypeDefValue,
+        savedFilters.stype || stypeDefValue,
         stypes.concat([
           "all",
           "none",
@@ -516,31 +520,31 @@
           // one of: all / none / invert
           return this.root.find(".filters .massSelect ." + option);
         },
-        (selectedInd, rep, initializing, event) => {
+        (selectedInd, filterState, initializing, event) => {
           if (initializing) {
             // at this point we should set the initial value
-            rep.curValue = selectedInd;
-            this.refreshTypeChecks(rep);
+            filterState.curValue = selectedInd;
+            this.refreshTypeChecks(filterState);
             return;
           }
-          const selected = rep.options[selectedInd];
+          const selected = filterState.options[selectedInd];
           if (typeof selected.name === "number") {
             if (event && event.altKey) {
               // only select this ship type if Alt key held
-              this.setAllShipTypes(rep, false);
-              rep.curValue[selected.name] = true;
+              this.setAllShipTypes(filterState, false);
+              filterState.curValue[selected.name] = true;
             } else {
               // this is a ship type toggle
-              rep.curValue[selected.name] = !rep.curValue[selected.name];
+              filterState.curValue[selected.name] = !filterState.curValue[selected.name];
             }
           } else if (selected.name === "invert") {
             this.stypes.forEach(stype => {
-              rep.curValue[stype] = !rep.curValue[stype];
+              filterState.curValue[stype] = !filterState.curValue[stype];
             });
           } else {
-            this.setAllShipTypes(rep, selected.name === "all");
+            this.setAllShipTypes(filterState, selected.name === "all");
           }
-          this.refreshTypeChecks(rep);
+          this.refreshTypeChecks(filterState);
           this.onFilterChange();
         }
       );
@@ -554,7 +558,9 @@
         "lock",
       ].forEach(name => {
         const row = this.root.find(".filters .filter_row[data-filter='" + name + "']");
-        if (!row.length) return;
+        if (!row.length) {
+          return;
+        }
         const current = this.getViewValue(name);
         row.find(".filter_row_options .hover").each((_, option) => {
           $(option).toggleClass("on", this.viewOption(name, $(option)) === current);
@@ -576,7 +582,9 @@
         "lock",
       ].forEach(name => {
         const row = this.root.find(".filters .filter_row[data-filter='" + name + "']");
-        if (!row.length) return;
+        if (!row.length) {
+          return;
+        }
         row.find(".filter_row_options .hover").on("click", (event) => {
           const option = this.viewOption(name, $(event.currentTarget));
           this.setViewValue(name, option);
@@ -595,21 +603,23 @@
 
     resetGroupValues(groupName) {
       const group = this.layout.find(item => item.group === groupName);
-      if (!group) return;
+      if (!group) {
+        return;
+      }
       [].concat.apply([], group.columns).forEach(filterName => {
-        const rep = this.reps[filterName];
-        if (rep) {
+        const filterState = this.filterStates[filterName];
+        if (filterState) {
           if (filterName === "stype") {
             const value = [];
             this.stypes.forEach(stype => {
               value[stype] = true;
             });
-            rep.curValue = value;
-            this.refreshTypeChecks(rep);
+            filterState.curValue = value;
+            this.refreshTypeChecks(filterState);
           } else {
             // every filter of the groups defaults to its first option
-            rep.curValue = 0;
-            rep.options.forEach((option, index) => {
+            filterState.curValue = 0;
+            filterState.options.forEach((option, index) => {
               option.view.toggleClass("on", index === 0);
             });
           }
@@ -636,14 +646,14 @@
         this.resetGroupValues(group.group);
       });
       // the ship type card is not part of the layout groups
-      const stypeRep = this.reps.stype;
-      if (stypeRep) {
+      const stypeState = this.filterStates.stype;
+      if (stypeState) {
         const value = [];
         this.stypes.forEach(stype => {
           value[stype] = true;
         });
-        stypeRep.curValue = value;
-        this.refreshTypeChecks(stypeRep);
+        stypeState.curValue = value;
+        this.refreshTypeChecks(stypeState);
       }
       this.showNameFilter = "";
       this.shipLevelFilter = [
@@ -660,7 +670,9 @@
     bindInputs() {
       this.nameInput.on("keyup", () => {
         const value = this.nameInput.val();
-        if (value === this.showNameFilter) return;
+        if (value === this.showNameFilter) {
+          return;
+        }
         this.showNameFilter = value;
         this.applyInputFilters();
         this.onInputFilter();
@@ -755,16 +767,18 @@
     }
 
     executeFilters(ship) {
-      for (const key in this.reps) {
-        if (!this.reps[key].testShip(ship)) return false;
+      for (const key in this.filterStates) {
+        if (!this.filterStates[key].testShip(ship)) {
+          return false;
+        }
       }
       return true;
     }
 
     getSavedFilters() {
       const filters = {};
-      for (const key in this.reps) {
-        filters[key] = this.reps[key].curValue;
+      for (const key in this.filterStates) {
+        filters[key] = this.filterStates[key].curValue;
       }
       filters.showname = this.showNameFilter;
       filters.levelrange = this.shipLevelFilter;
