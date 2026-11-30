@@ -244,6 +244,11 @@ Shared by the ship list and the locking planner
 	font-size:11.5px;
 	cursor:pointer;
 }
+.ship_filter_panel .filter_card_head .stype_order {
+	margin-left:8px;
+	margin-right:auto;
+	font-size:10.5px;
+}
 .ship_filter_panel .ship_types {
 	display:grid;
 	grid-template-columns:repeat(auto-fill, minmax(80px, 1fr));
@@ -254,9 +259,11 @@ Shared by the ship list and the locking planner
 }
 .ship_filter_panel .ship_filter_type {
 	width:auto;
-	height:17px;
+	height:19px;
 	line-height:17px;
 	margin:0;
+	padding-top:1px;
+	padding-bottom:1px;
 }
 .ship_filter_panel .show_name_filter {
 	float:left;

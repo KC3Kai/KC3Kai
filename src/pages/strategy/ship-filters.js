@@ -16,6 +16,7 @@
       this.exslotGears = options.exslotGears || {};
       this.onFilterChange = options.onFilterChange || (() => {});
       this.onInputFilter = options.onInputFilter || (() => {});
+      this.onStypeOrderChange = options.onStypeOrderChange || this.onFilterChange;
       this.onReset = options.onReset || null;
       this.onFold = options.onFold || (() => {});
       this.onResetRow = options.onResetRow || (() => {});
@@ -23,6 +24,7 @@
       this.getEquipMode = options.getEquipMode || (() => 0);
       this.getViewValue = options.getViewValue || (() => "");
       this.setViewValue = options.setViewValue || (() => {});
+      this.stypeOrder = this.savedFilters.stypeOrder === "ingame" ? "ingame" : "default";
       this.filterStates = {};
       this.stypes = [];
       this.showNameFilter = this.savedFilters.showname || "";
@@ -84,7 +86,7 @@
 
     addShipTypes() {
       const grid = this.root.find(".filters .ship_types");
-      $.each(KC3Meta.sortedStypes(), (_, stype) => {
+      $.each(this.orderedStypes(), (_, stype) => {
         if (stype.id && stype.order < 999) {
           const item = this.root.find(".factory .ship_filter_type").clone().appendTo(grid);
           item.data("id", stype.id);
@@ -97,6 +99,42 @@
         const typeCols = Math.min(typeCount, 11);
         grid.css("max-width", (typeCols * 80 + (typeCols - 1) * 4) + "px");
       }
+      this.addStypeOrderSelect(grid);
+    }
+
+    /* Ship types in the order chosen by the stypeOrder setting. */
+    orderedStypes() {
+      return this.stypeOrder === "ingame"
+        ? KC3Meta.gameSortedStypes()
+        : KC3Meta.sortedStypes();
+    }
+
+    /* Re-append the type checkboxes in the chosen order, keeping their state. */
+    applyStypeOrder() {
+      const grid = this.root.find(".filters .ship_types");
+      this.orderedStypes().forEach(stype => {
+        grid.children(".ship_filter_type")
+          .filter((_, item) => $(item).data("id") === stype.id)
+          .appendTo(grid);
+      });
+    }
+
+    addStypeOrderSelect(grid) {
+      const select = $("<select/>")
+        .addClass("stype_order")
+        .attr("aria-label", KC3Meta.term("ShipListShipTypeLabel"));
+      [
+        ["default", "ShipListSTypeOrderDefault"],
+        ["ingame", "ShipListSTypeOrderIngame"],
+      ].forEach(([value, term]) => {
+        $("<option/>").val(value).text(KC3Meta.term(term)).appendTo(select);
+      });
+      select.val(this.stypeOrder).on("change", () => {
+        this.stypeOrder = select.val();
+        this.applyStypeOrder();
+        this.onStypeOrderChange();
+      });
+      grid.closest(".filter_card").find(".filter_card_head .filter_group_title").after(select);
     }
 
     attachGearTooltips() {
@@ -788,6 +826,7 @@
       for (const key in this.filterStates) {
         filters[key] = this.filterStates[key].curValue;
       }
+      filters.stypeOrder = this.stypeOrder;
       filters.showname = this.showNameFilter;
       filters.levelrange = this.shipLevelFilter;
       return filters;

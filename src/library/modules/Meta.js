@@ -818,8 +818,21 @@ Provides access to data on built-in JSON files
 				return $.extend(true, {}, this._stype);
 			}
 		},
-		
-		sortedStypes :function(){
+
+		buildStypeList: function (presetOrder) {
+			const stypeList = [], stypes = this.allStypes();
+			for (let i in stypes) {
+				stypeList.push({
+					id: parseInt(i, 10),
+					name: stypes[i],
+					// unused ship type (12:XBB, 15:AP) will be 999
+					order: presetOrder[i] || 999
+				});
+			}
+			return stypeList.sort((a, b) => a.order - b.order || a.id - b.id);
+		},
+
+		sortedStypes: function () {
 			const presetOrder = {
 				0: -1, // n/a
 				1: 10, // DE
@@ -831,18 +844,28 @@ Provides access to data on built-in JSON files
 				7: 72, 11: 70, 18: 71, // CVL, CV, CVB
 				16: 80, 20: 81, 22: 82, 17: 83, 19: 84, 21: 85, // AV, AS, AO, LHA, AR, CT
 			};
-			const stypeList = [], stypes = this.allStypes();
-			for(let i in stypes){
-				stypeList.push({
-					id: parseInt(i, 10),
-					name: stypes[i],
-					// unused ship type (12:XBB, 15:AP) will be 999
-					order: presetOrder[i] || 999
-				});
-			}
-			return stypeList.sort((a, b) => a.order - b.order || a.id - b.id);
+			return this.buildStypeList(presetOrder);
 		},
-		
+
+		gameSortedStypes: function () {
+			const presetOrder = {
+				8: 10, 9: 11, 10: 12, // FBB, BB, BBV
+				7: 22, 11: 20, 18: 21, // CVL, CV, CVB
+				5: 30, 6: 31, // CA, CAV
+				3: 40, 4: 41, 21: 42, // CL, CLT, CT
+				2: 50, // DD
+				1: 60, // DE
+				13: 71, 14: 70, // SS, SSV
+				22: 80, // AO
+				16: 81, // AV
+				20: 82, // AS
+				19: 83, // AR 
+				17: 84, // LHA,
+				0: -1, // n/a
+			};
+			return this.buildStypeList(presetOrder);
+		},
+
 		predefinedStypeGroup :function(){
 			return {
 				"DD": [2],

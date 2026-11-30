@@ -280,9 +280,11 @@
 					}).join(","));
 			});
 			$(".control_buttons .reset_default").on("click", function(){
+				const stypeOrder = self.filterPanel.stypeOrder;
 				delete self.currentSorters;
 				$.extend(true, self, self.defaultSettings);
-				delete localStorage.srShiplist;
+				// keep the type order, reset ignores it
+				localStorage.srShiplist = JSON.stringify({ filters: { stypeOrder } });
 				KC3StrategyTabs.reloadTab(undefined, true);
 			});
 			// Keep the selected look in sync for the plain display toggles
@@ -365,6 +367,7 @@
 				},
 				onFilterChange: () => self.refreshTable(),
 				onInputFilter: () => self.refreshInputStats(),
+				onStypeOrderChange: () => self.saveSettings(),
 				onReset: () => {
 					self.saveSettings();
 					KC3StrategyTabs.reloadTab(undefined, false);

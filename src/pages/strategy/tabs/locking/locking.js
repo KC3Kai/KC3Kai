@@ -196,6 +196,7 @@
                     this.showListGrid();
                 },
                 onInputFilter: () => this.saveFilterSettings(),
+                onStypeOrderChange: () => this.saveFilterSettings(),
                 onResetRow: (name) => {
                     if (name === "equip") this.equipMode = 0;
                     if (name === "equipicons") this.showEquipIcons = true;
@@ -594,10 +595,12 @@
         }
 
         resetAllFilters() {
+            // keep the type order, reset ignores it
+            const stypeOrder = this.filterPanel.stypeOrder;
             this.equipMode = 0;
             this.showEquipIcons = true;
             this.heartLockMode = 2;
-            localStorage.removeItem("srLocking");
+            localStorage.srLocking = JSON.stringify({ filters: { stypeOrder } });
             this.filterPanel.resetAll();
             this.showListGrid();
         }
