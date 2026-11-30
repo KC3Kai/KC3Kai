@@ -491,6 +491,9 @@
 
 			const appendFinisherNote = result => {
 				const row = $(".factory .finisher_note").clone();
+				$(".note_ship_icon", row)
+					.attr("src", KC3Meta.shipIcon(result.ship))
+					.attr("title", KC3Meta.shipName(result.ship));
 				$(".note_ship", row).text(KC3Meta.shipName(result.ship));
 				$(".note_damage", row).text(formatNumber(result.damage));
 				$(".note_overkill", row).text(result.overkill > 0

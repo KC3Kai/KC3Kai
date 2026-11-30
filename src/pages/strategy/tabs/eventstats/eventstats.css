@@ -112,6 +112,13 @@
 	text-decoration:underline;
 }
 
+.tab_eventstats .cost_table tr.note .note_ship_icon {
+	width:18px;
+	height:18px;
+	margin-right:4px;
+	vertical-align:middle;
+}
+
 .tab_eventstats .cost_table tr.summary_start th,
 .tab_eventstats .cost_table tr.summary_start td {
 	border-top:1px solid #555;
