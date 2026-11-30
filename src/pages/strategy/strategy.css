@@ -242,6 +242,8 @@ Shared by the ship list and the locking planner
 	border-radius:4px;
 	line-height:16px;
 	font-size:11.5px;
+	min-width:5.5em;
+	text-align:center;
 	cursor:pointer;
 }
 .ship_filter_panel .filter_card_head .stype_order {
