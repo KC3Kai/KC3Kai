@@ -534,7 +534,7 @@
             $(".ship_equip", shipRow).toggleClass("slot5",
                 ship.slotCount + ((ship.exSlot !== 0) & 1) > 5);
             KC3ShipListGrid.addRowTooltipBuild(this.shipListDiv, shipRow, () => {
-                $(".ship_equip", shipRow).lazyInitTooltip({ content: KC3ShipListGrid.lazyTooltipContent });
+                $(".ship_equip", shipRow).lazyInitTooltip({ content: $.lazyTooltipContent });
             });
         }
 

@@ -288,7 +288,6 @@
 	// Heavy tooltip content is built only when a row comes near the view,
 	// one row at a time, and dropped when the list is rendered again.
 	const rowBuildStates = new WeakMap();
-	const tooltipHoverDelay = 150;
 
 	const rowBuildState = (listElem) => {
 		let state = rowBuildStates.get(listElem);
@@ -353,21 +352,6 @@
 			state.observer.observe(rowElem);
 		}
 		builds.push(build);
-	};
-
-	// Async content delays the tooltip open, so the row highlight paints first.
-	// A registered build function makes the heavy content on first hover only.
-	KC3ShipListGrid.lazyTooltipContent = function (response) {
-		const el = $(this);
-		const build = el.data("tooltipBuild");
-		const source = build ? build() : (el.attr("titlealt") || el.attr("title") || "");
-		const html = source
-			.replace(/\n/g, "<br/>")
-			.replace(/\t/g, "&emsp;&emsp;");
-		if (typeof response !== "function") {
-			return html;
-		}
-		setTimeout(() => response(html), tooltipHoverDelay);
 	};
 
 	window.KC3ShipListGrid = KC3ShipListGrid;

@@ -243,6 +243,22 @@
       }
     };
 
+    // Async content delays the tooltip open, so the element highlight paints first.
+    // A registered `tooltipBuild` function makes the heavy content on first hover only.
+    const tooltipHoverDelay = 150;
+    $.lazyTooltipContent = function (response) {
+      const el = $(this);
+      const build = el.data("tooltipBuild");
+      const source = build ? build() : (el.attr("titlealt") || el.attr("title") || "");
+      const html = source
+        .replace(/\n/g, "<br/>")
+        .replace(/\t/g, "&emsp;&emsp;");
+      if (typeof response !== "function") {
+        return html;
+      }
+      setTimeout(() => response(html), tooltipHoverDelay);
+    };
+
     // A lazy initializing method, prevent duplicate tooltip instance
     $.fn.lazyInitTooltip = function (opts, isExtendDefault = true) {
       if (typeof this.tooltip("instance") === "undefined") {

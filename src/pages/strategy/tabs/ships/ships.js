@@ -990,8 +990,8 @@
 						}
 						// Update tooltip
 						KC3ShipListGrid.addRowTooltipBuild(self.shipList, this, () => {
-							$(".ship_name", this).lazyInitTooltip({ content: KC3ShipListGrid.lazyTooltipContent });
-							$(".ship_equip", this).lazyInitTooltip({ content: KC3ShipListGrid.lazyTooltipContent });
+							$(".ship_name", this).lazyInitTooltip({ content: $.lazyTooltipContent });
+							$(".ship_equip", this).lazyInitTooltip({ content: $.lazyTooltipContent });
 						});
 						const targetElm = $(".ship_img .ship_icon", this);
 						if(targetElm.tooltip("instance") !== undefined){
