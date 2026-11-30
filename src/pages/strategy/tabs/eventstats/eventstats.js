@@ -2,7 +2,7 @@
 	"use strict";
 
 	const handlableWorld = 40;
-	const formatNumber = value => value.toLocaleString("en-US");
+	const formatNumber = value => value.toLocaleString();
 
 	KC3StrategyTabs.eventstats = new KC3StrategyTab("eventstats");
 
