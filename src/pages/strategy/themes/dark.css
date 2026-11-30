@@ -992,17 +992,16 @@ body.menu_top #menu .submenu:has(li.active) .title {
 .tab_ships .ship_list {
 	margin:0px 0px 5px 0px;
 }
-.tab_ships .ship_item .ship_field.sorted {
+/* Paint the row, not each cell: the 2px gaps between fields stay uniform,
+   and colored stat fields (.max, .ship_lk) keep their own background. */
+.tab_ships .ship_list .ship_item {
 	background:#303030;
 }
-.tab_ships .ship_item.odd .ship_field {
-	background:#303030;
-}
-.tab_ships .ship_item.even .ship_field {
-	background:#303030;
-}
-.tab_ships .ship_list .ship_item:hover .ship_field {
+.tab_ships .ship_list .ship_item:hover {
 	background:#000000;
+}
+.tab_ships .ship_list .ship_item .ship_field {
+	background:transparent;
 }
 .tab_ships .page_help .ship_onfleet-color1 {
 	padding:0px 5px;
