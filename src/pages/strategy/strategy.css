@@ -343,7 +343,7 @@ Shared by the ship list and the locking planner
 		grid-column:1 / -1;
 	}
 }
-@container (max-width:700px) {
+@container (max-width:560px) {
 	.ship_filter_panel .filter_cards {
 		grid-template-columns:1fr;
 	}
