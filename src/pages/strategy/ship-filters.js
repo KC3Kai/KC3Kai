@@ -776,11 +776,12 @@
         const shipRow = $(row);
         const nameElm = shipRow.find(".ship_name");
         const names = [
+          nameElm.text() || "",
           nameElm.data("ship-name"),
-          nameElm.data("full-name"),
           nameElm.data("jpname") || "",
           nameElm.data("jpname-kana") || "",
           nameElm.data("jpname-romaji") || "",
+          // nameElm.data("full-name") || "",
         ].filter(value => typeof value === "string" && value.length);
         const shipLevel = Number(shipRow.find(".ship_lv").data("level"));
         const hiddenByName = nameCriteria.length
