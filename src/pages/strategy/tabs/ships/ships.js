@@ -1154,8 +1154,10 @@
 					.attr("alt", gear.master().api_id);
 				KC3ShipListGrid.addRowTooltipBuild(this.shipList, cElm, () => {
 					// Build the heavy tooltip content on first hover only.
-					img.attr("titlealt", "")
-						.data("tooltipBuild", () => gear.htmlTooltip(slotSize, ship));
+					// Keep the builder on the element, jQuery data is removed
+					// when a cached row is cleared on a filter change.
+					img[0].tooltipBuild = () => gear.htmlTooltip(slotSize, ship);
+					img.attr("titlealt", "");
 					// jq.show() not work on some new browser for inline case?
 					img.toggleDisplay(true, "inline");
 				});

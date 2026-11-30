@@ -561,8 +561,10 @@
                     const ship = shipId > 0 ? KC3ShipManager.get(shipId) : undefined;
                     KC3ShipListGrid.addRowTooltipBuild(this.shipListDiv, rowElem, () => {
                         // Build the heavy tooltip content on first hover only.
-                        img.attr("titlealt", "")
-                            .data("tooltipBuild", () => gear.htmlTooltip(slotSize, ship));
+                        // Keep the builder on the element, jQuery data is removed
+                        // when a cached row is cleared on a filter change.
+                        img[0].tooltipBuild = () => gear.htmlTooltip(slotSize, ship);
+                        img.attr("titlealt", "");
                         img.toggleDisplay(true, "inline");
                     });
                     sizeSpan.addClass("sub").toggleDisplay(maxSize[0] > 0);

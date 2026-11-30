@@ -248,7 +248,9 @@
     const tooltipHoverDelay = 150;
     $.lazyTooltipContent = function (response) {
       const el = $(this);
-      const build = el.data("tooltipBuild");
+      // The builder lives on the element, jQuery data is removed when
+      // a cached list row is cleared and then used again.
+      const build = (el[0] && el[0].tooltipBuild) || el.data("tooltipBuild");
       const source = build ? build() : (el.attr("titlealt") || el.attr("title") || "");
       const html = source
         .replace(/\n/g, "<br/>")
