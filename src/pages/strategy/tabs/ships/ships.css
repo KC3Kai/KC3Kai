@@ -232,6 +232,11 @@ body.menu_top .tab_ships .ship_header {
 .tab_ships .ship_list .ship_item.hidden_by_name {
 	display: none;
 }
+/* Skip style, layout and paint of rows outside the view. */
+.tab_ships .ship_list .ship_item {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 20px;
+}
 
 /* Cell */
 .tab_ships .ship_item .ship_field {

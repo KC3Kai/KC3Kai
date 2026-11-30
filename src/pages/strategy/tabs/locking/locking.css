@@ -328,6 +328,9 @@ real menu and header heights, so the top-menu mode needs no extra rules. */
 	overflow: hidden;
 	position: relative;
 	touch-action: initial !important;
+	/* Skip style, layout and paint of rows outside the view. */
+	content-visibility: auto;
+	contain-intrinsic-size: auto 20px;
 }
 
 /* Cell */
