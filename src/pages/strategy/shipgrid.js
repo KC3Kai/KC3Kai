@@ -356,9 +356,12 @@
 	};
 
 	// Async content delays the tooltip open, so the row highlight paints first.
+	// A registered build function makes the heavy content on first hover only.
 	KC3ShipListGrid.lazyTooltipContent = function (response) {
 		const el = $(this);
-		const html = (el.attr("titlealt") || el.attr("title") || "")
+		const build = el.data("tooltipBuild");
+		const source = build ? build() : (el.attr("titlealt") || el.attr("title") || "");
+		const html = source
 			.replace(/\n/g, "<br/>")
 			.replace(/\t/g, "&emsp;&emsp;");
 		if (typeof response !== "function") {

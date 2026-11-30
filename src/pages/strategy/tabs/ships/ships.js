@@ -1153,7 +1153,9 @@
 					.attr("src", KC3Meta.itemIcon(type3))
 					.attr("alt", gear.master().api_id);
 				KC3ShipListGrid.addRowTooltipBuild(this.shipList, cElm, () => {
-					img.attr("titlealt", gear.htmlTooltip(slotSize, ship));
+					// Build the heavy tooltip content on first hover only.
+					img.attr("titlealt", "")
+						.data("tooltipBuild", () => gear.htmlTooltip(slotSize, ship));
 					// jq.show() not work on some new browser for inline case?
 					img.toggleDisplay(true, "inline");
 				});

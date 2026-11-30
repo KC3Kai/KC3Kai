@@ -27,6 +27,7 @@ Saves and loads significant data for future use
 
 		_raw: {},
 		_equipOnCache: {},
+		_equipExslotShipCache: {},
 		_abyssalShips: {},
 		_seasonalShips: {},
 		_equipShipTypes: false,
@@ -414,10 +415,16 @@ Saves and loads significant data for future use
 		 */
 		equip_exslot_ship :function(shipId, matchType, equipTypeIds){
 			if(!this.available) return [];
+			// Same ship and match arguments are queried many times, cache the result per master data.
+			const cacheKey = shipId + "|" + (matchType || "") + "|" +
+				(Array.isArray(equipTypeIds) ? equipTypeIds.join(",") : "");
+			if(this._equipExslotShipCache[cacheKey]) {
+				return this._equipExslotShipCache[cacheKey];
+			}
 			const exslotShips = this._raw.equip_exslot_ship || {};
 			const shipMst = this.ship(shipId) || {};
 			// find and remap ship specified exslot items
-			return Object.keys(exslotShips).filter(gearId => {
+			const result = Object.keys(exslotShips).filter(gearId => {
 				if(Array.isArray(equipTypeIds)) {
 					const gearMst = this.slotitem(gearId);
 					return equipTypeIds.includes(gearMst.api_type[matchType === "type3" ? 3 : 2]);
@@ -436,6 +443,8 @@ Saves and loads significant data for future use
 					stypes.some(id => id == "99") ||
 					stypes.includes(String(shipMst.api_stype));
 			}).map(id => Number(id)) || [];
+			this._equipExslotShipCache[cacheKey] = result;
+			return result;
 		},
 
 		/** Find and remap gear specified ship id list (extending ctype to id for compatibility) and ship type list (extending 99 to all types). Results cached */
@@ -805,10 +814,12 @@ Saves and loads significant data for future use
 				raw: function fnlRaw(data){
 					this._raw = data;
 					this._equipOnCache = {};
+					this._equipExslotShipCache = {};
 					return true;
 				},
 				master: function fnlMaster(data){
 					this._equipOnCache = {};
+					this._equipExslotShipCache = {};
 					this._raw.ship = data.ship;
 					this._raw.shipgraph = data.graph || {};
 					this._raw.slotitem = data.slotitem;

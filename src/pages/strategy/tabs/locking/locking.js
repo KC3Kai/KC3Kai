@@ -560,7 +560,9 @@
                         });
                     const ship = shipId > 0 ? KC3ShipManager.get(shipId) : undefined;
                     KC3ShipListGrid.addRowTooltipBuild(this.shipListDiv, rowElem, () => {
-                        img.attr("titlealt", gear.htmlTooltip(slotSize, ship));
+                        // Build the heavy tooltip content on first hover only.
+                        img.attr("titlealt", "")
+                            .data("tooltipBuild", () => gear.htmlTooltip(slotSize, ship));
                         img.toggleDisplay(true, "inline");
                     });
                     sizeSpan.addClass("sub").toggleDisplay(maxSize[0] > 0);

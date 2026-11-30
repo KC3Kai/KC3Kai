@@ -876,9 +876,15 @@ KC3改 Ship Object
 		includeEquipTypes = null, includeEquipIds = null,
 		excludeEquipTypes = null, excludeEquipIds = null){
 		var total = 0;
-		const bonusDefs = isOnShipBonusIncluded || isOnShipBonusOnly ? KC3Gear.explicitStatsBonusGears() : false;
+		const equips = this.equipment(isExslotIncluded);
+		let bonusDefs = false;
+		if(isOnShipBonusIncluded || isOnShipBonusOnly) {
+			// The explicit bonus table is heavy to build, and gearless ships have no bonus.
+			// An empty table keeps the `isOnShipBonusOnly === "both"` return shape.
+			bonusDefs = equips.some(equip => equip.exists()) ? KC3Gear.explicitStatsBonusGears() : {};
+		}
 		// Accumulates displayed stats from equipment, and count for special equipment
-		this.equipment(isExslotIncluded).forEach(equip => {
+		equips.forEach(equip => {
 			if(equip.exists()) {
 				const gearMst = equip.master(),
 					mstId = gearMst.api_id,
