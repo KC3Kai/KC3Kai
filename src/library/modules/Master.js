@@ -26,6 +26,7 @@ Saves and loads significant data for future use
 		maxStypeCount: 0,
 
 		_raw: {},
+		_equipOnCache: {},
 		_abyssalShips: {},
 		_seasonalShips: {},
 		_equipShipTypes: false,
@@ -513,6 +514,12 @@ Saves and loads significant data for future use
 				if(!slotitem) return false;
 				type2Id = this.equip_type_sp(slotitem.api_id, slotitem.api_type[2]);
 			}
+			// Same gear is checked for every ship, cache the result per master data.
+			const cacheKey = gearId + "|" + type2Id;
+			this._equipOnCache = this._equipOnCache || {};
+			if (this._equipOnCache[cacheKey]) {
+				return this._equipOnCache[cacheKey];
+			}
 			const capableStypes = [];
 			$.each(this._raw.stype, (_, stype) => {
 				if(!!(stype.api_equip_type || {})[type2Id])
@@ -584,7 +591,7 @@ Saves and loads significant data for future use
 			//   Gotland base, Tama base, Kiso base, Abukuma ex all, Tashkent all, Gangut all, Ootomari all, Kirov all
 			excludeTypedGearsOnShips(27, [268], [200, 574, 100, 101, 114, 290, 516, 395, 511, 512, 513, 995, 1000, 1001, 1006]);
 			*/
-			return {
+			const result = {
 				stypes: capableStypes,
 				includes: capableShips,
 				excludes: incapableShips,
@@ -594,6 +601,8 @@ Saves and loads significant data for future use
 				exslotStypes: exslotCapableStypes,
 				exslotMinStars: exslotMinStars,
 			};
+			this._equipOnCache[cacheKey] = result;
+			return result;
 		},
 
 		/**
@@ -795,9 +804,11 @@ Saves and loads significant data for future use
 			var keyStor = {
 				raw: function fnlRaw(data){
 					this._raw = data;
+					this._equipOnCache = {};
 					return true;
 				},
 				master: function fnlMaster(data){
+					this._equipOnCache = {};
 					this._raw.ship = data.ship;
 					this._raw.shipgraph = data.graph || {};
 					this._raw.slotitem = data.slotitem;

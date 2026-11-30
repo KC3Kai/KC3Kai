@@ -50,6 +50,7 @@
 			this.loadStartTime = Date.now();
 			// Trigger pre-show event
 			this.shipListDiv.trigger("preShow");
+			KC3ShipListGrid.resetRowTooltips(this.shipListDiv);
 			// Clear old list
 			this.shipListDiv.hide().html("");
 			const delayMillis = 0;
@@ -97,16 +98,16 @@
 						"../../assets/img/client/heartlock{0}.png".format(!ship.locked ? "-x" : "")
 					);
 					if(this.heartLockMode === 1 && ship.locked){
-						$(".ship_lock img", shipRow).show();
+						$(".ship_lock img", shipRow).toggleDisplay(true, "inline");
 					} else if(this.heartLockMode === 2 && !ship.locked){
-						$(".ship_lock img", shipRow).show();
+						$(".ship_lock img", shipRow).toggleDisplay(true, "inline");
 					} else {
-						$(".ship_lock", shipRow).hide();
+						$(".ship_lock", shipRow).toggleDisplay(false);
 					}
 					if(this.isRibbonShown && ship.ribbon > 0) {
-						$(".ship_ribbon", shipRow).addClass("r-" + ship.ribbon).show();
+						$(".ship_ribbon", shipRow).addClass("r-" + ship.ribbon).toggleDisplay(true, "block");
 					} else {
-						$(".ship_ribbon", shipRow).hide();
+						$(".ship_ribbon", shipRow).toggleDisplay(false);
 					}
 					
 					// Invoke more rendering of ship row
@@ -124,7 +125,7 @@
 						this.shipListDiv.createChildrenTooltips();
 					}
 				});
-				$(".ingame_page").toggle(this.pageNo);
+				$(".ingame_page").toggleDisplay(this.pageNo);
 				// Trigger post-show event
 				this.shipListDiv.trigger("postShow", {shipList: filteredShipList});
 				this.isLoading = false;
@@ -283,6 +284,88 @@
 		}
 
 	}
+
+	// Heavy tooltip content is built only when a row comes near the view,
+	// one row at a time, and dropped when the list is rendered again.
+	const rowBuildStates = new WeakMap();
+	const tooltipHoverDelay = 150;
+
+	const rowBuildState = (listElem) => {
+		let state = rowBuildStates.get(listElem);
+		if (state) {
+			return state;
+		}
+		state = {
+			limiter: KC3QueueManager.newTooltipLimiter(1),
+			builds: new Map(),
+			observer: null,
+		};
+		if (typeof window.IntersectionObserver === "function") {
+			state.observer = new window.IntersectionObserver((entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) {
+						continue;
+					}
+					state.observer.unobserve(entry.target);
+					const builds = state.builds.get(entry.target);
+					state.builds.delete(entry.target);
+					if (!builds || !builds.length || !entry.target.isConnected) {
+						continue;
+					}
+					KC3QueueManager.deferTooltip(() => builds.forEach((build) => build()), 5, state.limiter);
+				}
+			}, { rootMargin: "300px 0px" });
+		}
+		rowBuildStates.set(listElem, state);
+		return state;
+	};
+
+	KC3ShipListGrid.resetRowTooltips = function (listEl) {
+		if (!listEl) {
+			return;
+		}
+		const listElem = listEl[0] || listEl;
+		const state = rowBuildStates.get(listElem);
+		if (!state) {
+			return;
+		}
+		if (state.observer) state.observer.disconnect();
+		if (state.limiter) KC3QueueManager.cancelTooltips(state.limiter);
+		rowBuildStates.delete(listElem);
+	};
+
+	KC3ShipListGrid.addRowTooltipBuild = function (listEl, rowEl, build) {
+		const listElem = listEl[0] || listEl;
+		const rowElem = rowEl[0] || rowEl;
+		// Skip rows of a render pass that was already replaced.
+		if (!listElem.isConnected || !rowElem.isConnected) {
+			return;
+		}
+		const state = rowBuildState(listElem);
+		if (!state.observer) {
+			KC3QueueManager.deferTooltip(build, 5, state.limiter);
+			return;
+		}
+		let builds = state.builds.get(rowElem);
+		if (!builds) {
+			builds = [];
+			state.builds.set(rowElem, builds);
+			state.observer.observe(rowElem);
+		}
+		builds.push(build);
+	};
+
+	// Async content delays the tooltip open, so the row highlight paints first.
+	KC3ShipListGrid.lazyTooltipContent = function (response) {
+		const el = $(this);
+		const html = (el.attr("titlealt") || el.attr("title") || "")
+			.replace(/\n/g, "<br/>")
+			.replace(/\t/g, "&emsp;&emsp;");
+		if (typeof response !== "function") {
+			return html;
+		}
+		setTimeout(() => response(html), tooltipHoverDelay);
+	};
 
 	window.KC3ShipListGrid = KC3ShipListGrid;
 

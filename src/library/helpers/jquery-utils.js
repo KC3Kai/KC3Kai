@@ -225,6 +225,12 @@
       }
     };
 
+    // Set display without reading computed style, unlike show()/hide().
+    // `visible` false hides, true sets `display`, default restores the CSS value.
+    $.fn.toggleDisplay = function (visible, display = "") {
+      return this.css("display", visible ? display : "none");
+    };
+
     // A jquery-ui tooltip options like native one
     const nativeTooltipOptions = {
       position: { my: "left top", at: "left+25 bottom", collision: "flipfit" },

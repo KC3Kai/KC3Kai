@@ -123,8 +123,11 @@
 		/* LEAVE
 		---------------------------------*/
 		leave: function () {
-			KC3QueueManager.cancelTooltips(this.tooltipLimiter);
-			this.tooltipLimiter = undefined;
+			if (this.tooltipLimiter) {
+				KC3QueueManager.cancelTooltips(this.tooltipLimiter);
+				this.tooltipLimiter = undefined;
+			}
+			KC3ShipListGrid.resetRowTooltips(this.shipList);
 		},
 
 		/* EXECUTE
@@ -975,23 +978,21 @@
 						// Reset heart-lock icon
 						if((self.heartLockMode === 1 && thisShip.locked)
 						|| (self.heartLockMode === 2 && !thisShip.locked)) {
-							$(".ship_lock", this).toggleClass("unlock", self.heartLockMode === 2).show();
+							$(".ship_lock", this).toggleClass("unlock", self.heartLockMode === 2).toggleDisplay(true);
 						} else {
-							$(".ship_lock", this).hide();
+							$(".ship_lock", this).toggleDisplay(false);
 						}
 						// Reset ribbon icon
 						if(thisShip.ribbon > 0) {
-							$(".ship_ribbon", this).addClass("r-" + thisShip.ribbon).show();
+							$(".ship_ribbon", this).addClass("r-" + thisShip.ribbon).toggleDisplay(true, "block");
 						} else {
-							$(".ship_ribbon", this).hide();
+							$(".ship_ribbon", this).toggleDisplay(false);
 						}
 						// Update tooltip
-						KC3QueueManager.deferTooltip(() => {
-							$(".ship_name", this).lazyInitTooltip();
-						}, 5, self.tooltipLimiter);
-						KC3QueueManager.deferTooltip(() => {
-							$(".ship_equip", this).lazyInitTooltip();
-						}, 5, self.tooltipLimiter);
+						KC3ShipListGrid.addRowTooltipBuild(self.shipList, this, () => {
+							$(".ship_name", this).lazyInitTooltip({ content: KC3ShipListGrid.lazyTooltipContent });
+							$(".ship_equip", this).lazyInitTooltip({ content: KC3ShipListGrid.lazyTooltipContent });
+						});
 						const targetElm = $(".ship_img .ship_icon", this);
 						if(targetElm.tooltip("instance") !== undefined){
 							targetElm.tooltip("destroy");
@@ -1100,16 +1101,17 @@
 					statElm.attr("title",
 						`${valuesTuple[0]} (${valuesTuple[2]}+${extra})`);
 				} else {
-					$(".sup", statElm).hide();
+					$(".sup", statElm).toggleDisplay(false);
 					statElm.removeAttr("title");
 				}
 			} else {
 				if (valuesTuple[0] <= valuesTuple[1]) {
-					$(".stat_left", statElm).hide();
+					$(".stat_left", statElm).toggleDisplay(false);
 					statElm.addClass("max");
 				} else {
-					$(".stat_left", statElm).show()
-						.text("+" + (valuesTuple[0] - valuesTuple[1]));
+					$(".stat_left", statElm)
+						.text("+" + (valuesTuple[0] - valuesTuple[1]))
+						.toggleDisplay(true);
 				}
 			}
 		},
@@ -1123,11 +1125,11 @@
 			if(valuesTuple[0] != valuesTuple[1]){
 				statElm.addClass("nonmax");
 				if(!showSub){
-					$(".sub", statElm).hide();
+					$(".sub", statElm).toggleDisplay(false);
 					statElm.attr("title", "{1} /{0}".format(valuesTuple));
 				}
 			} else {
-				$(".sub", statElm).hide();
+				$(".sub", statElm).toggleDisplay(false);
 				statElm.removeAttr("title");
 			}
 		},
@@ -1140,30 +1142,33 @@
 			if(maxSize[0] > 0 && slotSize !== undefined) sizeSpan.text(slotSize);
 			if(gearId > 0){
 				const gear = KC3GearManager.get(gearId);
-				if(gear.isDummy()){ element.hide(); return; }
+				if(gear.isDummy()){
+					element.toggleDisplay(false);
+					return;
+				}
 				const type3 = gear.master().api_type[3];
 				const ship = shipId > 0 ? KC3ShipManager.get(shipId) : undefined;
 				const img = $("img", element);
 				img
 					.attr("src", KC3Meta.itemIcon(type3))
 					.attr("alt", gear.master().api_id);
-				KC3QueueManager.deferTooltip(() => {
+				KC3ShipListGrid.addRowTooltipBuild(this.shipList, cElm, () => {
 					img.attr("titlealt", gear.htmlTooltip(slotSize, ship));
 					// jq.show() not work on some new browser for inline case?
-					img.show().css("display", "inline");
-				}, 7, self.tooltipLimiter);
-				sizeSpan.addClass("sub").toggle(maxSize[0] > 0);
+					img.toggleDisplay(true, "inline");
+				});
+				sizeSpan.addClass("sub").toggleDisplay(maxSize[0] > 0);
 				sizeSpan.toggleClass("expand", maxSize[0] > maxSize[1]);
-				element.show();
+				element.toggleDisplay(true);
 			} else if(slotIndex === "ex" || slotIndex <= Math.max(4, slotCount)){
-				$("img", element).hide();
+				$("img", element).toggleDisplay(false);
 				// for ex slot opened, but not equipped
 				sizeSpan.toggleClass("empty", slotSize === -2)
-					.toggle(slotSize === -2 || maxSize[0] > 0)
+					.toggleDisplay(slotSize === -2 || maxSize[0] > 0)
 					.toggleClass("expand", maxSize[0] > maxSize[1]);
-				element.show();
+				element.toggleDisplay(true);
 			} else {
-				element.hide();
+				element.toggleDisplay(false);
 			}
 		}
 	};

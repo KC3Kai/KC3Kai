@@ -12,7 +12,8 @@
         init() {
             this.defineSorters();
             //this.showListRowCallback = this.showShipLockingRow;
-            this.showListRowCallback = (ship, shipRow) => KC3QueueManager.deferTooltip(() => this.showShipLockingRow(ship, shipRow));
+            this.showListRowCallback = (ship, shipRow) => KC3QueueManager.deferTooltip(
+                () => this.showShipLockingRow(ship, shipRow), 5, this.limiter);
             // Amount of locking tags depends on MO/EO settings of each event,
             // order and colors of tag texture see: main.js#BannerPlate.prototype._getTexture,
             // texture sample: http://203.104.209.71/kcs2/img/common/common_event.png
@@ -84,6 +85,17 @@
             ];
         }
 
+        /* LEAVE
+        Releases row observers and queued tooltip work.
+        ---------------------------------*/
+        leave() {
+            if (this.limiter) {
+                KC3QueueManager.cancelTooltips(this.limiter);
+                this.limiter = undefined;
+            }
+            KC3ShipListGrid.resetRowTooltips(this.shipListDiv);
+        }
+
         /* RELOAD
         Loads latest player or game data if needed.
         ---------------------------------*/
@@ -106,6 +118,7 @@
         ---------------------------------*/
         execute() {
             this.tab = $(".tab_locking");
+            this.limiter = KC3QueueManager.newTooltipLimiter(10);
             this.addLockBoxes();
             this.loadLockModeColors();
             $(".map_area, .ships_area", $(".lock_modes")).empty();
@@ -148,11 +161,13 @@
                 // Defer another adjustment because at this timing new version chrome still hide dom (fail to get element's size and offset)
                 // `postShow` event no longer effective, schedule to row callbacks limiter queue instead
                 KC3QueueManager.deferTooltip(() => {
-                //setTimeout(() => {
+                    // the tab can be left before this runs, then its DOM is gone
+                    if (!this.tab || !this.tab[0] || !this.tab[0].isConnected) {
+                        return;
+                    }
                     this.switchToLockTab(this.currentTab);
                     this.adjustHeight();
-                //}, Date.now() - startTime);
-                });
+                }, 5, this.limiter);
             });
             this.shipRowTemplateDiv = $(".factory .ship_item", this.tab);
             this.loadFilterSettings();
@@ -322,7 +337,9 @@
         mapShipLockingStatus(shipObj) {
             const mappedObj = this.defaultShipDataMapping(shipObj);
             const shipMaster = shipObj.master();
-            const shipNakedStats = shipObj.nakedStats();
+            // Only ev and ls are used here. nakedStats() would compute 10 stats.
+            const shipNakedEv = shipObj.ev[0] - shipObj.equipmentTotalStats("houk");
+            const shipNakedLs = shipObj.nakedLoS();
             const hp = [
                 shipObj.hp[1],
                 shipObj.maxHp(true),
@@ -349,8 +366,8 @@
                 aa: [shipMaster.api_tyku[1], shipMaster.api_tyku[0] + shipObj.mod[2], shipObj.aa[0] ],
                 ar: [shipMaster.api_souk[1], shipMaster.api_souk[0] + shipObj.mod[3], shipObj.ar[0] ],
                 // [maxed with leveling, naked current, current with equipment stats]
-                ev: [shipObj.ev[1], shipNakedStats.ev, shipObj.ev[0] ],
-                ls: [shipObj.ls[1], shipNakedStats.ls, shipObj.ls[0] ],
+                ev: [shipObj.ev[1], shipNakedEv, shipObj.ev[0] ],
+                ls: [shipObj.ls[1], shipNakedLs, shipObj.ls[0] ],
                 // [maxed modded, current + modded, dupe, master init]
                 lk: [shipObj.lk[1], shipObj.lk[0], shipObj.lk[0], shipMaster.api_luck[0]],
 
@@ -488,15 +505,15 @@
 
                 // for mod-able stats, modded value: [1] - [0]
                 if(["tp","fp","aa","ar","yasen"].includes(stat) && statVal[0] > statVal[1]) {
-                    $(".stat_left", el).show().text(`+${statVal[0] - statVal[1]}`);
+                    $(".stat_left", el).text(`+${statVal[0] - statVal[1]}`).toggleDisplay(true);
                 } else {
-                    $(".stat_left", el).hide();
+                    $(".stat_left", el).toggleDisplay(false);
                 }
                 // for luck value, 0: maxed modded, 1: current, 2: current again, 3: master init
                 if(stat === "lk" && statVal[1] > statVal[3] && statVal[1] < statVal[0]) {
-                    $("sup", el).text(statVal[1] - statVal[3]).show();
+                    $("sup", el).text(statVal[1] - statVal[3]).toggleDisplay(true);
                 } else {
-                    $("sup", el).hide();
+                    $("sup", el).toggleDisplay(false);
                 }
             });
 
@@ -512,9 +529,9 @@
             }
             $(".ship_equip", shipRow).toggleClass("slot5",
                 ship.slotCount + ((ship.exSlot !== 0) & 1) > 5);
-            KC3QueueManager.deferTooltip(() => {
-                $(".ship_equip", shipRow).lazyInitTooltip();
-            }, 5);
+            KC3ShipListGrid.addRowTooltipBuild(this.shipListDiv, shipRow, () => {
+                $(".ship_equip", shipRow).lazyInitTooltip({ content: KC3ShipListGrid.lazyTooltipContent });
+            });
         }
 
         showEquipSlot(rowElem, index, slotCount, maxSize, slotSize, equipId, shipId) {
@@ -527,7 +544,7 @@
                 if (equipId > 0) {
                     const gear = KC3GearManager.get(equipId);
                     if (gear.isDummy()) {
-                        element.hide();
+                        element.toggleDisplay(false);
                         return;
                     }
                     const img = $("img", element);
@@ -538,34 +555,34 @@
                             $(this).unbind("error").attr("src", "/assets/img/ui/empty.png");
                         });
                     const ship = shipId > 0 ? KC3ShipManager.get(shipId) : undefined;
-                    KC3QueueManager.deferTooltip(() => {
+                    KC3ShipListGrid.addRowTooltipBuild(this.shipListDiv, rowElem, () => {
                         img.attr("titlealt", gear.htmlTooltip(slotSize, ship));
-                        img.show().css("display", "inline");
-                    }, 7);
-                    sizeSpan.addClass("sub").toggle(maxSize[0] > 0);
+                        img.toggleDisplay(true, "inline");
+                    });
+                    sizeSpan.addClass("sub").toggleDisplay(maxSize[0] > 0);
                     sizeSpan.toggleClass("expand", maxSize[0] > maxSize[1]);
-                    element.addClass("hover").show();
+                    element.addClass("hover").toggleDisplay(true);
                     return;
                 }
                 if (index === "ex" || index <= Math.max(4, slotCount)) {
-                    $("img", element).hide();
+                    $("img", element).toggleDisplay(false);
                     sizeSpan.toggleClass("empty", slotSize === -2)
-                        .toggle(slotSize === -2 || maxSize[0] > 0)
+                        .toggleDisplay(slotSize === -2 || maxSize[0] > 0)
                         .toggleClass("expand", maxSize[0] > maxSize[1]);
-                    element.show();
+                    element.toggleDisplay(true);
                     return;
                 }
-                element.hide();
+                element.toggleDisplay(false);
                 return;
             }
             // slot size mode
-            $("img", element).hide();
+            $("img", element).toggleDisplay(false);
             sizeSpan.removeClass("sub expand empty")
                 .text(maxSize[0])
-                .toggle(maxSize[0] > 0);
+                .toggleDisplay(maxSize[0] > 0);
             element.toggleClass("slot_open", index <= slotCount);
             if (index > slotCount) {
-                element.hide();
+                element.toggleDisplay(false);
             }
         }
 
@@ -600,6 +617,12 @@
             this.equipMode = 0;
             this.showEquipIcons = true;
             this.heartLockMode = 2;
+            // reset the sort order too, same as a page reload
+            this.sorters = [{ name: "lv", reverse: false }];
+            $(".ship_header .ship_field.hover", this.tab)
+                .removeClass("sorted")
+                .filter(".ship_lv")
+                .addClass("sorted");
             localStorage.srLocking = JSON.stringify({ filters: { stypeOrder } });
             this.filterPanel.resetAll();
             this.showListGrid();
