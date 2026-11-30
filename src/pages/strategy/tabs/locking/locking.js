@@ -374,6 +374,7 @@
                 slotCount: shipObj.slotnum,
                 slotMaxSize: shipObj.slotsMax || shipMaster.api_maxeq,
                 mstSlots: shipMaster.api_maxeq,
+                carry: shipObj.carrySlots(),
                 exSlot: shipObj.ex_item,
                 sp: shipObj.speed,
                 isp: shipMaster.api_soku,
@@ -458,6 +459,7 @@
             define("ls",    "LineOfSight",  ship => -ship.ls[1 + this.equipMode]);
             define("lk",    "Luck",         ship => -ship.lk[1]);
             define("yasen", "Yasen",        ship => -ship.yasen[1 + this.equipMode]);
+            define("ac",    "ShipCarry",    ship => -ship.carry);
         }
 
         showShipLockingRow(ship, shipRow) {
@@ -516,6 +518,8 @@
                     $("sup", el).toggleDisplay(false);
                 }
             });
+
+            $(".ship_stat.ship_ac", shipRow).text(ship.carry);
 
             $(".ship_nation img", shipRow)
                 .addClass("flags flag-" + KC3Meta.codeByCountryName(ship.nation));
