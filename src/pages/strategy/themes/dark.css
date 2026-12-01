@@ -1070,7 +1070,7 @@ body.menu_top #menu .submenu:has(li.active) .title {
 .tab_ships .ship_item .ship_ar.max {
 	background:#947600;
 }
-.tab_ships .ship_item .ship_as.max {
+.ship_list .ship_item .ship_as.max {
 	background:rgba(69, 160, 169, 0.5);
 }
 .tab_ships .ship_item .ship_stat span.stat_left {

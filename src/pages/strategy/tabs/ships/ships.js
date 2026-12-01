@@ -24,61 +24,6 @@
 			showTooltip: false,
 			// default values of filters are defined at `ship-filters.js`
 		},
-		/**
-		 * Layout of the filter cards. One entry per card, each with one or more
-		 * columns of filter ids. Edit this table to move or reorder filters or
-		 * cards, no HTML change is needed. The Ship Type card is separate and
-		 * always stays last.
-		 * @type {Array<{group: string, columns: Array<Array<string>>}>}
-		 */
-		filterLayout: [
-			{
-				group: "status",
-				columns: [
-					[
-						"heartlock",
-						"marriage",
-						"sparkle",
-						"fleet",
-						"range",
-						"speed",
-					],
-					[
-						"remodel",
-						"modernization",
-						"hp_mod",
-						"asw_mod",
-						"hp_4n",
-						"opatk",
-					],
-				],
-			},
-			{
-				group: "equipment",
-				columns: [
-					[
-						"equip",
-						"daihatsu",
-						"spgear",
-						"exslot",
-						"exspgear",
-					],
-				],
-			},
-			{
-				group: "display",
-				columns: [
-					[
-						"pages",
-						"scroll",
-						"lock",
-						"class",
-						"tooltip",
-						"dupe",
-					],
-				],
-			},
-		],
 		// All pre-defined sorters instances
 		sorters: {},
 		sorterDescCtrl: null,
@@ -134,6 +79,8 @@
 		Places data onto the interface
 		---------------------------------*/
 		execute :function(){
+			KC3ShipListGrid.applyColumnLayout($(".tab_ships"),
+				KC3StrategyConfig.ships.shipColumns);
 			const self = this;
 
 			// Binding click event starts
@@ -340,7 +287,7 @@
 			updateSorterControl();
 			this.filterPanel = new KC3ShipFilterPanel(this, {
 				root: $(".tab_ships"),
-				layout: this.filterLayout,
+				layout: KC3StrategyConfig.ships.filterLayout,
 				savedFilters: this.settings.filters || {},
 				exslotGears: this.exslotGearsByType,
 				getEquipMode: () => self.equipMode,
@@ -989,10 +936,7 @@
 							$(".ship_ribbon", this).toggleDisplay(false);
 						}
 						// Update tooltip
-						KC3ShipListGrid.addRowTooltipBuild(self.shipList, this, () => {
-							$(".ship_name", this).lazyInitTooltip({ content: $.lazyTooltipContent });
-							$(".ship_equip", this).lazyInitTooltip({ content: $.lazyTooltipContent });
-						});
+						KC3ShipListGrid.addRowTooltips(self.shipList, this);
 						const targetElm = $(".ship_img .ship_icon", this);
 						if(targetElm.tooltip("instance") !== undefined){
 							targetElm.tooltip("destroy");
@@ -1084,36 +1028,10 @@
 			noEquipStatIndex = 1,
 			isSup = false
 		) {
-			const statElm = $(".ship_" + statAbbr, rowElm);
-			let title = valuesTuple[0];
-			$(".stat_value", statElm).text(
-				valuesTuple[equipStatIndex > 0 ?
-					(this.equipMode ? equipStatIndex : noEquipStatIndex) :
-					noEquipStatIndex]
+			KC3ShipListGrid.modernizableStat(
+				rowElm, statAbbr, valuesTuple, this.equipMode,
+				equipStatIndex, noEquipStatIndex, isSup
 			);
-			if (isSup) {
-				if (valuesTuple[0] >= valuesTuple[1]) {
-					statElm.addClass("max");
-				}
-				if (valuesTuple[0] > valuesTuple[2]) {
-					const extra = valuesTuple[0] - valuesTuple[2];
-					$(".sup", statElm).text(extra);
-					statElm.attr("title",
-						`${valuesTuple[0]} (${valuesTuple[2]}+${extra})`);
-				} else {
-					$(".sup", statElm).toggleDisplay(false);
-					statElm.removeAttr("title");
-				}
-			} else {
-				if (valuesTuple[0] <= valuesTuple[1]) {
-					$(".stat_left", statElm).toggleDisplay(false);
-					statElm.addClass("max");
-				} else {
-					$(".stat_left", statElm)
-						.text("+" + (valuesTuple[0] - valuesTuple[1]))
-						.toggleDisplay(true);
-				}
-			}
 		},
 
 		/* Show cell contents of a cur/max stat

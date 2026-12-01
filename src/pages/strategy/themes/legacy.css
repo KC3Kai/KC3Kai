@@ -851,7 +851,7 @@ body.menu_top #menu .submenu:has(li.active) .title {
 .tab_ships .ship_item .ship_ar.max {
 	background:#ffcc00;
 }
-.tab_ships .ship_item .ship_as.max {
+.ship_list .ship_item .ship_as.max {
 	background:#9080f0;
 }
 .tab_ships .ship_item .ship_stat span.stat_left {

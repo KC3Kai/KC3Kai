@@ -323,23 +323,31 @@
 					<div class="ship_field hover ship_sortno i18n i18n_title" data-type="sortno" title="ShipListGridTitleSClassTip">ShipListGridTitleSClassShort</div>
 					<div class="ship_field hover ship_sally i18n" data-type="sally">ShipListGridTitleTag</div>
 					<div class="ship_field hover ship_type i18n" data-type="type">ShipListGridTitleSType</div>
-					<!-- <div class="ship_field hover ship_nation i18n i18n_title" data-type="nation" title="ShipListGridTitleNation">ShipListGridTitleNationShort</div> -->
-					<div class="ship_field hover ship_lv sorted i18n i18n_title" data-type="lv" title="ShipListGridTitleLevel">ShipListGridTitleLevelShort</div>
+					<div class="ship_field hover ship_lv sorted i18n_title" data-type="lv" title="ShipListGridTitleLevel">
+						<span class="i18n level_long">ShipListGridTitleLevel</span>
+						<span class="i18n level_short">ShipListGridTitleLevelShort</span>
+					</div>
+					<div class="ship_field hover ship_morale i18n_title" title="ShipMorale" data-type="morale"><img src="/assets/img/client/morale/3.png" /></div>
 
-					<div class="ship_field hover ship_stat ship_hp i18n_title" title="ShipHp" data-type="hp"><img src="../../assets/img/stats/hp.png" /></div>
-					<div class="ship_field hover ship_stat ship_stat_mod ship_fp i18n_title" title="ShipFire" data-type="fp"><img src="../../assets/img/stats/fp.png" /></div>
-					<div class="ship_field hover ship_stat ship_stat_mod ship_tp i18n_title" title="ShipTorpedo" data-type="tp"><img src="../../assets/img/stats/tp.png" /></div>
-					<div class="ship_field hover ship_stat ship_stat_mod ship_aa i18n_title" title="ShipAntiAir" data-type="aa"><img src="../../assets/img/stats/aa.png" /></div>
-					<div class="ship_field hover ship_stat ship_stat_mod ship_ar i18n_title" title="ShipArmor" data-type="ar"><img src="../../assets/img/stats/ar.png" /></div>
-					<div class="ship_field hover ship_stat ship_as i18n_title" title="ShipAsw" data-type="as"><img src="../../assets/img/stats/as.png" /></div>
-					<div class="ship_field hover ship_stat ship_ev i18n_title" title="ShipEvasion" data-type="ev"><img src="../../assets/img/stats/ev.png" /></div>
-					<div class="ship_field hover ship_stat ship_ls i18n_title" title="ShipLos" data-type="ls"><img src="../../assets/img/stats/ls.png" /></div>
-					<div class="ship_field hover ship_stat ship_lk i18n_title" title="ShipLuck" data-type="lk"><img src="../../assets/img/stats/lk.png" /></div>
-					<div class="ship_field hover ship_stat ship_stat_mod ship_yasen i18n_title" title="ShipYasenFp" data-type="yasen"><img src="../../assets/img/stats/yasen.png" /></div>
-					<div class="ship_field hover ship_stat ship_ac i18n_title" title="ShipCarry" data-type="ac"><img src="../../assets/img/stats/ac.png" /></div>
+					<div class="ship_field hover ship_stat ship_hp i18n_title" title="ShipHp" data-type="hp"><img src="/assets/img/stats/hp.png" /></div>
+					<div class="ship_field hover ship_stat ship_stat_mod ship_fp i18n_title" title="ShipFire" data-type="fp"><img src="/assets/img/stats/fp.png" /></div>
+					<div class="ship_field hover ship_stat ship_stat_mod ship_tp i18n_title" title="ShipTorpedo" data-type="tp"><img src="/assets/img/stats/tp.png" /></div>
+					<div class="ship_field hover ship_stat ship_stat_mod ship_aa i18n_title" title="ShipAntiAir" data-type="aa"><img src="/assets/img/stats/aa.png" /></div>
+					<div class="ship_field hover ship_stat ship_stat_mod ship_ar i18n_title" title="ShipArmor" data-type="ar"><img src="/assets/img/stats/ar.png" /></div>
+					<div class="ship_field hover ship_stat ship_as i18n_title" title="ShipAsw" data-type="as"><img src="/assets/img/stats/as.png" /></div>
+					<div class="ship_field hover ship_stat ship_ev i18n_title" title="ShipEvasion" data-type="ev"><img src="/assets/img/stats/ev.png" /></div>
+					<div class="ship_field hover ship_stat ship_ls i18n_title" title="ShipLos" data-type="ls"><img src="/assets/img/stats/ls.png" /></div>
+					<div class="ship_field hover ship_stat ship_lk i18n_title" title="ShipLuck" data-type="lk"><img src="/assets/img/stats/lk.png" /></div>
+					<div class="ship_field hover ship_stat ship_stat_mod ship_yasen i18n_title" title="ShipYasenFp" data-type="yasen"><img src="/assets/img/stats/yasen.png" /></div>
+
+					<div class="ship_field hover ship_stat ship_fuel i18n_title not_stat" title="ShipFuel" data-type="fuel"><img src="/assets/img/client/fuel.png" /></div>
+					<div class="ship_field hover ship_stat ship_ammo i18n_title not_stat" title="ShipAmmo" data-type="ammo"><img src="/assets/img/client/ammo.png" /></div>
+					<div class="ship_field hover ship_stat ship_cost i18n_title not_stat" title="ShipCost" data-type="cost"><img src="/assets/img/ui/dark_day.png" /></div>
+					<div class="ship_field hover ship_stat ship_sp i18n_title" title="ShipSpeed" data-type="sp"><img src="/assets/img/stats/sp.png" /></div>
+					<div class="ship_field hover ship_stat ship_rn i18n_title" title="ShipLength" data-type="rn"><img src="/assets/img/stats/rn.png" /></div>
+					<div class="ship_field hover ship_stat ship_ac i18n_title" title="ShipCarry" data-type="ac"><img src="/assets/img/stats/ac.png" /></div>
 
 					<div class="ship_field ship_equip i18n">ShipListGridTitleEquipment</div>
-					<div class="ship_field ship_lock"></div>
 					<div class="clear"></div>
 				</div>
 			</div>
@@ -367,44 +375,45 @@
 
 	<!-- Ship List Grid Item -->
 	<div class="ship_item">
-
 		<div class="ship_field ship_id"></div>
-		<div class="ship_field ship_img hover"><img class="ship_icon shipiconimg"/></div>
+		<div class="ship_field ship_img hover"><img class="ship_icon shipiconimg" /></div>
+		<div class="ship_field ship_stat_icon ship_lock"><img src="/assets/img/client/heartlock.png" /></div>
+		<div class="ship_field ship_stat_icon ship_marry"><img src="/assets/img/client/kekkon.png" /></div>
 		<div class="ship_field ship_name"></div>
 		<div class="ship_field ship_stat_icon ship_ribbon"><img src="/assets/img/client/ribbons/1.png" /></div>
-
 		<div class="ship_field ship_sally"></div>
-
 		<div class="ship_field ship_type"></div>
-		<!-- <div class="ship_field ship_nation"><img /></div> -->
 		<div class="ship_field ship_lv"><span class="value"></span></div>
+		<div class="ship_field ship_morale"></div>
 
-		<div class="ship_field ship_stat ship_hp"><span class="stat_value"></span></div>
+		<div class="ship_field ship_stat ship_hp"><span class="stat_value"></span><sup class="sup"></sup></div>
 
 		<div class="ship_field ship_stat ship_stat_mod ship_fp"><span class="stat_value"></span><span class="stat_left"></span></div>
 		<div class="ship_field ship_stat ship_stat_mod ship_tp"><span class="stat_value"></span><span class="stat_left"></span></div>
 		<div class="ship_field ship_stat ship_stat_mod ship_aa"><span class="stat_value"></span><span class="stat_left"></span></div>
 		<div class="ship_field ship_stat ship_stat_mod ship_ar"><span class="stat_value"></span><span class="stat_left"></span></div>
 
-		<div class="ship_field ship_stat ship_as"><span class="stat_value"></span></div>
+		<div class="ship_field ship_stat ship_as"><span class="stat_value"></span><sup class="sup"></sup></div>
 		<div class="ship_field ship_stat ship_ev"><span class="stat_value"></span></div>
 		<div class="ship_field ship_stat ship_ls"><span class="stat_value"></span></div>
 		<div class="ship_field ship_stat ship_lk"><span class="stat_value"></span><sup class="sup"></sup></div>
 		<div class="ship_field ship_stat ship_stat_mod ship_yasen"><span class="stat_value"></span><span class="stat_left"></span></div>
+
+		<div class="ship_field ship_stat ship_fuel"><span class="stat_value"></span><sub class="sub"></sub></div>
+		<div class="ship_field ship_stat ship_ammo"><span class="stat_value"></span><sub class="sub"></sub></div>
+		<div class="ship_field ship_stat ship_cost"></div>
+		<div class="ship_field ship_stat ship_sp"></div>
+		<div class="ship_field ship_stat ship_rn"></div>
 		<div class="ship_field ship_stat ship_ac"></div>
 
 		<div class="ship_field ship_equip">
-			<div class="ship_equip_icon ship_equip_1"><img/><span></span></div>
-			<div class="ship_equip_icon ship_equip_2"><img/><span></span></div>
-			<div class="ship_equip_icon ship_equip_3"><img/><span></span></div>
-			<div class="ship_equip_icon ship_equip_4"><img/><span></span></div>
-			<div class="ship_equip_icon ship_equip_5"><img/><span></span></div>
-			<div class="ship_equip_icon ship_equip_ex"><img/><span></span></div>
+			<div class="ship_equip_icon ship_equip_1 hover"><img/><span></span></div>
+			<div class="ship_equip_icon ship_equip_2 hover"><img/><span></span></div>
+			<div class="ship_equip_icon ship_equip_3 hover"><img/><span></span></div>
+			<div class="ship_equip_icon ship_equip_4 hover"><img/><span></span></div>
+			<div class="ship_equip_icon ship_equip_5 hover"><img/><span></span></div>
+			<div class="ship_equip_icon ship_equip_ex hover"><img/><span></span></div>
 			<div class="clear"></div>
-		</div>
-
-		<div class="ship_field ship_stat_icon ship_lock">
-			<img src="../../assets/img/client/heartlock.png" />
 		</div>
 
 		<div class="clear"></div>
