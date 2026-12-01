@@ -950,7 +950,7 @@ Uses KC3Quest objects to play around with
 						return PlayerManager.hq.lastMaterial[4] >= 950
 							&& PlayerManager.consumables.newArmamentMaterial >= 2
 							&& PlayerManager.consumables.skilledCrew >= 2
-							&& firstFleet.hasShip([188, 488], 0)
+							&& firstFleet.hasShip([188, 488, 750], 0)
 							&& isMaxType0ReconSeaplaneEquipped;
 					},
 				"1138": // Fy11 Have 1300 bauxite, 480 steel, 4 buckets and 16 Development Materials. Akizuki-class as secretary (scrapping only checks secretary, unsed)

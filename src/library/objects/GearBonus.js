@@ -13454,6 +13454,41 @@
 						minStars: 10,
 						single: { "houm": 1 },
 					},
+					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753],
+						single: { "houg": 1, "houk": 3, "houm": 2 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 3,
+						single: { "houm": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 4,
+						single: { "houg": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 7,
+						single: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 8,
+						single: { "houm": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 9,
+						single: { "houg": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753],
+						minStars: 10,
+						single: { "houm": 1 },
+					},
 				],
 			},
 			// SC Radar Kai (Calibrated Late Model)

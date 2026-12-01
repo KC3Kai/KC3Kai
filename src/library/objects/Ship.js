@@ -188,8 +188,9 @@ KC3改 Ship Object
 	KC3Ship.prototype.isDummy = function(){ return ! this.exists(); };
 	KC3Ship.prototype.master = function(){ return KC3Master.ship( this.masterId ); };
 	KC3Ship.prototype.name = function(){ return KC3Meta.shipNameById( this.masterId ); };
-	KC3Ship.prototype.stype = function(){
+	KC3Ship.prototype.stype = function(ignoreAlt){
 		var stype = this.master().api_stype;
+		if(ignoreAlt) return KC3Meta.stype(stype);
 		var useAlt = ConfigManager.info_stype_cve && stype === 7 && this.isEscortLightCarrier();
 		return KC3Meta.shipTypeNameSp(this.masterId, stype, useAlt);
 	};
@@ -5823,7 +5824,7 @@ KC3改 Ship Object
 			KC3Meta.shipReadingName(shipObj.master().api_yomi)
 		);
 		$(".ship_rosterId span", tooltipBox).text(shipObj.rosterId);
-		$(".ship_stype", tooltipBox).text(shipObj.stype());
+		$(".ship_stype", tooltipBox).text(shipObj.stype(true));
 		$(".ship_level span.value", tooltipBox).text(shipObj.level);
 		//$(".ship_level span.value", tooltipBox).addClass(shipObj.levelClass());
 		$(".ship_hp span.hp", tooltipBox).text(shipObj.hp[0]);
