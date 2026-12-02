@@ -151,8 +151,8 @@
 }
 
 .tab_overlodger .loading {
-	margin:8px 0;
-	display:block;
+	display: block;
+	margin: 4px auto 0;
 }
 .tab_overlodger .loading img {
 	content:url(../../../../assets/img/ui/indicator.svg);
@@ -245,46 +245,62 @@
 	font-weight: bold;
 }
 
-.tab_overlodger .lodger-data .materials .material,
-.tab_overlodger .lodger-data .materials .material.over:before {
-	position: relative;
-	border-radius: 4px;
-	padding: 0 2px;
-	float: left;
-	vertical-align: middle;
+.tab_overlodger .lodger-data .materials {
+	/* Flex row so the eight columns always fit the row exactly,
+	   whatever borders/paddings a theme adds */
+	display: flex;
 }
 .tab_overlodger .lodger-data .materials .material {
-	margin: 0 1.4px 0 0;
+	position: relative;
+	flex: 1 1 12.5%;
+	min-width: 0;
+	margin: 0;
 	width: 12.3%;
+	padding: 0 2px;
 	overflow: hidden;
 	white-space: nowrap;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 4px;
 }
 .tab_overlodger .lodger-data .materials .material.rsc {
 }
 .tab_overlodger .lodger-data .materials .material.csm {
 }
-.tab_overlodger .lodger-data .materials .material.over:before {
-	position: absolute;
-	right: 0;
-	
-	content: attr(data-actual-value);
-	opacity: 0;
-	transition: all 0.1s;
+
+/* Keep the material icon header visible while the entries scroll */
+.tab_overlodger .lodger-data.materials-head {
+	position: sticky;
+	top: 0;
+	z-index: 9;
+	background: var(--content-bg, #222222);
 }
-.tab_overlodger .lodger-data .materials .material.over:hover:before {
-	opacity: 1;
+/* the top menu is 32px tall, see strategy.css `body.menu_top #menu` */
+body.menu_top .tab_overlodger .lodger-data.materials-head {
+	top: 32px;
 }
 
-.tab_overlodger .lodger-data .materials .material:nth-of-type(8) {
-	margin: 0;
+/* One icon header above the entries; row icons are hidden */
+.tab_overlodger .lodger-data:not(.materials-head) .materials .material img {
+	display: none;
 }
 .tab_overlodger .lodger-data .materials .material img {
 	margin: 1px;
 }
 .tab_overlodger .lodger-data .materials .material span {
 	display: inline-block;
-	width: calc(100% - 24px);
 	height: 21px;
 	line-height: 20px;
 	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.tab_overlodger .lodger-data:not(.materials-head) .materials .material:hover {
+	background-color: rgba(255,255,255,0.08);
+}
+
+/* Keep the icon header clean; value cells keep the theme separators */
+#contentHtml.tab_overlodger .lodger-data.materials-head .materials .material {
+	border-left: 0;
+	border-right: 0;
 }
