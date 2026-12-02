@@ -1,6 +1,20 @@
 .tab_event .factory {
 	display:none;
 }
+
+/* STICKY CONTROLS
+Keep the controls visible while the sortie list scrolls */
+.tab_event .sortie_header {
+	position:sticky;
+	top:0;
+	z-index:9;
+	display:flow-root;
+	background:var(--content-bg, #222222);
+}
+/* the top menu is 32px tall, see strategy.css `body.menu_top #menu` */
+body.menu_top .tab_event .sortie_header {
+	top:32px;
+}
 .tab_event .replay_notice {
 	width:660px;
 	border:1px solid #3c3;
