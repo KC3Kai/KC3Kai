@@ -1759,6 +1759,15 @@
 			});
 
 			requestAnimationFrame(() => {
+				// Batch toggles keep their state across page changes,
+				// build the areas they keep open for the new boxes.
+				$(".tab_"+tabCode+" .sortie_batch_toggles .sortie_toggle.active:not(.sortie_toggle_in)")
+					.each(function(){
+						const targetName = $(this).data("target");
+						$(".tab_"+tabCode+" .sortie_list .sortie_box").each(function(){
+							buildPendingTarget($(this), targetName);
+						});
+					});
 				$(".tab_" + tabCode + " .sortie_list").createChildrenTooltips();
 			});
 
