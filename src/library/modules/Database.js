@@ -935,6 +935,7 @@ Uses Dexie.js third-party plugin on the assets directory
 					iFilters.length >= 2 && iFilters
 				) || Range(0,Infinity,0,1)
 			);
+			const startedAt = Date.now();
 			this.con.navaloverall
 				.where("hq").equals(this.index)
 				.and(function(data){
@@ -945,6 +946,10 @@ Uses Dexie.js third-party plugin on the assets directory
 				})
 				.reverse()
 				.toArray()
+				.then(rows => {
+					console.debug("Ledger query (full range) returned", rows.length, "rows in", Date.now() - startedAt, "ms");
+					return rows;
+				})
 				.then (callbackSucc || function(){})
 				.catch(callbackFail || function(e){console.error(e);});
 		},
