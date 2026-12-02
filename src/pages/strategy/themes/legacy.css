@@ -1685,6 +1685,10 @@ body.menu_top #menu .submenu:has(li.active) .title {
 .tab_maps .sortie_list .sortie_map.loading {
 	border-left-color: #29f;
 }
+.tab_event .sortie_list .sortie_box,
+.tab_maps .sortie_list .sortie_box {
+	border-color:#bcd;
+}
 .tab_event .sortie_list .sortie_ship,
 .tab_maps .sortie_list .sortie_ship {
 	background:#fff;

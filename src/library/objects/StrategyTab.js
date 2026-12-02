@@ -7,6 +7,8 @@
 		this.error = false;
 		this.htmlContents = "";
 		this.loadedStyle = false;
+		this.sharedHtml = [];
+		this.sharedHtmlContents = "";
 	};
 	
 	KC3StrategyTab.prototype.definition = {
@@ -32,22 +34,35 @@
 			//$("head").append(myCSS);
 			$("head #themeCSS").before(myCSS);
 		}
-		
+
 		// Attempt to load HTML
-		if(this.htmlContents === ""){
-			var self = this;
-			$.ajax({
-				url: "tabs/"+this.name+"/"+this.name+".html",
-				success:function(contents){
-					self.htmlContents = contents;
-					callback();
-				}
-			});
-		}else{
+		if (this.htmlContents === "") {
+			const url = "tabs/" + this.name + "/" + this.name + ".html";
+			fetch(url)
+				.then(response => response.text())
+				.then(contents => {
+					this.htmlContents = contents;
+					this.loadSharedHtml(callback);
+				});
+		} else {
 			callback();
 		}
 	};
-	
+
+	KC3StrategyTab.prototype.loadSharedHtml = function (callback) {
+		const sharedUrls = this.sharedHtml || [];
+		if (sharedUrls.length === 0) {
+			callback();
+			return;
+		}
+		Promise.all(sharedUrls.map(url => fetch(url).then(response => response.text())))
+			.then(parts => {
+				this.sharedHtmlContents = parts.join("");
+				this.htmlContents += this.sharedHtmlContents;
+				callback();
+			});
+	};
+
 	KC3StrategyTab.prototype.show = function(){
 		$("#contentHtml").removeClass();
 		$("#contentHtml").addClass("tab_"+this.name);

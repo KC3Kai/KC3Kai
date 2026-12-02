@@ -91,6 +91,7 @@
 		"URLSearchParams": true,
 		"Worker": true,
 		"XMLHttpRequest": true,
+		"fetch": true,
 		"Promise": true,
 		"crypto": true,
 		"console": true,

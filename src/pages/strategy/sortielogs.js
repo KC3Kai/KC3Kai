@@ -30,6 +30,8 @@
 	*/
 	window.KC3SortieLogs = function(tabCode) {
 		this.tabSelf        = KC3StrategyTabs[tabCode];
+		// Shared factory markup, loaded together with the tab HTML
+		this.tabSelf.sharedHtml = ["tabs/_shared/sortielogs.html"];
 		this.maps           = {};
 		this.selectedWorld  = 0;
 		this.selectedMap    = 0;
@@ -80,6 +82,7 @@
 		Places data onto the interface
 		---------------------------------*/
 		this.execute = function(){
+			$("#contentHtml").addClass("sortie_logs");
 			const self = this;
 			this.scrollVars[tabCode] = this.scrollVars[tabCode] || {};
 			this.loadSettings();
@@ -165,6 +168,23 @@
 			// On-click single sortie toggles
 			$(".tab_"+tabCode+" .sortie_list").on("click", ".sortie_box .sortie_toggles .sortie_toggle", function(){
 				self.toggleSortie(this, false);
+			});
+
+			// On-click compact row: toggle F, N and S together
+			$(".tab_"+tabCode+" .sortie_list").on("click", ".sortie_info", function(ev){
+				if($(ev.target).closest(".sortie_dl, .sortie_id, .sortie_map, .sortie_toggle, a, button, input, select, label").length){
+					return;
+				}
+				self.toggleItem($(this).closest(".sortie_box"));
+			});
+			$(".tab_"+tabCode+" .sortie_list").on("keydown", ".sortie_info", function(ev){
+				if(ev.target !== this){
+					return;
+				}
+				if(ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar"){
+					ev.preventDefault();
+					self.toggleItem($(this).closest(".sortie_box"));
+				}
 			});
 			
 			// On-click batch sortie toggles
@@ -347,25 +367,35 @@
 			return missingWorldCount;
 		};
 
+		// Max number of node chips per row, read from CSS
+		const nodeMaxCols = function(sortieBox) {
+			const edgeEl = $(".sortie_edges", sortieBox)[0];
+			const value = edgeEl && parseInt(
+				window.getComputedStyle(edgeEl).getPropertyValue("--event-node-cols-max"), 10
+			);
+			return value || 8;
+		};
+
+		// Update the expanded state of one sortie item
+		const syncItemExpanded = function(box) {
+			const anyActive = box.find(".sortie_info .sortie_toggles .sortie_toggle.active:not(.sortie_toggle_in)").length > 0;
+			box.find(".sortie_info").attr("aria-expanded", anyActive ? "true" : "false");
+		};
+
 		// Common sortie toggling method
 		const slideAnimTimeMs = 60;
 		this.toggleSortie = function(origin, globalSwitch) {
 			var targetName = $(origin).data("target");
 			var targetParent = globalSwitch ? $(".tab_"+tabCode+" .sortie_box") : $(origin).parent().parent().parent();
 			var targetBox = targetParent.find("."+targetName);
-			var expandedQualif = !$(origin).hasClass("sortie_toggle_in");
-			var expandedBefore = $(".sortie_toggle.active:not(.sortie_toggle_in)",$(origin).parent()).length;
-			
+
 			if( $(origin).hasClass("active") ){
 				$(origin).removeClass("active");
 				if (globalSwitch) {
 					targetParent.find("[data-target=" + targetName + "]").removeClass("active");
 				}
 				// Hide the target box
-				targetBox.slideUp(slideAnimTimeMs, function(){
-					if(expandedQualif && expandedBefore < 1)
-						targetParent.addClass("expanded");
-				});
+				targetBox.slideUp(slideAnimTimeMs);
 			} else {
 				$(origin).addClass("active");
 				if (globalSwitch) {
@@ -376,15 +406,31 @@
 					buildPendingTarget($(this), targetName);
 				});
 				// Show the target box
-				targetBox.slideDown(slideAnimTimeMs, function(){
-					if(expandedQualif && expandedBefore < 1)
-						targetParent.addClass("expanded");
-				});
+				targetBox.slideDown(slideAnimTimeMs);
 			}
-			
-			var expandedAfter = $(".sortie_toggle.active:not(.sortie_toggle_in)",$(origin).parent()).length;
-			if(expandedQualif && expandedAfter < 1)
-				targetParent.removeClass("expanded");
+
+			// Derive the expanded state from the active F/N/S toggles
+			targetParent.each(function(){
+				const box = $(this);
+				const anyActive = box.find(".sortie_info .sortie_toggles .sortie_toggle.active:not(.sortie_toggle_in)").length > 0;
+				box.toggleClass("expanded", anyActive);
+				syncItemExpanded(box);
+			});
+		};
+
+		// Toggle all F, N and S sections of one sortie item together
+		this.toggleItem = function(sortieBox) {
+			const self = this;
+			const box = $(sortieBox);
+			const toggles = box.find(".sortie_info .sortie_toggles .sortie_toggle:visible").filter(function(){
+				return ["sortie_roster", "sortie_nodes", "sortie_stat"].includes($(this).data("target"));
+			});
+			const anyActive = toggles.filter(".active").length > 0;
+			toggles.each(function(){
+				if(anyActive === $(this).hasClass("active")){
+					self.toggleSortie(this, false);
+				}
+			});
 		};
 
 		/* SWITCH WORLD
@@ -736,7 +782,8 @@
 				$(".tab_"+tabCode+" .sortie_controls .sortie_count").text(
 					KC3Meta.term("BattleHistoryPagingInfoLine").format(countPages, countSorties)
 				);
-				$(".tab_"+tabCode+" .sortie_controls").show();
+				// Use flex, not the block display jQuery show() would set
+				$(".tab_"+tabCode+" .sortie_controls").css("display", "flex");
 			}else{
 				$(".tab_"+tabCode+" .pagination").hide();
 			}
@@ -787,16 +834,6 @@
 		---------------------------------*/
 		this.showList = function( sortieList ){
 			const self = this;
-			const shipNameEquipSwitchFunc = function(e){
-				var ref = $(this).parent().parent();
-				if($(".rfleet_detail",ref).css("display") === "none") {
-					$(".rfleet_detail",ref).show();
-					$(".rfleet_equips",ref).hide();
-				} else {
-					$(".rfleet_detail",ref).hide();
-					$(".rfleet_equips",ref).show();
-				}
-			};
 			const shipClickFunc = function(e){
 				KC3StrategyTabs.gotoTab("mstship", $(this).attr("alt"));
 			};
@@ -1135,9 +1172,6 @@
 								}
 							}
 
-							if(index === 5) {
-								$(".sortie_edges", sortieBox).removeClass("one_line").addClass("two_lines");
-							}
 							if(index === 10) {
 								$(".sortie_edges", sortieBox).addClass("more_edges");
 								$(".sortie_edges .extra_node", sortieBox).show();
@@ -1178,6 +1212,7 @@
 									.toggleClass("seven_ships", selFleet.length === 7)
 									.show();
 							} else if(i === 1) {
+								sortieBox.addClass("combined");
 								$(".sortie_combined_ship_"+(index+1)+" img", sortieBox)
 									.attr("src", KC3Meta.shipIcon(ship.mst_id))
 									.attr("alt", ship.mst_id)
@@ -1211,8 +1246,7 @@
 								rshipBox = $(".tab_"+tabCode+" .factory .rfleet_ship").clone();
 								$(".rfleet_pic img", rshipBox)
 									.attr("src", KC3Meta.shipIcon(ship.mst_id))
-									.addClass("hover")
-									.click(shipNameEquipSwitchFunc);
+									.addClass("hover");
 								$(".rfleet_name", rshipBox).text(
 									KC3Meta.shipNameById(ship.mst_id)
 								).attr("title",
@@ -1222,23 +1256,18 @@
 									KC3Meta.term("LevelText") + " " + ship.level
 								);
 
-								ship.equip.filter(id => id > 0).forEach((gearId, i) => {
+								KC3SortieLogs.equipSlots(ship.equip).forEach(({ slot, gearId }) => {
 									let masterGear = KC3Master.slotitem(gearId);
-									$(".rfleet_equips .rfleet_equip.rfleet_equip_"+(i+1),rshipBox)
+									$(".rfleet_equips .rfleet_equip.rfleet_equip_" + slot, rshipBox)
 										.find("img")
 										.attr("src", KC3Meta.itemIcon(masterGear.api_type[3]))
 										.attr("title", KC3Meta.gearNameById(gearId))
 										.addClass("hover").attr("alt", gearId)
 										.click(gearClickFunc);
 								});
-								$(".rfleet_detail", rshipBox).show();
-								$(".rfleet_equips", rshipBox).hide();
 
 								$(".rfleet_"+fleetkey[i]+" .rfleet_body", sortieBox).append( rshipBox );
 							});
-							$(".rfleet_"+fleetkey[i]+" .rfleet_body", sortieBox).append(
-								$("<div>").addClass("clear")
-							);
 						});
 						let lbi = 0, lbSortie = 0;
 						$.each(sortie.lbas || [], function(index, landbase){
@@ -1289,20 +1318,21 @@
 									} else {
 										$(".rfleet_ace img", planeBox).hide();
 									}
-									$(".rfleet_count", planeBox).text(plane.count);
-									$(".rfleet_morale img", planeBox)
-										.attr("src", "/assets/img/client/morale/" + ["4","3","2","1"][plane.morale] + ".png");
 								} else {
 									$(".rfleet_stars", planeBox).hide();
 									$(".rfleet_ace", planeBox).hide();
-									$(".rfleet_count", planeBox).hide();
-									$(".rfleet_morale", planeBox).hide();
 								}
 								$(".rfleet_lbas"+lbi+" .rfleet_body", sortieBox).append(planeBox);
 							});
 						});
 					};
-					addPendingBuild(sortieBox, "sortie_roster", buildRoster);
+					addPendingBuild(sortieBox, "sortie_roster", function(){
+						buildRoster();
+						// Remove the whole LBAS area when no planes were recorded
+						if($(".rfleet_lbas_plane", sortieBox).length === 0){
+							$(".sortie_lbas_panels", sortieBox).hide();
+						}
+					});
 					
 					// console.debug("sortie.battles", sortie.battles);
 					var finalNodeIndex = -1;
@@ -1347,9 +1377,6 @@
 								const letter = KC3Meta.nodeLetter(sortie.world, sortie.mapnum, battle.node, sortieTime);
 								$(".sortie_edge_"+(edgeIndex+1), sortieBox).addClass("edge_battle")
 									.text(letter).toggleClass("long_name", String(letter).length > 2);
-								if(edgeIndex === 5){
-									$(".sortie_edges", sortieBox).removeClass("one_line").addClass("two_lines");
-								}
 							}
 							$(".sortie_edge_"+(edgeIndex+1), sortieBox)
 								.toggleClass("boss", !!battle.boss).addClass("active");
@@ -1690,7 +1717,7 @@
 								});
 
 								// Add box to UI
-								$(".sortie_nodes", sortieBox).append( nodeBox );
+								$(".sortie_nodes_inner", sortieBox).append( nodeBox );
 							});
 
 							// Filter and do whatever, such as dump API data with friend fleet
@@ -1701,10 +1728,28 @@
 						// build them when the N toggle opens the area
 						addPendingBuild(sortieBox, "sortie_nodes", () => {
 							nodeBuilders.forEach(buildNode => buildNode());
-							$(".sortie_nodes", sortieBox).append( $("<div>").addClass("clear") );
 						});
 					}
-					
+
+					// Hide unused node slots, keep only the recorded path
+					$(".sortie_edges .sortie_edge", sortieBox).each(function(index){
+						if(index >= edges.length){
+							$(this).hide();
+						}
+					});
+
+					// Use as many node columns as the row fits; 7 is the fallback minimum
+					const edgesEl = $(".sortie_edges", sortieBox);
+					const edgeEl = edgesEl[0];
+					if(edgeEl){
+						const styles = window.getComputedStyle(edgeEl);
+						const nodeSize = parseFloat(styles.getPropertyValue("--event-node-size")) || 26;
+						const nodeGap = parseFloat(styles.getPropertyValue("--event-node-gap")) || 2;
+						const avail = edgesEl.width();
+						const fits = avail > 0 ? Math.floor((avail + nodeGap) / (nodeSize + nodeGap)) : nodeMaxCols(sortieBox);
+						edgesEl.toggleClass("two_lines", edges.length > fits);
+					}
+
 					var mstat = mapInfo.stat,
 						sstat = $(".sortie_stat", sortieBox),
 						kstat = ["now","max"];
@@ -1768,6 +1813,13 @@
 							buildPendingTarget($(this), targetName);
 						});
 					});
+				// Restore the expanded state for boxes kept open by batch toggles
+				$(".tab_"+tabCode+" .sortie_list .sortie_box").each(function(){
+					const box = $(this);
+					const anyActive = box.find(".sortie_info .sortie_toggles .sortie_toggle.active:not(.sortie_toggle_in)").length > 0;
+					box.toggleClass("expanded", anyActive);
+					syncItemExpanded(box);
+				});
 				$(".tab_" + tabCode + " .sortie_list").createChildrenTooltips();
 			});
 
@@ -2082,6 +2134,16 @@
 			console.error("Sortie content rendering exception", e);
 		}
 		sortieBox.createChildrenTooltips();
+	};
+
+	// Pack saved equipment ids into compact icon slots, ex slot included.
+	KC3SortieLogs.equipSlots = function(equipIds) {
+		return equipIds.reduce((slots, gearId) => {
+			if (gearId > 0) {
+				slots.push({ slot: slots.length + 1, gearId });
+			}
+			return slots;
+		}, []);
 	};
 
 })();
