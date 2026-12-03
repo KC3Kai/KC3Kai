@@ -11,6 +11,8 @@
 
   /** Hotkey bindings, kept in sync with the extension config */
   let hotkeyBindings = {};
+  /** True while hotkeys are enabled */
+  let hotkeysEnabled = true;
 
   /**
    * Get the physical key code of a keyboard event.
@@ -23,26 +25,33 @@
     return code;
   };
 
-  const isHotkeyBound = (ev) => {
-    const code = eventCode(ev);
-    const keys = Object.keys(hotkeyBindings);
-    const bound = keys.some((key) => {
-      const binding = hotkeyBindings[key];
-      const match = !!binding
-        && !!binding.code
-        && binding.code === code
-        && Boolean(binding.mod) === Boolean(ev.ctrlKey || ev.metaKey)
-        && Boolean(binding.alt) === Boolean(ev.altKey)
-        && Boolean(binding.shift) === Boolean(ev.shiftKey);
-      return match;
-    });
-    return bound;
+  const matchesBinding = (binding, ev) => {
+    return !!binding
+      && !!binding.code
+      && binding.code === eventCode(ev)
+      && Boolean(binding.mod) === Boolean(ev.ctrlKey || ev.metaKey)
+      && Boolean(binding.alt) === Boolean(ev.altKey)
+      && Boolean(binding.shift) === Boolean(ev.shiftKey);
   };
+
+  /** Check for a held key, jQuery does not copy `repeat` to its wrapper. */
+  const isRepeat = (ev) => {
+    return !!(ev.repeat || (ev.originalEvent && ev.originalEvent.repeat));
+  };
+
+  const isHotkeyBound = (ev) => {
+    return Object.keys(hotkeyBindings).some((key) => {
+      return matchesBinding(hotkeyBindings[key], ev);
+    });
+  };
+
+  const isToggleKey = (ev) => matchesBinding(hotkeyBindings.hotkey_toggle, ev);
 
   const updateHotkeyBindings = (config) => {
     if (!config) {
       return;
     }
+    hotkeysEnabled = config.hotkeys_enabled !== false;
     const bindings = Object.keys(config).reduce((result, key) => {
       if (key.indexOf("hotkey_") === 0) {
         result[key] = config[key];
@@ -86,6 +95,24 @@
     });
 
     $(document).on("keydown", (ev) => {
+      // The toggle key always works, also while hotkeys are off
+      if (isToggleKey(ev)) {
+        if (!isRepeat(ev)) {
+          hotkeysEnabled = !hotkeysEnabled;
+          (new RMsg("service", "toggleHotkeys", {}, (response) => {
+            if (response && typeof response.enabled === "boolean") {
+              hotkeysEnabled = response.enabled;
+            }
+          })).execute();
+        }
+        ev.stopPropagation();
+        ev.preventDefault();
+        return;
+      }
+      // Let the game receive every key while hotkeys are off
+      if (!hotkeysEnabled) {
+        return;
+      }
       const handled = !!handleLocal && handleLocal(ev);
       const bound = isHotkeyBound(ev);
       const shouldSwallow = handled || bound;

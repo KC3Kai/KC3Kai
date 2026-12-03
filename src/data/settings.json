@@ -1575,6 +1575,8 @@
 	{
 		"section": "SettingsHotkeys",
 		"contents" : [
+			{ "id" : "hotkeys_enabled", "name" : "SettingsHotkeysEnabled", "type" : "check", "options" : {} },
+			{ "id" : "hotkey_toggle", "name" : "SettingsHotkeyToggle", "type" : "hotkey", "options" : {} },
 			{ "id" : "hotkey_fleet_1", "name" : "SettingsHotkeyFleet1", "type" : "hotkey", "options" : {} },
 			{ "id" : "hotkey_fleet_2", "name" : "SettingsHotkeyFleet2", "type" : "hotkey", "options" : {} },
 			{ "id" : "hotkey_fleet_3", "name" : "SettingsHotkeyFleet3", "type" : "hotkey", "options" : {} },

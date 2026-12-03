@@ -299,6 +299,9 @@ $(document).on("ready", function(){
 
 $(document).on("keydown", function(event){
 	ConfigManager.loadIfNecessary();
+	if (ConfigManager.hotkeys_enabled === false) {
+		return;
+	}
 	if (ConfigManager.hotkeyMatches(ConfigManager.hotkey_screenshot, event)) {
 		event.stopPropagation();
 		event.preventDefault();

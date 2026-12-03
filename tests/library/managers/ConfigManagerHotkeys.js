@@ -147,8 +147,9 @@ QUnit.test("hotkeyTitle adds the label when a key is bound", (assert) => {
 	);
 });
 
-QUnit.test("defaults contain the 16 hotkeys", (assert) => {
+QUnit.test("defaults contain the 17 hotkeys", (assert) => {
 	const expected = {
+		hotkey_toggle:          { code: "F7", mod: false, alt: false, shift: false },
 		hotkey_fleet_1:         { code: "Digit1", mod: false, alt: false, shift: false },
 		hotkey_fleet_2:         { code: "Digit2", mod: false, alt: false, shift: false },
 		hotkey_fleet_3:         { code: "Digit3", mod: false, alt: false, shift: false },

@@ -319,7 +319,23 @@ See Manifest File [manifest.json] under "background" > "scripts"
 			}
 			response(resultObj);
 		},
-		
+
+		/* TOGGLE HOTKEYS
+		Flip the master hotkey switch, save it, and notify the game tab.
+		------------------------------------------*/
+		"toggleHotkeys" :function(request, sender, response){
+			const tabId = request.tabId || (sender.tab && sender.tab.id);
+			ConfigManager.load();
+			ConfigManager.hotkeys_enabled = !ConfigManager.hotkeys_enabled;
+			ConfigManager.save();
+			if (tabId) {
+				(new TMsg(tabId, "gamescreen", "configManagerChanged", {
+					config: ConfigManager
+				})).execute();
+			}
+			response({ enabled: ConfigManager.hotkeys_enabled });
+		},
+
 		/* FIT SCREEN
 		Auto-resize browser window to fit the game screen
 		------------------------------------------*/

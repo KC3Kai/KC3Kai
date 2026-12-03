@@ -270,7 +270,11 @@ Retrieves when needed to apply on components
 				hoursToKeepLogs        : 12,
 				hoursToKeepErrors      : 168,
 
+				/** Master switch for all hotkeys, toggled by `hotkey_toggle`. */
+				hotkeys_enabled: true,
+
 				/** Custom hotkeys, null means unassigned. */
+				hotkey_toggle: { code: "F7", mod: false, alt: false, shift: false },
 				hotkey_fleet_1: { code: "Digit1", mod: false, alt: false, shift: false },
 				hotkey_fleet_2: { code: "Digit2", mod: false, alt: false, shift: false },
 				hotkey_fleet_3: { code: "Digit3", mod: false, alt: false, shift: false },

@@ -326,18 +326,56 @@
       });
     };
     updateHotkeyTitles();
+
+    /** Show a short message about the hotkey state. */
+    const notifyHotkeys = (enabled) => {
+      const label = ConfigManager.hotkeyLabel(ConfigManager.hotkey_toggle);
+      const text = KC3Meta.term(enabled ? "HotkeysEnabled" : "HotkeysDisabled")
+        + (label ? " (" + label + ")" : "");
+      self.notify({ text });
+    };
+
     window.addEventListener("storage", (event) => {
-      if (event.key === ConfigManager.keyName()) updateHotkeyTitles();
+      if (event.key !== ConfigManager.keyName()) {
+        return;
+      }
+      updateHotkeyTitles();
+      const previous = JSON.parse(event.oldValue || "{}");
+      const current = JSON.parse(event.newValue || "{}");
+      // A missing value means the default, enabled
+      if ((previous.hotkeys_enabled !== false) !== (current.hotkeys_enabled !== false)) {
+        notifyHotkeys(current.hotkeys_enabled !== false);
+      }
     });
 
+    /** Check for a held key, jQuery does not copy `repeat` to its wrapper. */
+    const isRepeat = (e) => {
+      return !!(e.repeat || (e.originalEvent && e.originalEvent.repeat));
+    };
+
     const handleHotkey = (e) => {
+      ConfigManager.loadIfNecessary();
+      // The toggle key always works, also while hotkeys are off
+      if (ConfigManager.hotkeyMatches(ConfigManager.hotkey_toggle, e)) {
+        e.stopPropagation();
+        e.preventDefault();
+        if (!isRepeat(e)) {
+          (new RMsg("service", "toggleHotkeys", {
+            tabId: chrome.devtools.inspectedWindow.tabId,
+          })).execute();
+        }
+        return;
+      }
+      // Let the panel inputs receive every key while hotkeys are off
+      if (ConfigManager.hotkeys_enabled === false) {
+        return;
+      }
       // Tab is reserved, always swallow it to prevent scrolling
       if (ConfigManager.eventCode(e) === "Tab") {
         e.stopPropagation();
         e.preventDefault();
         return;
       }
-      ConfigManager.loadIfNecessary();
       const actionKey = Object.keys(hotkeyActions)
         .find((key) => {
           // The export hotkey ignores mod and alt, because they select the export mode
@@ -841,6 +879,43 @@
   // #endregion External Windows
 
   // #region UI Helpers
+
+  /**
+   * Show a short message in the panel.
+   * @param {string} text - message text
+   */
+  Utils.prototype.notify = function ({ text, duration }) {
+    const transitionMs = 250;
+    const durationMs = 2000;
+    $(".panel_notification").remove();
+
+    const $notice = $("<div>")
+      .addClass("panel_notification")
+      .text(text)
+      .css({
+        position: "fixed",
+        top: "8px",
+        left: "50%",
+        transform: "translate(-50%, -150%)",
+        padding: "6px 12px",
+        borderRadius: "4px",
+        background: "#000",
+        color: "#fff",
+        fontSize: "14px",
+        zIndex: 10000,
+        transition: "transform " + transitionMs + "ms ease",
+      })
+      .appendTo("body");
+
+    // Apply the start state before the transition to the visible state
+    $notice.height();
+    $notice.css({ transform: "translate(-50%, 0)" });
+
+    setTimeout(() => {
+      $notice.css({ transform: "translate(-50%, -150%)" });
+      setTimeout(() => $notice.remove(), transitionMs);
+    }, duration || durationMs);
+  };
 
   Utils.prototype.copyToClipboard = function (text) {
     return new Promise((resolve, reject) => {
