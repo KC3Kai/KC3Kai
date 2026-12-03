@@ -253,6 +253,10 @@
 			if($("#wrapper").width() >= 1200) {
 				$(".control_buttons .show_hidden_columns").trigger("click");
 			}
+			// Keep the header row in sync with the list horizontal scroll
+			$(".ship_list").on("scroll", function(){
+				$(".ship_header .ship_item").css("transform", "translateX(" + (-this.scrollLeft) + "px)");
+			});
 			// Binding click event ends
 
 			// Update ship stats header icon set

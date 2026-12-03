@@ -139,6 +139,8 @@
 	top:0;
 	z-index:9;
 	background:var(--content-bg, #222222);
+	/* clip the row when it is shifted by the list horizontal scroll */
+	overflow:hidden;
 }
 /* the top menu is 32px tall, see strategy.css `body.menu_top #menu` */
 body.menu_top .tab_ships .ship_header {
@@ -173,6 +175,10 @@ body.menu_top .tab_ships .ship_header {
 .tab_ships .more_columns .ship_header .hidden {
 	display:block !important;
 	visibility:visible !important;
+}
+/* match the list row width, or the names' flex-grow differences misalign the columns */
+.tab_ships .more_columns .ship_header .ship_item {
+	min-width:calc(680px + var(--hiddenColumnsWidth) + 1px);
 }
 
 /* SHIP LIST
