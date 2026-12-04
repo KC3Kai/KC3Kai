@@ -98,6 +98,7 @@
 
   Utils.prototype.addCommonControls = function () {
     const self = this;
+    const fleetClickDelay = 100;
 
     // Fleet/LBAS view controls, shared by mousewheel and hotkeys
     const fleetControls = () => $(".module.controls .control[class*='fleet_']");
@@ -108,30 +109,68 @@
       $(selector).addClass("active");
     };
 
-    const clickActiveFleetControl = $.debounce(300, () => {
-      fleetControls().filter(".active").trigger("click");
-    });
+    let fleetClickTimer = null;
+    const clickActiveFleetControl = (immediate) => {
+      if (fleetClickTimer) {
+        clearTimeout(fleetClickTimer);
+      }
+      fleetClickTimer = null;
+      const click = () => {
+        fleetClickTimer = null;
+        fleetControls().filter(".active").trigger("click");
+      };
+      if (immediate) {
+        click();
+      } else {
+        fleetClickTimer = setTimeout(click, fleetClickDelay);
+      }
+    };
 
-    // Fleet/LBAS view toggled by mousewheel
-    $(".module.controls")
+    // Find the nearest element that scrolls vertically by itself
+    const findScrollable = (target, container) => {
+      for (let el = target; el && el !== container; el = el.parentElement) {
+        // Custom scrolled strip
+        if (el.classList.contains("scrollable")) {
+          return el;
+        }
+        const style = window.getComputedStyle(el);
+        if (/auto|scroll|overlay/.test(style.overflowY) && el.scrollHeight > el.clientHeight) {
+          return el;
+        }
+      }
+      return null;
+    };
+
+    // Fleet/LBAS view toggled by mousewheel, also over the fleet ship list
+    $(".module.controls, .module.fleet")
       .on('mousewheel', (ev) => {
-        const scrollableContainer = $(".module.controls .scrollable").get(0);
-        if (scrollableContainer === ev.originalEvent.target
-          || scrollableContainer === ev.originalEvent.target.parentNode
-          || scrollableContainer === ev.originalEvent.target.parentNode.parentNode) {
-          return;
+        const goingDown = ev.originalEvent.deltaY > 0;
+        const scrollable = findScrollable(ev.originalEvent.target, ev.currentTarget);
+        if (scrollable) {
+          // The custom scrolled control strip always handles its own wheel
+          if (scrollable.classList.contains("scrollable")) {
+            return;
+          }
+          const atTop = scrollable.scrollTop <= 0;
+          const atBottom = scrollable.scrollTop + scrollable.clientHeight
+            >= scrollable.scrollHeight - 1;
+          // Let the child scroll until it reaches the edge, then switch the view
+          if (goingDown ? !atBottom : !atTop) {
+            return;
+          }
         }
         const btns = fleetControls();
         const curIndex = btns.filter(".active").index();
-        const newIndex = (curIndex + (ev.originalEvent.deltaY > 0 ? 1 : -1))
+        const newIndex = (curIndex + (goingDown ? 1 : -1))
           .wrap(0, btns.length - 1);
-        if (newIndex === curIndex) return;
-        btns.removeClass('active');
-        btns.eq(newIndex).addClass('active');
-      })
-      // Action that runs only after the user stops wheeling
-      .on('mousewheel', () => {
-        clickActiveFleetControl();
+        if (newIndex !== curIndex) {
+          btns.removeClass('active');
+          btns.eq(newIndex).addClass('active');
+        }
+        const immediate = btns.eq(newIndex).hasClass("fleet_lbas");
+        // Render the scrollable LBAS view at once, so its list can scroll.
+        // Other views are clicked only after the user stops wheeling.
+        clickActiveFleetControl(immediate);
       });
 
     const scrollControlButtons = (setScrollLeft) => {
@@ -399,8 +438,8 @@
         altKey: !!request.altKey,
         shiftKey: !!request.shiftKey,
         metaKey: !!request.metaKey,
-        stopPropagation: () => {},
-        preventDefault: () => {},
+        stopPropagation: () => { },
+        preventDefault: () => { },
       });
       response({ handled: true });
       return true;
