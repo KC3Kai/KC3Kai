@@ -32,20 +32,20 @@
 		//var shipDb = WhoCallsTheFleetDb.getShipStat(this.shipData.masterId);
 		var tooltipBox = $("#factory .ship_face_tooltip_outer").clone();
 		tooltipBox.hide().appendTo(this.element);
-		KC3QueueManager.deferTooltip(() => {
+		// Show a rich text tool-tip like stats in game, built on first hover
+		$(".ship_img", this.element).lazyTooltip(() => {
 			this.shipData.htmlTooltip(tooltipBox);
-			// Show a rich text tool-tip like stats in game
-			$(".ship_img", this.element).tooltip({
-				position: {
-					my: !!isCombinedEscort ? "left-100 top" : "left+50 top",
-					at: "left top",
-					of: $(".module.fleet")
-				},
-				items: "div",
-				content: tooltipBox.html(),
-				open: KC3Ship.onShipTooltipOpen
-			});
-		}, 7);
+			return tooltipBox.html();
+		}, {
+			position: {
+				my: !!isCombinedEscort ? "left-100 top" : "left+50 top",
+				at: "left top",
+				of: $(".module.fleet")
+			},
+			items: "div",
+			content: $.lazyTooltipContentRaw,
+			open: KC3Ship.onShipTooltipOpen
+		});
 		// Double click on icon to show Strategy Room Ship Library page
 		$(".ship_img", this.element).data("masterId", this.shipData.masterId)
 			.on("dblclick", function(e){
@@ -77,11 +77,8 @@
 						tabPath: "mstgear-{0}".format($(this).data("masterId"))
 					})).execute();
 				});
-			KC3QueueManager.deferTooltip(() => {
-				$(".ex_item .gear_icon img", this.element)
-					.attr("title", myExItem.htmlTooltip(undefined, this.shipData))
-					.lazyInitTooltip();
-			}, 9);
+			$(".ex_item .gear_icon img", this.element)
+				.lazyTooltip(() => myExItem.htmlTooltip(undefined, this.shipData));
 			$(".ex_item", this.element).attr("data-mst-id", myExItem.masterId)
 				.toggleClass("goddess", myExItem.masterId == 43);
 			if (myExItem.stars > 0) {
@@ -488,11 +485,8 @@
 							tabPath: "mstgear-{0}".format($(this).data("masterId"))
 						})).execute();
 					});
-				KC3QueueManager.deferTooltip(() => {
-					$(".ship_gear_" + (slot + 1) + " .ship_gear_icon", this.element)
-						.attr("titlealt", thisGear.htmlTooltip(this.shipData.slotSize(slot), this.shipData))
-						.lazyInitTooltip();
-				}, 9);
+				$(".ship_gear_" + (slot + 1) + " .ship_gear_icon", this.element)
+					.lazyTooltip(() => thisGear.htmlTooltip(this.shipData.slotSize(slot), this.shipData));
 				
 				$(".ship_gear_"+(slot+1)+" .ship_gear_icon", this.element)
 					.attr("data-mst-id", thisGear.masterId)

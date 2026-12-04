@@ -876,6 +876,20 @@ KC3改 Ship Object
 		isOnShipBonusIncluded = true, isOnShipBonusOnly = false,
 		includeEquipTypes = null, includeEquipIds = null,
 		excludeEquipTypes = null, excludeEquipIds = null){
+		// The frequent calls take all gear and the on-ship bonus. Cache that pair,
+		// keyed by the gear instance ids, so naked stats and tooltips share one pass.
+		const isCacheable = isExslotIncluded === true
+			&& !includeEquipTypes && !includeEquipIds
+			&& !excludeEquipTypes && !excludeEquipIds;
+		const cached = isCacheable && this.statsCache && this.statsCache.equipStats
+			&& this.statsCache.equipStats.exItem === this.ex_item
+			&& this.items.equals(this.statsCache.equipStats.items)
+			? this.statsCache.equipStats.values[apiName] : undefined;
+		if (cached) {
+			if (isOnShipBonusOnly === "both") return [cached.total + cached.bonus, cached.bonus];
+			if (isOnShipBonusOnly) return cached.bonus;
+			return isOnShipBonusIncluded ? cached.total + cached.bonus : cached.total;
+		}
 		var total = 0;
 		const equips = this.equipment(isExslotIncluded);
 		let bonusDefs = false;
@@ -906,6 +920,16 @@ KC3改 Ship Object
 		// Add explicit stats bonuses (not masked, displayed on ship) from equipment on specific ship
 		if(bonusDefs) {
 			const onShipBonus = KC3Gear.equipmentTotalStatsOnShipBonus(bonusDefs, this, apiName);
+			if (isCacheable) {
+				this.statsCache = this.statsCache || {};
+				const cache = this.statsCache.equipStats
+					&& this.statsCache.equipStats.exItem === this.ex_item
+					&& this.items.equals(this.statsCache.equipStats.items)
+					? this.statsCache.equipStats
+					: { items: this.items.slice(0), exItem: this.ex_item, values: {} };
+				cache.values[apiName] = { total, bonus: onShipBonus };
+				this.statsCache.equipStats = cache;
+			}
 			if(isOnShipBonusOnly === "both") return [total + onShipBonus, onShipBonus];
 			total = isOnShipBonusOnly ? onShipBonus : total + onShipBonus;
 		}

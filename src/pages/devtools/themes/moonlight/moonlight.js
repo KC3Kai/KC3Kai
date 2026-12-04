@@ -1758,27 +1758,27 @@
 			// Fleet Summary Stats
 			$(".module.summary").hideChildrenTooltips();
 			$(".summary-level .summary_text").text( FleetSummary.lv );
-			$(".module.admiral .admiral_rank")
-				.attr("title", (fleetNum => {
-					let tips = fleetNum > 1 ? "" :
-						KC3Meta.term("FirstFleetLevelTip").format(FleetSummary.baseExp.base, FleetSummary.baseExp.rankSingame) + "\n";
-					tips += KC3Calc.buildFleetsTotalStatsText(MainFleet, EscortFleet);
-					if (fleetNum >= 1 && fleetNum <= 4) {
-						const fstats = PlayerManager.fleets[fleetNum - 1].totalStats(true, false, false);
-						const fstatsExped = PlayerManager.fleets[fleetNum - 1].totalStats(true, "exped", true);
-						$(".summary-sumfp .summed").text(fstats.fp);
-						$(".summary-sumfp .summed_imp").text(Math.qckInt("floor", fstatsExped.fp, 1));
-						$(".summary-sumtp .summed").text(fstats.tp);
-						$(".summary-sumtp .summed_imp").text(Math.qckInt("floor", fstatsExped.tp, 1));
-						$(".summary-sumaa .summed").text(fstats.aa);
-						$(".summary-sumaa .summed_imp").text(Math.qckInt("floor", fstatsExped.aa, 1));
-						$(".summary-sumasw .summed").text(fstats.as);
-						$(".summary-sumasw .summed_imp").text(Math.qckInt("floor", fstatsExped.as, 1));
-						$(".summary-sumlos .summed").text(fstats.ls);
-						$(".summary-sumlos .summed_imp").text(Math.qckInt("floor", fstatsExped.ls, 1));
-					}
-					return tips;
-				})(selectedFleet)).lazyInitTooltip();
+			// The visible fleet sums stay in the render; only the tips build on hover
+			const fleetNum = selectedFleet;
+			if (fleetNum >= 1 && fleetNum <= 4) {
+				const fstats = PlayerManager.fleets[fleetNum - 1].totalStats(true, false, false);
+				const fstatsExped = PlayerManager.fleets[fleetNum - 1].totalStats(true, "exped", true);
+				$(".summary-sumfp .summed").text(fstats.fp);
+				$(".summary-sumfp .summed_imp").text(Math.qckInt("floor", fstatsExped.fp, 1));
+				$(".summary-sumtp .summed").text(fstats.tp);
+				$(".summary-sumtp .summed_imp").text(Math.qckInt("floor", fstatsExped.tp, 1));
+				$(".summary-sumaa .summed").text(fstats.aa);
+				$(".summary-sumaa .summed_imp").text(Math.qckInt("floor", fstatsExped.aa, 1));
+				$(".summary-sumasw .summed").text(fstats.as);
+				$(".summary-sumasw .summed_imp").text(Math.qckInt("floor", fstatsExped.as, 1));
+				$(".summary-sumlos .summed").text(fstats.ls);
+				$(".summary-sumlos .summed_imp").text(Math.qckInt("floor", fstatsExped.ls, 1));
+			}
+			$(".module.admiral .admiral_rank").lazyTooltip(() => {
+				let tips = fleetNum > 1 ? "" :
+					KC3Meta.term("FirstFleetLevelTip").format(FleetSummary.baseExp.base, FleetSummary.baseExp.rankSingame) + "\n";
+				return tips + KC3Calc.buildFleetsTotalStatsText(MainFleet, EscortFleet);
+			});
 			$(".summary-transport").attr("title",
 				[KC3Meta.term("PanelTransportPoints").format(
 					FleetSummary.tpValueSum.isNaN() ? "?" : FleetSummary.tpValueSum.valueOfRankA(),
@@ -1795,19 +1795,11 @@
 			$(".summary-saury .summary_text").text( PlayerManager.consumables.mackerel );
 			$(".summary-sardines .summary_text").text( PlayerManager.consumables.sardine );
 			$(".summary-eqlos .summary_text").text(KC3Meta.term("ShipLos"));
-			KC3QueueManager.deferTooltip(() => {
-				if (selectedFleet < 5) {
-					$(".summary-eqlos .summary_text")
-						.attr("titlealt", KC3Calc.buildFleetsElosText(MainFleet))
-						.lazyInitTooltip();
-				} else if (selectedFleet === 5) {
-					$(".summary-eqlos .summary_text")
-						.attr("titlealt", KC3Calc.buildFleetsElosText(MainFleet, EscortFleet, 5))
-						.lazyInitTooltip();
-				} else {
-					$(".summary-eqlos .summary_text").attr("titlealt", "");
-				}
-			}, 5);
+			$(".summary-eqlos .summary_text").lazyTooltip(() => {
+				if (selectedFleet < 5) return KC3Calc.buildFleetsElosText(MainFleet);
+				if (selectedFleet === 5) return KC3Calc.buildFleetsElosText(MainFleet, EscortFleet, 5);
+				return "";
+			});
 			$(".summary-transport .summary_text").text(KC3Meta.term("PanelTransportPointsAbbr"));
 			$(".summary-transport .summary_textS").text("S: " + (FleetSummary.tpValueSum.isNaN() ? "?" : FleetSummary.tpValueSum.valueOf()));
 			$(".summary-transport .summary_textA").text("A: " + (FleetSummary.tpValueSum.isNaN() ? "?" : FleetSummary.tpValueSum.valueOfRankA()));

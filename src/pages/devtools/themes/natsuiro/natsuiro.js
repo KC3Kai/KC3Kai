@@ -1665,26 +1665,18 @@
 			// Fleet Summary Stats
 			$(".module.summary").hideChildrenTooltips();
 			$(".summary-level .summary_text").text(FleetSummary.lv)
-				.attr("titlealt", "{0}{1}".format(
+				.lazyTooltip(() => "{0}{1}".format(
 					selectedFleet > 1 ? "" : KC3Meta.term("FirstFleetLevelTip")
 						.format(FleetSummary.baseExp.base, FleetSummary.baseExp.rankSingame) + "\n",
 					KC3Calc.buildFleetsTotalStatsText(MainFleet, EscortFleet)
-				)).lazyInitTooltip();
+				));
 			$(".summary-eqlos .summary_icon img").attr("src",
 				"../../../../assets/img/stats/los" + ConfigManager.elosFormula + ".png");
 			$(".summary-eqlos .summary_text").text(FleetSummary.elos);
-			KC3QueueManager.deferTooltip(() => {
-				if (selectedFleet < 5) {
-					$(".summary-eqlos .summary_text")
-						.attr("titlealt", KC3Calc.buildFleetsElosText(MainFleet))
-						.lazyInitTooltip();
-				} else if (selectedFleet === 5) {
-					$(".summary-eqlos .summary_text")
-						.attr("titlealt", KC3Calc.buildFleetsElosText(MainFleet, EscortFleet, 5))
-						.lazyInitTooltip();
-				} else {
-					$(".summary-eqlos .summary_text").attr("titlealt", "");
-				}
+			$(".summary-eqlos .summary_text").lazyTooltip(() => {
+				if (selectedFleet < 5) return KC3Calc.buildFleetsElosText(MainFleet);
+				if (selectedFleet === 5) return KC3Calc.buildFleetsElosText(MainFleet, EscortFleet, 5);
+				return "";
 			});
 			const isCombinedAirView = selectedFleet === 5 && ConfigManager.air_combined;
 			$(".summary-airfp .summary_sub").toggle(isCombinedAirView);

@@ -261,6 +261,35 @@
       setTimeout(() => response(html), tooltipHoverDelay);
     };
 
+    // Register a heavy content builder that runs on first show only.
+    // The builder is stored on the element, where `$.lazyTooltipContent` reads it.
+    $.fn.lazyTooltip = function (build, opts) {
+      const options = $.extend({ content: $.lazyTooltipContent }, opts);
+      return this
+        .attr("titlealt", "")
+        .data("tooltipBuild", build)
+        .each(function () {
+          const instance = $(this).tooltip("instance");
+          if (instance) {
+            // Keep an instance created by the panel setup, but swap its content.
+            instance.option("content", options.content);
+          } else {
+            $(this).tooltip($.extend(true, {}, nativeTooltipOptions, options));
+          }
+        });
+    };
+
+    // Same as `$.lazyTooltipContent`, but keeps the builder output as HTML.
+    $.lazyTooltipContentRaw = function (response) {
+      const el = $(this);
+      const build = (el[0] && el[0].tooltipBuild) || el.data("tooltipBuild");
+      const html = build ? build() : "";
+      if (typeof response !== "function") {
+        return html;
+      }
+      setTimeout(() => response(html), tooltipHoverDelay);
+    };
+
     // A lazy initializing method, prevent duplicate tooltip instance
     $.fn.lazyInitTooltip = function (opts, isExtendDefault = true) {
       if (typeof this.tooltip("instance") === "undefined") {
