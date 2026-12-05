@@ -68,6 +68,7 @@
 		"KC3ShipListGrid": true,
 		"KC3ShipFilterPanel": true,
 		"KC3StrategyConfig": true,
+		"KC3GameConfig": true,
 		"KC3ThemeUtils": true,
 		"KC3NatsuiroShipbox": true,
 		"KC3MurasakiShipbox": true,
