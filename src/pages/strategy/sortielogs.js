@@ -30,6 +30,8 @@
 	*/
 	window.KC3SortieLogs = function(tabCode) {
 		this.tabSelf        = KC3StrategyTabs[tabCode];
+		// Shared factory markup, loaded together with the tab HTML
+		this.tabSelf.sharedHtml = ["tabs/_shared/sortielogs.html"];
 		this.maps           = {};
 		this.selectedWorld  = 0;
 		this.selectedMap    = 0;
@@ -39,7 +41,6 @@
 		this.exportingReplay = false;
 		this.scrollVars     = {};
 		this.ledgerMaxConcurrent = 2;
-		this.tooltipMaxConcurrent = 20;
 		this.defaultSettings = {
 			regular: { world: 0, map: 0 },
 			event: { world: 0, map: 0 },
@@ -81,6 +82,7 @@
 		Places data onto the interface
 		---------------------------------*/
 		this.execute = function(){
+			$("#contentHtml").addClass("sortie_logs");
 			const self = this;
 			this.scrollVars[tabCode] = this.scrollVars[tabCode] || {};
 			this.loadSettings();
@@ -167,6 +169,23 @@
 			$(".tab_"+tabCode+" .sortie_list").on("click", ".sortie_box .sortie_toggles .sortie_toggle", function(){
 				self.toggleSortie(this, false);
 			});
+
+			// On-click compact row: toggle F, N and S together
+			$(".tab_"+tabCode+" .sortie_list").on("click", ".sortie_info", function(ev){
+				if($(ev.target).closest(".sortie_dl, .sortie_id, .sortie_map, .sortie_toggle, a, button, input, select, label").length){
+					return;
+				}
+				self.toggleItem($(this).closest(".sortie_box"));
+			});
+			$(".tab_"+tabCode+" .sortie_list").on("keydown", ".sortie_info", function(ev){
+				if(ev.target !== this){
+					return;
+				}
+				if(ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar"){
+					ev.preventDefault();
+					self.toggleItem($(this).closest(".sortie_box"));
+				}
+			});
 			
 			// On-click batch sortie toggles
 			$(".tab_"+tabCode+" .sortie_batch_toggles").append(
@@ -219,14 +238,11 @@
 
 		this.stopLimiters = () => {
 			KC3QueueManager.cancelTooltips(this.ledgerLimiter);
-			KC3QueueManager.cancelTooltips(this.tooltipLimiter);
 			this.ledgerLimiter = undefined;
-			this.tooltipLimiter = undefined;
 		};
 
 		this.startLimiters = () => {
 			this.ledgerLimiter = KC3QueueManager.newTooltipLimiter(this.ledgerMaxConcurrent);
-			this.tooltipLimiter = KC3QueueManager.newTooltipLimiter(this.tooltipMaxConcurrent);
 		};
 
 		/**
@@ -351,40 +367,70 @@
 			return missingWorldCount;
 		};
 
+		// Max number of node chips per row, read from CSS
+		const nodeMaxCols = function(sortieBox) {
+			const edgeEl = $(".sortie_edges", sortieBox)[0];
+			const value = edgeEl && parseInt(
+				window.getComputedStyle(edgeEl).getPropertyValue("--event-node-cols-max"), 10
+			);
+			return value || 8;
+		};
+
+		// Update the expanded state of one sortie item
+		const syncItemExpanded = function(box) {
+			const anyActive = box.find(".sortie_info .sortie_toggles .sortie_toggle.active:not(.sortie_toggle_in)").length > 0;
+			box.find(".sortie_info").attr("aria-expanded", anyActive ? "true" : "false");
+		};
+
 		// Common sortie toggling method
 		const slideAnimTimeMs = 60;
 		this.toggleSortie = function(origin, globalSwitch) {
 			var targetName = $(origin).data("target");
 			var targetParent = globalSwitch ? $(".tab_"+tabCode+" .sortie_box") : $(origin).parent().parent().parent();
 			var targetBox = targetParent.find("."+targetName);
-			var expandedQualif = !$(origin).hasClass("sortie_toggle_in");
-			var expandedBefore = $(".sortie_toggle.active:not(.sortie_toggle_in)",$(origin).parent()).length;
-			
+
 			if( $(origin).hasClass("active") ){
 				$(origin).removeClass("active");
 				if (globalSwitch) {
 					targetParent.find("[data-target=" + targetName + "]").removeClass("active");
 				}
 				// Hide the target box
-				targetBox.slideUp(slideAnimTimeMs, function(){
-					if(expandedQualif && expandedBefore < 1)
-						targetParent.addClass("expanded");
-				});
+				targetBox.slideUp(slideAnimTimeMs);
 			} else {
 				$(origin).addClass("active");
 				if (globalSwitch) {
 					targetParent.find("[data-target=" + targetName + "]").addClass("active");
 				}
-				// Show the target box
-				targetBox.slideDown(slideAnimTimeMs, function(){
-					if(expandedQualif && expandedBefore < 1)
-						targetParent.addClass("expanded");
+				// Build the collapsed content on first expand
+				targetParent.each(function(){
+					buildPendingTarget($(this), targetName);
 				});
+				// Show the target box
+				targetBox.slideDown(slideAnimTimeMs);
 			}
-			
-			var expandedAfter = $(".sortie_toggle.active:not(.sortie_toggle_in)",$(origin).parent()).length;
-			if(expandedQualif && expandedAfter < 1)
-				targetParent.removeClass("expanded");
+
+			// Derive the expanded state from the active F/N/S toggles
+			targetParent.each(function(){
+				const box = $(this);
+				const anyActive = box.find(".sortie_info .sortie_toggles .sortie_toggle.active:not(.sortie_toggle_in)").length > 0;
+				box.toggleClass("expanded", anyActive);
+				syncItemExpanded(box);
+			});
+		};
+
+		// Toggle all F, N and S sections of one sortie item together
+		this.toggleItem = function(sortieBox) {
+			const self = this;
+			const box = $(sortieBox);
+			const toggles = box.find(".sortie_info .sortie_toggles .sortie_toggle:visible").filter(function(){
+				return ["sortie_roster", "sortie_nodes", "sortie_stat"].includes($(this).data("target"));
+			});
+			const anyActive = toggles.filter(".active").length > 0;
+			toggles.each(function(){
+				if(anyActive === $(this).hasClass("active")){
+					self.toggleSortie(this, false);
+				}
+			});
 		};
 
 		/* SWITCH WORLD
@@ -736,7 +782,8 @@
 				$(".tab_"+tabCode+" .sortie_controls .sortie_count").text(
 					KC3Meta.term("BattleHistoryPagingInfoLine").format(countPages, countSorties)
 				);
-				$(".tab_"+tabCode+" .sortie_controls").show();
+				// Use flex, not the block display jQuery show() would set
+				$(".tab_"+tabCode+" .sortie_controls").css("display", "flex");
 			}else{
 				$(".tab_"+tabCode+" .pagination").hide();
 			}
@@ -787,16 +834,6 @@
 		---------------------------------*/
 		this.showList = function( sortieList ){
 			const self = this;
-			const shipNameEquipSwitchFunc = function(e){
-				var ref = $(this).parent().parent();
-				if($(".rfleet_detail",ref).css("display") === "none") {
-					$(".rfleet_detail",ref).show();
-					$(".rfleet_equips",ref).hide();
-				} else {
-					$(".rfleet_detail",ref).hide();
-					$(".rfleet_equips",ref).show();
-				}
-			};
 			const shipClickFunc = function(e){
 				KC3StrategyTabs.gotoTab("mstship", $(this).attr("alt"));
 			};
@@ -1041,7 +1078,7 @@
 
 			// Show sortie records on list
 			$.each(sortieList, function(id, sortie){
-				let sortieBox, fleets, fleetkey, mainFleet, isCombined, rshipBox, nodeBox, thisNode, sinkShips;
+				let sortieBox, fleets, fleetkey, mainFleet, isCombined, rshipBox, thisNode, sinkShips;
 				const mapkey = ["m", sortie.world, sortie.mapnum].join(''),
 					mapInfo = self.maps[mapkey] || {};
 				//console.debug("list.sortie", id, sortie);
@@ -1135,9 +1172,6 @@
 								}
 							}
 
-							if(index === 5) {
-								$(".sortie_edges", sortieBox).removeClass("one_line").addClass("two_lines");
-							}
 							if(index === 10) {
 								$(".sortie_edges", sortieBox).addClass("more_edges");
 								$(".sortie_edges .extra_node", sortieBox).show();
@@ -1178,6 +1212,7 @@
 									.toggleClass("seven_ships", selFleet.length === 7)
 									.show();
 							} else if(i === 1) {
+								sortieBox.addClass("combined");
 								$(".sortie_combined_ship_"+(index+1)+" img", sortieBox)
 									.attr("src", KC3Meta.shipIcon(ship.mst_id))
 									.attr("alt", ship.mst_id)
@@ -1189,47 +1224,52 @@
 									.show();
 								$(".sortie_ship_"+(index+1), sortieBox).show();
 							}
-							
-							rshipBox = $(".tab_"+tabCode+" .factory .rfleet_ship").clone();
-							$(".rfleet_pic img", rshipBox)
-								.attr("src", KC3Meta.shipIcon(ship.mst_id))
-								.addClass("hover")
-								.click(shipNameEquipSwitchFunc);
-							$(".rfleet_name", rshipBox).text(
-								KC3Meta.shipNameById(ship.mst_id)
-							).attr("title",
-								KC3Meta.shipNameById(ship.mst_id)
-							);
-							$(".rfleet_level", rshipBox).text(
-								KC3Meta.term("LevelText") + " " + ship.level
-							);
-							
-							ship.equip.filter(id => id > 0).forEach((gearId, i) => {
-								let masterGear = KC3Master.slotitem(gearId);
-								$(".rfleet_equips .rfleet_equip.rfleet_equip_"+(i+1),rshipBox)
-									.find("img")
-									.attr("src", KC3Meta.itemIcon(masterGear.api_type[3]))
-									.attr("title", KC3Meta.gearNameById(gearId))
-									.addClass("hover").attr("alt", gearId)
-									.click(gearClickFunc);
-							});
-							$(".rfleet_detail", rshipBox).show();
-							$(".rfleet_equips", rshipBox).hide();
-							
-							$(".rfleet_"+fleetkey[i]+" .rfleet_body", sortieBox).append( rshipBox );
 						});
-						$(".rfleet_"+fleetkey[i]+" .rfleet_body", sortieBox).append(
-							$("<div>").addClass("clear")
-						);
 					});
-					
+
 					$(".rfleet_lbas", sortieBox).addClass("disabled");
 					// `api_air_base_decks` not defined (or saved) for old event maps,
 					// assume all available land bases can be used
 					const lbMaxSortie = mapInfo.airBase
 						|| (!KC3Meta.isEventWorld(sortie.world) || sortie.world >= CASUAL_IMPL_WORLD ? 0 : 99);
-					let lbi = 0, lbSortie = 0;
-					KC3QueueManager.deferTooltip(() => {
+					// The roster and its LBAS planes are collapsed by default,
+					// build them when the F toggle opens the area
+					const buildRoster = () => {
+						fleets.forEach(function(n,i){
+							if(!n) {
+								return false;
+							}
+							var selFleet = sortie["fleet"+n];
+							$.each(selFleet, function(index, ship){
+								// false recorded on older sorties. stop loop when encountered
+								if(ship === false) { return false; }
+								rshipBox = $(".tab_"+tabCode+" .factory .rfleet_ship").clone();
+								$(".rfleet_pic img", rshipBox)
+									.attr("src", KC3Meta.shipIcon(ship.mst_id))
+									.addClass("hover");
+								$(".rfleet_name", rshipBox).text(
+									KC3Meta.shipNameById(ship.mst_id)
+								).attr("title",
+									KC3Meta.shipNameById(ship.mst_id)
+								);
+								$(".rfleet_level", rshipBox).text(
+									KC3Meta.term("LevelText") + " " + ship.level
+								);
+
+								KC3SortieLogs.equipSlots(ship.equip).forEach(({ slot, gearId }) => {
+									let masterGear = KC3Master.slotitem(gearId);
+									$(".rfleet_equips .rfleet_equip.rfleet_equip_" + slot, rshipBox)
+										.find("img")
+										.attr("src", KC3Meta.itemIcon(masterGear.api_type[3]))
+										.attr("title", KC3Meta.gearNameById(gearId))
+										.addClass("hover").attr("alt", gearId)
+										.click(gearClickFunc);
+								});
+
+								$(".rfleet_"+fleetkey[i]+" .rfleet_body", sortieBox).append( rshipBox );
+							});
+						});
+						let lbi = 0, lbSortie = 0;
 						$.each(sortie.lbas || [], function(index, landbase){
 							// Skip those land bases not set to sortie or defend
 							if(![1, 2].includes(landbase.action)){ return true; }
@@ -1278,22 +1318,25 @@
 									} else {
 										$(".rfleet_ace img", planeBox).hide();
 									}
-									$(".rfleet_count", planeBox).text(plane.count);
-									$(".rfleet_morale img", planeBox)
-										.attr("src", "/assets/img/client/morale/" + ["4","3","2","1"][plane.morale] + ".png");
 								} else {
 									$(".rfleet_stars", planeBox).hide();
 									$(".rfleet_ace", planeBox).hide();
-									$(".rfleet_count", planeBox).hide();
-									$(".rfleet_morale", planeBox).hide();
 								}
 								$(".rfleet_lbas"+lbi+" .rfleet_body", sortieBox).append(planeBox);
 							});
 						});
-					}, 5, self.tooltipLimiter);
+					};
+					addPendingBuild(sortieBox, "sortie_roster", function(){
+						buildRoster();
+						// Remove the whole LBAS area when no planes were recorded
+						if($(".rfleet_lbas_plane", sortieBox).length === 0){
+							$(".sortie_lbas_panels", sortieBox).hide();
+						}
+					});
 					
 					// console.debug("sortie.battles", sortie.battles);
 					var finalNodeIndex = -1;
+					const nodeBuilders = [];
 					// For each battle
 					if(sortie.battles.length === 0){
 						$(".sortie_edges", sortieBox).append(
@@ -1301,86 +1344,203 @@
 						);
 						$(".sortie_edge",  sortieBox).hide();
 					}else{
-						KC3QueueManager.deferTooltip(() => {
-							$.each(sortie.battles, function(index, battle){
-								var battleData, battleType;
-								
-								// Determine if day or night battle node
-								// misspelling `api_dock_id` fixed since 2017-11-17, but old data still
-								if(typeof battle.data.api_dock_id != "undefined"){
-									battleData = battle.data;
-									battleType = BATTLE_BASIC;
-									if((battle.data.api_name || "").indexOf("ld_airbattle") >= 0)
-										battleType += BATTLE_AERIAL;
-								}else if(typeof battle.data.api_deck_id != "undefined"){
-									battleData = battle.data;
-									battleType = BATTLE_BASIC;
-									if((battle.data.api_name || "").indexOf("ld_airbattle") >= 0)
-										battleType += BATTLE_AERIAL;
-									if(battle.data.api_day_flag !== undefined)
-										battleType += BATTLE_NIGHT2DAY;
-								}else if(typeof battle.yasen.api_deck_id != "undefined"){
-									battleData = battle.yasen;
-									battleType = BATTLE_NIGHT;
-								}else{
-									battleType = BATTLE_INVALID;
-									return true;
-								}
-								
-								// Show on node list
-								var edgeIndex = edges.indexOf(battle.node);
-								if(edgeIndex < 0) {
-									edgeIndex = edges.length;
-									edges.push(battle.node);
-									const letter = KC3Meta.nodeLetter(sortie.world, sortie.mapnum, battle.node, sortieTime);
-									$(".sortie_edge_"+(edgeIndex+1), sortieBox).addClass("edge_battle")
-										.text(letter).toggleClass("long_name", String(letter).length > 2);
-									if(edgeIndex === 5){
-										$(".sortie_edges", sortieBox).removeClass("one_line").addClass("two_lines");
+						$.each(sortie.battles, function(index, battle){
+							var battleData, battleType;
+
+							// Determine if day or night battle node
+							// misspelling `api_dock_id` fixed since 2017-11-17, but old data still
+							if(typeof battle.data.api_dock_id != "undefined"){
+								battleData = battle.data;
+								battleType = BATTLE_BASIC;
+								if((battle.data.api_name || "").indexOf("ld_airbattle") >= 0)
+									battleType += BATTLE_AERIAL;
+							}else if(typeof battle.data.api_deck_id != "undefined"){
+								battleData = battle.data;
+								battleType = BATTLE_BASIC;
+								if((battle.data.api_name || "").indexOf("ld_airbattle") >= 0)
+									battleType += BATTLE_AERIAL;
+								if(battle.data.api_day_flag !== undefined)
+									battleType += BATTLE_NIGHT2DAY;
+							}else if(typeof battle.yasen.api_deck_id != "undefined"){
+								battleData = battle.yasen;
+								battleType = BATTLE_NIGHT;
+							}else{
+								battleType = BATTLE_INVALID;
+								return true;
+							}
+
+							// Show on node list
+							var edgeIndex = edges.indexOf(battle.node);
+							if(edgeIndex < 0) {
+								edgeIndex = edges.length;
+								edges.push(battle.node);
+								const letter = KC3Meta.nodeLetter(sortie.world, sortie.mapnum, battle.node, sortieTime);
+								$(".sortie_edge_"+(edgeIndex+1), sortieBox).addClass("edge_battle")
+									.text(letter).toggleClass("long_name", String(letter).length > 2);
+							}
+							$(".sortie_edge_"+(edgeIndex+1), sortieBox)
+								.toggleClass("boss", !!battle.boss).addClass("active");
+							finalNodeIndex = edgeIndex;
+
+							var airRaidRaw = battle.airRaid;
+							if(!airRaidRaw)
+								airRaidRaw = (sortie.nodes && sortie.nodes.find(node => node.id === battle.node) || {}).airRaid;
+							var airRaid = parseAirRaidFunc(airRaidRaw);
+							var airRaidTooltip = "";
+							if(airRaid.airRaidLostKind > 0) {
+								// Adding to sortie_edge for consistency with old sorties
+								$(".sortie_edge_"+(edgeIndex+1), sortieBox).addClass(airRaid.airRaidLostKind === 4 ? "nodamage" : "damaged");
+								// Show Enemy Air Raid damage
+								airRaidTooltip = KC3Meta.term("BattleHistoryAirRaidTip").format(
+									airRaid.baseTotalDamage,
+									KC3Meta.airraiddamage(airRaid.airRaidLostKind),
+									airRaid.resourceLossAmount,
+									airRaid.airState,
+									"{0}%".format(airRaid.shotdownPercent),
+									KC3Meta.term(airRaid.isTorpedoBombingFound ? "BattleContactYes" : "BattleContactNo"),
+									KC3Meta.term(airRaid.isDiveBombingFound ? "BattleContactYes" : "BattleContactNo"),
+									airRaid.topAntiBomberSquadNames[0], airRaid.topAntiBomberSquadNames[1],
+									airRaid.topAntiBomberSquadNames[2], airRaid.topAntiBomberSquadNames[3],
+									KC3Meta.term("InferredFighterPower").format(airRaid.eFighterPowers)
+								);
+								$(".sortie_edge_"+(edgeIndex+1), sortieBox).attr("title", airRaidTooltip);
+							}
+
+							// Process Battle, simulate combinedFleet type
+							// should avoid state-ful PlayerManager dependency as possible as we can
+							//PlayerManager.combinedFleet = sortie.combined;
+							thisNode = (new KC3Node(battle.sortie_id, battle.node, battle.time,
+								sortie.world, sortie.mapnum, sortie)).defineAsBattle();
+							const curKc3Node = thisNode;
+							thisNode.playerCombinedType = sortie.combined;
+							thisNode.fleetStates = battle.fleetStates;
+							// Known issue: prediction will fail when Damecon used,
+							// because Node does not see equipped damecon from old sortie history,
+							// and damecon used on which node during 1 sortie was not remembered.
+							// So add initial equipment on sortie started instead,
+							// in order to allow Node to check if there is damecon at least for 1st time used.
+							(thisNode.fleetStates || []).forEach((fleet, idx) => {
+								if(!fleet.equip){
+									if(idx === 0) {
+										fleet.equip = sortie["fleet" + sortie.fleetnum].map(ship => ship.equip);
+									} else if(sortie.combined && idx === 1){
+										fleet.equip = sortie.fleet2.map(ship => ship.equip);
 									}
 								}
-								$(".sortie_edge_"+(edgeIndex+1), sortieBox)
-									.toggleClass("boss", !!battle.boss).addClass("active");
-								finalNodeIndex = edgeIndex;
-								
-								var airRaidRaw = battle.airRaid;
-								if(!airRaidRaw)
-									airRaidRaw = (sortie.nodes && sortie.nodes.find(node => node.id === battle.node) || {}).airRaid;
-								var airRaid = parseAirRaidFunc(airRaidRaw);
+							});
+							thisNode.sunken = sinkShips;
+							try {
+								if(typeof battle.data.api_dock_id != "undefined"){
+									thisNode.engage( battleData, sortie.fleetnum );
+									if(typeof battle.yasen.api_deck_id != "undefined" &&
+										(self.settings.evalYasen || KC3Node.debugPrediction())){
+										thisNode.night( battle.yasen );
+									}
+								}else if(typeof battle.data.api_deck_id != "undefined"){
+									thisNode.engage( battleData, sortie.fleetnum );
+									if(typeof battle.yasen.api_deck_id != "undefined" &&
+										(self.settings.evalYasen || KC3Node.debugPrediction())){
+										thisNode.night( battle.yasen );
+									}
+								}else if(typeof battle.yasen.api_deck_id != "undefined"){
+									thisNode.engageNight( battleData, sortie.fleetnum );
+								}
+							} catch(e) {
+								if(self.settings.evalShipState || self.settings.evalYasen) {
+									console.error("Predicting battle ship state", e);
+								} else {
+									throw e;
+								}
+							}
 
-								// HTML elements
-								nodeBox = $(".tab_" + tabCode + " .factory .sortie_nodeinfo").clone();
+							if(KC3Node.debugPrediction() && thisNode.unexpectedList && thisNode.unexpectedList.length) {
+								const messages = thisNode.buildUnexpectedDamageMessage();
+								if(messages) {
+									console.warn(`Unexpected damage in sortie #${thisNode.sortie} ${sortie.world}-${sortie.mapnum}-${KC3Meta.nodeLetter(sortie.world, sortie.mapnum, battle.node, sortieTime)}`, thisNode.unexpectedList);
+									const prevTitle = $(".sortie_edge_"+(edgeIndex+1), sortieBox).attr("title");
+									$(".sortie_edge_"+(edgeIndex+1), sortieBox).attr("title",
+										(prevTitle ? prevTitle + "\n" : "") + messages
+									).lazyInitTooltip();
+								}
+							}
+							if(thisNode.sortieSpecialCutins && thisNode.sortieSpecialCutins.hasTruthy()) {
+								$(".sortie_edge_"+(edgeIndex+1), sortieBox).addClass("special_cutin");
+							}
+							if(self.settings.evalShipState){
+								const predicted = thisNode.predictedFleetsNight || thisNode.predictedFleetsDay;
+								if(predicted){
+									const toDamageLevel = (hpRatio) => Math.ceil(hpRatio * 4);
+									const rawData = thisNode.startsFromNight ? thisNode.battleNight : thisNode.battleDay;
+									let lowestHP = 1;
+									$.each(predicted.playerMain, function(index, ship){
+										const maxHP = thisNode.maxHPs.ally[index];
+										const nowHP = rawData.api_f_nowhps[index];
+										const currentHP = ship.hp / maxHP;
+										if(toDamageLevel(currentHP) < toDamageLevel(nowHP / maxHP))
+											lowestHP = Math.min(currentHP, lowestHP);
+									});
+									$.each(predicted.playerEscort, function(index, ship){
+										const maxHP = thisNode.maxHPs.allyEscort[index];
+										const nowHP = rawData.api_f_nowhps_combined[index];
+										const currentHP = ship.hp / maxHP;
+										if(toDamageLevel(currentHP) < toDamageLevel(nowHP / maxHP))
+											lowestHP = Math.min(currentHP, lowestHP);
+									});
+									if(lowestHP < 0) lowestHP = 0;
+									if(lowestHP <= 0.5){
+										const level = toDamageLevel(lowestHP);
+										$(".sortie_edge_"+(edgeIndex+1), sortieBox)
+											.append(`<div class="shipstate"><img src="/assets/img/ui/estat_boss${["destr", "heavy", "modrt"][level]}.png"></img></div>`);
+									}
+								}
+							}
+							if(self.settings.evalYasen &&
+								typeof battle.yasen.api_deck_id != "undefined" &&
+								!(battleType & (BATTLE_NIGHT | BATTLE_NIGHT2DAY))){
+								$(".sortie_edge_"+(edgeIndex+1), sortieBox).addClass("day_to_night");
+							}
+							if(KC3Node.debugPrediction()){
+								// Known issue 1: if `api_name` not saved into battle data for old history,
+								// prediction on long distance air raid node will fail.
+								// Known issue 2: saved rating in DB will be incorrect,
+								// if thisNode.allyNoDamage is not correctly calculated on that sortie.
+								console.debug("Node " + thisNode.letter + " result rank", battle.rating, battle.sortie_id);
+								console.assert(battle.rating == (thisNode.predictedRankNight || thisNode.predictedRank), "Rank prediction mismatch", battle);
+
+								console.debug("Node " + thisNode.letter + " result mvp", battle.mvp, battle.sortie_id);
+								if(thisNode.predictedMvpCapable){
+									const predictedMvps = thisNode.predictedMvpsNight || thisNode.predictedMvps || [];
+									console.assert(battle.mvp[0] == predictedMvps[0], "MVP prediction mismatch", battle);
+									if(battle.mvp[1]){
+										console.assert(battle.mvp[1] == predictedMvps[1], "Escort MVP prediction mismatch", battle);
+									}
+								} else {
+									console.info("MVP prediction incapable");
+								}
+							}
+							sinkShips[0] = sinkShips[0].concat(battle.shizunde[0]);
+							sinkShips[1] = sinkShips[1].concat(battle.shizunde[1]);
+
+							// The node details are collapsed by default,
+							// build the box when the N toggle opens the area
+							nodeBuilders.push(() => {
+								const nodeBox = $(".tab_" + tabCode + " .factory .sortie_nodeinfo").clone();
 								const curNodeBox = nodeBox;
 
 								$(".node_id", nodeBox).text( KC3Meta.nodeLetter( sortie.world, sortie.mapnum, battle.node, sortieTime ) );
 								if(airRaid.airRaidLostKind > 0) {
 									// Adding to sortie_edge for consistency with old sorties
 									$(".node_id", nodeBox).addClass(airRaid.airRaidLostKind === 4 ? "nodamage" : "damaged");
-									$(".sortie_edge_"+(edgeIndex+1), sortieBox).addClass(airRaid.airRaidLostKind === 4 ? "nodamage" : "damaged");
-									// Show Enemy Air Raid damage
-									const airRaidTooltip = KC3Meta.term("BattleHistoryAirRaidTip").format(
-										airRaid.baseTotalDamage,
-										KC3Meta.airraiddamage(airRaid.airRaidLostKind),
-										airRaid.resourceLossAmount,
-										airRaid.airState,
-										"{0}%".format(airRaid.shotdownPercent),
-										KC3Meta.term(airRaid.isTorpedoBombingFound ? "BattleContactYes" : "BattleContactNo"),
-										KC3Meta.term(airRaid.isDiveBombingFound ? "BattleContactYes" : "BattleContactNo"),
-										airRaid.topAntiBomberSquadNames[0], airRaid.topAntiBomberSquadNames[1],
-										airRaid.topAntiBomberSquadNames[2], airRaid.topAntiBomberSquadNames[3],
-										KC3Meta.term("InferredFighterPower").format(airRaid.eFighterPowers)
-									);
 									$(".node_id", nodeBox).attr("title", airRaidTooltip);
-									$(".sortie_edge_"+(edgeIndex+1), sortieBox).attr("title", airRaidTooltip);
 								} else {
 									$(".node_id", nodeBox).removeClass("nodamage damaged");
 								}
-								
+
 								// Result Icons
 								$(".node_formation img", nodeBox).attr("src", KC3Meta.formationIcon(battleData.api_formation[0]) );
 								$(".node_formation", nodeBox).attr("title", KC3Meta.formationText(battleData.api_formation[0]) );
 								$(".node_rating img", nodeBox).attr("src", "../../assets/img/client/ratings/"+battle.rating+".png");
-								
+
 								// Kanmusu Drop
 								if(battle.drop > 0){
 									$(".node_drop img", nodeBox).attr("src", KC3Meta.shipIcon( battle.drop ) )
@@ -1401,158 +1561,48 @@
 										.attr("title", [$(".node_drop img", nodeBox).attr("title"),
 											KC3Meta.useItemName(battle.useitem)].compact().join(" + "));
 								}
-								
-								// Process Battle, simulate combinedFleet type
-								// should avoid state-ful PlayerManager dependency as possible as we can
-								//PlayerManager.combinedFleet = sortie.combined;
-								thisNode = (new KC3Node(battle.sortie_id, battle.node, battle.time,
-									sortie.world, sortie.mapnum, sortie)).defineAsBattle();
-								const curKc3Node = thisNode;
-								thisNode.playerCombinedType = sortie.combined;
-								thisNode.fleetStates = battle.fleetStates;
-								// Known issue: prediction will fail when Damecon used,
-								// because Node does not see equipped damecon from old sortie history,
-								// and damecon used on which node during 1 sortie was not remembered.
-								// So add initial equipment on sortie started instead,
-								// in order to allow Node to check if there is damecon at least for 1st time used.
-								(thisNode.fleetStates || []).forEach((fleet, idx) => {
-									if(!fleet.equip){
-										if(idx === 0) {
-											fleet.equip = sortie["fleet" + sortie.fleetnum].map(ship => ship.equip);
-										} else if(sortie.combined && idx === 1){
-											fleet.equip = sortie.fleet2.map(ship => ship.equip);
-										}
-									}
-								});
-								thisNode.sunken = sinkShips;
-								try {
-									if(typeof battle.data.api_dock_id != "undefined"){
-										thisNode.engage( battleData, sortie.fleetnum );
-										if(typeof battle.yasen.api_deck_id != "undefined" &&
-											(self.settings.evalYasen || KC3Node.debugPrediction())){
-											thisNode.night( battle.yasen );
-										}
-									}else if(typeof battle.data.api_deck_id != "undefined"){
-										thisNode.engage( battleData, sortie.fleetnum );
-										if(typeof battle.yasen.api_deck_id != "undefined" &&
-											(self.settings.evalYasen || KC3Node.debugPrediction())){
-											thisNode.night( battle.yasen );
-										}
-									}else if(typeof battle.yasen.api_deck_id != "undefined"){
-										thisNode.engageNight( battleData, sortie.fleetnum );
-									}
-								} catch(e) {
-									if(self.settings.evalShipState || self.settings.evalYasen) {
-										console.error("Predicting battle ship state", e);
-									} else {
-										throw e;
-									}
-								}
 
-								if(KC3Node.debugPrediction() && thisNode.unexpectedList && thisNode.unexpectedList.length) {
-									const messages = thisNode.buildUnexpectedDamageMessage();
-									if(messages) {
-										console.warn(`Unexpected damage in sortie #${thisNode.sortie} ${sortie.world}-${sortie.mapnum}-${KC3Meta.nodeLetter(sortie.world, sortie.mapnum, battle.node, sortieTime)}`, thisNode.unexpectedList);
-										const prevTitle = $(".sortie_edge_"+(edgeIndex+1), sortieBox).attr("title");
-										$(".sortie_edge_"+(edgeIndex+1), sortieBox).attr("title",
-											(prevTitle ? prevTitle + "\n" : "") + messages
-										).lazyInitTooltip();
-									}
-								}
-								if(thisNode.sortieSpecialCutins && thisNode.sortieSpecialCutins.hasTruthy()) {
+								if(curKc3Node.sortieSpecialCutins && curKc3Node.sortieSpecialCutins.hasTruthy()) {
 									$(".node_id", nodeBox).addClass("special_cutin");
-									$(".sortie_edge_"+(edgeIndex+1), sortieBox).addClass("special_cutin");
-								}
-								if(self.settings.evalShipState){
-									const predicted = thisNode.predictedFleetsNight || thisNode.predictedFleetsDay;
-									if(predicted){
-										const toDamageLevel = (hpRatio) => Math.ceil(hpRatio * 4);
-										const rawData = thisNode.startsFromNight ? thisNode.battleNight : thisNode.battleDay;
-										let lowestHP = 1;
-										$.each(predicted.playerMain, function(index, ship){
-											const maxHP = thisNode.maxHPs.ally[index];
-											const nowHP = rawData.api_f_nowhps[index];
-											const currentHP = ship.hp / maxHP;
-											if(toDamageLevel(currentHP) < toDamageLevel(nowHP / maxHP))
-												lowestHP = Math.min(currentHP, lowestHP);
-										});
-										$.each(predicted.playerEscort, function(index, ship){
-											const maxHP = thisNode.maxHPs.allyEscort[index];
-											const nowHP = rawData.api_f_nowhps_combined[index];
-											const currentHP = ship.hp / maxHP;
-											if(toDamageLevel(currentHP) < toDamageLevel(nowHP / maxHP))
-												lowestHP = Math.min(currentHP, lowestHP);
-										});
-										if(lowestHP < 0) lowestHP = 0;
-										if(lowestHP <= 0.5){
-											const level = toDamageLevel(lowestHP);
-											$(".sortie_edge_"+(edgeIndex+1), sortieBox)
-												.append(`<div class="shipstate"><img src="/assets/img/ui/estat_boss${["destr", "heavy", "modrt"][level]}.png"></img></div>`);
-										}
-									}
 								}
 								if(self.settings.evalYasen &&
 									typeof battle.yasen.api_deck_id != "undefined" &&
 									!(battleType & (BATTLE_NIGHT | BATTLE_NIGHT2DAY))){
 									$(".node_id", nodeBox).addClass("day_to_night");
-									$(".sortie_edge_"+(edgeIndex+1), sortieBox).addClass("day_to_night");
 								}
-								if(KC3Node.debugPrediction()){
-									// Known issue 1: if `api_name` not saved into battle data for old history,
-									// prediction on long distance air raid node will fail.
-									// Known issue 2: saved rating in DB will be incorrect,
-									// if thisNode.allyNoDamage is not correctly calculated on that sortie.
-									console.debug("Node " + thisNode.letter + " result rank", battle.rating, battle.sortie_id);
-									console.assert(battle.rating == (thisNode.predictedRankNight || thisNode.predictedRank), "Rank prediction mismatch", battle);
-									
-									console.debug("Node " + thisNode.letter + " result mvp", battle.mvp, battle.sortie_id);
-									if(thisNode.predictedMvpCapable){
-										const predictedMvps = thisNode.predictedMvpsNight || thisNode.predictedMvps || [];
-										console.assert(battle.mvp[0] == predictedMvps[0], "MVP prediction mismatch", battle);
-										if(battle.mvp[1]){
-											console.assert(battle.mvp[1] == predictedMvps[1], "Escort MVP prediction mismatch", battle);
-										}
-									} else {
-										console.info("MVP prediction incapable");
-									}
-								}
-								sinkShips[0] = sinkShips[0].concat(battle.shizunde[0]);
-								sinkShips[1] = sinkShips[1].concat(battle.shizunde[1]);
-								
+
 								// Enemies
-								$(".node_eformation img", nodeBox).attr("src", KC3Meta.formationIcon(thisNode.eformation) );
-								$(".node_eformation", nodeBox).attr("title", KC3Meta.formationText(thisNode.eformation) );
-								$.each(thisNode.eships.slice(0, 12), function(index, eship){
+								$(".node_eformation img", nodeBox).attr("src", KC3Meta.formationIcon(curKc3Node.eformation) );
+								$(".node_eformation", nodeBox).attr("title", KC3Meta.formationText(curKc3Node.eformation) );
+								$.each(curKc3Node.eships.slice(0, 12), function(index, eship){
 									if(eship > 0){
 										const mainEscort = index >= 6 ? "escort" : "main";
-										$(`.node_eship.${mainEscort}.node_eship_${index + 1} img`, curNodeBox)
+										const eshipSelector = `.node_eship.${mainEscort}.node_eship_${index + 1}`;
+										$(eshipSelector + " img", curNodeBox)
 											.attr("src", KC3Meta.abyssIcon(eship))
 											.attr("alt", eship)
 											.click(shipClickFunc);
-										$(`.node_eship.${mainEscort}.node_eship_${index + 1}`, curNodeBox)
+										$(eshipSelector, curNodeBox)
 											.removeClass(KC3Meta.abyssShipBorderClass())
 											.addClass(KC3Meta.abyssShipBorderClass(eship))
-											.show();
-										KC3QueueManager.deferTooltip(() => {
-											$(`.node_eship.${mainEscort}.node_eship_${index + 1}`, curNodeBox)
-												.addClass("hover")
-												.attr("title", curKc3Node.buildEnemyStatsMessage(index))
-												.lazyInitTooltip();
-										}, 9, self.tooltipLimiter);
-										if(thisNode.debuffed && index === 0){
-											//console.debug("Boss node " + thisNode.letter + " was debuffed", battle.sortie_id, thisNode);
-											$(`.node_eship.${mainEscort}.node_eship_${index+1}`, nodeBox)
-												.addClass("debuffed");
+											.show()
+											.addClass("hover")
+											.attr("titlealt", "")
+											.data("tooltipBuild", () => curKc3Node.buildEnemyStatsMessage(index))
+											.lazyInitTooltip({ content: $.lazyTooltipContent });
+										if(curKc3Node.debuffed && index === 0){
+											//console.debug("Boss node " + curKc3Node.letter + " was debuffed", battle.sortie_id, curKc3Node);
+											$(eshipSelector, curNodeBox).addClass("debuffed");
 										}
 									}
 								});
-								
+
 								// Support Exped/LBAS triggered
-								if(thisNode.supportFlag || thisNode.lbasFlag || thisNode.nightSupportFlag){
+								if(curKc3Node.supportFlag || curKc3Node.lbasFlag || curKc3Node.nightSupportFlag){
 									$(".node_support img", nodeBox).attr("src", "../../assets/img/ui/support.png");
 									if(
-										(thisNode.supportFlag && battleData.api_support_info) ||
-										(thisNode.nightSupportFlag && battleData.api_n_support_info)
+										(curKc3Node.supportFlag && battleData.api_support_info) ||
+										(curKc3Node.nightSupportFlag && battleData.api_n_support_info)
 									) {
 										const supportInfo = battleData.api_support_info || battleData.api_n_support_info;
 										const fleetId = (supportInfo.api_support_airatack||{}).api_deck_id
@@ -1560,51 +1610,45 @@
 										$(".node_support .exped", nodeBox).text(fleetId);
 										$(".node_support .exped", nodeBox).show();
 									}
-									$(".node_support .lbas", nodeBox).toggle(thisNode.lbasFlag);
-									KC3QueueManager.deferTooltip(() => {
-										$(".node_support", curNodeBox)
-											.attr("title", curKc3Node.buildSupportAttackMessage(curKc3Node, true))
-											.lazyInitTooltip();
-									}, 5, self.tooltipLimiter);
+									$(".node_support .lbas", nodeBox).toggle(curKc3Node.lbasFlag);
+									$(".node_support", curNodeBox)
+										.attr("titlealt", "")
+										.data("tooltipBuild", () => curKc3Node.buildSupportAttackMessage(curKc3Node, true))
+										.lazyInitTooltip({ content: $.lazyTooltipContent });
 								}else{
 									$(".node_support img", nodeBox).attr("src", "../../assets/img/ui/support-x.png");
 								}
-								
+
 								// Day Friendly Fleet aerial support triggered, or
 								// Night battle Friendly Fleet support triggered
 								if(battle.data.api_friendly_info || battle.yasen.api_friendly_info){
 									$(".node_result", nodeBox).addClass("icon5");
 									$(".node_friend img", nodeBox).attr("src", "../../assets/img/ui/friendly.png");
-									if(battle.data.api_friendly_kouku){
-										KC3QueueManager.deferTooltip(() => {
-											const msg = thisNode.buildFriendlyBattleMessage(battle.data, sortieTime, "kouku");
-											$(".node_friend", nodeBox)
-												.attr("title", [$(".node_friend", nodeBox).attr("title"), msg].compact().join("\n"))
-												.lazyInitTooltip();
-										}, 5, self.tooltipLimiter);
-									}
-									if(battle.yasen.api_friendly_battle){
-										KC3QueueManager.deferTooltip(() => {
-											const msg = thisNode.buildFriendlyBattleMessage(battle.yasen, sortieTime, "battle");
-											$(".node_friend", nodeBox)
-												.attr("title", [$(".node_friend", nodeBox).attr("title"), msg].compact().join("\n"))
-												.lazyInitTooltip();
-										}, 5, self.tooltipLimiter);
-									}
+									$(".node_friend", nodeBox)
+										.attr("titlealt", "")
+										.data("tooltipBuild", () => {
+											const messages = [];
+											if(battle.data.api_friendly_kouku)
+												messages.push(curKc3Node.buildFriendlyBattleMessage(battle.data, sortieTime, "kouku"));
+											if(battle.yasen.api_friendly_battle)
+												messages.push(curKc3Node.buildFriendlyBattleMessage(battle.yasen, sortieTime, "battle"));
+											return messages.join("\n");
+										})
+										.lazyInitTooltip({ content: $.lazyTooltipContent });
 								}else{
 									$(".node_result", nodeBox).removeClass("icon5");
 									$(".node_friend", nodeBox).hide();
 								}
-								
+
 								// Smoke Screen indicator, daytime only for now
-								if(thisNode.smokeType > 0){
+								if(curKc3Node.smokeType > 0){
 									$(".node_smoke", nodeBox).show()
-										.text(thisNode.smokeType)
-										.attr("title", KC3Meta.term("BattleSmokeScreen").format(thisNode.smokeType));
+										.text(curKc3Node.smokeType)
+										.attr("title", KC3Meta.term("BattleSmokeScreen").format(curKc3Node.smokeType));
 								} else {
 									$(".node_smoke", nodeBox).hide();
 								}
-								
+
 								// Barrage Balloon indicator, daytime only for now
 								if(!!battle.data.api_balloon_cell){
 									const fleetStates = battle.fleetStates || [];
@@ -1619,52 +1663,50 @@
 								} else {
 									$(".node_balloon", nodeBox).hide();
 								}
-								
+
 								// Conditions
-								$(".node_engage", nodeBox).text( thisNode.engagement[2] );
-								$(".node_engage", nodeBox).addClass( thisNode.engagement[1] );
-								$(".node_contact", nodeBox).text(thisNode.fcontact +" vs "+thisNode.econtact);
-								
+								$(".node_engage", nodeBox).text( curKc3Node.engagement[2] );
+								$(".node_engage", nodeBox).addClass( curKc3Node.engagement[1] );
+								$(".node_contact", nodeBox).text(curKc3Node.fcontact +" vs "+curKc3Node.econtact);
+
 								// Day Battle only or Night to Day Battle data
 								if((battleType & BATTLE_NIGHT) === 0){
 									// No detection, aerial and LBAS combat if Night2Day battle not go into day
 									// No detection for long range radar ambush node too, show wave mark instead
-									if(thisNode.detection[0]){
-										$(".node_detect", nodeBox).text( thisNode.detection[0] )
-											.addClass( thisNode.detection[1] )
-											.attr("title", thisNode.isLongRangeRaid ?
+									if(curKc3Node.detection[0]){
+										$(".node_detect", nodeBox).text( curKc3Node.detection[0] )
+											.addClass( curKc3Node.detection[1] )
+											.attr("title", curKc3Node.isLongRangeRaid ?
 												KC3Meta.term("BattleKindLongRangeRaid") :
-												"{0} vs {1}".format(thisNode.detection[0], thisNode.edetection[0])
+												"{0} vs {1}".format(curKc3Node.detection[0], curKc3Node.edetection[0])
 											);
 									}
-									
-									$(".node_airbattle", nodeBox).text( thisNode.airbattle[0] );
-									$(".node_airbattle", nodeBox).addClass( thisNode.airbattle[1] );
-									KC3QueueManager.deferTooltip(() => {
-										$(".node_airbattle", curNodeBox)
-											.attr("title", curKc3Node.buildAirPowerMessage())
-											.lazyInitTooltip();
-									}, 5, self.tooltipLimiter);
-									
+
+									$(".node_airbattle", nodeBox).text( curKc3Node.airbattle[0] );
+									$(".node_airbattle", nodeBox).addClass( curKc3Node.airbattle[1] );
+									$(".node_airbattle", curNodeBox)
+										.attr("titlealt", "")
+										.data("tooltipBuild", () => curKc3Node.buildAirPowerMessage())
+										.lazyInitTooltip({ content: $.lazyTooltipContent });
+
 									["Fighters","Bombers"].forEach(function(planeType){
 										["player","abyssal"].forEach(function(side,jndex){
 											var nodeName = ".node_"+(planeType[0])+(side[0]=='p' ? 'F' : 'A');
 											// Plane total counts
-											$(nodeName+"T",nodeBox).text(thisNode["plane"+planeType][side][0]);
+											$(nodeName+"T",nodeBox).text(curKc3Node["plane"+planeType][side][0]);
 											// Plane losses
-											if(thisNode["plane"+planeType][side][1] > 0)
-												$(nodeName+"L",nodeBox).text("-"+thisNode["plane"+planeType][side][1]);
+											if(curKc3Node["plane"+planeType][side][1] > 0)
+												$(nodeName+"L",nodeBox).text("-"+curKc3Node["plane"+planeType][side][1]);
 										});
 									});
-									$("span.node_BAL",nodeBox).toggleClass("aaci_loss", !!thisNode.antiAirFire && thisNode.antiAirFire.length > 0);
-									KC3QueueManager.deferTooltip(() => {
-										$(".node_planes", curNodeBox)
-											.attr("title", curKc3Node.buildAirBattleLossMessage())
-											.lazyInitTooltip();
-									}, 7, self.tooltipLimiter);
+									$("span.node_BAL",nodeBox).toggleClass("aaci_loss", !!curKc3Node.antiAirFire && curKc3Node.antiAirFire.length > 0);
+									$(".node_planes", nodeBox)
+										.attr("titlealt", "")
+										.data("tooltipBuild", () => curKc3Node.buildAirBattleLossMessage())
+										.lazyInitTooltip({ content: $.lazyTooltipContent });
 								}
 								//console.debug(`${thisNode.sortie} ${thisNode.letter}`, thisNode);
-								
+
 								// Node EXP
 								[["base","nodal"],["hq","hq"]].forEach(function(x){
 									if(!!battle[x[0]+"EXP"]) {
@@ -1673,18 +1715,41 @@
 										$(".node_exp."+x[1],nodeBox).css("visibility",'hidden');
 									}
 								});
-								
+
 								// Add box to UI
-								$(".sortie_nodes", sortieBox).append( nodeBox );
-								
-								// Filter and do whatever, such as dump API data with friend fleet
-								if(typeof window.dumpBattleNode === "function")
-									window.dumpBattleNode.call(self, battle, thisNode, sortie);
+								$(".sortie_nodes_inner", sortieBox).append( nodeBox );
 							});
-							$(".sortie_nodes", sortieBox).append( $("<div>").addClass("clear") );
-						}, 3, self.tooltipLimiter);
+
+							// Filter and do whatever, such as dump API data with friend fleet
+							if(typeof window.dumpBattleNode === "function")
+								window.dumpBattleNode.call(self, battle, thisNode, sortie);
+						});
+						// The node details are collapsed by default,
+						// build them when the N toggle opens the area
+						addPendingBuild(sortieBox, "sortie_nodes", () => {
+							nodeBuilders.forEach(buildNode => buildNode());
+						});
 					}
-					
+
+					// Hide unused node slots, keep only the recorded path
+					$(".sortie_edges .sortie_edge", sortieBox).each(function(index){
+						if(index >= edges.length){
+							$(this).hide();
+						}
+					});
+
+					// Use as many node columns as the row fits; 7 is the fallback minimum
+					const edgesEl = $(".sortie_edges", sortieBox);
+					const edgeEl = edgesEl[0];
+					if(edgeEl){
+						const styles = window.getComputedStyle(edgeEl);
+						const nodeSize = parseFloat(styles.getPropertyValue("--event-node-size")) || 26;
+						const nodeGap = parseFloat(styles.getPropertyValue("--event-node-gap")) || 2;
+						const avail = edgesEl.width();
+						const fits = avail > 0 ? Math.floor((avail + nodeGap) / (nodeSize + nodeGap)) : nodeMaxCols(sortieBox);
+						edgesEl.toggleClass("two_lines", edges.length > fits);
+					}
+
 					var mstat = mapInfo.stat,
 						sstat = $(".sortie_stat", sortieBox),
 						kstat = ["now","max"];
@@ -1739,6 +1804,22 @@
 			});
 
 			requestAnimationFrame(() => {
+				// Batch toggles keep their state across page changes,
+				// build the areas they keep open for the new boxes.
+				$(".tab_"+tabCode+" .sortie_batch_toggles .sortie_toggle.active:not(.sortie_toggle_in)")
+					.each(function(){
+						const targetName = $(this).data("target");
+						$(".tab_"+tabCode+" .sortie_list .sortie_box").each(function(){
+							buildPendingTarget($(this), targetName);
+						});
+					});
+				// Restore the expanded state for boxes kept open by batch toggles
+				$(".tab_"+tabCode+" .sortie_list .sortie_box").each(function(){
+					const box = $(this);
+					const anyActive = box.find(".sortie_info .sortie_toggles .sortie_toggle.active:not(.sortie_toggle_in)").length > 0;
+					box.toggleClass("expanded", anyActive);
+					syncItemExpanded(box);
+				});
 				$(".tab_" + tabCode + " .sortie_list").createChildrenTooltips();
 			});
 
@@ -2031,5 +2112,38 @@
 		};
 		
 	};
-	
+
+	// The expanded areas of a sortie box are built on first expand,
+	// their content is not needed while the area is collapsed.
+	const addPendingBuild = function(sortieBox, targetName, build) {
+		const builds = sortieBox.data("pendingBuilds") || {};
+		builds[targetName] = build;
+		sortieBox.data("pendingBuilds", builds);
+	};
+
+	const buildPendingTarget = function(sortieBox, targetName) {
+		const builds = sortieBox.data("pendingBuilds");
+		if(!builds || !builds[targetName]) {
+			return;
+		}
+		const build = builds[targetName];
+		delete builds[targetName];
+		try {
+			build();
+		} catch(e) {
+			console.error("Sortie content rendering exception", e);
+		}
+		sortieBox.createChildrenTooltips();
+	};
+
+	// Pack saved equipment ids into compact icon slots, ex slot included.
+	KC3SortieLogs.equipSlots = function(equipIds) {
+		return equipIds.reduce((slots, gearId) => {
+			if (gearId > 0) {
+				slots.push({ slot: slots.length + 1, gearId });
+			}
+			return slots;
+		}, []);
+	};
+
 })();

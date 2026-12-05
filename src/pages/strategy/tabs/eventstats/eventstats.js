@@ -2,6 +2,7 @@
 	"use strict";
 
 	const handlableWorld = 40;
+	const formatNumber = value => value.toLocaleString();
 
 	KC3StrategyTabs.eventstats = new KC3StrategyTab("eventstats");
 
@@ -124,10 +125,16 @@
 		},
 
 		loadEventStatistics: function() {
-			if (!KC3Meta.isEventWorld(this.world)) { return; }
+			if (!KC3Meta.isEventWorld(this.world)) {
+				$(".cost_table").hide();
+				$(".metrics_table").hide();
+				return;
+			}
 			$(".loading").show();
 			$(".table5").hide();
-			$(".lbcons").hide();
+			$(".cost_table").hide();
+			$(".metrics_table").hide();
+			$(".cost_table tbody").empty();
 			$(".map_list").html("").hide();
 			$(".memorial").hide();
 
@@ -443,39 +450,64 @@
 			};
 			if (this.world >= handlableWorld) {
 				Object.keys(map).forEach(key => {
-					let str = "<tr><td>" + map[key] + "</td>";
-					const vals = this.stats[key];
-					const topFive = getTopFive(vals);
-					for (let i = 0; i < Math.min(5, topFive.length); i++) {
-						str += '<td><img class="shipiconimg" src="'
-							+ KC3Meta.shipIcon(topFive[i].key)
-							+ '" title="'
-							+ KC3Meta.shipNameById(topFive[i].key)
-							+ '"></img>'
-							+ `<span>${topFive[i].value}</span></td>`;
-					}
-					str += "</tr>";
-					$(".table5").append(str);
+					const row = $(".factory .stat_row").clone();
+					$(".stat_label", row).text(map[key]);
+					const topFive = getTopFive(this.stats[key]);
+					$(".stat_ship", row).each((index, cell) => {
+						if (index >= topFive.length) {
+							$(cell).remove();
+							return;
+						}
+						$("img", cell)
+							.attr("src", KC3Meta.shipIcon(topFive[index].key))
+							.attr("title", KC3Meta.shipNameById(topFive[index].key));
+						$("span", cell).text(formatNumber(topFive[index].value));
+					});
+					$(".table5 tbody").append(row);
 				});
 			}
 
-			const buildLBMessage = consumption => {
-				return consumption.map((v, i) => {
-					const icon = $("<img />").attr("src", "/assets/img/client/" +
-					["fuel.png", "ammo.png", "steel.png", "bauxite.png",
-					"ibuild.png", "bucket.png", "devmat.png", "screws.png"][i]
-					).width(13).height(13).css("margin", "-3px 2px 0 0");
-					return i < 4 ? $("<div/>").append(icon).append(v).html() : "";
-				}).join(" ");
+			const costTableBody = $(".cost_table tbody");
+
+			const appendMapGroup = title => {
+				const row = $(".factory .map_group").clone();
+				$("th", row).text(title);
+				row.appendTo(costTableBody);
 			};
-			const buildConsMessage = consumption => {
-				return consumption.map((v, i) => {
-					const icon = $("<img />").attr("src", "/assets/img/client/" +
-					["fuel.png", "ammo.png", "steel.png", "bauxite.png",
-					"ibuild.png", "bucket.png", "devmat.png", "screws.png"][i]
-					).width(13).height(13).css("margin", "-3px 2px 0 0");
-					return i < 6 ? $("<div/>").append(icon).append(v).html() : "";
-				}).join(" ");
+
+			const appendCostRow = (label, runs, consumption, rowClass, columns = 6) => {
+				const row = $(".factory .cost_row_template").clone()
+					.removeClass("cost_row_template")
+					.addClass(rowClass);
+				$("th", row).text(label);
+				$(".runs", row).text(runs == null ? "" : formatNumber(runs));
+				$(".cost_value", row).each((index, cell) => {
+					$(cell).text(index < columns && consumption
+						? formatNumber(consumption[index] || 0)
+						: "");
+				});
+				row.appendTo(costTableBody);
+			};
+
+			const appendFinisherNote = result => {
+				const row = $(".factory .finisher_note").clone();
+				$(".note_ship_icon", row)
+					.attr("src", KC3Meta.shipIcon(result.ship))
+					.attr("title", KC3Meta.shipName(result.ship));
+				$(".note_ship", row).text(KC3Meta.shipName(result.ship));
+				$(".note_damage", row).text(formatNumber(result.damage));
+				$(".note_overkill", row).text(result.overkill > 0
+					? `(${formatNumber(result.overkill)} overkill)`
+					: "exactly");
+				row.appendTo(costTableBody);
+			};
+
+			const appendBossNote = (bossCount, sortieCount) => {
+				const row = $(".factory .boss_note").clone();
+				$(".boss_count", row).text(formatNumber(bossCount));
+				$(".boss_total", row).text(formatNumber(sortieCount));
+				$(".boss_ratio", row).text(Math.floor(bossCount / sortieCount * 10000) / 100);
+				row.appendTo(costTableBody);
 			};
 
 			const difficutlies = ["Casual", "Easy", "Normal", "Hard"];
@@ -492,40 +524,31 @@
 				// Casual offset implemented from Winter 2018 onwards
 				if (this.world < 41) { difficulty += 1; }
 				const mapTitle = `E${mapnum}${KC3Meta.term(`EventRank${difficutlies[difficulty - 1]}Abbr`)}`;
-				const curBox = $(".tab_eventstats .factory .map_box").clone();
-				curBox.attr("id", "e-" + mapnum);
+				appendMapGroup(mapTitle);
 
-				$(".map_title", curBox).text(mapTitle);
 				if (this.stats.clearConsumption[i] && this.world > 38) {
-					$(".clear_runs", curBox).append("Clear Runs: " + this.stats.clearCount[i] + ", Cost: " + buildConsMessage(this.stats.clearConsumption[i]));
-					//$(".clear_cost", curBox).append("Clear Expenditure: " + buildConsMessage(this.stats.clearConsumption[i]));
+					appendCostRow("Clear", this.stats.clearCount[i], this.stats.clearConsumption[i], "cost_row");
 				}
 
 				if (this.stats.lastDanceConsumption[i]) {
-					$(".ld_runs", curBox).append("LD Runs: " + this.stats.ldCount[i] + ", Cost: " + buildConsMessage(this.stats.lastDanceConsumption[i]));
-					//$(".ld_cost", curBox).append("LD Expenditure: " + buildConsMessage(this.stats.lastDanceConsumption[i]));
+					appendCostRow("Last Dance", this.stats.ldCount[i], this.stats.lastDanceConsumption[i], "cost_row");
 				}
 
+				appendCostRow("Total", this.stats.sortieCount[i], this.stats.sortieConsumption[i], "cost_row total_row");
+
 				if (this.stats.lastHits[i]) {
-					const result = this.stats.lastHits[i];
-					let str = "{0} finished off the boss with {1} damage".format(
-						KC3Meta.shipName(result.ship), result.damage
-					);
-					if (result.overkill > 0) { str += ` (${result.overkill} overkill)`; }
-					else { str += " exactly"; }
-					$(".clear_attack", curBox).append(str);
+					appendFinisherNote(this.stats.lastHits[i]);
 				}
-				//$(".boss_runs", curBox).text("Boss Reaches: " + this.stats.bossCount[i]);
-				if (this.world < handlableWorld) { // eventmap not saved yet
-					$(".total_runs", curBox).append("Total Runs: " + `${this.stats.sortieCount[i]}`);
-				} else {
-					$(".total_runs", curBox).append("Boss Reaches / Total Runs: " + `${this.stats.bossCount[i]} / ${this.stats.sortieCount[i]}`
-						+ ` (${Math.floor(this.stats.bossCount[i] / this.stats.sortieCount[i] * 10000) / 100}%)`);
+				if (this.world >= handlableWorld && this.stats.sortieCount[i]) {
+					appendBossNote(this.stats.bossCount[i] || 0, this.stats.sortieCount[i]);
 				}
-				$(".total_cost", curBox).append("Total Cost: " + buildConsMessage(this.stats.sortieConsumption[i]));
-				totalCost = adder(totalCost, this.stats.sortieConsumption[i]);
-				curBox.appendTo(".map_list");
+				if (this.stats.sortieConsumption[i]) {
+					totalCost = adder(totalCost, this.stats.sortieConsumption[i]);
+				}
 			}
+
+			appendCostRow("Land Base", null, this.stats.lbConsumption, "summary_row summary_start", 4);
+			appendCostRow("Total Event", null, totalCost, "summary_row total_row");
 
 			Object.keys(this.stats.kuso).forEach(sortieId => {
 				// Currently sunk ship icons are ordered in raw sortie/battle/finding order,
@@ -538,14 +561,12 @@
 				});
 			});
 
-			$(".lbcons").append("Land Base Cost: " + buildLBMessage(this.stats.lbConsumption));
-			$(".totalcons").append("Total Event Cost: " + buildConsMessage(totalCost));
-			$(".overalldam").append("Overall Damage Dealt: " + this.stats.overallDamageDealt);
-			$(".damecons").append("Damage Control Consumed in Battles: " + this.stats.dameconCount);
+			$(".overalldam").text(formatNumber(this.stats.overallDamageDealt));
+			$(".damecons").text(formatNumber(this.stats.dameconCount));
 			$(".loading").hide();
 			$(".table5").show();
-			$(".lbcons").show();
-			$(".map_list").show();
+			$(".cost_table").show();
+			$(".metrics_table").show();
 			$(".memorial").toggle(Object.notEmpty(this.stats.kuso));
 		},
 	};

@@ -70,7 +70,11 @@ function formatData(startHour, endHour, options, result){
 		// Fill the label name
 		let pointHour = startHour + (options.interval * i);
 		let pointDate = new Date(pointHour * 60 * 60 * 1000);
-		labels[i] = (pointDate.getMonth()+1) + "-" + pointDate.getDate();
+		let pointMonth = pointDate.getMonth() + 1;
+		let pointDay = pointDate.getDate();
+		labels[i] = options.isoFormat
+			? (pointMonth < 10 ? "0" : "") + pointMonth + "-" + (pointDay < 10 ? "0" : "") + pointDay
+			: pointMonth + "-" + pointDay;
 		if (options.interval < 24) {
 			labels[i] += " " + (pointDate.getHours()<10?"0":"") + pointDate.getHours() + "00";
 		}

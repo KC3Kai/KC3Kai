@@ -1,7 +1,9 @@
 ﻿(function(){
 	"use strict";
 	/*jshint: validthis true*/
-	
+
+	const formatNumber = value => value.toLocaleString();
+
 	KC3StrategyTabs.overlodger = new KC3StrategyTab("overlodger");
 	
 	/* Local Variables
@@ -147,6 +149,7 @@
 		dataBuffer: {},
 		totalBuffer: [],
 		flatBuffer: [],
+		fetchedHour: null,
 		sortieBuffer: {},
 		sortieRange: {},
 		
@@ -475,7 +478,11 @@
 			if (typeof mdb == "undefined" || mdb === null) {
 				return false;
 			}
-			
+
+			// Fetch the visible window again so ledger rows added while
+			// the tab was hidden are picked up
+			self.fetchedHour = null;
+
 			// Refresh Map Data Buffer
 			$.each(mapBuffer,function(k,v){ delete mapBuffer[k]; });
 			$.each(sortieCache,function(k,v){ delete sortieCache[k]; });
@@ -633,12 +640,26 @@
 				var
 					targetBox = $(".factory .lodger-data .materials",baseContext),
 					mDataBox  = $(".factory .material.base-material",baseContext).clone();
-				
+
 				$("img",mDataBox).attr('src',['../../../../assets/img/client/',v,'.png'].join(''));
 				mDataBox
 					.addClass([v,k < 4 ? 'rsc' : 'csm'].join(' '))
 					.removeClass('base-material')
 					.insertBefore($(".clear",targetBox));
+			});
+
+			// One header row of material icons above the entries
+			$.each(iconData,function(k,v){
+				var
+					headBox = $(".factory .material.base-material",baseContext).clone(),
+					headRow = $(".materials-head .materials",baseContext);
+
+				$("img",headBox).attr('src',['../../../../assets/img/client/',v,'.png'].join(''));
+				$("span",headBox).remove();
+				headBox
+					.addClass([v,k < 4 ? 'rsc' : 'csm'].join(' '))
+					.removeClass('base-material')
+					.insertBefore($(".clear",headRow));
 			});
 			
 			$.each(self.filter,function(k,v){
@@ -969,57 +990,9 @@
 						});
 					}).call(this,threads.watchThread('SortieBound'));
 					
-					// ASYNC == Fetch Available Data
-					(function AsyncFetch(thr){
-						// totalBuffer is ordered by id desc
-						var latestItem = this.totalBuffer[0] || {};
-						// Fetch new buffer
-						KC3Database.get_lodger_data(
-							Range(latestItem.id || 0,Infinity,0,1),
-							function(newBuffer){
-								// Process here
-								var newTotalBuffer = [];
-								try {
-									for(var index in newBuffer) { // tested and faster than those forEach :joy:
-										var
-											newData   = newBuffer[index],
-											
-											givenType = /([a-z]+)(\d*)/.exec(newData.type),
-											givenAry  = self.dataBuffer[givenType[1]],
-											newItem   = new KC3LedgerBuffer(
-												newData.id,
-												newData.hour,
-												newData.data,
-												givenType[1],
-												dataScale[Object.keys(self.dataBuffer).indexOf(givenType[1])],
-												givenType[2]
-											);
-										//[givenAry,self.totalBuffer].forEach(function(bufferArray){
-										//	if(bufferArray.every(function(buffer){
-										//		return !buffer.equals(newItem);
-										//	}))
-										//		bufferArray.push(newItem);
-										//});
-										givenAry.push(newItem);
-										newTotalBuffer.push(newItem);
-									}
-									for (var n = newTotalBuffer.length; n > 0; n-=1000) {
-										newTotalBuffer.unshift.apply(self.totalBuffer, newTotalBuffer.slice(Math.max(0, n - 1000), n));
-									}
-								} catch (e) {
-									console.error("Fetching incremental data", e);
-								} finally {
-									bufferCancel = false;
-									thr.resolve(newBuffer.length);
-								}
-							}
-						);
-					}).call(this,threads.watchThread('CollectBuffer'));
-					
 					$.when.apply(null,threads).then(function(){
 						console.debug.apply(console,["Async completed"].concat([].slice.apply(arguments)));
-						// Finalize
-						refreshCurrentBuffer.call(self);
+						// Finalize: resetBuffer fetches the visible window if not cached yet
 						$(".filterRefresh",baseContext).trigger('click');
 					},function(e){
 						console.error("Thread execution failed", e);
@@ -1255,11 +1228,12 @@
 						$('button,input,select,option',baseContext).prop('disabled',true);
 						$(".loading").show();
 						var time = Date.now();
+						// resetBuffer hides .loading once the (possibly async)
+						// fetch and render finish
 						self.resetBuffer();
 						$(".filterGroup",baseContext).trigger('refresh');
 						$(this).trigger('refresh');
 						time = Date.now() - time;
-						$(".loading").hide();
 						//console.debug("Refresh done in", time, "ms");
 					});
 		},
@@ -1268,56 +1242,72 @@
 			var
 				self = this,
 				timeRangeAry = lookupDays();
-			
+			const flatSet = new Set(self.flatBuffer);
+			const shownRows = [];
+			const maxLen = [1,1,1,1,1,1,1,1];
+
 			$(".lodger-header",baseContext).text(
 				[1,2].reduce(function(str,key,ind){
 					return str.replace('%DATE' + key,dateFormat(lookupBound[ind] * 3600000,'yyyy-mm-dd (ddd) HH:' + ['00','59'][ind], false, KC3Translation.getLocale()));
 				},KC3Meta.term('LodgerLabel'))
 			);
-			
+
+			// First pass: visible rows and the longest value of each column
 			$.each(self.dataBuffer,function(k,v){
 				var wholeData = (k==='overall');
-				
+
 				if((!self.filter[k] && !wholeData) || (
 					(Range(1,2).inside(self.sortie.Filter) || (self.sortie.Filter == 3 && self.sortie.Period % 3 === 0)) && (k!=='sortie')
 				)) {
 					$(".lodger-data." + k,$(".lodger-statistics",baseContext)).hide(100);
 					return true;
 				}
-				
+
 				var
-					availData = v.filter(function(buff){return self.flatBuffer.indexOf(buff) >= 0;}),
-					baseName  = $(".filterData",baseContext).filter(function(i,x){
-						return $("input",x).data('ref') == k;
-					}).find(".filterText").text() || KC3Meta.term('Lodger'+k),
-					matrSum   = [0,0,0,0,0,0,0,0],
-					rating    = {
-						box : $(".lodger-data." + k,".lodger-statistics"),
-						val : availData.length ? calculateRating.call(null, timeRangeAry, availData) : NaN
-					};
-				
-				
+					availData = v.filter(function(buff){return flatSet.has(buff);}),
+					matrSum   = [0,0,0,0,0,0,0,0];
+
 				if(wholeData){
 					matrSum = self.flatBuffer.reduce(function(pre,cur){
 						return pre.map(function(cval,cind){ return cval + Number(cur.matr[cind]); });
 					},matrSum);
-					rating.val = self.dataRating;
-				} else if(isNaN(rating.val)){
-					rating.val = CONST.ratingOffset;
-				} else {
+				} else if(availData.length) {
 					matrSum = availData.reduce(function(pre,cur){
-						return pre.map(function(cval,cind){ return cval + cur.matr[cind]; });
+						return pre.map(function(cval,cind){ return cval + Number(cur.matr[cind]); });
 					},matrSum);
 				}
-				
+
+				matrSum.forEach(function(value,idx){
+					maxLen[idx] = Math.max(maxLen[idx],formatNumber(value).length);
+				});
+				shownRows.push({kind:k, wholeData:wholeData, availData:availData, matrSum:matrSum});
+			});
+
+			// Second pass: render
+			shownRows.forEach(function(row){
+				var
+					k         = row.kind,
+					wholeData = row.wholeData,
+					availData = row.availData,
+					matrSum   = row.matrSum,
+					baseName  = $(".filterData",baseContext).filter(function(i,x){
+						return $("input",x).data('ref') == k;
+					}).find(".filterText").text() || KC3Meta.term('Lodger'+k),
+					rating    = {
+						box : $(".lodger-data." + k,".lodger-statistics"),
+						val : wholeData
+							? self.dataRating
+							: (availData.length ? calculateRating.call(null, timeRangeAry, availData) : CONST.ratingOffset)
+					};
+
 				rating.OK  = rating.val / 2;
 				rating.NG  = CONST.ratingMagnitude - rating.OK;
-				
+
 				rating.NG *= 100/CONST.ratingMagnitude;
 				rating.OK *= 100/CONST.ratingMagnitude;
-				
+
 				rating.excess = Math.max(rating.NG,rating.OK)>100;
-				
+
 				var
 					normalizedMagnitude = Math.max(-CONST.ratingMagnitude,
 						Math.min(CONST.ratingMagnitude,rating.val - CONST.ratingOffset)
@@ -1325,7 +1315,7 @@
 					normalizedRating = Math.qckInt('ceil',normalizedMagnitude,2,false,true),
 					ratingCond = (rating.val < CONST.ratingOffset) ? 'NG' : 'OK',
 					texifyRating = Math.qckInt('ceil',Math.abs(normalizedMagnitude),0);
-				
+
 				rating.box
 					.find('.bar.NG,.bar.OK').each(function(idx,elm){
 						// For every NG/OK bar, put their bar value
@@ -1357,13 +1347,16 @@
 							.addClass((matrOvr && 'over') || (matrExc && 'full') || (matrHlf && 'half') || "")
 							.addClass(Math.abs(parseInt(matrVal,10)) > 0 ? (Math.sign(matrVal) >= 0 ? 'OK' : 'NG') : '')
 							.attr('data-actual-value',matrVal);
-						$("span",elm).text(matrOvr ? matrVal.shorten() : matrVal);
+						$("span",elm)
+							.text(formatNumber(matrVal))
+							.css('width',maxLen[idx] + 'ch');
 					}).end()
 					.show(100);
 				//console.debug("Refreshing", k, "done");
-			}.bind(ctx));
-			
+			});
+
 			$(".filterRefresh",baseContext).trigger('enable-flag');
+			$(".loading",baseContext).hide();
 			//console.debug("All items refreshing done");
 		},
 		
@@ -1373,12 +1366,10 @@
 				console.info("Rejected attempt to modify the locked buffer, please wait gently");
 				return false;
 			}
-			
+
 			lookupBound = Array.apply(null,$('input[type=datetime-local]',baseContext)
 				.map(function(i,x){return x.valueAsNumber;})).reverse();
-			
-			bufferCancel = true;
-			
+
 			switch(true){
 				case(!this.timeRange.duration):
 					lookupBound[0] = -Infinity;
@@ -1388,10 +1379,10 @@
 					var
 						args = [this.timeRange.rate],
 						next = new Date(lookupBound[0]);
-					
+
 					if(this.timeRange.duration & 2)
 						args.unshift(null,1);
-					
+
 					lookupBound[1] = next[['shift',tDurEnum[this.timeRange.duration][0]].join('')]
 						.apply(next,args)
 						.getTime() - 1;
@@ -1399,7 +1390,7 @@
 				default:
 				break;
 			}
-			
+
 			var GMT = (new Date()).getTimezoneOffset() * 60000;
 			// Convert UnixTimestamp into UnixHour
 			lookupBound.push.apply(lookupBound,
@@ -1407,22 +1398,66 @@
 					.map(function(x,i){ return Math.hrdInt('floor',(x + GMT)/3.6,6,1); }
 				)
 			);
-			
-			var dupeBuffer = this.totalBuffer.slice();
-			var oldCmp = lookupBound.slice();
-			var lookupCheck = (function(){
-				var rangeCache = Range.apply(null,oldCmp);
-				function fnLookupCheck(buf,i){return rangeCache.inside(buf.hour); }
-				return fnLookupCheck;
-			}).call(this);
-			
-			for(var i in lookupBound) {
-				dupeBuffer.reverse();
-				lookupBound[i] = (dupeBuffer.find( lookupCheck ) || {hour:lookupBound[i]}).hour;
+
+			// Window requested by the date inputs, before snapping to existing rows
+			const requestedBound = lookupBound.slice();
+
+			const refresh = () => {
+				const dupeBuffer = self.totalBuffer.slice();
+				const oldCmp = lookupBound.slice();
+				const lookupCheck = (() => {
+					const rangeCache = Range.apply(null,oldCmp);
+					function fnLookupCheck(buf,i){return rangeCache.inside(buf.hour); }
+					return fnLookupCheck;
+				})();
+
+				for(let i in lookupBound) {
+					dupeBuffer.reverse();
+					lookupBound[i] = (dupeBuffer.find( lookupCheck ) || {hour:lookupBound[i]}).hour;
+				}
+
+				refreshCurrentBuffer.call(self);
+				self.refreshList();
+			};
+
+			if(
+				this.fetchedHour &&
+				requestedBound[0] >= this.fetchedHour[0] &&
+				requestedBound[1] <= this.fetchedHour[1]
+			) {
+				refresh();
+				return true;
 			}
-			
-			refreshCurrentBuffer.call(this);
-			this.refreshList();
+
+			// Only the visible window is needed. The full table can hold
+			// hundreds of thousands of rows and freeze the tab for seconds.
+			bufferCancel = true;
+			this.fetchedHour = requestedBound.slice();
+			$(".loading",baseContext).show();
+			KC3Database.get_lodger_data(
+				Range(0,Infinity,0,1),
+				function(newBuffer){
+					bufferCancel = false;
+					try {
+						loadLedgerBuffer.call(self,newBuffer);
+						refresh();
+					} catch (e) {
+						self.fetchedHour = null;
+						console.error("Processing ledger data", e);
+						$(".filterRefresh",baseContext).trigger('enable-flag');
+						$(".loading",baseContext).hide();
+					}
+				},
+				function(e){
+					bufferCancel = false;
+					self.fetchedHour = null;
+					console.error("Fetching ledger data", e);
+					$(".filterRefresh",baseContext).trigger('enable-flag');
+					$(".loading",baseContext).hide();
+				},
+				(isFinite(requestedBound[0]) && isFinite(requestedBound[1])) ? requestedBound : null
+			);
+			return true;
 		}
 		
 	};
@@ -1552,7 +1587,45 @@
 	
 	/* Local Function
 	----------------------------------------------- */
-	
+
+	// Rebuild the in-memory buffers from a freshly fetched ledger window
+	function loadLedgerBuffer(newBuffer){
+		/*jshint validthis: true*/
+		const
+			self = this,
+			newTotalBuffer = [],
+			kindIndex = {};
+
+		Object.keys(self.dataBuffer).forEach((kind,index) => {
+			kindIndex[kind] = index;
+			self.dataBuffer[kind].splice(0);
+		});
+
+		for(const index in newBuffer) { // tested and faster than those forEach :joy:
+			const
+				newData   = newBuffer[index],
+				givenType = /([a-z]+)(\d*)/.exec(newData.type);
+
+			if(typeof kindIndex[givenType[1]] != 'number') { continue; }
+			newTotalBuffer.push(new KC3LedgerBuffer(
+				newData.id,
+				newData.hour,
+				newData.data,
+				givenType[1],
+				dataScale[kindIndex[givenType[1]]],
+				givenType[2]
+			));
+		}
+
+		self.totalBuffer.splice(0);
+		for (let n = newTotalBuffer.length; n > 0; n-=1000) {
+			self.totalBuffer.unshift.apply(self.totalBuffer, newTotalBuffer.slice(Math.max(0, n - 1000), n));
+		}
+		newTotalBuffer.forEach(item => {
+			self.dataBuffer[item.kind].push(item);
+		});
+	}
+
 	function refreshCurrentBuffer(){
 		// This is a private function for the lodger tab itself though.
 		/*jshint validthis: true*/
@@ -1562,11 +1635,12 @@
 		var
 			self = this,
 			fun  = self.wholeSortieFilter;
-		
-		var d,i,a,t,pr;
+
+		let d,i,a,t,pr,hourRange;
 		allBuffer.splice(0);
 		t = Date.now();
 		pr = (self.sortie.Filter == 3 && self.sortie.World) ? sortieCache[self.sortie.World].langeE(Math.sign(self.sortie.Period),self.sortie.Map) : Range();
+		hourRange = Range.apply(null,lookupBound);
 		for(i=0,a=this.totalBuffer;i<a.length;i++){
 			//if((Date.now() - t) > 10000) {
 			//	console.error("Operation timeout after executing",i+1,"data");
@@ -1574,7 +1648,7 @@
 			//}
 			d = a[i];
 			if( self.filter[d.kind] &&
-					Range.apply(null,lookupBound).inside(d.hour) &&
+					hourRange.inside(d.hour) &&
 					(self.sortie.World <= 10 || pr.inside(d.id)) &&
 					((typeof fun !== 'function') || fun.call(self,d.kind,d,i,a))
 				)
@@ -1585,7 +1659,7 @@
 		}
 		this.flatBuffer = Object.freeze(allBuffer.sort(function(x,y){return x.hour - y.hour;}).slice(0));
 		this.dataRating = calculateRating.call(null, lookupDays(), allBuffer);
-		
+
 		return true;
 	}
 	

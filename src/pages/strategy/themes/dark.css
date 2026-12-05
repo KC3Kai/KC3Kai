@@ -413,10 +413,12 @@ button, input, select, textarea {
 /* CONTENT
 -------------------------------*/
 #content {
+	--content-bg:#222222;
 	width:calc(100% - 100px);
 	float:left;
-	background:#222222;
-	overflow:hidden;
+	background:var(--content-bg);
+	/* clip, not hidden: overflow:hidden makes this a scroll container and breaks position:sticky */
+	overflow:clip;
 	margin:0px 0px 60px 0px;
 }
 #content.dev-only {
@@ -424,6 +426,21 @@ button, input, select, textarea {
 }
 #contentHtml {
 	width:calc(100% + 2px);
+}
+
+/* TOP MENU MODE
+-------------------------------*/
+body.menu_top #menu {
+	background:#2e2e2e;
+	box-shadow:0 1px 3px #000;
+}
+body.menu_top #menu .submenu ul.menulist {
+	background:#414141;
+	border:1px solid #000;
+	box-shadow:0 2px 4px #000;
+}
+body.menu_top #menu .submenu:has(li.active) .title {
+	color:#ffcc00;
 }
 
 /* COMMONS: TITLE
@@ -876,35 +893,55 @@ button, input, select, textarea {
 }
 
 /* Ship List */
-.tab_ships .filters .fold_button {
-	background:#cccccc;
+.ship_filter_panel .fold_button {
+	color:#cccccc;
 }
-.tab_ships .massSelect .hover,
+.ship_filter_panel .massSelect .hover,
 .tab_ships .ship_export .hover {
 	color:#ffffff
 }
-.tab_ships .massSelect .hover {
+.ship_filter_panel .massSelect .hover {
 	border-radius:0px;
 }
-.tab_ships .massSelect .hover.on {
+.ship_filter_panel .massSelect .hover.on {
 	color:#ffcc00;
 	background:#5f5f5f;
 	border-radius:0px;
 }
-.tab_ships .massSelect dl {
-	width: calc(33% - 2px);
+.ship_filter_panel .filter_card {
+	background:#202020;
+	border:1px solid #2d2d2d;
 }
-.tab_ships .massSelect dl.halfwide {
-	width: calc(50% - 4px);
+.ship_filter_panel .filter_group_title {
+	color:#8f8f8f;
 }
-.tab_ships .massSelect dl.fullwide {
-	width: calc(100% - 4px);
+.ship_filter_panel .massSelect .filter_group_reset {
+	color:#7f7f7f;
 }
-.tab_ships .massSelect dl.halfwide .hover.on {
-	padding: 0 2px;
+.ship_filter_panel .massSelect .filter_group_reset:hover {
+	color:#ffffff;
+	background:#2e2e2e;
 }
-.tab_ships .filters .ship_types {
-	width: calc(100% + 18px);
+.ship_filter_panel .massSelect .type_controls .hover {
+	color:#d4d4d4;
+	border:1px solid #3a3a3a;
+	border-radius:4px;
+}
+.ship_filter_panel .massSelect .type_controls .hover:hover {
+	color:#ffffff;
+	background:#2e2e2e;
+}
+.ship_filter_panel .ship_types {
+	width:100%;
+}
+.tab_ships .stats_table th {
+	color:#8f8f8f;
+}
+.tab_ships .stats_table td {
+	color:#e0e0e0;
+}
+.tab_ships .stats_table .stats_row_label {
+	color:#c6c6c6;
 }
 .tab_ships .ship_list.scroll_fix::-webkit-scrollbar-track {
 	background: #303030;
@@ -916,18 +953,18 @@ button, input, select, textarea {
 	filter: invert(100%);
 	-webkit-filter: invert(100%);
 }
-.tab_ships .filters .massSelect .hover:hover,
-.tab_ships .filters .ship_filter_type:hover,
+.ship_filter_panel .massSelect .hover:hover,
+.ship_filter_panel .ship_filter_type:hover,
 .tab_ships .ship_export .hover:hover,
 .tab_ships .advanced_sorter .adv_sorter:hover,
 .tab_ships .control_buttons .reset_default:hover {
 	background:#555555;
 }
-.tab_ships .show_name_filter .name_criteria,
-.tab_ships .ship_level_filter input {
+.ship_filter_panel .show_name_filter .name_criteria,
+.ship_filter_panel .ship_level_filter input {
 	border:1px solid #888888;
 }
-.tab_ships .ship_level_filter {
+.ship_filter_panel .ship_level_filter {
 	margin-left: 14px;
 }
 .tab_ships .ship_count {
@@ -939,29 +976,32 @@ button, input, select, textarea {
 .tab_ships .advanced_sorter .filter_check {
 	background:#ffffff;
 }
-.tab_ships .ship_filter_type .filter_box {
+.ship_filter_panel .ship_filter_type .filter_box {
 	border:1px solid #888888;
 }
-.tab_ships .ship_filter_type .filter_check {
+.ship_filter_panel .ship_filter_type .filter_check {
 	background:#ffffff;
 }
 .tab_ships .ship_header {
-	margin:10px 0px 5px 0px;
+	/* padding, not margin: the sticky header must cover the whole gap;
+	   content-box keeps the 22px field row, bootstrap defaults to border-box */
+	margin:0px;
+	padding:10px 0px 5px 0px;
+	box-sizing:content-box;
 }
 .tab_ships .ship_list {
 	margin:0px 0px 5px 0px;
 }
-.tab_ships .ship_item .ship_field.sorted {
+/* Paint the row, not each cell: the 2px gaps between fields stay uniform,
+   and colored stat fields (.max, .ship_lk) keep their own background. */
+.tab_ships .ship_list .ship_item {
 	background:#303030;
 }
-.tab_ships .ship_item.odd .ship_field {
-	background:#303030;
-}
-.tab_ships .ship_item.even .ship_field {
-	background:#303030;
-}
-.tab_ships .ship_item:hover .ship_field {
+.tab_ships .ship_list .ship_item:hover {
 	background:#000000;
+}
+.tab_ships .ship_list .ship_item .ship_field {
+	background:transparent;
 }
 .tab_ships .page_help .ship_onfleet-color1 {
 	padding:0px 5px;
@@ -1030,7 +1070,7 @@ button, input, select, textarea {
 .tab_ships .ship_item .ship_ar.max {
 	background:#947600;
 }
-.tab_ships .ship_item .ship_as.max {
+.ship_list .ship_item .ship_as.max {
 	background:rgba(69, 160, 169, 0.5);
 }
 .tab_ships .ship_item .ship_stat span.stat_left {
@@ -1856,9 +1896,6 @@ button, input, select, textarea {
 	border: 3px dotted #303030;
 }
 
-.tab_locking .ship_list .ship_item .ship_equip span {
-	color:#cccccc;
-}
 .tab_locking .ship_list .ship_item .ship_equip .slot_open {
 	background: #5a5a5a;
 }

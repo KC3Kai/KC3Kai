@@ -98,28 +98,80 @@
 
   Utils.prototype.addCommonControls = function () {
     const self = this;
+    const fleetClickDelay = 100;
 
-    // Fleet/LBAS view toggled by mousewheel
-    $(".module.controls")
-      .on('mousewheel', (ev) => {
-        const scrollableContainer = $(".module.controls .scrollable").get(0);
-        if (scrollableContainer === ev.originalEvent.target
-          || scrollableContainer === ev.originalEvent.target.parentNode
-          || scrollableContainer === ev.originalEvent.target.parentNode.parentNode) {
-          return;
+    // Fleet/LBAS view controls, shared by mousewheel and hotkeys
+    const fleetControls = () => $(".module.controls .control[class*='fleet_']");
+
+    // Update the active control immediately, then click it after the user stops
+    const setActiveFleetControl = (selector) => {
+      fleetControls().removeClass("active");
+      $(selector).addClass("active");
+    };
+
+    let fleetClickTimer = null;
+    const clickActiveFleetControl = (immediate) => {
+      if (fleetClickTimer) {
+        clearTimeout(fleetClickTimer);
+      }
+      fleetClickTimer = null;
+      const click = () => {
+        fleetClickTimer = null;
+        fleetControls().filter(".active").trigger("click");
+      };
+      if (immediate) {
+        click();
+      } else {
+        fleetClickTimer = setTimeout(click, fleetClickDelay);
+      }
+    };
+
+    // Find the nearest element that scrolls vertically by itself
+    const findScrollable = (target, container) => {
+      for (let el = target; el && el !== container; el = el.parentElement) {
+        // Custom scrolled strip
+        if (el.classList.contains("scrollable")) {
+          return el;
         }
-        const btns = $(".module.controls .control[class*='fleet_']");
+        const style = window.getComputedStyle(el);
+        if (/auto|scroll|overlay/.test(style.overflowY) && el.scrollHeight > el.clientHeight) {
+          return el;
+        }
+      }
+      return null;
+    };
+
+    // Fleet/LBAS view toggled by mousewheel, also over the fleet ship list
+    $(".module.controls, .module.fleet")
+      .on('mousewheel', (ev) => {
+        const goingDown = ev.originalEvent.deltaY > 0;
+        const scrollable = findScrollable(ev.originalEvent.target, ev.currentTarget);
+        if (scrollable) {
+          // The custom scrolled control strip always handles its own wheel
+          if (scrollable.classList.contains("scrollable")) {
+            return;
+          }
+          const atTop = scrollable.scrollTop <= 0;
+          const atBottom = scrollable.scrollTop + scrollable.clientHeight
+            >= scrollable.scrollHeight - 1;
+          // Let the child scroll until it reaches the edge, then switch the view
+          if (goingDown ? !atBottom : !atTop) {
+            return;
+          }
+        }
+        const btns = fleetControls();
         const curIndex = btns.filter(".active").index();
-        const newIndex = (curIndex + (ev.originalEvent.deltaY > 0 ? 1 : -1))
+        const newIndex = (curIndex + (goingDown ? 1 : -1))
           .wrap(0, btns.length - 1);
-        if (newIndex === curIndex) return;
-        btns.removeClass('active');
-        btns.eq(newIndex).addClass('active');
-      })
-      // Action that runs only after the user stops wheeling
-      .on('mousewheel', $.debounce(300, (ev) => {
-        $(".module.controls .control[class*='fleet_'].active").trigger('click');
-      }));
+        if (newIndex !== curIndex) {
+          btns.removeClass('active');
+          btns.eq(newIndex).addClass('active');
+        }
+        const immediate = btns.eq(newIndex).hasClass("fleet_lbas");
+        // Render the scrollable LBAS view at once, so its list can scroll.
+        // Other views are clicked only after the user stops wheeling.
+        clickActiveFleetControl(immediate);
+      });
 
     const scrollControlButtons = (setScrollLeft) => {
       const buttonCount = $(".module.controls .control_btn").length;
@@ -194,13 +246,203 @@
       }
     });
 
-    // Reload game iframe button
-    $(".module.controls .btn_reload_iframe").on("click", function () {
-      // The game frame confirms with this text, then reloads itself
+    // Reload game iframe, let the game frame confirm if configured
+    const reloadGameIframe = () => {
+      ConfigManager.loadIfNecessary();
       (new RMsg("service", "reloadIframe", {
         tabId: chrome.devtools.inspectedWindow.tabId,
-        text: KC3Meta.term("PanelReloadIframeConfirm")
+        text: KC3Meta.term("PanelReloadIframeConfirm"),
+        ask: ConfigManager.api_askReload,
       })).execute();
+    };
+
+    $(".module.controls .btn_reload_iframe").on("click", reloadGameIframe);
+
+    // Export button
+    $(".module.controls .btn_export").on("click", (ev) => {
+      if (!window.KC3ImageBuilder) return;
+      if (ev.altKey) {
+        KC3ThemeUtils.copyToClipboard(JSON.stringify(PlayerManager.prepareDeckbuilder())).catch(e => {
+          console.debug("Browser does not support Clipboard event", e);
+          KC3ImageBuilder.exportCurrentFleets();
+        });
+        return;
+      }
+      if (ev.ctrlKey || ev.metaKey) {
+        // pass 0 instead of undefined to export land bases of all worlds,
+        // auto pick up world here since kcweb accepts land bases up to 3 for now
+        KC3ImageBuilder.exportCurrentFleets(undefined, "kcweb");
+        return;
+      }
+      KC3ImageBuilder.exportCurrentFleets();
+      // kancolle-calc.net has been discontinued since May 2026
+      /*
+      window.open("http://www.kancolle-calc.net/deckbuilder.html?predeck=".concat(encodeURI(
+        JSON.stringify(PlayerManager.prepareDeckbuilder())
+      )));
+      */
+    });
+
+    /** Key actions, keyed by config key. */
+    const hotkeyActions = {
+      hotkey_fleet_1: () => {
+        setActiveFleetControl(".module.controls .fleet_num:contains('1')");
+        clickActiveFleetControl();
+      },
+      hotkey_fleet_2: () => {
+        setActiveFleetControl(".module.controls .fleet_num:contains('2')");
+        clickActiveFleetControl();
+      },
+      hotkey_fleet_3: () => {
+        setActiveFleetControl(".module.controls .fleet_num:contains('3')");
+        clickActiveFleetControl();
+      },
+      hotkey_fleet_4: () => {
+        setActiveFleetControl(".module.controls .fleet_num:contains('4')");
+        clickActiveFleetControl();
+      },
+      hotkey_fleet_combined: () => {
+        setActiveFleetControl(".module.controls .fleet_rengo");
+        clickActiveFleetControl();
+      },
+      hotkey_lbas: () => {
+        setActiveFleetControl(".module.controls .fleet_lbas");
+        clickActiveFleetControl();
+      },
+      hotkey_activity_basic: () => {
+        $(".module.activity #atab_basic").trigger("click");
+      },
+      hotkey_activity_battle: () => {
+        $(".module.activity #atab_battle").trigger("click");
+      },
+      hotkey_activity_quest: () => {
+        if (!ConfigManager.info_quest_activity) return;
+        const questTab = $(".module.activity #atab_quest");
+        if (!questTab.hasClass("active")) {
+          questTab.trigger("click");
+          return;
+        }
+        // Advance the filter in DOM order. After the last filter, clear the filter.
+        const filters = $(".module.activity .quest_filter_button[filter]");
+        const active = filters.filter(".active");
+        const next = filters.eq(filters.index(active) + 1);
+        (next.length ? next : active).trigger("click");
+      },
+      hotkey_activity_exped: () => {
+        $(".module.activity #atab_expeditionPlanner").trigger("click");
+      },
+      hotkey_reload_iframe: reloadGameIframe,
+      hotkey_mute: () => {
+        $(".module.controls .btn_mute").trigger("click");
+      },
+      hotkey_alert: () => {
+        $(".module.controls .btn_alert_toggle").trigger("click");
+      },
+      hotkey_screenshot: () => {
+        $(".module.controls .btn_ss1").trigger("click");
+      },
+      hotkey_export: (ev) => {
+        $(".module.controls .btn_export").trigger($.Event("click", {
+          altKey: ev.altKey,
+          ctrlKey: ev.ctrlKey,
+          metaKey: ev.metaKey,
+        }));
+      },
+    };
+
+    // Show the configured key in the control tooltips
+    const updateHotkeyTitles = () => {
+      ConfigManager.loadIfNecessary();
+      [
+        ["hotkey_screenshot", ".module.controls .btn_ss1", "PanelScreenshot"],
+        ["hotkey_export", ".module.controls .btn_export", "PanelExportToKCDB"],
+        ["hotkey_mute", ".module.controls .btn_mute", "PanelToggleSounds"],
+        ["hotkey_reload_iframe", ".module.controls .btn_reload_iframe", "PanelReloadIframe"],
+        ["hotkey_alert", ".module.controls .btn_alert_toggle", "PanelToggleAlert"],
+      ].forEach(([config, selector, term]) => {
+        const title = ConfigManager.hotkeyTitle(KC3Meta.term(term), ConfigManager[config]);
+        $(selector).attr("title", title);
+      });
+    };
+    updateHotkeyTitles();
+
+    /** Show a short message about the hotkey state. */
+    const notifyHotkeys = (enabled) => {
+      const label = ConfigManager.hotkeyLabel(ConfigManager.hotkey_toggle);
+      const text = KC3Meta.term(enabled ? "HotkeysEnabled" : "HotkeysDisabled")
+        + (label ? " (" + label + ")" : "");
+      self.notify({ text });
+    };
+
+    window.addEventListener("storage", (event) => {
+      if (event.key !== ConfigManager.keyName()) {
+        return;
+      }
+      updateHotkeyTitles();
+      const previous = JSON.parse(event.oldValue || "{}");
+      const current = JSON.parse(event.newValue || "{}");
+      // A missing value means the default, enabled
+      if ((previous.hotkeys_enabled !== false) !== (current.hotkeys_enabled !== false)) {
+        notifyHotkeys(current.hotkeys_enabled !== false);
+      }
+    });
+
+    /** Check for a held key, jQuery does not copy `repeat` to its wrapper. */
+    const isRepeat = (e) => {
+      return !!(e.repeat || (e.originalEvent && e.originalEvent.repeat));
+    };
+
+    const handleHotkey = (e) => {
+      ConfigManager.loadIfNecessary();
+      // The toggle key always works, also while hotkeys are off
+      if (ConfigManager.hotkeyMatches(ConfigManager.hotkey_toggle, e)) {
+        e.stopPropagation();
+        e.preventDefault();
+        if (!isRepeat(e)) {
+          (new RMsg("service", "toggleHotkeys", {
+            tabId: chrome.devtools.inspectedWindow.tabId,
+          })).execute();
+        }
+        return;
+      }
+      // Let the panel inputs receive every key while hotkeys are off
+      if (ConfigManager.hotkeys_enabled === false) {
+        return;
+      }
+      // Tab is reserved, always swallow it to prevent scrolling
+      if (ConfigManager.eventCode(e) === "Tab") {
+        e.stopPropagation();
+        e.preventDefault();
+        return;
+      }
+      const actionKey = Object.keys(hotkeyActions)
+        .find((key) => {
+          // The export hotkey ignores mod and alt, because they select the export mode
+          return ConfigManager.hotkeyMatches(ConfigManager[key], e, key === "hotkey_export");
+        });
+      if (!actionKey) return;
+      e.stopPropagation();
+      e.preventDefault();
+      hotkeyActions[actionKey](e);
+    };
+
+    $(document).on("keydown", handleHotkey);
+
+    // Hotkeys forwarded from the game frame
+    RMsg.addListener((request, sender, response) => {
+      if (request.identifier !== "kc3_devtools" || request.action !== "hotkey") return false;
+      if (!sender.tab || sender.tab.id !== chrome.devtools.inspectedWindow.tabId) return false;
+      handleHotkey({
+        code: request.code,
+        ctrlKey: !!request.ctrlKey,
+        altKey: !!request.altKey,
+        shiftKey: !!request.shiftKey,
+        metaKey: !!request.metaKey,
+        stopPropagation: () => { },
+        preventDefault: () => { },
+      });
+      response({ handled: true });
+      return true;
     });
   };
 
@@ -676,6 +918,43 @@
   // #endregion External Windows
 
   // #region UI Helpers
+
+  /**
+   * Show a short message in the panel.
+   * @param {string} text - message text
+   */
+  Utils.prototype.notify = function ({ text, duration }) {
+    const transitionMs = 250;
+    const durationMs = 2000;
+    $(".panel_notification").remove();
+
+    const $notice = $("<div>")
+      .addClass("panel_notification")
+      .text(text)
+      .css({
+        position: "fixed",
+        top: "8px",
+        left: "50%",
+        transform: "translate(-50%, -150%)",
+        padding: "6px 12px",
+        borderRadius: "4px",
+        background: "#000",
+        color: "#fff",
+        fontSize: "14px",
+        zIndex: 10000,
+        transition: "transform " + transitionMs + "ms ease",
+      })
+      .appendTo("body");
+
+    // Apply the start state before the transition to the visible state
+    $notice.height();
+    $notice.css({ transform: "translate(-50%, 0)" });
+
+    setTimeout(() => {
+      $notice.css({ transform: "translate(-50%, -150%)" });
+      setTimeout(() => $notice.remove(), transitionMs);
+    }, duration || durationMs);
+  };
 
   Utils.prototype.copyToClipboard = function (text) {
     return new Promise((resolve, reject) => {

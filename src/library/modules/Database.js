@@ -910,7 +910,7 @@ Uses Dexie.js third-party plugin on the assets directory
 				});
 		},
 		
-		get_lodger_data :function(iFilters, callbackSucc, callbackFail){
+		get_lodger_data :function(iFilters, callbackSucc, callbackFail, hourRange){
 			/*
 				DataHead  Param1
 				sortie    SortieDBID
@@ -927,6 +927,11 @@ Uses Dexie.js third-party plugin on the assets directory
 				remodel   ShipMaster
 				regen     ------
 				lbas      WorldID
+
+				hourRange - optional [fromHour,toHour] (UTC hours); when given, only
+				rows inside that window are read via the "hour" index. This avoids
+				reading the whole ledger table, which can hold hundreds of thousands
+				of rows.
 			*/
 			// hour filter
 			iFilters = (
@@ -935,16 +940,34 @@ Uses Dexie.js third-party plugin on the assets directory
 					iFilters.length >= 2 && iFilters
 				) || Range(0,Infinity,0,1)
 			);
-			this.con.navaloverall
-				.where("hq").equals(this.index)
-				.and(function(data){
-					// hFilter Condition Definition:
-					// false: if specified id outside the boundary
-					// prec : undefined condition is towards infinite of its polar
-					return (0).inside.apply(data.id,iFilters);
-				})
+			const hq = this.index;
+			let collection;
+			if(hourRange && isFinite(hourRange[0]) && isFinite(hourRange[1])){
+				collection = this.con.navaloverall
+					.where("hour").between(hourRange[0],hourRange[1],true,true)
+					.and(data => String(data.hq) === hq);
+			} else {
+				collection = this.con.navaloverall
+					.where("hq").equals(hq)
+					.and(function(data){
+						// hFilter Condition Definition:
+						// false: if specified id outside the boundary
+						// prec : undefined condition is towards infinite of its polar
+						return (0).inside.apply(data.id,iFilters);
+					});
+			}
+			const
+				startedAt = Date.now(),
+				windowLabel = (hourRange && isFinite(hourRange[0]) && isFinite(hourRange[1]))
+					? (hourRange[1] - hourRange[0]) + "h"
+					: "full range";
+			collection
 				.reverse()
 				.toArray()
+				.then(rows => {
+					console.debug("Ledger query (" + windowLabel + ") returned", rows.length, "rows in", Date.now() - startedAt, "ms");
+					return rows;
+				})
 				.then (callbackSucc || function(){})
 				.catch(callbackFail || function(e){console.error(e);});
 		},
