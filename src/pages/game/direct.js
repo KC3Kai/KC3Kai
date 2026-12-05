@@ -41,6 +41,14 @@
 		// Load previously stored configs
 		ConfigManager.load();
 		KC3Meta.init("../../data/");
+		// Build the hotkey rows listed in config.js, so translation applies to them
+		KC3GameConfig.hotkeys.forEach(({ keys, term, more }) => {
+			$("<li>")
+				.toggleClass("more", !!more)
+				.attr("data-hotkeys", keys.join(","))
+				.append($("<span>").addClass("i18n").text(term))
+				.appendTo(".hotkeys");
+		});
 		KC3Translation.execute();
 		KC3Database.init();
 		
