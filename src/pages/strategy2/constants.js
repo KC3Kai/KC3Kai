@@ -27,12 +27,15 @@
         title: "TabTopMenuShips",
         pages: [
           "ships",
+          "builds",
+          "lscs",
         ],
       },
       {
         title: "TabTopMenuEquipment",
         pages: [
           "gears",
+          "crafts",
         ],
       },
       {

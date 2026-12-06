@@ -1,0 +1,179 @@
+.arsenal_history .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+/* LIST
+--------------------------------*/
+.arsenal_history .build_item {
+  display: flex;
+  height: 24px;
+  line-height: 24px;
+  margin: 0 0 2px 0;
+  white-space: nowrap;
+}
+
+/* An overlay, so it works on top of each theme's row background. */
+.arsenal_history .build_item:hover {
+  box-shadow: inset 0 0 0 100px rgba(128, 128, 128, 0.25);
+}
+
+.arsenal_history .build_item .build_field {
+  flex: none;
+  height: 24px;
+}
+
+.arsenal_history .build_item .build_id {
+  width: 50px;
+  margin: 0 3px 0 0;
+  text-align: center;
+}
+
+.arsenal_history .build_item .build_icon {
+  width: 24px;
+  margin: 0 3px 0 0;
+}
+
+.arsenal_history .build_item .build_icon img {
+  width: 20px;
+  height: 20px;
+  margin: 2px;
+}
+
+.arsenal_history .build_item .build_name {
+  width: 115px;
+  margin: 0 5px 0 0;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arsenal_history .build_item .build_rsc {
+  width: 40px;
+  margin: 0 5px 0 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+.arsenal_history .build_item .build_time {
+  width: 150px;
+  font-size: 11px;
+  overflow: hidden;
+}
+
+.tab_lscs .build_item .build_name {
+  width: 100px;
+}
+
+.tab_lscs .build_item .build_rsc {
+  font-size: 13px;
+}
+
+.tab_lscs .build_item .build_devmat {
+  width: 30px;
+}
+
+.tab_crafts .build_item .build_flag {
+  width: 100px;
+}
+
+.tab_crafts .build_item .build_rsc {
+  font-weight: bold;
+}
+
+.tab_crafts .build_item .build_result {
+  width: 130px;
+  font-size: 12px;
+}
+
+/* The dark theme styles only the builds/lscs rows; match crafts to them. */
+body.dark .tab_crafts .build_item {
+  background: #333333;
+  color: #ffffff;
+}
+
+body.dark .tab_crafts .build_item .build_rsc {
+  font-size: 16px;
+}
+
+body.dark .tab_crafts .build_pages {
+  padding: 8px 10px 5px 10px;
+}
+
+/* FILTERS
+--------------------------------*/
+.arsenal_history .filters .filter_row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.arsenal_history .filters .build_name {
+  height: 25px;
+  margin-right: 10px;
+  margin-bottom: 5px;
+}
+
+.arsenal_history .filters .build_icon {
+  margin: 5px 2px 0 0;
+  height: 16px;
+}
+
+.arsenal_history .filters .build_rsc {
+  width: 45px;
+  height: 25px;
+  margin-right: 10px;
+  margin-bottom: 5px;
+  padding: 1px;
+  border-width: 1px;
+}
+
+.arsenal_history .filters .secretary_ship {
+  width: 120px;
+}
+
+.arsenal_history .filters .build_result {
+  width: 140px;
+}
+
+.arsenal_history .filters .reset_all {
+  height: 25px;
+  padding: 2px 5px;
+}
+
+.tab_lscs .filters .build_name,
+.tab_lscs .filters .build_rsc {
+  margin-right: 5px;
+}
+
+.tab_lscs .filters .build_rsc {
+  width: 52px;
+}
+
+.tab_lscs .filters .secretary_ship,
+.tab_lscs .filters .build_result {
+  width: 100px;
+}
+
+.tab_lscs .filters .build_devmat {
+  width: 48px;
+}
+
+.arsenal_history .page_items {
+  font-size: 12px;
+}
+
+.arsenal_history .item_per_page {
+  margin-right: 4px;
+}
+
+/* PAGINATION
+--------------------------------*/
+.arsenal_history .build_pages {
+  min-height: 50px;
+  margin-bottom: 10px;
+}
+
+.arsenal_history .build_pages .pagination {
+  margin: 5px 0 0 0;
+}
