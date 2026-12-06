@@ -1,0 +1,318 @@
+<div class="tab_mstship">
+  <div class="page_title">
+    <span>{{ $t('MasterShipPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">HTML5 CG viewer supports:</div>
+    <div class="help_a">Use mouse to drag image moving around; Use mousewheel to zoom in or out; Clicking on left-side to switch between card and full CG; Clicking on right-side to switch between regular CG and damaged CG.</div>
+
+    <div class="help_q">Where are the stock equipment, and default evasion, LoS, ASW?</div>
+    <div class="help_a">New ship data might be not ready, just wait for <a href="https://github.com/TeamFleet/WhoCallsTheFleet-DB" target="_blank">WhoCallsTheFleet-DB</a> or wiki's updating.
+      <a href="https://en.kancollewiki.net/Ship_Class" target="_blank">Or just visit a wiki</a>.
+    </div>
+
+    <div class="help_q">Why are some values of battleship fit gun bonus still unknown or looking wrong?</div>
+    <div class="help_a">Fit gun mechanics are still being investigated to this day, hence the values are not final and may be subject to changes. Accuracy verifications are hard work, to get a conclusion, mass samples needed to be summarized.
+      Some sources are listed here:
+      <a href="https://en.kancollewiki.net/Combat/Overweight_Penalty_and_Fit_Gun_Bonus" target="_blank">Wiki Page</a>,
+      <a href="https://docs.google.com/spreadsheets/d/1tN3X92q9zaWC0IMHfgw-dSqWnuscgKJT7ZOf9M9_Hjk" target="_blank">JP Spreadsheet</a>,
+      <a href="https://docs.google.com/spreadsheets/d/11-nekeN0IBLtzdxxIzV0Gm3T7U4BpCrYA1lGsQYAEJo" target="_blank">EN Spreadsheet</a>.
+    </div>
+
+    <div class="help_q">What do those icons mean for abyssal?</div>
+    <div class="help_a"><ul>
+      <li>Boss icon with horns means its border color of icon will be rendered with boss style.</li>
+      <li>Ship icon means you have ever encountered this exact abyssal ship, her stats and equipment are from your history database.
+        Otherwise, they are from KC3 internal data which are collected by us manually, that means they might be out of date or inaccuracy.
+        Besides, equip slot capacities are always from internal data.</li>
+      <li>If you see different text color of stats or equipment, that means our internal data is different with your encounter's. You could help us by reporting the correct value on tool-tip to us.</li>
+      <li>If you see no stats and equipment but a JSON text, that means there is no data yet for her in our internal data. You could help us once you encounter her.</li>
+    </ul></div>
+
+    <div class="help_q">Why do some equipment bonuses not appear in KC3?</div>
+    <div class="help_a">New equipment bonuses may not have been updated yet. Please report to the KC3 Team if you have found any.
+      Some sites that you can check:
+      <a href="https://en.kancollewiki.net/Equipment_Bonuses" target="_blank">Wiki</a> <a href="https://kancolle.fandom.com/wiki/Equipment_Bonuses" target="_blank">Page</a>,
+      <a href="https://wikiwiki.jp/kancolle/%E8%A3%85%E5%82%99#bonus" target="_blank">JP wikiwiki Page</a>,
+      <a href="https://docs.google.com/spreadsheets/d/1bInH11S_xKdaKP754bB7SYh-di9gGzcXkiQPvGuzCpg/htmlview" target="_blank">EN Spreadsheet</a>.
+    </div>
+
+    <div class="help_q">Why is Harusame so cute?</div>
+    <div class="help_a">I know right! kyaaa!</div>
+  </div>
+
+  <div class="page_padding mstship_body">
+    <!-- LIST -->
+    <div class="shipRecords" ref="list">
+      <div v-for="row in shipRows" :key="row.id" class="shipRecord hover" :class="{ active: row.id === shipId, unlocked: row.unlocked, norecord: row.norecord, ringed: row.ringed, salted: saltedShips.has(row.bship) }" @click="selectShip(row.id)">
+        <div class="shipIcon shipiconbox"><img :src="row.icon" loading="lazy" @error.once="onIconError" /></div>
+        <div class="shipName" :title="row.name">{{ row.label }}</div>
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="shipInfo" :class="['kind_' + kind, { salted: isSalted }]">
+      <div id="saltable">
+        <div class="basic">
+          <div class="basic_head">
+            <div class="name" :title="header.nameTitle">{{ header.name }}</div>
+            <div class="type hover" :title="header.typeTitle" @click="toggleAllGraphs">{{ header.type }}</div>
+          </div>
+          <div class="name_jp jp_fonts" v-if="header.nameJp">{{ header.nameJp }}</div>
+          <div class="basic_body">
+            <div class="cgswf" ref="cgswf" v-show="!showAllGraphs" :style="{ width: cg.box.width, height: cg.box.height }">
+              <div class="image" ref="cgImage"></div>
+              <div class="big_mode" v-show="cgLoaded" @click="toggleBigMode"></div>
+              <div class="dmg_mode" v-show="cgLoaded" @click="toggleDamaged"></div>
+            </div>
+            <div class="cglist" v-if="showAllGraphs">
+              <img v-for="item in cgList" :key="item.type" :src="item.src" :alt="item.uri" :title="item.type" @error.once="onCgListError($event, item.type)" />
+            </div>
+            <div class="basic_side" v-if="kind !== 'large'">
+              <div class="stats" v-if="stats.length">
+                <div v-for="stat in stats" :key="stat.key" class="ship_stat">
+                  <div class="ship_stat_icon"><img :src="stat.icon" /></div>
+                  <div class="ship_stat_name" :title="stat.title">{{ stat.name }}</div>
+                  <div v-if="stat.text !== null" class="ship_stat_text" :title="stat.textTitle" :style="{ color: stat.textColor }">{{ stat.text }}</div>
+                  <template v-else>
+                    <div class="ship_stat_value ship_stat_min" :title="stat.minTitle" :style="{ color: stat.minColor }">{{ stat.min }}</div>
+                    <div v-if="stat.max !== null" class="ship_stat_value ship_stat_max" :title="stat.maxTitle">(<span>{{ stat.max }}</span>)</div>
+                  </template>
+                </div>
+                <div class="abyssal_marks" v-if="abyssal && abyssal.known">
+                  <div class="boss" v-if="abyssal.boss"><img src="/assets/img/client/boss.png" /></div>
+                  <div class="encounter" v-if="abyssal.encounter"><img src="/assets/img/ui/fleet.png" /></div>
+                </div>
+              </div>
+              <div class="equipments" v-if="slots.length">
+                <div v-for="(slot, index) in slots" :key="index" class="equipment" v-show="slot.visible">
+                  <div class="capacity">{{ slot.capacity }}</div>
+                  <div class="sloticon" :class="{ hover: slot.gearId }"><img v-if="slot.gearId" :src="slot.icon" :title="'[' + slot.gearId + ']'" @click="openGear(slot.gearId)" /></div>
+                  <div class="slotitem"><span :style="{ color: slot.diff ? 'yellow' : '' }">{{ slot.name }}</span> <span v-if="slot.star" class="star">{{ slot.star }}</span></div>
+                </div>
+              </div>
+              <div class="intro jp_fonts" v-if="regular" v-html="regular.intro"></div>
+              <div class="json" v-if="kind === 'abyssal' && abyssal && !abyssal.known">{{ header.json }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MORE INFO -->
+        <div class="more" v-if="regular">
+          <div class="remodel moreinfo_box" v-if="regular.more.remodel">
+            <div class="ship_label">{{ $t('MasterShipNextRemodelLabel') }}</div>
+            <div class="remodel_name"><a class="hover" @click.prevent="selectShip(regular.more.remodel.id, true)">{{ regular.more.remodel.name }}</a></div>
+            <div class="remodel_level">Lv. <span>{{ regular.more.remodel.level }}</span></div>
+            <div class="rsc remodel_ammo">
+              <div class="rsc_icon"><img src="/assets/img/client/ammo.png" /></div>
+              <div class="rsc_value">{{ regular.more.remodel.ammo }}</div>
+            </div>
+            <div class="rsc remodel_steel">
+              <div class="rsc_icon"><img src="/assets/img/client/steel.png" /></div>
+              <div class="rsc_value">{{ regular.more.remodel.steel }}</div>
+            </div>
+            <div class="rsc remodel_blueprint" v-show="regular.more.remodel.blueprint">
+              <div class="rsc_icon"><img :src="regular.more.remodel.blueprintIcon" /></div>
+            </div>
+          </div>
+          <div class="other_forms moreinfo_box" v-if="regular.more.otherForms.length">
+            <div class="ship_label">{{ $t('MasterShipOtherFormsLabel') }}</div>
+            <div class="other_forms_list">
+              <a v-for="form in regular.more.otherForms" :key="form.id" class="hover" @click.prevent="selectShip(form.id, true)">{{ form.name }}</a>
+            </div>
+          </div>
+          <div class="seasonal_cg moreinfo_box" v-if="regular.more.seasonalCgs.length">
+            <div class="ship_label">{{ $t('MasterShipSeasonalCgsLabel') }}</div>
+            <div class="seasonal_cg_list">
+              <a v-for="cg in regular.more.seasonalCgs" :key="cg.id" class="hover" @click.prevent="selectShip(cg.id)">{{ cg.name }}</a>
+            </div>
+          </div>
+          <div class="scrap moreinfo_box">
+            <div class="ship_label">{{ $t('MasterShipScrapValueLabel') }}</div>
+            <div v-for="(name, index) in resources" :key="name" class="rsc">
+              <div class="rsc_icon"><img :src="'/assets/img/client/' + name + '.png'" /></div>
+              <div class="rsc_value">{{ regular.more.scrap[index] }}</div>
+            </div>
+          </div>
+          <div class="modfods moreinfo_box">
+            <div class="ship_label">{{ $t('MasterShipModernizationLabel') }}</div>
+            <div v-for="mod in regular.more.modfods" :key="mod.key" class="rsc">
+              <div class="rsc_icon stat_icon"><img :src="mod.icon" /></div>
+              <div class="rsc_value">{{ mod.value }}</div>
+            </div>
+          </div>
+          <div class="consumption moreinfo_box" :title="regular.more.consumptionTitle">
+            <div class="ship_label">{{ $t('MasterShipConsumptionLabel') }}</div>
+            <div class="rsc consume_fuel">
+              <div class="rsc_icon"><img src="/assets/img/client/fuel.png" /></div>
+              <div class="rsc_value">{{ regular.more.fuel }}</div>
+            </div>
+            <div class="rsc consume_ammo">
+              <div class="rsc_icon"><img src="/assets/img/client/ammo.png" /></div>
+              <div class="rsc_value">{{ regular.more.ammo }}</div>
+            </div>
+          </div>
+          <div class="at_level moreinfo_box">
+            <div class="at_level_row">
+              <div class="ship_label">{{ $t('MasterShipStatsAtLevelLabel') }}</div>
+              <div class="level-val">{{ level }}</div>
+              <div class="stat-detail">
+                <div v-for="stat in levelStats" :key="stat.key" class="rsc">
+                  <div class="rsc_icon stat_icon" :title="stat.title"><img :src="stat.icon" /></div>
+                  <div class="rsc_value">{{ stat.text }}</div>
+                </div>
+              </div>
+            </div>
+            <input class="level_slider" type="range" :min="levelRange.min" :max="levelRange.max" v-model.number="level" list="mstship_level_ticks" />
+            <datalist id="mstship_level_ticks">
+              <option v-for="tick in levelRange.ticks" :key="tick" :value="tick"></option>
+            </datalist>
+          </div>
+        </div>
+      </div>
+
+      <template v-if="regular">
+        <div class="subtitles" v-show="subtitles" :style="{ fontFamily: subtitleFont }" v-html="subtitles"></div>
+        <div class="voices">
+          <div v-for="voice in regular.voices" :key="voice.vnum" class="voice hover" @click="playVoice(voice.vnum)">{{ voice.text }}</div>
+        </div>
+        <div class="hourlies" v-if="regular.hourlies.length">
+          <div v-for="voice in regular.hourlies" :key="voice.vnum" class="voice hover" @click="playVoice(voice.vnum)">{{ voice.text }}</div>
+        </div>
+
+        <!-- FOLDED SECTIONS -->
+        <div class="accordion">
+          <template v-for="section in sections" :key="section.id">
+            <template v-if="isSectionVisible(section.id)">
+              <div class="head hover" @click="toggleSection(section.id)" v-html="$t(section.term)"></div>
+              <div class="body" v-if="open[section.id] && extras">
+                <!-- Equippable -->
+                <template v-if="section.id === 'equip'">
+                  <div class="equipSlots" v-if="extras.equippable.slots.length">
+                    <div class="equipList">
+                      <div v-for="item in extras.equippable.slots" :key="item.key" class="equippableType">
+                        <div class="typeIcon" :class="{ hover: item.gearId }"><img :src="item.icon" :title="item.iconTitle" @click="item.gearId && openGear(item.gearId)" /></div>
+                        <div class="typeName" :title="item.name">{{ item.name }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="equipExSlot" v-if="extras.equippable.exslot.length">
+                    <div class="label">{{ $t('MasterShipExSlotLabel') }}</div>
+                    <div class="equipList">
+                      <div v-for="item in extras.equippable.exslot" :key="item.key" class="equippableType">
+                        <div class="typeIcon" :class="{ hover: item.gearId }"><img :src="item.icon" :title="item.iconTitle" @click="item.gearId && openGear(item.gearId)" /></div>
+                        <div class="typeName" :title="item.name"><span v-if="item.star" class="star">{{ item.star }}</span>{{ item.name }}</div>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+                <!-- AACI -->
+                <div class="aaci" v-else-if="section.id === 'aaci'">
+                  <div class="aaciPattern">
+                    <div class="apiId">ID</div>
+                    <div class="shipIcon"></div>
+                    <div class="equipIcons">{{ $t('MasterShipAaciType') }}</div>
+                    <div class="fixed">{{ $t('MasterShipAaciFixed') }}</div>
+                    <div class="modifier">{{ $t('MasterShipAaciModifier') }}</div>
+                  </div>
+                  <div class="aaciList">
+                    <div v-for="aaci in extras.aaci" :key="aaci.id" class="aaciPattern" :class="aaci.parity">
+                      <div class="apiId">[{{ aaci.id }}]</div>
+                      <div class="shipIcon shipiconbox"><img v-if="aaci.shipIcon" :src="aaci.shipIcon" :title="aaci.shipTitle" /></div>
+                      <div class="equipIcons">
+                        <template v-for="(equip, index) in aaci.equips" :key="index">
+                          <img :src="equip.src" :title="equip.title" :alt="equip.alt" />
+                          <img v-if="equip.sub" :src="equip.sub.src" :alt="equip.sub.alt" :class="equip.sub.cls" />
+                        </template>
+                      </div>
+                      <div class="fixed">{{ aaci.fixed }}</div>
+                      <div class="modifier">{{ aaci.modifier }}</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Gun fits -->
+                <div class="gunfit gunfitList" v-else-if="section.id === 'gunfit'">
+                  <div v-for="fit in extras.gunfits" :key="fit.gearId" class="fitgear" :class="fit.rowClass">
+                    <div class="gearName hover" :title="fit.title" @click="openGear(fit.gearId)">{{ fit.name }}</div>
+                    <div v-if="fit.unknown" class="gearFitDay fit_unknown">{{ $t('FitWeightUnknown') }}</div>
+                    <template v-else>
+                      <div class="gearFitDay" :class="fit.dayClass">{{ fit.day }}</div>
+                      <div class="gearFitNight" :class="fit.nightClass">{{ fit.night }}</div>
+                    </template>
+                  </div>
+                </div>
+                <!-- Visible gear bonuses -->
+                <div class="bonusList" v-else-if="section.id === 'bonus'">
+                  <div v-for="gear in extras.bonuses" :key="gear.key" class="gearBonuses">
+                    <div class="basicBonusInfo">
+                      <div class="gearId">{{ gear.idLabel }}</div>
+                      <div class="gearIcon" :class="{ hover: gear.gearId }"><img :src="gear.icon" :alt="gear.iconAlt" @click="gear.gearId && openGear(gear.gearId)" /></div>
+                      <div class="gearName" :title="gear.nameTitle">{{ gear.name }}</div>
+                    </div>
+                    <div>
+                      <div class="leveledBonusStatsList">
+                        <div v-for="(row, index) in gear.rows" :key="index" :class="row.kind === 'level' ? 'gearLevelBonus' : 'synergyBonusRow'">
+                          <div v-if="row.kind === 'level'" class="gearLevel" v-html="row.level"></div>
+                          <template v-else>
+                            <div class="gearCount">{{ row.count }}</div>
+                            <div class="gearType">
+                              <img v-if="row.icon" :src="row.icon" />
+                              <span v-if="row.marker === 'one-time'" class="one-time" title="Stack only one-time onto total bonus above">1</span>
+                              <span v-if="row.marker === 'stacked'" class="stacked" title="Stack onto total bonus above for each piece equipped">+</span>
+                            </div>
+                          </template>
+                          <div class="bonusStatsList">
+                            <div v-for="stat in row.stats" :key="stat.key" class="gearStatBonus">
+                              <div class="statIcon"><img :src="stat.icon" :title="stat.title" /></div>
+                              <div class="statValue">{{ stat.text }}</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="synergyGears">
+                        <div v-for="(synergy, synIndex) in gear.synergies" :key="synIndex" class="synergy">
+                          <hr />
+                          <div class="synergyFlags">
+                            <div v-for="flag in synergy.flags" :key="flag.key" class="synergyFlag">
+                              <div class="synergyIcon"><span v-html="flag.minus ? '&nbsp;-' : '+'"></span><img :src="flag.icon" /></div>
+                              <div class="synergyType" :title="flag.title"><span v-html="flag.name"></span><span v-if="synergy.distinct" class="distinct" title="Not effect at the same time with synergy of this combination">*</span></div>
+                            </div>
+                          </div>
+                          <div class="synergyBonusRows">
+                            <div v-for="(row, index) in synergy.rows" :key="index" :class="row.kind === 'level' ? 'gearLevelBonus' : 'synergyBonusRow'">
+                              <div v-if="row.kind === 'level'" class="gearLevel" v-html="row.level"></div>
+                              <template v-else>
+                                <div class="gearCount">{{ row.count }}</div>
+                                <div class="gearType"><img v-if="row.icon" :src="row.icon" /></div>
+                              </template>
+                              <div class="bonusStatsList">
+                                <div v-for="stat in row.stats" :key="stat.key" class="gearStatBonus">
+                                  <div class="statIcon"><img :src="stat.icon" :title="stat.title" /></div>
+                                  <div class="statValue">{{ stat.text }}</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </template>
+        </div>
+      </template>
+
+      <div class="tokubest">
+        <div class="salty-zone hover" v-if="infoSalt && kind === 'regular'" @click="toggleSalt">{{ $t(saltTerm) }}</div>
+        <div class="to-quotes hover" v-if="devOnly && kind === 'regular'" @click="goQuotes">{{ $t('MasterShipGoQuotes') }}</div>
+        <div class="go-back hover" v-if="isSeasonal" @click="goBaseShip">{{ $t('MasterShipGoBack') }}</div>
+      </div>
+    </div>
+  </div>
+</div>
