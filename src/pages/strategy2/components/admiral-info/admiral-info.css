@@ -1,10 +1,5 @@
-.tab_profile .hq_info {
-  width: 680px;
-}
-
 .tab_profile .hq_field {
   display: flex;
-  width: 680px;
   min-height: 20px;
   line-height: 20px;
   margin: 0 0 3px 0;

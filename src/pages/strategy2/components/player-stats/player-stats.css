@@ -1,7 +1,6 @@
 .tab_profile .statistics {
   display: flex;
   gap: 10px;
-  width: 680px;
 }
 
 .tab_profile .stat_section {
@@ -57,7 +56,6 @@
 
 .tab_profile .rank_field {
   display: flex;
-  width: 680px;
   min-height: 20px;
   line-height: 20px;
   margin: 0 0 3px 0;

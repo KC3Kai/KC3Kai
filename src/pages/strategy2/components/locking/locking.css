@@ -1,3 +1,8 @@
+.tab_locking .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
 .tab_locking .planner_area {
   user-select: none;
   padding: 0 5px 0;

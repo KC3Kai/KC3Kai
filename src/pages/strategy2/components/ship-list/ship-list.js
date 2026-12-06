@@ -15,6 +15,86 @@
     tooltip: "tooltip",
   };
 
+  // Heavy tooltip content is built only when a row comes near the view,
+  // one row at a time, and dropped when the list is rendered again.
+  const rowBuildStates = new WeakMap();
+
+  const rowBuildState = (listElem) => {
+    let state = rowBuildStates.get(listElem);
+    if (state) {
+      return state;
+    }
+    state = {
+      limiter: KC3QueueManager.newTooltipLimiter(1),
+      builds: new Map(),
+      observer: null,
+    };
+    if (typeof window.IntersectionObserver === "function") {
+      state.observer = new window.IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            continue;
+          }
+          state.observer.unobserve(entry.target);
+          const builds = state.builds.get(entry.target);
+          state.builds.delete(entry.target);
+          if (!builds || !builds.length || !entry.target.isConnected) {
+            continue;
+          }
+          KC3QueueManager.deferTooltip(() => builds.forEach((build) => build()), 5, state.limiter);
+        }
+      }, { rootMargin: "300px 0px" });
+    }
+    rowBuildStates.set(listElem, state);
+    return state;
+  };
+
+  const resetRowTooltips = (listEl) => {
+    if (!listEl) {
+      return;
+    }
+    const listElem = listEl[0] || listEl;
+    const state = rowBuildStates.get(listElem);
+    if (!state) {
+      return;
+    }
+    if (state.observer) state.observer.disconnect();
+    if (state.limiter) KC3QueueManager.cancelTooltips(state.limiter);
+    rowBuildStates.delete(listElem);
+  };
+
+  const addRowTooltipBuild = (listEl, rowEl, build) => {
+    const listElem = listEl[0] || listEl;
+    const rowElem = rowEl[0] || rowEl;
+    // Skip rows of a render pass that was already replaced.
+    if (!listElem.isConnected || !rowElem.isConnected) {
+      return;
+    }
+    const state = rowBuildState(listElem);
+    if (!state.observer) {
+      KC3QueueManager.deferTooltip(build, 5, state.limiter);
+      return;
+    }
+    let builds = state.builds.get(rowElem);
+    if (!builds) {
+      builds = [];
+      state.builds.set(rowElem, builds);
+      state.observer.observe(rowElem);
+    }
+    builds.push(build);
+  };
+
+  /**
+   * Lazy tooltip setup for one ship row: name, sup stats, and equipment.
+   * Both ship list tabs share this set.
+   */
+  const addRowTooltips = (listEl, rowEl) => {
+    addRowTooltipBuild(listEl, rowEl, () => {
+      $(".ship_name, .ship_hp, .ship_as, .ship_lk, .ship_equip", rowEl)
+        .lazyInitTooltip({ content: $.lazyTooltipContent });
+    });
+  };
+
   KC3Strategy2.components.ShipList = KC3Strategy2.loadComponent(
     "components/ship-list/ship-list.html",
     {
@@ -238,7 +318,7 @@
         }
         const list = this.$el.querySelector(".ship_list");
         if (list) {
-          KC3ShipListGrid.resetRowTooltips(list);
+          resetRowTooltips(list);
         }
       },
       methods: {
@@ -414,7 +494,7 @@
           if (!list) {
             return;
           }
-          KC3ShipListGrid.resetRowTooltips(list);
+          resetRowTooltips(list);
           list.querySelectorAll(".ship_item:not(.ship_hidden)")
             .forEach((row) => this.setupRow(row, list));
           this.applyNameTitles(list);
@@ -488,13 +568,13 @@
             if (!img) {
               return;
             }
-            KC3ShipListGrid.addRowTooltipBuild(list, row, () => {
+            addRowTooltipBuild(list, row, () => {
               img.tooltipBuild = () => gear.htmlTooltip(Number(cell.dataset.slotSize), ship.ship);
               img.setAttribute("titlealt", "");
               img.style.display = "inline";
             });
           });
-          KC3ShipListGrid.addRowTooltips(list, row);
+          addRowTooltips(list, row);
         },
         statIcon(name) {
           return KC3Meta.statIcon(name);

@@ -19,6 +19,8 @@
           "resources",
           "consumables",
           "experience",
+          "overlodger",
+          "databackup",
         ],
       },
       {
@@ -39,6 +41,7 @@
         pages: [
           "maps",
           "events",
+          "eventstats",
         ],
       },
     ],

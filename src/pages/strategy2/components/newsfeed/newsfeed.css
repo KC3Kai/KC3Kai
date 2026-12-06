@@ -1,7 +1,6 @@
 .tab_profile .feed_item {
   display: flex;
   align-items: center;
-  width: 680px;
   height: 22px;
   font-size: 12px;
 }

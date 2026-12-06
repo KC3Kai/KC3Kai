@@ -1,3 +1,8 @@
+.tab_fleet .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
 .tab_fleet {
   width: 100%;
   max-width: 700px;

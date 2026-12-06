@@ -945,7 +945,7 @@ Uses Dexie.js third-party plugin on the assets directory
 			if(hourRange && isFinite(hourRange[0]) && isFinite(hourRange[1])){
 				collection = this.con.navaloverall
 					.where("hour").between(hourRange[0],hourRange[1],true,true)
-					.and(data => String(data.hq) === hq);
+					.and(data => String(data.hq) === String(hq));
 			} else {
 				collection = this.con.navaloverall
 					.where("hq").equals(hq)

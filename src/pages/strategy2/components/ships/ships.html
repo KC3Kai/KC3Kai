@@ -30,7 +30,7 @@
     @change="saveSettings"
   >
     <template #toolbar="{ ships, total, multiKey, sorterDescription }">
-      <div class="ship_list_toolbar">
+      <div class="ship_list_toolbar page_panel">
         <div class="fleet_stats_label hover" @click="toggleStats">
           <span>{{ $t('ShipListStatisticsLabel') }}</span>
           <div class="fold_button" :class="statsVisible ? 'glyph_minus' : 'glyph_plus'"></div>

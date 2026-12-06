@@ -1,8 +1,12 @@
+.tab_ships .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
 .tab_ships .ship_list_toolbar {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin: 0 0 2px 0;
 }
 
 .tab_ships .fleet_stats_label {
@@ -16,7 +20,38 @@
 }
 
 .tab_ships .fleet_stats_label .fold_button {
-  margin: 0;
+  position: relative;
+  width: 12px;
+  height: 12px;
+  margin: 0 8px 0 auto;
+}
+
+.tab_ships .fleet_stats_label .fold_button::before,
+.tab_ships .fleet_stats_label .fold_button::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+
+.tab_ships .fleet_stats_label .glyph_plus::before {
+  width: 4px;
+  height: 12px;
+  top: 0;
+  left: 4px;
+}
+
+.tab_ships .fleet_stats_label .glyph_plus::after {
+  width: 12px;
+  height: 4px;
+  top: 4px;
+  left: 0;
+}
+
+.tab_ships .fleet_stats_label .glyph_minus::before {
+  width: 12px;
+  height: 4px;
+  top: 4px;
+  left: 0;
 }
 
 .tab_ships .fleet_stats {
@@ -76,6 +111,11 @@
   line-height: 18px;
 }
 
+/* The dark theme pins the classic fixed count column; let the flex row size it. */
+.tab_ships .ship_list_meta .ship_count {
+  width: auto;
+}
+
 .tab_ships .ship_count .count_label {
   font-weight: bold;
 }
@@ -83,7 +123,7 @@
 .tab_ships .ship_export {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   font-size: 12px;
   line-height: 18px;
 }
@@ -94,7 +134,6 @@
 
 .tab_ships .ship_export .hover {
   font-weight: normal;
-  margin: 0 1px 0 0;
 }
 
 .tab_ships .control_buttons {

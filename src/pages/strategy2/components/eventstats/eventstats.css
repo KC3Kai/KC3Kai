@@ -1,0 +1,199 @@
+.tab_eventstats .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+.tab_eventstats .map_switcher {
+  margin: 0 0 10px 0;
+  height: 45px;
+}
+
+.tab_eventstats .map_switcher .world_list {
+  min-width: 280px;
+  margin: 5px 10px;
+  padding: 2px 10px;
+}
+
+.tab_eventstats .loading img {
+  content: url(/assets/img/ui/indicator.svg);
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+.tab_eventstats .table5 {
+  width: 100%;
+}
+
+.tab_eventstats .table5,
+.tab_eventstats .table5 tr,
+.tab_eventstats .table5 td {
+  border: 1px solid black;
+}
+
+.tab_eventstats .table5 td {
+  padding: 3px;
+  white-space: nowrap;
+}
+
+.tab_eventstats .table5 img {
+  width: 30px;
+  height: 30px;
+}
+
+.tab_eventstats .table5 span {
+  margin: 0 5px 0 5px;
+}
+
+.tab_eventstats .cost_table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.tab_eventstats .cost_table th,
+.tab_eventstats .cost_table td {
+  padding: 2px 5px;
+  font-weight: normal;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.tab_eventstats .cost_table col.cost_name {
+  width: 110px;
+}
+
+.tab_eventstats .cost_table col.cost_runs {
+  width: 52px;
+}
+
+.tab_eventstats .cost_table thead th {
+  padding-bottom: 5px;
+  border-bottom: 1px solid #555;
+}
+
+.tab_eventstats .cost_table thead th img {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+
+.tab_eventstats .cost_table tr.map_group th {
+  padding-top: 8px;
+  padding-bottom: 2px;
+  text-align: left;
+  font-weight: bold;
+  border-bottom: 1px solid #555;
+}
+
+.tab_eventstats .cost_table tr.map_group:first-child th {
+  padding-top: 4px;
+}
+
+.tab_eventstats .cost_table tr.cost_row th {
+  padding-left: 16px;
+  text-align: left;
+}
+
+.tab_eventstats .cost_table tr.cost_row.total_row th,
+.tab_eventstats .cost_table tr.cost_row.total_row td {
+  font-weight: bold;
+}
+
+.tab_eventstats .cost_table tr.note td {
+  padding: 1px 5px 1px 20px;
+  text-align: left;
+  white-space: normal;
+  opacity: 0.75;
+}
+
+.tab_eventstats .cost_table tr.note .hl {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.tab_eventstats .cost_table tr.note .note_ship_icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.tab_eventstats .cost_table tr.summary_start th,
+.tab_eventstats .cost_table tr.summary_start td {
+  border-top: 1px solid #555;
+  padding-top: 12px;
+}
+
+.tab_eventstats .cost_table tr.summary_row th {
+  text-align: left;
+}
+
+.tab_eventstats .cost_table tr.summary_row.total_row th,
+.tab_eventstats .cost_table tr.summary_row.total_row td {
+  font-weight: bold;
+}
+
+.tab_eventstats .metrics_table {
+  width: auto;
+  margin-top: 12px;
+  border-collapse: collapse;
+}
+
+.tab_eventstats .metrics_table th,
+.tab_eventstats .metrics_table td {
+  padding: 2px 5px;
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.tab_eventstats .metrics_table th {
+  text-align: left;
+}
+
+.tab_eventstats .metrics_table td {
+  padding-left: 20px;
+  text-align: right;
+}
+
+.tab_eventstats .memorial {
+  text-align: center;
+}
+
+.tab_eventstats .memorial hr {
+  border-top: 1px solid #555555;
+}
+
+.tab_eventstats .memorial .shiplist {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tab_eventstats .memorial .memorial_shipicon {
+  filter: grayscale(100%);
+  -webkit-filter: grayscale(100%);
+}
+
+.tab_eventstats .memorial .memorial_shipicon .icon {
+  width: 26px;
+  height: 26px;
+  float: left;
+  margin: 2px 3px;
+  border-radius: 50%;
+  border: 1px solid #000;
+  overflow: hidden;
+  background: #888;
+  position: relative;
+}
+
+.tab_eventstats .memorial .memorial_shipicon .icon img {
+  width: 26px;
+  height: 26px;
+  position: relative;
+  top: -1px;
+  left: -1px;
+  border-radius: 50%;
+}
