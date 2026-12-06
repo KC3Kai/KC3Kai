@@ -79,3 +79,35 @@ body.menu_top #content {
   float: none;
   margin: 0;
 }
+
+/* #region Scroll toolbar */
+
+.scroll_toolbar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scroll_toolbar > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  user-select: none;
+}
+
+.scroll_toolbar > div:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+/* #endregion */

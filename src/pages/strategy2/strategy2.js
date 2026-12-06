@@ -82,6 +82,16 @@
           $("body > .ui-tooltip").remove();
           this.tabKey += 1;
         },
+        /**
+         * Scroll the window smoothly to the top or the bottom.
+         * @param {boolean} bottom - true for the bottom
+         */
+        scrollToEdge(bottom) {
+          window.scrollTo({
+            top: bottom ? document.documentElement.scrollHeight : 0,
+            behavior: "smooth",
+          });
+        },
         applyRoute() {
           const nextRoute = KC3Strategy2.utils.parseRoute();
           const tabId = validTabId(nextRoute.tabId);

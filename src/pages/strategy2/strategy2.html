@@ -89,6 +89,11 @@
           </div>
         </div>
       </div>
+      <div class="scroll_toolbar">
+        <div class="hover" :title="$t('FloatToolbarBackToTop')" @click="scrollToEdge(false)">&#9650;</div>
+        <div class="hover" :title="$t('FloatToolbarRefresh')" @click="reloadTab">&#10227;</div>
+        <div class="hover" @click="scrollToEdge(true)">&#9660;</div>
+      </div>
     </div>
 
     <script type="text/javascript" src="../../assets/js/global.js"></script>
