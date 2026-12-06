@@ -242,14 +242,16 @@
   width: 110px;
 }
 
+/* Fixed columns keep the proficiency icon in place when a gear has no stars */
 .tab_fleet .fleet_ship .ship_gear > div {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 18px minmax(0, 1fr) 20px 12px;
   align-items: center;
   height: 17px;
 }
 
 .tab_fleet .fleet_ship .slot_capacity {
-  flex: 0 0 12px;
+  grid-column: 1;
   width: 12px;
   text-align: right;
 }
@@ -259,7 +261,7 @@
 }
 
 .tab_fleet .fleet_ship .gear_icon {
-  flex: 0 0 17px;
+  grid-column: 2;
   width: 17px;
   height: 17px;
   margin: 0 1px 0 0;
@@ -272,9 +274,7 @@
 }
 
 .tab_fleet .fleet_ship .gear_name {
-  flex: 1 1 auto;
-  min-width: 0;
-  width: auto;
+  grid-column: 3;
   height: 17px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -287,16 +287,17 @@
 }
 
 .tab_fleet .fleet_ship .gear_stars {
-  flex: 0 0 20px;
-  position: static;
+  grid-column: 5;
+  /* At the right edge; a wider "★10" grows to the left, over the proficiency gap */
+  justify-self: unsafe end;
+  white-space: nowrap;
   padding-right: 2px;
   text-align: right;
   color: #45a9a5;
 }
 
 .tab_fleet .fleet_ship .gear_ace {
-  flex: 0 0 20px;
-  position: static;
+  grid-column: 4;
 }
 
 .tab_fleet .fleet_ship .gear_ace img {
