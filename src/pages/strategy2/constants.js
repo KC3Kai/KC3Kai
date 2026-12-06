@@ -55,6 +55,12 @@
         ],
       },
       {
+        title: "TabTopMenuExpeditions",
+        pages: [
+          "expedpast",
+        ],
+      },
+      {
         title: "TabTopMenuLibrary",
         pages: [
           "mstupdate",
