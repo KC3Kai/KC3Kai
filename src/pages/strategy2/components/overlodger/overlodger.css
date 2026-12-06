@@ -13,8 +13,8 @@
   margin:0;
 }
 
-/* NUMBERS
------------------------------*/
+/* #region NUMBERS */
+
 .tab_overlodger .filterBoxes {
   font-size: smaller;
 }
@@ -128,8 +128,10 @@
   width:100%;
 }
 
-/* SORTIE GROUPING CSS RULE
---------------------------------*/
+/* #endregion */
+
+/* #region SORTIE GROUPING CSS RULE */
+
 .tab_overlodger .filterBox > .filterGroup[data-duration0="true"] > .filterMapOption > div > select > option[value="0"] {
   display:block !important;
 }
@@ -164,8 +166,10 @@
   display:block;
 }
 
-/* RATING
---------------------------------*/
+/* #endregion */
+
+/* #region RATING */
+
 .tab_overlodger .lodger-statistics {
   margin: 16px 4px;
   padding: 4px;
@@ -305,3 +309,5 @@ body.menu_top .tab_overlodger .lodger-data.materials-head {
   border-left: 0;
   border-right: 0;
 }
+
+/* #endregion */

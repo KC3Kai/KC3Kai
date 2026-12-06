@@ -527,8 +527,8 @@ body.menu_top .sortie_logs .sortie_sticky {
   font-size: 1.25em;
 }
 
-/* COMPACT ROW
----------------------------------*/
+/* #region COMPACT ROW */
+
 .sortie_logs .sortie_list {
   width: 100%;
   padding: 10px;
@@ -1000,8 +1000,10 @@ body.menu_top .sortie_logs .sortie_sticky {
   text-align: center;
 }
 
-/* FLEET PANELS
----------------------------------*/
+/* #endregion */
+
+/* #region FLEET PANELS */
+
 .sortie_logs .sortie_list .sortie_rfleet {
   width: 220px;
   height: auto;
@@ -1109,8 +1111,10 @@ body.menu_top .sortie_logs .sortie_sticky {
   visibility: hidden;
 }
 
-/* ROSTER AND LBAS LAYOUT
----------------------------------*/
+/* #endregion */
+
+/* #region ROSTER AND LBAS LAYOUT */
+
 .sortie_logs .sortie_list .sortie_roster {
   width: auto;
   margin: 5px 0 2px 0;
@@ -1229,8 +1233,10 @@ body.menu_top .sortie_logs .sortie_sticky {
   color: #45a9a5;
 }
 
-/* BATTLE CARDS
----------------------------------*/
+/* #endregion */
+
+/* #region BATTLE CARDS */
+
 .sortie_logs .sortie_list .sortie_nodes {
   width: 100%;
 }
@@ -1260,8 +1266,10 @@ body.menu_top .sortie_logs .sortie_sticky {
   background: #57F287;
 }
 
-/* BATCH TOGGLES ALIGNED WITH ROW HELPERS
----------------------------------*/
+/* #endregion */
+
+/* #region BATCH TOGGLES ALIGNED WITH ROW HELPERS */
+
 .sortie_logs .sortie_controls {
   display: flex;
   align-items: center;
@@ -1315,3 +1323,5 @@ body.menu_top .sortie_logs .sortie_sticky {
   margin: 0;
   float: none;
 }
+
+/* #endregion */

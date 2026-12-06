@@ -250,8 +250,7 @@
         }
       },
       methods: {
-        /* SETTINGS
-        ------------------------------*/
+        // #region SETTINGS
 
         saveSettings() {
           localStorage.setObject(Constants.SETTINGS_KEY, this.settings);
@@ -266,8 +265,9 @@
           this.select({});
         },
 
-        /* DATA
-        ------------------------------*/
+        // #endregion
+
+        // #region DATA
 
         /** Prepares latest player data, then the static Akashi data. */
         loadData() {
@@ -411,8 +411,9 @@
           return typeKeys.reduce((list, key) => list.concat(Object.values(this.gearItems[key] || {})), []);
         },
 
-        /* VIEW
-        ------------------------------*/
+        // #endregion
+
+        // #region VIEW
 
         /** Holders of one star level, ships or land bases. */
         holderList(level) {
@@ -501,8 +502,9 @@
           }
         },
 
-        /* ROUTE
-        ------------------------------*/
+        // #endregion
+
+        // #region ROUTE
 
         /**
          * Apply type, item and sort from route params, then save them as
@@ -583,8 +585,9 @@
           });
         },
 
-        /* OPEN
-        ------------------------------*/
+        // #endregion
+
+        // #region OPEN
 
         openGear(card, event) {
           if (event.altKey) {
@@ -599,6 +602,8 @@
         openShip(masterId) {
           KC3Strategy2.utils.gotoPage("mstship", { id: masterId });
         },
+
+        // #endregion
       },
     }
   );

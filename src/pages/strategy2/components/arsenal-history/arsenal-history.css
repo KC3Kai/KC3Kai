@@ -3,8 +3,8 @@
   display: block;
 }
 
-/* LIST
---------------------------------*/
+/* #region LIST */
+
 .arsenal_history .build_item {
   display: flex;
   height: 24px;
@@ -100,8 +100,10 @@ body.dark .tab_crafts .build_pages {
   padding: 8px 10px 5px 10px;
 }
 
-/* FILTERS
---------------------------------*/
+/* #endregion */
+
+/* #region FILTERS */
+
 .arsenal_history .filters .filter_row {
   display: flex;
   flex-wrap: wrap;
@@ -167,8 +169,10 @@ body.dark .tab_crafts .build_pages {
   margin-right: 4px;
 }
 
-/* PAGINATION
---------------------------------*/
+/* #endregion */
+
+/* #region PAGINATION */
+
 .arsenal_history .build_pages {
   min-height: 50px;
   margin-bottom: 10px;
@@ -177,3 +181,5 @@ body.dark .tab_crafts .build_pages {
 .arsenal_history .build_pages .pagination {
   margin: 5px 0 0 0;
 }
+
+/* #endregion */

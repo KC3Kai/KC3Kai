@@ -23,8 +23,8 @@ body.menu_top .tab_mstgear {
   padding-bottom: 10px;
 }
 
-/* EQUIPMENT RECORDS
---------------------------------*/
+/* #region EQUIPMENT RECORDS */
+
 .tab_mstgear .gearRecords {
   /* offset parent of the rows, for the scroll to the selected one */
   position: relative;
@@ -79,8 +79,10 @@ body.menu_top .tab_mstgear {
   text-overflow: ellipsis;
 }
 
-/* GEAR INFO
---------------------------------*/
+/* #endregion */
+
+/* #region GEAR INFO */
+
 .tab_mstgear .gearInfo {
   flex: 1 1 auto;
   min-width: 0;
@@ -303,3 +305,5 @@ body.menu_top .tab_mstgear {
 .tab_mstgear .gearInfo .equippable .label {
   color: inherit;
 }
+
+/* #endregion */

@@ -387,8 +387,7 @@
         this.destroyCroppie();
       },
       methods: {
-        /* LIST
-        ------------------------------*/
+        // #region LIST
 
         /** Build all list rows, then render them a chunk per frame. */
         loadList() {
@@ -464,8 +463,9 @@
           KC3Strategy2.utils.gotoPage("mstgear", { id });
         },
 
-        /* SHIP
-        ------------------------------*/
+        // #endregion
+
+        // #region SHIP
 
         /** Reload the parts that do not come from computed values. */
         refreshShip() {
@@ -717,8 +717,9 @@
           });
         },
 
-        /* CG VIEWER
-        ------------------------------*/
+        // #endregion
+
+        // #region CG VIEWER
 
         destroyCroppie() {
           if (this.croppie) {
@@ -792,8 +793,9 @@
           }
         },
 
-        /* VOICES
-        ------------------------------*/
+        // #endregion
+
+        // #region VOICES
 
         playVoice(vnum) {
           if (this.audio) {
@@ -855,8 +857,9 @@
           });
         },
 
-        /* SECTIONS and BUTTONS
-        ------------------------------*/
+        // #endregion
+
+        // #region SECTIONS and BUTTONS
 
         /** The equippable section always shows; the others only when they have rows. */
         isSectionVisible(id) {
@@ -911,6 +914,8 @@
             () => (this.remodelTip ? this.remodelTip() : "")
           );
         },
+
+        // #endregion
       },
     }
   );

@@ -17,8 +17,8 @@
   font-size:12px;
 }
 
-/* WORLD LIST
----------------------------------*/
+/* #region WORLD LIST */
+
 .tab_maps .world_list {
   min-width:700px;
   height:31px;
@@ -91,8 +91,10 @@
   cursor: not-allowed;
 }
 
-/* MAP LIST
----------------------------------*/
+/* #endregion */
+
+/* #region MAP LIST */
+
 .tab_maps .map_scrollable {
   position:relative;
 }
@@ -225,8 +227,10 @@
   text-overflow:ellipsis;
 }
 
-/* SORTIE TOGGLES
----------------------------------*/
+/* #endregion */
+
+/* #region SORTIE TOGGLES */
+
 .tab_maps .sortie_batch_toggles {
   height:20px;
   margin:5px 10px -5px 5px;
@@ -304,3 +308,5 @@
 .tab_maps .sortie_stat {
   display: none !important;
 }
+
+/* #endregion */

@@ -112,8 +112,7 @@
     return availableTypes;
   };
 
-  /* EQUIPPABLE
-  ------------------------------*/
+  // #region EQUIPPABLE
 
   // order items by types asc first for better readability
   const orderByType = (a, b) => (
@@ -176,8 +175,9 @@
     };
   };
 
-  /* AACI and GUN FITS
-  ------------------------------*/
+  // #endregion
+
+  // #region AACI and GUN FITS
 
   const buildAaciList = (shipData) => AntiAir.sortedPossibleAaciList(
     AntiAir.shipAllPossibleAACIs(shipData)
@@ -236,8 +236,9 @@
     });
   };
 
-  /* GEAR BONUSES
-  ------------------------------*/
+  // #endregion
+
+  // #region GEAR BONUSES
 
   const mergeCtypesInNations = (defMap) => Object.keys(defMap).reduce((arr, key) => (
     arr.push(...KC3Meta.ctypesByCountryName(key)), arr
@@ -540,6 +541,8 @@
     });
     return result;
   };
+
+  // #endregion
 
   KC3Strategy2.mstshipUtils = {
     mergedShip,

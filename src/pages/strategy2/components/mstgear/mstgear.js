@@ -59,8 +59,7 @@
         window.cancelAnimationFrame(this.listFrame);
       },
       methods: {
-        /* LIST
-        ------------------------------*/
+        // #region LIST
 
         /** Build all list rows, then render them a chunk per frame. */
         loadList() {
@@ -122,8 +121,9 @@
           KC3Strategy2.utils.gotoPage("mstship", { id });
         },
 
-        /* DETAIL
-        ------------------------------*/
+        // #endregion
+
+        // #region DETAIL
 
         /**
          * Build the view data of one gear.
@@ -284,6 +284,8 @@
             };
           });
         },
+
+        // #endregion
       },
     }
   );

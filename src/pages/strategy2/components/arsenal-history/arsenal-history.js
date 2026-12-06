@@ -117,8 +117,7 @@
         }
       },
       methods: {
-        /* DATA
-        ------------------------------*/
+        // #region DATA
 
         /**
          * Call a database method of this mode's table.
@@ -244,8 +243,9 @@
           return id > 0 ? KC3Meta.gearName(KC3Master.slotitem(id).api_name) : "";
         },
 
-        /* FILTERS
-        ------------------------------*/
+        // #endregion
+
+        // #region FILTERS
 
         /**
          * Apply a select filter.
@@ -283,8 +283,9 @@
           this.showList();
         },
 
-        /* PAGES
-        ------------------------------*/
+        // #endregion
+
+        // #region PAGES
 
         go(pageNumber) {
           if (pageNumber < 1 || pageNumber > this.totalPages || pageNumber === this.page) {
@@ -293,8 +294,9 @@
           this.showPage(pageNumber);
         },
 
-        /* OPEN
-        ------------------------------*/
+        // #endregion
+
+        // #region OPEN
 
         openShip(id) {
           KC3Strategy2.utils.gotoPage("mstship", { id });
@@ -311,6 +313,8 @@
             this.openShip(row.resultId);
           }
         },
+
+        // #endregion
       },
     }
   );

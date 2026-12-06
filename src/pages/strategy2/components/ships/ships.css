@@ -193,8 +193,8 @@
   padding: 0 0 0 10px;
 }
 
-/* HEADER
-------------------------------*/
+/* #region HEADER */
+
 .tab_ships .ship_header {
   width: 100%;
   height: 22px;
@@ -251,8 +251,10 @@ body.menu_top .tab_ships .ship_header {
   min-width: calc(680px + var(--hiddenColumnsWidth) + 1px);
 }
 
-/* SHIP LIST
-------------------------------*/
+/* #endregion */
+
+/* #region SHIP LIST */
+
 .tab_ships .ship_list {
   display: flow-root;
   width: 100%;
@@ -369,3 +371,5 @@ body.menu_top .tab_ships .ship_header {
 .tab_ships .page_padding.scroll_fix {
   padding: 0 5px 0;
 }
+
+/* #endregion */

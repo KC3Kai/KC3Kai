@@ -28,8 +28,8 @@ body.menu_top .tab_mstship {
   padding-bottom: 10px;
 }
 
-/* SHIP RECORDS
---------------------------------*/
+/* #region SHIP RECORDS */
+
 .tab_mstship .shipRecords {
   /* offset parent of the rows, for the scroll to the selected one */
   position: relative;
@@ -88,8 +88,10 @@ body.menu_top .tab_mstship {
   opacity: 0;
 }
 
-/* SHIP INFO
---------------------------------*/
+/* #endregion */
+
+/* #region SHIP INFO */
+
 .tab_mstship .shipInfo {
   display: flex;
   flex-direction: column;
@@ -102,8 +104,10 @@ body.menu_top .tab_mstship {
   padding: 5px;
 }
 
-/* BASIC
---------------------------------*/
+/* #endregion */
+
+/* #region BASIC */
+
 .tab_mstship .shipInfo .basic_head {
   display: flex;
   gap: 5px;
@@ -366,8 +370,10 @@ body.menu_top .tab_mstship {
   overflow: auto;
 }
 
-/* MORE INFORMATION
---------------------------------*/
+/* #endregion */
+
+/* #region MORE INFORMATION */
+
 .tab_mstship .shipInfo .more {
   margin: 5px 0 10px 0;
 }
@@ -494,8 +500,10 @@ body.menu_top .tab_mstship {
   margin: 5px 0 0 10px;
 }
 
-/* VOICES and HOURLIES
---------------------------------*/
+/* #endregion */
+
+/* #region VOICES and HOURLIES */
+
 .tab_mstship .shipInfo .voices,
 .tab_mstship .shipInfo .hourlies {
   display: flex;
@@ -570,8 +578,10 @@ body.menu_top .tab_mstship {
   padding: 0 5px 0 10px;
 }
 
-/* EQUIPPABLE
---------------------------------*/
+/* #endregion */
+
+/* #region EQUIPPABLE */
+
 .tab_mstship .shipInfo .equipSlots,
 .tab_mstship .shipInfo .equipExSlot {
   width: 453px;
@@ -618,8 +628,10 @@ body.menu_top .tab_mstship {
   color: inherit;
 }
 
-/* AACI
---------------------------------*/
+/* #endregion */
+
+/* #region AACI */
+
 .tab_mstship .shipInfo .aaci {
   width: 458px;
 }
@@ -700,8 +712,10 @@ body.menu_top .tab_mstship {
   background: #ccc;
 }
 
-/* GUNFIT
---------------------------------*/
+/* #endregion */
+
+/* #region GUNFIT */
+
 .tab_mstship .shipInfo .gunfit {
   width: 458px;
 }
@@ -775,8 +789,10 @@ body.menu_top .tab_mstship {
   text-shadow: inherit;
 }
 
-/* GEAR BONUS
--------------------------------*/
+/* #endregion */
+
+/* #region GEAR BONUS */
+
 .tab_mstship .shipInfo .bonusList {
   width: 455px;
 }
@@ -938,9 +954,11 @@ body.menu_top .tab_mstship {
   margin-right: 2px;
 }
 
-/* SPECIAL BUTTONS
-At the end of the panel, right aligned (the classic one floated over the content).
--------------------*/
+/* #endregion */
+
+/* #region SPECIAL BUTTONS */
+/* At the end of the panel, right aligned (the classic one floated over the content). */
+
 .tab_mstship .shipInfo .tokubest {
   display: flex;
   justify-content: flex-end;
@@ -984,3 +1002,5 @@ At the end of the panel, right aligned (the classic one floated over the content
   /* blur salt */
   filter: blur(24px);
 }
+
+/* #endregion */

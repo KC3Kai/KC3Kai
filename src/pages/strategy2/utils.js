@@ -2,8 +2,7 @@
   "use strict";
   /* global KC3Strategy2, cancelAnimationFrame */
 
-  /* ROUTING
-  ------------------------------*/
+  // #region ROUTING
 
   /**
    * Parse the current route. The hash may carry page parameters:
@@ -43,16 +42,18 @@
     return true;
   };
 
-  /* FORMAT
-  ------------------------------*/
+  // #endregion
+
+  // #region FORMAT
 
   const formatDate = (date, isoMask, locale, localeOptions) =>
     ConfigManager.datetime_format === "iso"
       ? date.format(isoMask)
       : date.toLocaleString(locale, localeOptions);
 
-  /* HELPERS
-  ------------------------------*/
+  // #endregion
+
+  // #region HELPERS
 
   const appendStyle = (href, id) => {
     const link = document.createElement("link");
@@ -65,8 +66,9 @@
     $("head").append(link);
   };
 
-  /* LIFECYCLE
-  ------------------------------*/
+  // #endregion
+
+  // #region LIFECYCLE
 
   /**
    * Run a data load after the page has painted. The timer covers windows
@@ -108,6 +110,8 @@
       }
     };
   };
+
+  // #endregion
 
   KC3Strategy2.utils = {
     parseRoute,

@@ -64,8 +64,7 @@
         this.$refs.audio.pause();
       },
       methods: {
-        /* DATA
-        ------------------------------*/
+        // #region DATA
 
         detectMaxBattleBgmId() {
           const mapBgmIds = [];
@@ -125,8 +124,9 @@
           }));
         },
 
-        /* SETTINGS
-        ------------------------------*/
+        // #endregion
+
+        // #region SETTINGS
 
         loadConfig() {
           const config = localStorage.getObject(Constants.SETTINGS_KEY);
@@ -150,8 +150,9 @@
           this.saveConfig();
         },
 
-        /* PLAYER
-        ------------------------------*/
+        // #endregion
+
+        // #region PLAYER
 
         selectType(type) {
           this.type = type;
@@ -171,6 +172,8 @@
             name: track.name,
           };
         },
+
+        // #endregion
       },
     }
   );
