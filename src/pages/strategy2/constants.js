@@ -75,6 +75,14 @@
           "jukebox",
         ],
       },
+      {
+        // Shown only with the `devOnlyPages` setting, like the classic room
+        title: "Dev-Only",
+        devOnly: true,
+        pages: [
+          "playground",
+        ],
+      },
     ],
   };
 })();

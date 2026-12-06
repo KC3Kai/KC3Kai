@@ -40,6 +40,7 @@
         },
         menuGroups: () =>
           KC3Strategy2.constants.MENU_GROUPS
+            .filter((group) => !group.devOnly || ConfigManager.devOnlyPages)
             .map((group) => ({
               title: group.title,
               pages: group.pages
