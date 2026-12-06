@@ -134,8 +134,8 @@
             }
           }
           const url = new URL(window.location.href);
-          url.search = params.toString();
-          url.hash = "fleet";
+          url.search = "";
+          url.hash = KC3Strategy2.utils.hashRoute("fleet", params);
           window.history.replaceState(null, "", url.href);
         },
         executeSelectedView() {

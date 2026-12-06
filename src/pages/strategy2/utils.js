@@ -2,10 +2,32 @@
   "use strict";
   /* global KC3Strategy2, cancelAnimationFrame */
 
-  const parseRoute = () => ({
-    tabId: window.location.hash.substring(1) || KC3Strategy2.constants.DEFAULT_TAB,
-    params: new URLSearchParams(window.location.search),
-  });
+  /**
+   * Parse the current route. The hash may carry page parameters:
+   * `#events?world=62&map=1&p=10`. Legacy search params are still read.
+   */
+  const parseRoute = () => {
+    const hash = window.location.hash.substring(1);
+    const separator = hash.indexOf("?");
+    const tabId = (separator >= 0 ? hash.slice(0, separator) : hash)
+      || KC3Strategy2.constants.DEFAULT_TAB;
+    const params = new URLSearchParams(window.location.search);
+    if (separator >= 0) {
+      new URLSearchParams(hash.slice(separator + 1)).forEach((value, key) => {
+        params.set(key, value);
+      });
+    }
+    return {
+      tabId,
+      params,
+    };
+  };
+
+  /** Build a hash route, with a query only when there are params. */
+  const hashRoute = (pageId, params) => {
+    const query = new URLSearchParams(params || {}).toString();
+    return query ? `#${pageId}?${query}` : `#${pageId}`;
+  };
 
   const formatDate = (date, isoMask, locale, localeOptions) =>
     ConfigManager.datetime_format === "iso"
@@ -28,8 +50,8 @@
       return false;
     }
     const url = new URL(window.location.href);
-    url.search = new URLSearchParams(params || {}).toString();
-    url.hash = pageId;
+    url.search = "";
+    url.hash = hashRoute(pageId, params);
     window.location.assign(url.href);
     return true;
   };
@@ -77,6 +99,7 @@
 
   KC3Strategy2.utils = {
     parseRoute,
+    hashRoute,
     formatDate,
     appendStyle,
     gotoPage,
