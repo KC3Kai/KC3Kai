@@ -30,6 +30,12 @@
         ],
       },
       {
+        title: "TabTopMenuEquipment",
+        pages: [
+          "gears",
+        ],
+      },
+      {
         title: "TabTopMenuFleet",
         pages: [
           "fleet",

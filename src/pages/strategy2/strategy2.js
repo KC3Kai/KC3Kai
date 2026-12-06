@@ -100,6 +100,8 @@
     ConfigManager.load();
     KC3Master.init();
     KC3Meta.init("../../data/", true);
+    // Localized weekday and month names for Date.getDayName/getMonthName
+    KC3Translation.lazyInitDateNames();
     KC3Master.loadAbyssalShips("../../data/");
     KC3Master.loadSeasonalShips("../../data/");
     KC3Meta.defaultIcon("../../assets/img/ui/empty.png");
