@@ -4,38 +4,44 @@
 }
 
 /* LAYOUT
-Fill the window height (the same as `#contentHtml` min-height in strategy2.css);
-the list and the detail panel scroll on their own. */
+The page fills the window height (the same as `#contentHtml` min-height in
+strategy2.css). A taller detail panel makes it grow and the page scrolls, as in
+the classic tab; the list then stays in view and scrolls on its own. */
 .tab_mstgear {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 20px);
+  min-height: calc(100vh - 20px);
 }
 
 body.menu_top .tab_mstgear {
-  height: calc(100vh - 52px);
+  min-height: calc(100vh - 52px);
 }
 
 .tab_mstgear .mstgear_body {
   display: flex;
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 1 0 auto;
   padding-bottom: 10px;
+}
+
+/* Stretches with the detail panel; `contain: size` keeps the list from adding height to the page */
+.tab_mstgear .list_column {
+  contain: size;
+  padding-top: 10px;
+  flex: 0 0 300px;
 }
 
 /* #region EQUIPMENT RECORDS */
 
 .tab_mstgear .gearRecords {
-  /* offset parent of the rows, for the scroll to the selected one */
-  position: relative;
-  flex: 0 0 300px;
+  /* The list never moves: pinList sets its top and height at page load.
+  Also the offset parent of the rows, for the scroll to the selected one. */
+  position: sticky;
   overflow-y: scroll;
   overflow-x: hidden;
   padding: 5px;
   border: 1px solid #ccc;
   background: #ffc;
   border-radius: 8px 0 0 8px;
-  margin: 10px 0 0 0;
 }
 
 .tab_mstgear .gearRecord {
@@ -86,7 +92,6 @@ body.menu_top .tab_mstgear {
 .tab_mstgear .gearInfo {
   flex: 1 1 auto;
   min-width: 0;
-  overflow-y: auto;
   background: #eee;
   border: 1px solid #ccc;
   border-radius: 0 8px 8px 0;

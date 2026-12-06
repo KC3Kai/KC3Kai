@@ -357,7 +357,6 @@
         this.subtitleFont = KC3Translation.getSubtitleFontFamily();
         this.alive = true;
         this.cancelLoad = null;
-        this.cancelExtras = null;
         this.listFrame = 0;
         this.audio = null;
         this.request = 0;
@@ -368,6 +367,7 @@
         this.remodelTip = null;
       },
       mounted() {
+        KC3Strategy2.utils.pinList(this.$refs.list);
         this.refreshShip();
         this.cancelLoad = KC3Strategy2.utils.afterPaint(() => this.loadList());
       },
@@ -375,9 +375,6 @@
         this.alive = false;
         if (this.cancelLoad) {
           this.cancelLoad();
-        }
-        if (this.cancelExtras) {
-          this.cancelExtras();
         }
         window.cancelAnimationFrame(this.listFrame);
         // Voices play only on this page
@@ -475,33 +472,25 @@
           this.abyssal = null;
           this.slotTips = [];
           this.remodelTip = null;
-          if (this.cancelExtras) {
-            this.cancelExtras();
-            this.cancelExtras = null;
-          }
           console.debug("Viewing shipData", this.shipData);
           if (this.kind === "regular") {
             this.slotTips = this.regular.slots.map((slot) => slot.tip || null);
             this.remodelTip = this.regular.more.remodel && this.regular.more.remodel.tip;
-            // The folded sections are heavy, compute them after the panel paints
-            this.cancelExtras = KC3Strategy2.utils.afterPaint(() => {
-              if (!this.alive || request !== this.request) {
-                return;
-              }
-              const shipData = this.shipData;
-              this.extras = Object.freeze({
-                equippable: Utils.buildEquippable(shipData),
-                aaci: Utils.buildAaciList(shipData),
-                gunfits: Utils.buildGunfits(shipData.api_id),
-                bonuses: Utils.buildBonusList(shipData),
-              });
+            // Built with the panel (a few ms), so the section heads do not jump in later
+            const shipData = this.shipData;
+            this.extras = Object.freeze({
+              equippable: Utils.buildEquippable(shipData),
+              aaci: Utils.buildAaciList(shipData),
+              gunfits: Utils.buildGunfits(shipData.api_id),
+              bonuses: Utils.buildBonusList(shipData),
             });
           } else if (this.kind === "abyssal") {
             this.loadAbyssal(request);
           }
           this.$nextTick(() => {
             this.setupTooltips();
-            this.updateCgViewer();
+            // The viewer reads the box size
+            KC3Strategy2.utils.afterTheme(() => this.updateCgViewer());
           });
         },
 
@@ -876,6 +865,15 @@
 
         toggleSection(id) {
           this.open[id] = !this.open[id];
+        },
+
+        /** Same slide as the classic `slideToggle` of the section bodies. */
+        slideDown(el, done) {
+          $(el).hide().slideDown(done);
+        },
+
+        slideUp(el, done) {
+          $(el).slideUp(done);
         },
 
         /** Seasonal CGs go to the base ship that has the same reading. */

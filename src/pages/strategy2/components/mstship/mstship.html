@@ -47,10 +47,12 @@
 
   <div class="page_padding mstship_body">
     <!-- LIST -->
-    <div class="shipRecords" ref="list">
-      <div v-for="row in shipRows" :key="row.id" class="shipRecord hover" :class="{ active: row.id === shipId, unlocked: row.unlocked, norecord: row.norecord, ringed: row.ringed, salted: saltedShips.has(row.bship) }" @click="selectShip(row.id)">
-        <div class="shipIcon shipiconbox"><img :src="row.icon" loading="lazy" @error.once="onIconError" /></div>
-        <div class="shipName" :title="row.name">{{ row.label }}</div>
+    <div class="list_column">
+      <div class="shipRecords" ref="list">
+        <div v-for="row in shipRows" :key="row.id" class="shipRecord hover" :class="{ active: row.id === shipId, unlocked: row.unlocked, norecord: row.norecord, ringed: row.ringed, salted: saltedShips.has(row.bship) }" @click="selectShip(row.id)">
+          <div class="shipIcon shipiconbox"><img :src="row.icon" loading="lazy" @error.once="onIconError" /></div>
+          <div class="shipName" :title="row.name">{{ row.label }}</div>
+        </div>
       </div>
     </div>
 
@@ -189,110 +191,112 @@
           <template v-for="section in sections" :key="section.id">
             <template v-if="isSectionVisible(section.id)">
               <div class="head hover" @click="toggleSection(section.id)" v-html="$t(section.term)"></div>
-              <div class="body" v-if="open[section.id] && extras">
-                <!-- Equippable -->
-                <template v-if="section.id === 'equip'">
-                  <div class="equipSlots" v-if="extras.equippable.slots.length">
-                    <div class="equipList">
-                      <div v-for="item in extras.equippable.slots" :key="item.key" class="equippableType">
-                        <div class="typeIcon" :class="{ hover: item.gearId }"><img :src="item.icon" :title="item.iconTitle" @click="item.gearId && openGear(item.gearId)" /></div>
-                        <div class="typeName" :title="item.name">{{ item.name }}</div>
+              <transition :css="false" @enter="slideDown" @leave="slideUp">
+                <div class="body" v-if="open[section.id] && extras">
+                  <!-- Equippable -->
+                  <template v-if="section.id === 'equip'">
+                    <div class="equipSlots" v-if="extras.equippable.slots.length">
+                      <div class="equipList">
+                        <div v-for="item in extras.equippable.slots" :key="item.key" class="equippableType">
+                          <div class="typeIcon" :class="{ hover: item.gearId }"><img :src="item.icon" :title="item.iconTitle" @click="item.gearId && openGear(item.gearId)" /></div>
+                          <div class="typeName" :title="item.name">{{ item.name }}</div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div class="equipExSlot" v-if="extras.equippable.exslot.length">
-                    <div class="label">{{ $t('MasterShipExSlotLabel') }}</div>
-                    <div class="equipList">
-                      <div v-for="item in extras.equippable.exslot" :key="item.key" class="equippableType">
-                        <div class="typeIcon" :class="{ hover: item.gearId }"><img :src="item.icon" :title="item.iconTitle" @click="item.gearId && openGear(item.gearId)" /></div>
-                        <div class="typeName" :title="item.name"><span v-if="item.star" class="star">{{ item.star }}</span>{{ item.name }}</div>
+                    <div class="equipExSlot" v-if="extras.equippable.exslot.length">
+                      <div class="label">{{ $t('MasterShipExSlotLabel') }}</div>
+                      <div class="equipList">
+                        <div v-for="item in extras.equippable.exslot" :key="item.key" class="equippableType">
+                          <div class="typeIcon" :class="{ hover: item.gearId }"><img :src="item.icon" :title="item.iconTitle" @click="item.gearId && openGear(item.gearId)" /></div>
+                          <div class="typeName" :title="item.name"><span v-if="item.star" class="star">{{ item.star }}</span>{{ item.name }}</div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </template>
-                <!-- AACI -->
-                <div class="aaci" v-else-if="section.id === 'aaci'">
-                  <div class="aaciPattern">
-                    <div class="apiId">ID</div>
-                    <div class="shipIcon"></div>
-                    <div class="equipIcons">{{ $t('MasterShipAaciType') }}</div>
-                    <div class="fixed">{{ $t('MasterShipAaciFixed') }}</div>
-                    <div class="modifier">{{ $t('MasterShipAaciModifier') }}</div>
-                  </div>
-                  <div class="aaciList">
-                    <div v-for="aaci in extras.aaci" :key="aaci.id" class="aaciPattern" :class="aaci.parity">
-                      <div class="apiId">[{{ aaci.id }}]</div>
-                      <div class="shipIcon shipiconbox"><img v-if="aaci.shipIcon" :src="aaci.shipIcon" :title="aaci.shipTitle" /></div>
-                      <div class="equipIcons">
-                        <template v-for="(equip, index) in aaci.equips" :key="index">
-                          <img :src="equip.src" :title="equip.title" :alt="equip.alt" />
-                          <img v-if="equip.sub" :src="equip.sub.src" :alt="equip.sub.alt" :class="equip.sub.cls" />
-                        </template>
-                      </div>
-                      <div class="fixed">{{ aaci.fixed }}</div>
-                      <div class="modifier">{{ aaci.modifier }}</div>
+                  </template>
+                  <!-- AACI -->
+                  <div class="aaci" v-else-if="section.id === 'aaci'">
+                    <div class="aaciPattern">
+                      <div class="apiId">ID</div>
+                      <div class="shipIcon"></div>
+                      <div class="equipIcons">{{ $t('MasterShipAaciType') }}</div>
+                      <div class="fixed">{{ $t('MasterShipAaciFixed') }}</div>
+                      <div class="modifier">{{ $t('MasterShipAaciModifier') }}</div>
                     </div>
-                  </div>
-                </div>
-                <!-- Gun fits -->
-                <div class="gunfit gunfitList" v-else-if="section.id === 'gunfit'">
-                  <div v-for="fit in extras.gunfits" :key="fit.gearId" class="fitgear" :class="fit.rowClass">
-                    <div class="gearName hover" :title="fit.title" @click="openGear(fit.gearId)">{{ fit.name }}</div>
-                    <div v-if="fit.unknown" class="gearFitDay fit_unknown">{{ $t('FitWeightUnknown') }}</div>
-                    <template v-else>
-                      <div class="gearFitDay" :class="fit.dayClass">{{ fit.day }}</div>
-                      <div class="gearFitNight" :class="fit.nightClass">{{ fit.night }}</div>
-                    </template>
-                  </div>
-                </div>
-                <!-- Visible gear bonuses -->
-                <div class="bonusList" v-else-if="section.id === 'bonus'">
-                  <div v-for="gear in extras.bonuses" :key="gear.key" class="gearBonuses">
-                    <div class="basicBonusInfo">
-                      <div class="gearId">{{ gear.idLabel }}</div>
-                      <div class="gearIcon" :class="{ hover: gear.gearId }"><img :src="gear.icon" :alt="gear.iconAlt" @click="gear.gearId && openGear(gear.gearId)" /></div>
-                      <div class="gearName" :title="gear.nameTitle">{{ gear.name }}</div>
-                    </div>
-                    <div>
-                      <div class="leveledBonusStatsList">
-                        <div v-for="(row, index) in gear.rows" :key="index" :class="row.kind === 'level' ? 'gearLevelBonus' : 'synergyBonusRow'">
-                          <div v-if="row.kind === 'level'" class="gearLevel" v-html="row.level"></div>
-                          <template v-else>
-                            <div class="gearCount">{{ row.count }}</div>
-                            <div class="gearType">
-                              <img v-if="row.icon" :src="row.icon" />
-                              <span v-if="row.marker === 'one-time'" class="one-time" title="Stack only one-time onto total bonus above">1</span>
-                              <span v-if="row.marker === 'stacked'" class="stacked" title="Stack onto total bonus above for each piece equipped">+</span>
-                            </div>
+                    <div class="aaciList">
+                      <div v-for="aaci in extras.aaci" :key="aaci.id" class="aaciPattern" :class="aaci.parity">
+                        <div class="apiId">[{{ aaci.id }}]</div>
+                        <div class="shipIcon shipiconbox"><img v-if="aaci.shipIcon" :src="aaci.shipIcon" :title="aaci.shipTitle" /></div>
+                        <div class="equipIcons">
+                          <template v-for="(equip, index) in aaci.equips" :key="index">
+                            <img :src="equip.src" :title="equip.title" :alt="equip.alt" />
+                            <img v-if="equip.sub" :src="equip.sub.src" :alt="equip.sub.alt" :class="equip.sub.cls" />
                           </template>
-                          <div class="bonusStatsList">
-                            <div v-for="stat in row.stats" :key="stat.key" class="gearStatBonus">
-                              <div class="statIcon"><img :src="stat.icon" :title="stat.title" /></div>
-                              <div class="statValue">{{ stat.text }}</div>
+                        </div>
+                        <div class="fixed">{{ aaci.fixed }}</div>
+                        <div class="modifier">{{ aaci.modifier }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Gun fits -->
+                  <div class="gunfit gunfitList" v-else-if="section.id === 'gunfit'">
+                    <div v-for="fit in extras.gunfits" :key="fit.gearId" class="fitgear" :class="fit.rowClass">
+                      <div class="gearName hover" :title="fit.title" @click="openGear(fit.gearId)">{{ fit.name }}</div>
+                      <div v-if="fit.unknown" class="gearFitDay fit_unknown">{{ $t('FitWeightUnknown') }}</div>
+                      <template v-else>
+                        <div class="gearFitDay" :class="fit.dayClass">{{ fit.day }}</div>
+                        <div class="gearFitNight" :class="fit.nightClass">{{ fit.night }}</div>
+                      </template>
+                    </div>
+                  </div>
+                  <!-- Visible gear bonuses -->
+                  <div class="bonusList" v-else-if="section.id === 'bonus'">
+                    <div v-for="gear in extras.bonuses" :key="gear.key" class="gearBonuses">
+                      <div class="basicBonusInfo">
+                        <div class="gearId">{{ gear.idLabel }}</div>
+                        <div class="gearIcon" :class="{ hover: gear.gearId }"><img :src="gear.icon" :alt="gear.iconAlt" @click="gear.gearId && openGear(gear.gearId)" /></div>
+                        <div class="gearName" :title="gear.nameTitle">{{ gear.name }}</div>
+                      </div>
+                      <div>
+                        <div class="leveledBonusStatsList">
+                          <div v-for="(row, index) in gear.rows" :key="index" :class="row.kind === 'level' ? 'gearLevelBonus' : 'synergyBonusRow'">
+                            <div v-if="row.kind === 'level'" class="gearLevel" v-html="row.level"></div>
+                            <template v-else>
+                              <div class="gearCount">{{ row.count }}</div>
+                              <div class="gearType">
+                                <img v-if="row.icon" :src="row.icon" />
+                                <span v-if="row.marker === 'one-time'" class="one-time" title="Stack only one-time onto total bonus above">1</span>
+                                <span v-if="row.marker === 'stacked'" class="stacked" title="Stack onto total bonus above for each piece equipped">+</span>
+                              </div>
+                            </template>
+                            <div class="bonusStatsList">
+                              <div v-for="stat in row.stats" :key="stat.key" class="gearStatBonus">
+                                <div class="statIcon"><img :src="stat.icon" :title="stat.title" /></div>
+                                <div class="statValue">{{ stat.text }}</div>
+                              </div>
                             </div>
                           </div>
                         </div>
-                      </div>
-                      <div class="synergyGears">
-                        <div v-for="(synergy, synIndex) in gear.synergies" :key="synIndex" class="synergy">
-                          <hr />
-                          <div class="synergyFlags">
-                            <div v-for="flag in synergy.flags" :key="flag.key" class="synergyFlag">
-                              <div class="synergyIcon"><span v-html="flag.minus ? '&nbsp;-' : '+'"></span><img :src="flag.icon" /></div>
-                              <div class="synergyType" :title="flag.title"><span v-html="flag.name"></span><span v-if="synergy.distinct" class="distinct" title="Not effect at the same time with synergy of this combination">*</span></div>
+                        <div class="synergyGears">
+                          <div v-for="(synergy, synIndex) in gear.synergies" :key="synIndex" class="synergy">
+                            <hr />
+                            <div class="synergyFlags">
+                              <div v-for="flag in synergy.flags" :key="flag.key" class="synergyFlag">
+                                <div class="synergyIcon"><span v-html="flag.minus ? '&nbsp;-' : '+'"></span><img :src="flag.icon" /></div>
+                                <div class="synergyType" :title="flag.title"><span v-html="flag.name"></span><span v-if="synergy.distinct" class="distinct" title="Not effect at the same time with synergy of this combination">*</span></div>
+                              </div>
                             </div>
-                          </div>
-                          <div class="synergyBonusRows">
-                            <div v-for="(row, index) in synergy.rows" :key="index" :class="row.kind === 'level' ? 'gearLevelBonus' : 'synergyBonusRow'">
-                              <div v-if="row.kind === 'level'" class="gearLevel" v-html="row.level"></div>
-                              <template v-else>
-                                <div class="gearCount">{{ row.count }}</div>
-                                <div class="gearType"><img v-if="row.icon" :src="row.icon" /></div>
-                              </template>
-                              <div class="bonusStatsList">
-                                <div v-for="stat in row.stats" :key="stat.key" class="gearStatBonus">
-                                  <div class="statIcon"><img :src="stat.icon" :title="stat.title" /></div>
-                                  <div class="statValue">{{ stat.text }}</div>
+                            <div class="synergyBonusRows">
+                              <div v-for="(row, index) in synergy.rows" :key="index" :class="row.kind === 'level' ? 'gearLevelBonus' : 'synergyBonusRow'">
+                                <div v-if="row.kind === 'level'" class="gearLevel" v-html="row.level"></div>
+                                <template v-else>
+                                  <div class="gearCount">{{ row.count }}</div>
+                                  <div class="gearType"><img v-if="row.icon" :src="row.icon" /></div>
+                                </template>
+                                <div class="bonusStatsList">
+                                  <div v-for="stat in row.stats" :key="stat.key" class="gearStatBonus">
+                                    <div class="statIcon"><img :src="stat.icon" :title="stat.title" /></div>
+                                    <div class="statValue">{{ stat.text }}</div>
+                                  </div>
                                 </div>
                               </div>
                             </div>
@@ -302,7 +306,7 @@
                     </div>
                   </div>
                 </div>
-              </div>
+              </transition>
             </template>
           </template>
         </div>

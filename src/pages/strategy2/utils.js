@@ -111,6 +111,40 @@
     };
   };
 
+  /**
+   * Run a function once the theme stylesheet has loaded. It also shows the body,
+   * so before it loads nothing has a size.
+   * @param {Function} fn - Function that measures the layout.
+   */
+  const afterTheme = (fn) => {
+    const theme = document.getElementById("themeCSS");
+    if (theme && !theme.sheet) {
+      theme.addEventListener("load", fn, { once: true });
+    } else {
+      fn();
+    }
+  };
+
+  /**
+   * Pin a sticky list where it starts at page load, down to 21px above the
+   * window bottom. The start is measured, as the page title height depends on the theme.
+   * @param {HTMLElement} [list] - The sticky list; its parent is the list column.
+   */
+  const pinList = (list) => {
+    if (!list) {
+      return;
+    }
+    const pin = () => {
+      const column = list.parentElement;
+      const top = column.getBoundingClientRect().top
+        + window.scrollY
+        + parseFloat(window.getComputedStyle(column).paddingTop);
+      list.style.top = `${top}px`;
+      list.style.height = `calc(100vh - ${top + 21}px)`;
+    };
+    afterTheme(pin);
+  };
+
   // #endregion
 
   KC3Strategy2.utils = {
@@ -120,6 +154,8 @@
     formatDate,
     appendStyle,
     afterPaint,
+    afterTheme,
+    pinList,
   };
 
   KC3Strategy2.parseRoute = parseRoute;

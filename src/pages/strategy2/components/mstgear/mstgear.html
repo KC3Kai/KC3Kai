@@ -33,10 +33,12 @@
 
   <div class="page_padding mstgear_body">
     <!-- LIST -->
-    <div class="gearRecords" ref="list">
-      <div v-for="row in gearRows" :key="row.id" class="gearRecord hover" :class="{ active: row.id === gearId, unlocked: row.unlocked, norecord: row.norecord }" @click="selectGear(row.id)">
-        <div class="gearIcon"><img :src="row.icon" loading="lazy" @error.once="onIconError" /></div>
-        <div class="gearName" :title="row.name">{{ row.label }}</div>
+    <div class="list_column">
+      <div class="gearRecords" ref="list">
+        <div v-for="row in gearRows" :key="row.id" class="gearRecord hover" :class="{ active: row.id === gearId, unlocked: row.unlocked, norecord: row.norecord }" @click="selectGear(row.id)">
+          <div class="gearIcon"><img :src="row.icon" loading="lazy" @error.once="onIconError" /></div>
+          <div class="gearName" :title="row.name">{{ row.label }}</div>
+        </div>
       </div>
     </div>
 

@@ -48,6 +48,7 @@
         this.gameServer = PlayerManager.hq.getServer();
       },
       mounted() {
+        KC3Strategy2.utils.pinList(this.$refs.list);
         // The detail panel renders at once; the long list follows in chunks
         this.cancelLoad = KC3Strategy2.utils.afterPaint(() => this.loadList());
       },
