@@ -493,26 +493,34 @@ Uses Dexie.js third-party plugin on the assets directory
 			return this.con.lsc.orderBy(indexedKey).uniqueKeys(callback);
 		},
 		
-		get_expeds :function(pageNumber, itemsPerPage, expeds, fleets, sparkled, callback){
+		/**
+		 * Expeditions of this HQ that match the filters, oldest first.
+		 * The filters run in JS after one bulk read: a Dexie `.and()` filter reads
+		 * the records one by one with a cursor, which is much slower.
+		 */
+		filter_expeds :function(expeds, fleets, sparkled){
 			return this.con.expedition
 				.where("hq").equals(this.index)
-				.and(exped => {
+				.toArray()
+				.then(arr => arr.filter(exped => {
 					const fleetArr = Array.isArray(exped.fleet) ? exped.fleet : [];
 					return expeds.includes(exped.mission) && fleets.includes(exped.fleetN)
 						&& sparkled(fleetArr.reduce((sp, sh) => sh.morale > 49 ? sp + 1 : sp, 0));
-				}).reverse()
-				.offset((pageNumber - 1) * itemsPerPage).limit(itemsPerPage)
-				.toArray(callback);
+				}));
 		},
-		
+
+		get_expeds :function(pageNumber, itemsPerPage, expeds, fleets, sparkled, callback){
+			return this.filter_expeds(expeds, fleets, sparkled)
+				.then(arr => {
+					// Newest first, reversed here as a reverse() collection does not use the bulk read
+					const start = (pageNumber - 1) * itemsPerPage;
+					return callback(arr.reverse().slice(start, start + itemsPerPage));
+				});
+		},
+
 		count_expeds: function(expeds, fleets, sparkled, callback){
-			return this.con.expedition
-				.where("hq").equals(this.index)
-				.and(exped => {
-					const fleetArr = Array.isArray(exped.fleet) ? exped.fleet : [];
-					return expeds.includes(exped.mission) && fleets.includes(exped.fleetN)
-						&& sparkled(fleetArr.reduce((sp, sh) => sh.morale > 49 ? sp + 1 : sp, 0));
-				}).toArray(arr => {
+			return this.filter_expeds(expeds, fleets, sparkled)
+				.then(arr => {
 					const [gs, ns] = arr.reduce((tuple, exped) => {
 						if(exped.data.api_clear_result == 2) tuple[0] += 1;
 						if(exped.data.api_clear_result  > 0) tuple[1] += 1;
