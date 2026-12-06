@@ -76,6 +76,9 @@
           this.applyRoute();
         },
         reloadTab() {
+          // jQuery UI puts tooltips on body, and Vue removes the old page
+          // without jQuery, so its open tooltips get no close event
+          $("body > .ui-tooltip").remove();
           this.tabKey += 1;
         },
         applyRoute() {
