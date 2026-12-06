@@ -34,6 +34,14 @@ body.menu_top .tab_mstship {
   flex: 0 0 200px;
 }
 
+/* The classic wider.css (with sr_auto_width) makes .shipRecords 480px wide on screens
+of 1240px and up; the column follows it, or the list covers the detail panel */
+@media screen and (min-width: 1240px) {
+  html:has(#widerCSS) .tab_mstship .list_column {
+    flex-basis: 480px;
+  }
+}
+
 /* #region SHIP RECORDS */
 
 .tab_mstship .shipRecords {
