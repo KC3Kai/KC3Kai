@@ -53,6 +53,12 @@
           "eventstats",
         ],
       },
+      {
+        title: "TabTopMenuLibrary",
+        pages: [
+          "jukebox",
+        ],
+      },
     ],
   };
 })();

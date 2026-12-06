@@ -1,0 +1,52 @@
+<div class="tab_jukebox">
+  <div class="page_title">
+    <span>Jukebox, the BGM player</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">What is this page for?</div>
+    <div class="help_a">This page serves as a free game BGM player.
+      Music information taken from in-game API data, so only those tracks currently used by game are listed here,
+      in track ID order for port section, map ID order for map section.<br />
+      For more music information, see this <a href="https://en.kancollewiki.net/Music" target="_blank">EN wiki page</a>
+      or this <a href="https://wikiwiki.jp/kancolle/BGM" target="_blank">JP wiki page</a>.
+    </div>
+
+    <div class="help_q">Is it safe that connect to game sever for playing BGM outside of game play?</div>
+    <div class="help_a">Yes, as long as your browser cache works properly.
+      Anyway, it's recommanded to use a 3rd party cache utility, like KCCP, to reduce network traffic as possible.
+    </div>
+
+    <div class="help_q">Why are some tracks duplicated?</div>
+    <div class="help_a">Because they are used by game duplicatedly.
+      For port section, tracks with ID starting from 200 are used by in-game jukebox furniture, so all of them have title.
+      For map section, tracks are assigned to various sortie scenes and updated seasonally and duplicatedly.
+    </div>
+  </div>
+
+  <div class="page_padding">
+    <div class="music-container">
+      <div class="music-types">
+        <div v-for="item in types" :key="item.type" class="type hover" :class="{ active: item.type === type }" @click="selectType(item.type)">{{ item.label }}</div>
+      </div>
+      <div class="music-list" :class="listClass">
+        <div v-for="(track, index) in tracks" :key="index" class="track hover" :class="{ active: index === activeIndex }" @click="play(track, index)">
+          <div class="id">{{ track.label }}</div>
+          <div class="desc jp_fonts">{{ track.name }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="music-player">
+      <audio ref="audio" controls loop crossorigin="anonymous" @volumechange="saveVolume"></audio>
+      <div class="ids">
+        <span class="type">{{ playing.type }}</span><br />
+        <span class="id">{{ playing.label }}</span>
+      </div>
+      <div class="desc jp_fonts"><template v-if="playing.label">&#x266a; {{ playing.name }}</template></div>
+    </div>
+  </div>
+</div>
