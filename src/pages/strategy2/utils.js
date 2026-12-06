@@ -157,6 +157,4 @@
     afterTheme,
     pinList,
   };
-
-  KC3Strategy2.parseRoute = parseRoute;
 })();
