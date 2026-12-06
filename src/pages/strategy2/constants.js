@@ -56,6 +56,7 @@
       {
         title: "TabTopMenuLibrary",
         pages: [
+          "mstgear",
           "jukebox",
         ],
       },

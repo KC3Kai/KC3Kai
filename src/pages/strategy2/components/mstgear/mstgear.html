@@ -1,0 +1,97 @@
+<div class="tab_mstgear">
+  <div class="page_title">
+    <span>{{ $t('MasterGearPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">Will you add list of ship types that can equip each item?</div>
+    <div class="help_a">Here it is. it's accurately computed with game data, except several special cases.</div>
+
+    <div class="help_q">Some rarity stars are wrong?</div>
+    <div class="help_a">Rarity values are taken from game master data, used by in-game rarity text and BG image displaying instead of stars. Card images and the stars on each card might have changed between the time they made the assets and the present data, inconsistencies have been found on some early implemented items with 2 or 3 stars.</div>
+
+    <div class="help_q">Why the names of types are in Japanese? What do those numbers mean?</div>
+    <div class="help_a">Some of them are from original game master data, some of them might be still untranslated or undefined.<br/>The 5 numbers are also type identities of game data, stand for: category type, card type, equip type, icon type, aircraft image type. The names are the first 3 types in reversed order.</div>
+
+    <div class="help_q">Why can not find stats of interception and anti-bomber from Interceptor Fighter?</div>
+    <div class="help_a">They are reusing names of existed stats in oginal game master data, which <img src="/assets/img/stats/ht.png" height="18"> hit accuracy represents the <img src="/assets/img/stats/ib.png" height="18"> Anti-Bomber power, <img src="/assets/img/stats/ev.png" height="18"> evasion represents the <img src="/assets/img/stats/if.png" height="18"> Interception power.</div>
+
+    <div class="help_q">What do those unfamiliar icons mean?</div>
+    <div class="help_a"><ul>
+      <li><img src="/assets/img/stats/or.png" height="18"> Combat radius of LBAS.</li>
+      <li><img src="/assets/img/stats/kk.png" height="18"> Bauxite cost on LBAS deployment, = Base cost x Squadron slot size.</li>
+      <li><img src="/assets/img/stats/rk.png" height="18"> Indicates if this dive bomber is able to target land-installation.</li>
+      <li><img src="/assets/img/stats/hk.png" height="18"> Indicates if this aircraft is able to resist Anti-Air fire.</li>
+      <li><img src="/assets/img/stats/dp.png" height="18"> Indicates if this is a projector of Depth Charge.</li>
+      <li><img src="/assets/img/stats/dc.png" height="18"> Indicates if this is a projectile of Depth Charge.</li>
+      <li><img src="/assets/img/stats/ap.png" height="18"> Indicates if this anti-submarine gear is able to penetrate enemy's armor.</li>
+    </ul></div>
+  </div>
+
+  <div class="page_padding mstgear_body">
+    <!-- LIST -->
+    <div class="gearRecords" ref="list">
+      <div v-for="row in gearRows" :key="row.id" class="gearRecord hover" :class="{ active: row.id === gearId, unlocked: row.unlocked, norecord: row.norecord }" @click="selectGear(row.id)">
+        <div class="gearIcon"><img :src="row.icon" loading="lazy" @error.once="onIconError" /></div>
+        <div class="gearName" :title="row.name">{{ row.label }}</div>
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="gearInfo">
+      <div class="name">{{ info.name }}</div>
+      <div class="name_jp jp_fonts">{{ info.nameJp }}</div>
+      <div class="types" :title="info.types">{{ info.types }}</div>
+      <div class="rarity" :title="info.rarityTitle">[{{ info.rare }}] <span class="stars">{{ info.stars }}</span></div>
+      <div class="stats">
+        <div v-for="stat in info.stats" :key="stat.key" class="stat" :class="stat.wide">
+          <div class="stat_icon"><img :src="stat.icon" :title="stat.title" /></div>
+          <div class="stat_value">{{ stat.text }}</div>
+        </div>
+      </div>
+      <div class="scrap" v-if="info.scrap">
+        <div v-for="(name, index) in scrap" :key="name" :class="name">
+          <img :src="'/assets/img/client/' + name + '.png'" /><span>{{ info.scrap[index] }}</span>
+        </div>
+      </div>
+      <div class="equippable" v-if="info.equippable">
+        <span class="label">{{ $t('MasterGearEquippableLabel') }}</span>
+        <div class="stype">
+          <div v-for="stype in info.equippable.stypes" :key="stype.id" :class="{ capable: stype.capable }">{{ stype.name }}</div>
+        </div>
+        <div class="ships">
+          <div v-for="ship in info.equippable.ships" :key="ship.id" class="shipiconbox" :class="{ incapable: ship.incapable }">
+            <img class="hover" :src="ship.icon" :title="ship.title" @click="openShip(ship.id)" />
+          </div>
+        </div>
+        <div class="exslot">
+          <div v-if="info.equippable.reicon" class="reicon" :class="{ incapable: info.equippable.reiconIncapable }" :title="$t('MasterGearReIconTip')">
+            <img src="/assets/img/useitems/64.png" />
+            <div v-if="info.equippable.reiconStar" class="star">{{ info.equippable.reiconStar }}</div>
+          </div>
+          <div v-for="ship in info.equippable.exslotShips" :key="ship.id" class="shipiconbox" :class="{ incapable: ship.incapable }">
+            <img class="hover" :src="ship.icon" :title="ship.title" @click="openShip(ship.id)" />
+          </div>
+          <div v-if="info.equippable.exslotStypes.length" class="stype">
+            <div v-for="stype in info.equippable.exslotStypes" :key="stype.id" class="capable">{{ stype.name }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="stockequipment" v-if="info.stockShips.length">
+        <span class="label">{{ $t('MasterGearStockShipsLabel') }}</span>
+        <div class="ships">
+          <div v-for="ship in info.stockShips" :key="ship.id" class="shipiconbox">
+            <img class="hover" :src="ship.icon" :title="ship.title" @click="openShip(ship.id)" />
+          </div>
+        </div>
+      </div>
+      <div class="gearAssets" v-if="info.assets.length">
+        <div v-for="(src, index) in info.assets" :key="src" class="gearAsset" :class="'ga_' + (index + 1)"><img :src="src" /></div>
+      </div>
+      <div class="intro jp_fonts" v-html="info.intro"></div>
+    </div>
+  </div>
+</div>
