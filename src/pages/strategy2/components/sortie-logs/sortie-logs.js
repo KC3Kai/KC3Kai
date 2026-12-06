@@ -227,18 +227,15 @@
           this.batch[target] = active;
         },
         onViewFleet({ sortieId, newTab }) {
-          const route = KC3Strategy2.utils.hashRoute("fleet", {
+          const params = {
             view: "history",
             id: sortieId,
-          });
+          };
           if (newTab) {
-            chrome.tabs.create({
-              url: chrome.runtime.getURL("/pages/strategy2/strategy2.html") + route,
-              active: true,
-            });
+            KC3Strategy2.utils.openPage("fleet", params);
             return;
           }
-          window.location.hash = route;
+          window.location.hash = KC3Strategy2.utils.hashRoute("fleet", params);
         },
         onOpenShip(masterId) {
           KC3Strategy2.utils.gotoPage("mstship", { id: masterId });

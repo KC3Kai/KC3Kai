@@ -42,6 +42,18 @@
     return true;
   };
 
+  /**
+   * Open a page in a new browser tab.
+   * @param {string} pageId - Registered page id.
+   * @param {Object} [params] - Query params of the page.
+   */
+  const openPage = (pageId, params) => {
+    chrome.tabs.create({
+      url: chrome.runtime.getURL("/pages/strategy2/strategy2.html") + hashRoute(pageId, params),
+      active: true,
+    });
+  };
+
   // #endregion
 
   // #region FORMAT
@@ -151,6 +163,7 @@
     parseRoute,
     hashRoute,
     gotoPage,
+    openPage,
     formatDate,
     appendStyle,
     afterPaint,
