@@ -1,0 +1,281 @@
+/* #region PAGE */
+
+.tab_shipquests .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+/* #endregion */
+
+/* #region QUEST TYPES */
+
+/* The even and odd rules beat the theme row colors of `.ship_field` */
+.tab_shipquests .ship_item .questIcon.type1 {
+  background: #33A459;
+  color: #fff;
+}
+
+.tab_shipquests .ship_item .questIcon.type2,
+.tab_shipquests .ship_item .questIcon.type8,
+.tab_shipquests .ship_item .questIcon.type9,
+.tab_shipquests .ship_item .questIcon.type10 {
+  background: #D75048;
+  color: #fff;
+}
+
+.tab_shipquests .ship_item .questIcon.type3 {
+  background: #98E75F;
+  color: #000;
+}
+
+.tab_shipquests .ship_item .questIcon.type4 {
+  background: #ace;
+  color: #000;
+}
+
+.tab_shipquests .ship_item .questIcon.type5 {
+  background: #EDD286;
+  color: #000;
+}
+
+.tab_shipquests .ship_item .questIcon.type6,
+.tab_shipquests .ship_item .questIcon.type11 {
+  background: #996600;
+  color: #fff;
+}
+
+.tab_shipquests .ship_item .questIcon.type7 {
+  background: #AE76FA;
+  color: #fff;
+}
+
+.tab_shipquests .ship_item.even .questIcon.type1 {
+  background: #33A459;
+  color: #fff;
+}
+
+.tab_shipquests .ship_item.even .questIcon.type2,
+.tab_shipquests .ship_item.even .questIcon.type8,
+.tab_shipquests .ship_item.even .questIcon.type9,
+.tab_shipquests .ship_item.even .questIcon.type10 {
+  background: #D75048;
+  color: #fff;
+}
+
+.tab_shipquests .ship_item.even .questIcon.type3 {
+  background: #98E75F;
+  color: #000;
+}
+
+.tab_shipquests .ship_item.even .questIcon.type4 {
+  background: #ace;
+  color: #000;
+}
+
+.tab_shipquests .ship_item.even .questIcon.type5 {
+  background: #EDD286;
+  color: #000;
+}
+
+.tab_shipquests .ship_item.even .questIcon.type6,
+.tab_shipquests .ship_item.even .questIcon.type11 {
+  background: #996600;
+  color: #fff;
+}
+
+.tab_shipquests .ship_item.even .questIcon.type7 {
+  background: #AE76FA;
+  color: #fff;
+}
+
+.tab_shipquests .ship_item.odd .questIcon.type1 {
+  background: #33A459;
+  color: #fff;
+}
+
+.tab_shipquests .ship_item.odd .questIcon.type2,
+.tab_shipquests .ship_item.odd .questIcon.type8,
+.tab_shipquests .ship_item.odd .questIcon.type9,
+.tab_shipquests .ship_item.odd .questIcon.type10 {
+  background: #D75048;
+  color: #fff;
+}
+
+.tab_shipquests .ship_item.odd .questIcon.type3 {
+  background: #98E75F;
+  color: #000;
+}
+
+.tab_shipquests .ship_item.odd .questIcon.type4 {
+  background: #ace;
+  color: #000;
+}
+
+.tab_shipquests .ship_item.odd .questIcon.type5 {
+  background: #EDD286;
+  color: #000;
+}
+
+.tab_shipquests .ship_item.odd .questIcon.type6,
+.tab_shipquests .ship_item.odd .questIcon.type11 {
+  background: #996600;
+  color: #fff;
+}
+
+.tab_shipquests .ship_item.odd .questIcon.type7 {
+  background: #AE76FA;
+  color: #fff;
+}
+
+.tab_shipquests .ship_item .questIcon.completed,
+.tab_shipquests .ship_item .questIcon.actived,
+.tab_shipquests .ship_item .questIcon.opened,
+.tab_shipquests .ship_item .questIcon.exists {
+  border-radius: 2px;
+  border-right: 4px solid transparent;
+}
+
+.tab_shipquests .ship_item .questIcon.exists {
+  border-left: 4px solid #FF9900;
+}
+
+.tab_shipquests .ship_item .questIcon.opened {
+  border-left: 4px solid #FF9900;
+}
+
+.tab_shipquests .ship_item .questIcon.actived {
+  border-left: 4px solid #0099FF;
+}
+
+.tab_shipquests .ship_item .questIcon.completed {
+  border-left: 4px solid #9955FF;
+}
+
+/* #endregion */
+
+/* #region HEADER */
+
+.tab_shipquests .ship_header {
+  width: 100%;
+  height: 22px;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: var(--content-bg, #222222);
+}
+
+/* the top menu is 32px tall, see strategy.css `body.menu_top #menu` */
+body.menu_top .tab_shipquests .ship_header {
+  top: 32px;
+}
+
+.tab_shipquests .ship_header .ship_item {
+  display: flex;
+  width: 100%;
+  height: 20px;
+  line-height: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 0 0 3px 0;
+}
+
+/* The header has a sortno cell the rows do not have; the header name gives
+   up its width (20px and the 2px margin), so the next columns stay aligned. */
+.tab_shipquests .ship_header .ship_item .ship_name {
+  width: 70px;
+  min-width: 70px;
+}
+
+.tab_shipquests .ship_header .ship_item .ship_sortno {
+  width: 20px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* #endregion */
+
+/* #region SHIP LIST */
+
+.tab_shipquests .ship_list {
+  width: 100%;
+  min-height: 50px;
+  margin: 0 0 5px 0;
+}
+
+/* Row */
+.tab_shipquests .ship_list .ship_item {
+  display: flex;
+  width: 100%;
+  min-height: 20px;
+  line-height: 20px;
+  font-size: 12px;
+  margin: 0 0 2px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Cell */
+.tab_shipquests .ship_item .ship_field {
+  height: 20px;
+  margin: 0 2px 0 0;
+}
+
+/* #endregion */
+
+/* #region FIELDS */
+
+.tab_shipquests .ship_item .ship_id {
+  width: 44px;
+  min-width: 44px;
+  text-align: center;
+}
+
+.tab_shipquests .ship_item .ship_img {
+  position: relative;
+  width: 20px;
+  min-width: 20px;
+}
+
+.tab_shipquests .ship_item .ship_img img.ship_icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+}
+
+.tab_shipquests .ship_item .ship_kekkon-color {
+  color: #eec5c3;
+  text-shadow: #2f2727 0 0 1px, #2f2727 1px 1px 1px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tab_shipquests .ship_item .ship_name {
+  width: 92px;
+  min-width: 92px;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.tab_shipquests .ship_item .ship_type {
+  width: 30px;
+  min-width: 30px;
+  text-align: center;
+}
+
+.tab_shipquests .ship_item .ship_quests {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 430px;
+  flex-grow: 1;
+  height: auto;
+  min-height: 20px;
+  text-align: left;
+}
+
+.tab_shipquests .ship_item .ship_stat {
+  width: 35px;
+  min-width: 35px;
+  text-align: center;
+}
+
+/* #endregion */

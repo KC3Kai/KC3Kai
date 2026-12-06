@@ -1,0 +1,51 @@
+<div class="tab_shipquests">
+  <div class="page_title">
+    <span>{{ $t('ShipQuestsPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">{{ $t('ShipQuestsHelp1Q') }}</div>
+    <div class="help_a">{{ $t('ShipQuestsHelp1A') }}</div>
+    <div class="help_q">{{ $t('ShipQuestsHelp2Q') }}</div>
+    <div class="help_a">{{ $t('ShipQuestsHelp2A') }}</div>
+    <div class="help_q">{{ $t('ShipQuestsHelp3Q') }}</div>
+    <div class="help_a">{{ $t('ShipQuestsHelp3A') }}</div>
+    <div class="help_more">
+      <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-ShipQuests" target="_blank">{{ $t('LearnMore') }}</a>
+    </div>
+  </div>
+
+  <!-- SHIP LIST -->
+  <div class="page_padding">
+
+    <!-- HEADER LABELS -->
+    <div class="ship_header">
+      <div class="ship_item">
+        <div class="ship_field hover ship_id" @click="sortBy('id')">{{ $t('ShipListGridTitleId') }}</div>
+        <div class="ship_field ship_img"></div>
+        <div class="ship_field hover ship_name" @click="sortBy('name')">{{ $t('ShipListGridTitleName') }}</div>
+        <div class="ship_field hover ship_sortno" :title="$t('ShipListGridTitleSClassTip')" @click="sortBy('sortno')">{{ $t('ShipListGridTitleSClassShort') }}</div>
+        <div class="ship_field hover ship_type" @click="sortBy('type')">{{ $t('ShipListGridTitleSType') }}</div>
+        <div class="ship_field ship_quests">{{ $t('ShipListGridTitleQuests') }}</div>
+      </div>
+    </div>
+
+    <!-- SHIP LIST -->
+    <div class="ship_list" ref="list">
+      <div class="ship_item" v-for="(row, index) in rows" :key="row.id" :class="index % 2 === 0 ? 'even' : 'odd'">
+        <div class="ship_field ship_id">{{ row.id }}</div>
+        <div class="ship_field ship_img hover"><img class="ship_icon shipiconimg" :src="row.icon" :alt="row.masterId" @click="openShip(row.masterId)" /></div>
+        <div class="ship_field ship_name" :class="{ 'ship_kekkon-color': row.level >= 100 }">{{ row.name }}</div>
+        <div class="ship_field ship_type">{{ row.type }}</div>
+        <div class="ship_field ship_quests">
+          <div class="ship_field ship_stat questIcon" v-for="quest in row.quests" :key="quest.id" :class="quest.classes" :data-quest-id="quest.id">{{ quest.code }}</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -47,6 +47,12 @@
         ],
       },
       {
+        title: "TabTopMenuQuests",
+        pages: [
+          "shipquests",
+        ],
+      },
+      {
         title: "TabTopMenuBattles",
         pages: [
           "maps",
