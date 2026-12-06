@@ -1,0 +1,13 @@
+<div class="sortie_stat_content" v-if="stat">
+  <div class="sortie_end_hp">
+    <span class="boss nowhp">{{ stat.nowHp }}</span>
+    <span>/</span>
+    <span class="boss maxhp">{{ stat.maxHp }}</span>
+    <span class="boss subhp" :title="stat.subTitle">{{ stat.subText }}</span>
+  </div>
+  <div class="sortie_end_icon">
+    <img class="sortie_end_clear" src="/assets/img/ui/estat_hatsuclear.png" title="Clear" :style="{ visibility: stat.clearVisible ? 'visible' : '' }" />
+    <img class="sortie_end_error" src="/assets/img/ui/catbomb.png" title="Catbomb" :style="{ visibility: stat.errorVisible ? 'visible' : '' }" />
+    <img class="sortie_end_final" :src="stat.finalIcon" :title="stat.finalTitle" :style="{ opacity: stat.finalOpacity }" />
+  </div>
+</div>

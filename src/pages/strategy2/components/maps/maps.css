@@ -1,0 +1,302 @@
+
+.tab_maps .factory {
+	display:none;
+}
+
+.tab_maps .replay_notice {
+	width:660px;
+	border:1px solid #3c3;
+	background:#dfd;
+	margin:10px auto 0;
+	padding:5px 10px;
+	text-align:center;
+	font-size:12px;
+}
+
+/* WORLD LIST
+---------------------------------*/
+.tab_maps .world_list {
+	min-width:700px;
+	height:31px;
+	position:relative;
+	overflow:hidden;
+}
+
+.tab_maps .world_box {
+	width:87px;
+	height:30px;
+	float:left;
+	line-height:28px;
+	text-align:center;
+	font-weight:bold;
+	font-size:14px;
+}
+
+.tab_maps .world_box.active {
+	height:31px;
+	line-height:29px;
+	border-bottom:0 none;
+}
+
+.tab_maps .world_shift {
+	position:absolute;
+	top:0;
+	width:10px;
+	height:95%;
+	display:flex;
+	align-items:center;
+	cursor:pointer;
+}
+
+.tab_maps .world_shift.left {
+	left:-3px;
+}
+
+.tab_maps .world_shift.right {
+	right:3px;
+}
+
+.tab_maps .world_shift.disabled {
+	cursor:default;
+	display:none;
+}
+
+.tab_maps .settings {
+	display: flex;
+	padding: 5px 10px;
+}
+
+.tab_maps .settings .item {
+	display: flex;
+	gap: 6px;
+	padding: 2px 8px;
+}
+
+.tab_maps .settings .item:first-child {
+	border-left-width: 1px;
+}
+
+.tab_maps .settings .item,
+.tab_maps .settings .item * {
+	margin: 0;
+	cursor: pointer;
+}
+
+.tab_maps .settings .item:has(input[disabled]),
+.tab_maps .settings .item:has(input[disabled]) * {
+	cursor: not-allowed;
+}
+
+/* MAP LIST
+---------------------------------*/
+.tab_maps .map_scrollable {
+	position:relative;
+}
+
+.tab_maps .map_shift {
+	position:absolute;
+	top:0;
+	width:10px;
+	height:95%;
+	display:flex;
+	align-items:center;
+	cursor:pointer;
+}
+
+.tab_maps .map_shift.left {
+	left:0;
+}
+
+.tab_maps .map_shift.right {
+	right:2px;
+}
+
+.tab_maps .map_shift.disabled {
+	cursor:default;
+	visibility:hidden;
+}
+
+.tab_maps .map_list {
+	width:700px;
+	margin:0 0 0 0;
+	padding:5px 10px;
+}
+
+.tab_maps .map_box {
+	width:90px;
+	height:56px;
+	float:left;
+	padding:5px 0;
+	margin:0 7px 0 0;
+}
+
+.tab_maps .map_box .map_title {
+	width:80px;
+	height:20px;
+	line-height:20px;
+	margin:0 auto;
+	font-weight:bold;
+	font-size:16px;
+	text-align:center;
+}
+
+.tab_maps .map_box .map_hp_txt {
+	width:80px;
+	height:16px;
+	line-height:16px;
+	font-size:11px;
+	margin:0 auto;
+	text-align:center;
+}
+
+.tab_maps .map_box .map_gauge {
+	width:80px;
+	height:10px;
+	margin:0 auto;
+	overflow:hidden;
+}
+
+.tab_maps .map_box .map_bar {
+	width:80px;
+	height:10px;
+}
+
+/* Map without gauge (All maps) */
+.tab_maps .map_box.empty .map_title {
+	width:90px;
+	margin:13px 0 0 0;
+}
+
+.tab_maps .map_box.empty .map_hp_txt {
+	display:none;
+}
+
+.tab_maps .map_box.empty .map_gauge {
+	display:none;
+}
+
+/* Map is Cleared */
+.tab_maps .map_box.cleared .map_bar {
+	display:none;
+}
+
+/* Map not cleared and no gauge */
+.tab_maps .map_box.noclearnogauge .map_title {
+	width:90px;
+	margin:6px 0 0 0;
+}
+
+.tab_maps .map_box.noclearnogauge .map_gauge {
+	display:none;
+}
+
+.tab_maps .page_list .pagination {
+	margin:5px 0 0 0;
+}
+
+.tab_maps .sortie_controls .sortie_per_page {
+	float:left;
+	height:15px;
+	font-size:12px;
+	line-height:12px;
+	margin:4px 0 4px 20px;
+}
+
+.tab_maps .sortie_controls .sortie_per_page select {
+	float:left;
+	width:48px;
+	height:18px;
+	margin:-3px 4px 0 0;
+}
+
+.tab_maps .sortie_controls .sortie_count {
+	float:left;
+	height:15px;
+	font-size:12px;
+	line-height:12px;
+	margin:4px 5px 4px 5px;
+	max-width:calc(100% - 400px);
+	overflow:hidden;
+	text-wrap:nowrap;
+	text-overflow:ellipsis;
+}
+
+/* SORTIE TOGGLES
+---------------------------------*/
+.tab_maps .sortie_batch_toggles {
+	height:20px;
+	margin:5px 10px -5px 5px;
+}
+
+.tab_maps .sortie_batch_toggles .sortie_toggles {
+	width:150px;
+	margin:0 5px 0 0;
+	float:right;
+}
+
+.tab_maps .sortie_batch_toggles .sortie_toggle {
+	width:25px;
+	height:20px;
+	line-height:18px;
+	float:left;
+	text-align:center;
+	margin:0 5px 0 0;
+	font-size:12px;
+}
+
+.tab_maps .sortie_list .node_result {
+	width:90px;
+	height:24px;
+	float:left;
+	line-height:24px;
+	/*background:#fcc;*/
+}
+
+.tab_maps .sortie_list .node_enemy .boss {
+	border-color:#5ef;
+	box-shadow:0 0 1px 1px #5ef;
+}
+
+.tab_maps .sortie_list .node_enemy .kai {
+	border-color:#2af;
+	box-shadow:0 0 1px 1px #2af;
+}
+
+.tab_maps .sortie_list .node_enemy .flagship {
+	border-color:#fc3;
+	box-shadow:0 0 1px 1px #fc3;
+}
+
+.tab_maps .sortie_list .node_enemy .elite {
+	border-color:#f33;
+	box-shadow:0 0 1px 1px #f33;
+}
+
+.tab_maps .sortie_list .node_planes {
+	width:120px;
+	height:55px;
+	margin:5px 0 0 0;
+}
+
+.tab_maps .sortie_list .node_airicon {
+	width: 18px;
+	height:20px;
+	line-height:20px;
+	float:left;
+	margin:0 2px 0 0;
+	/*background:#ccf;*/
+}
+
+.tab_maps .sortie_list .node_airtext {
+	width: 40px;
+	height:20px;
+	float:left;
+	/*background:#fcc;*/
+	font-size:11px;
+}
+
+/* The statistics toggle and footer are event-only */
+.tab_maps .sortie_toggle[data-target="sortie_stat"],
+.tab_maps .sortie_stat {
+	display: none !important;
+}

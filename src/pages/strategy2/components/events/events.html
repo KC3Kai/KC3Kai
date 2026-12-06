@@ -1,0 +1,49 @@
+<!-- `tab_event` is the classic page class the shared theme CSS targets; `tab_events` scopes the copied page CSS. -->
+<div class="tab_events tab_event">
+  <div class="page_title">
+    <span>{{ $t('EventHistoryPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="toggleHelp">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">About <strong>REPLAY FEATURE</strong></div>
+    <div class="help_a">
+      <p>
+        Left click on a <kbd>REP</kbd> button to download sortie card images. You may watch it at the
+        <strong><a href="https://kc3kai.github.io/kancolle-replay/battleplayer.html" target="_blank">REPLAY WEBSITE https://bit.ly/kc3-replayer</a></strong>.
+        You can also share this to your friends so they can watch it too. Be careful though, do not upload directly to Facebook or other websites that resize or change the quality of the picture. Try using imgur, puush, Twitter, etc.
+      </p>
+      <p>
+        Right clicking on the <kbd>REP</kbd> button will automatically open the
+        <strong><a href="https://kc3kai.github.io/kancolle-replay/battleplayer.html" target="_blank">REPLAY WEBSITE</a></strong> with your replay.<br />
+        Holding <kbd>Alt</kbd> key and right clicking on the <kbd>REP</kbd> button will open the battle logs instead.
+      </p>
+      <p>
+        Hold <kbd>Alt</kbd> key and left click on the <kbd>REP</kbd> button to just copy your replay data (JSON text) to clipboard.
+      </p>
+      <p>
+        Hold <kbd>Ctrl</kbd> or <kbd>Meta</kbd> key and left click on the <kbd>REP</kbd> button to upload your replay data to <strong><a href="https://kcrdb.hitomaru.dev/docs" target="_blank">kcrdb.hitomaru.dev</a></strong> and copy a shareable link to clipboard.
+      </p>
+    </div>
+
+    <div class="help_q">
+      <strong>Show Fleet Manager</strong>
+    </div>
+    <div class="help_a">
+      <p>
+        Expand Fleet section by clicking on <kbd>F</kbd> button,<br />
+        a <kbd>To Fleet Manager</kbd> button will be found to show the fleets in Fleet Manager page.<br />
+        Left click on <code>Sortie ID</code> next to <kbd>REP</kbd> button, will also do the same thing.
+      </p>
+      <p>Hold <kbd>Ctrl</kbd> or <kbd>Meta</kbd> key and click will open Fleet Manager in new tab.</p>
+    </div>
+
+    <div class="help_more">
+      <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Events">{{ $t('LearnMore') }}</a>
+    </div>
+  </div>
+
+  <sortie-logs mode="events"></sortie-logs>
+</div>

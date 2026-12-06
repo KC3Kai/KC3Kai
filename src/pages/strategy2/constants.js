@@ -34,6 +34,13 @@
           "locking",
         ],
       },
+      {
+        title: "TabTopMenuBattles",
+        pages: [
+          "maps",
+          "events",
+        ],
+      },
     ],
   };
 })();

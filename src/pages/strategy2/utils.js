@@ -2,6 +2,9 @@
   "use strict";
   /* global KC3Strategy2, cancelAnimationFrame */
 
+  /* ROUTING
+  ------------------------------*/
+
   /**
    * Parse the current route. The hash may carry page parameters:
    * `#events?world=62&map=1&p=10`. Legacy search params are still read.
@@ -29,10 +32,27 @@
     return query ? `#${pageId}?${query}` : `#${pageId}`;
   };
 
+  const gotoPage = (pageId, params) => {
+    if (!Object.prototype.hasOwnProperty.call(KC3Strategy2.pages, pageId)) {
+      return false;
+    }
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.hash = hashRoute(pageId, params);
+    window.location.assign(url.href);
+    return true;
+  };
+
+  /* FORMAT
+  ------------------------------*/
+
   const formatDate = (date, isoMask, locale, localeOptions) =>
     ConfigManager.datetime_format === "iso"
       ? date.format(isoMask)
       : date.toLocaleString(locale, localeOptions);
+
+  /* HELPERS
+  ------------------------------*/
 
   const appendStyle = (href, id) => {
     const link = document.createElement("link");
@@ -45,16 +65,8 @@
     $("head").append(link);
   };
 
-  const gotoPage = (pageId, params) => {
-    if (!Object.prototype.hasOwnProperty.call(KC3Strategy2.pages, pageId)) {
-      return false;
-    }
-    const url = new URL(window.location.href);
-    url.search = "";
-    url.hash = hashRoute(pageId, params);
-    window.location.assign(url.href);
-    return true;
-  };
+  /* LIFECYCLE
+  ------------------------------*/
 
   /**
    * Run a data load after the page has painted. The timer covers windows
@@ -100,9 +112,9 @@
   KC3Strategy2.utils = {
     parseRoute,
     hashRoute,
+    gotoPage,
     formatDate,
     appendStyle,
-    gotoPage,
     afterPaint,
   };
 

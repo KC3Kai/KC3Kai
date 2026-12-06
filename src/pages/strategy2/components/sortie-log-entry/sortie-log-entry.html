@@ -1,0 +1,48 @@
+<div class="sortie_box" :class="boxClasses" :data-diff="difficulty.title || null">
+  <div class="sortie_info" role="button" tabindex="0" :aria-expanded="expanded ? 'true' : 'false'" @click="onInfoClick" @keydown.enter.prevent="toggleItem" @keydown.space.prevent="toggleItem">
+    <div class="debuff_indicator" :class="{ xhidden: !debuffed }"></div>
+    <div class="sortie_column sortie_record">
+      <div class="sortie_dl hover" @click.stop="$emit('replay', { sortieId: sortie.id, event: $event })" @contextmenu.prevent.stop="$emit('replay', { sortieId: sortie.id, event: $event })">REP</div>
+      <div class="sortie_id hover" @click.stop="onFleetClick">{{ sortie.id }}</div>
+      <div class="sortie_date" :title="dateTitle">{{ dateText }}</div>
+    </div>
+    <div class="sortie_column sortie_map hover" @click.stop="onMapClick">{{ mapText }}</div>
+    <div class="sortie_column sortie_fleet">
+      <div v-for="slot in faceSlots" :key="slot.index" class="sortie_ship shipiconbox" :class="[{ seven_ships: sevenShips }, slot.mstId ? 'simg-' + slot.mstId : '']" v-show="slot.visible">
+        <img :src="slot.icon" :alt="slot.mstId" style="visibility: visible" @click.stop="$emit('open-ship', slot.mstId)" />
+        <div v-if="slot.combinedMstId" class="sortie_combined_ship shipiconbox" :class="'simg-' + slot.combinedMstId" style="display: block">
+          <img :src="slot.combinedIcon" :alt="slot.combinedMstId" style="visibility: visible" @click.stop="$emit('open-ship', slot.combinedMstId)" />
+        </div>
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div class="sortie_column sortie_edges one_line" :class="{ more_edges: moreEdges, two_lines: twoLines }">
+      <div v-if="noBattles" class="nonodes">{{ $t('BattleHistoryNoRecordYetLabel') }}</div>
+      <div v-for="slot in edgeSlots" :key="slot.index" class="sortie_edge" :class="[slot.classes, { extra_node: slot.extra }]" :title="slot.title" :style="{ display: slot.display }">
+        {{ slot.letter }}
+        <div v-if="slot.shipState" class="shipstate"><img :src="slot.shipState" /></div>
+      </div>
+      <div class="clear"></div>
+    </div>
+    <div class="sortie_column sortie_toggles">
+      <div v-for="toggle in toggles" :key="toggle.target" class="sortie_toggle hover" :class="toggle.classes" :data-target="toggle.target" :title="$t(toggle.tip)" @click.stop="onToggleClick(toggle)">{{ toggle.label }}</div>
+      <div class="clear"></div>
+    </div>
+    <div class="clear"></div>
+  </div>
+
+  <div class="sortie_actions">
+    <div class="rfleet_control">
+      <div class="rfleet_body">
+        <div class="sortie_toggle button_tomanager hover" :title="$t('BattleHistoryFleetButtonToManagerTip')" @click.stop="onFleetClick">{{ $t('BattleHistoryFleetButtonToManager') }}</div>
+        <div class="sortie_toggle export_btn export_img_builder hover" :title="$t('BattleHistoryFleetButtonImgBuilderTip')" @click.stop="$emit('export', { kind: 'imagebuilder', sortieId: sortie.id })">{{ $t('BattleHistoryFleetButtonImgBuilder') }}</div>
+        <div class="sortie_toggle export_btn export_kcweb hover" :title="$t('BattleHistoryFleetButtonAirCalcTip')" @click.stop="$emit('export', { kind: 'kccalc', sortieId: sortie.id })">{{ $t('BattleHistoryFleetButtonAirCalc') }}</div>
+        <div class="sortie_toggle export_btn export_jervis hover" :title="$t('BattleHistoryFleetButtonJervisOrTip')" @click.stop="$emit('export', { kind: 'jervis', sortieId: sortie.id })">{{ $t('BattleHistoryFleetButtonJervisOr') }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sortie_roster" :style="{ display: open.sortie_roster ? 'block' : 'none' }"><sortie-log-roster v-if="rosterBuilt" :sortie="sortie" :maps="maps" @open-ship="$emit('open-ship', $event)" @open-gear="$emit('open-gear', $event)"></sortie-log-roster></div>
+  <div class="sortie_nodes" :style="{ display: open.sortie_nodes ? 'block' : 'none' }"><sortie-log-nodes v-if="nodesBuilt" :sortie="sortie" :battle-views="battleViews" :inner="inner"></sortie-log-nodes></div>
+  <div class="sortie_stat" :style="{ display: open.sortie_stat ? 'block' : 'none' }"><sortie-log-stat v-if="statBuilt" :sortie="sortie" :map-info="mapInfo"></sortie-log-stat></div>
+</div>

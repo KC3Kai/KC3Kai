@@ -2,29 +2,52 @@
 <html lang="en">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
     <!-- @nonbuildstart -->
     <link href="../../assets/css/bootstrap.css" rel="stylesheet" type="text/css">
     <!-- @nonbuildend -->
+
     <link href="../../assets/css/global.css" rel="stylesheet" type="text/css">
     <link href="../../assets/css/jquery-ui.min.css" rel="stylesheet" type="text/css">
     <link href="../../assets/css/bootstrap-slider.min.css" rel="stylesheet" type="text/css">
     <link href="../../assets/css/croppie.min.css" rel="stylesheet" type="text/css">
     <link href="../strategy/strategy.css" rel="stylesheet" type="text/css">
     <link href="../strategy/ship-list.css" rel="stylesheet" type="text/css">
+
     <link href="strategy2.css" rel="stylesheet" type="text/css">
-    <link href="components/profile/profile.css" rel="stylesheet" type="text/css">
+
+    <!-- Player pages -->
     <link href="components/admiral-info/admiral-info.css" rel="stylesheet" type="text/css">
     <link href="components/player-stats/player-stats.css" rel="stylesheet" type="text/css">
     <link href="components/newsfeed/newsfeed.css" rel="stylesheet" type="text/css">
     <link href="components/management/management.css" rel="stylesheet" type="text/css">
     <link href="components/graph-panel/graph-panel.css" rel="stylesheet" type="text/css">
+    <link href="components/profile/profile.css" rel="stylesheet" type="text/css">
     <link href="components/resources/resources.css" rel="stylesheet" type="text/css">
     <link href="components/consumables/consumables.css" rel="stylesheet" type="text/css">
     <link href="components/experience/experience.css" rel="stylesheet" type="text/css">
+
+    <!-- Ships and fleet pages -->
     <link href="components/ship-filter/ship-filter.css" rel="stylesheet" type="text/css">
     <link href="components/ships/ships.css" rel="stylesheet" type="text/css">
     <link href="components/locking/locking.css" rel="stylesheet" type="text/css">
     <link href="components/fleet/fleet.css" rel="stylesheet" type="text/css">
+
+    <!-- Events and maps pages -->
+    <link href="components/sortie-logs/sortie-logs.css" rel="stylesheet" type="text/css">
+    <link href="components/world-selector-event/world-selector-event.css" rel="stylesheet" type="text/css">
+    <link href="components/world-selector-maps/world-selector-maps.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-settings/sortie-log-settings.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-maps/sortie-log-maps.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-controls/sortie-log-controls.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-roster/sortie-log-roster.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-node/sortie-log-node.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-nodes/sortie-log-nodes.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-stat/sortie-log-stat.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-entry/sortie-log-entry.css" rel="stylesheet" type="text/css">
+    <link href="components/events/events.css" rel="stylesheet" type="text/css">
+    <link href="components/maps/maps.css" rel="stylesheet" type="text/css">
+
     <title>KC3改 Strategy Room</title>
     <link rel="shortcut icon" href="../../assets/img/logo/48.png" type="image/x-icon" />
   </head>
@@ -130,6 +153,8 @@
     <script type="text/javascript" src="components.js"></script>
     <script type="text/javascript" src="constants.js"></script>
     <script type="text/javascript" src="utils.js"></script>
+
+    <!-- Player pages -->
     <script type="text/javascript" src="components/graph-panel/constants.js"></script>
     <script type="text/javascript" src="components/graph-panel/graph-panel.js"></script>
     <script type="text/javascript" src="components/admiral-info/admiral-info.js"></script>
@@ -144,6 +169,8 @@
     <script type="text/javascript" src="components/resources/resources.js"></script>
     <script type="text/javascript" src="components/consumables/consumables.js"></script>
     <script type="text/javascript" src="components/experience/experience.js"></script>
+
+    <!-- Ships and fleet pages -->
     <script type="text/javascript" src="components/ship-filter/constants.js"></script>
     <script type="text/javascript" src="components/ship-list/constants.js"></script>
     <script type="text/javascript" src="components/ship-list/utils.js"></script>
@@ -154,6 +181,26 @@
     <script type="text/javascript" src="components/ships/ships.js"></script>
     <script type="text/javascript" src="components/locking/locking.js"></script>
     <script type="text/javascript" src="components/fleet/fleet.js"></script>
+
+    <!-- Events and maps pages -->
+    <script type="text/javascript" src="components/sortie-logs/constants.js"></script>
+    <script type="text/javascript" src="components/sortie-logs/utils.js"></script>
+    <script type="text/javascript" src="components/sortie-logs/replay.js"></script>
+    <script type="text/javascript" src="components/world-selector-event/world-selector-event.js"></script>
+    <script type="text/javascript" src="components/world-selector-maps/world-selector-maps.js"></script>
+    <script type="text/javascript" src="components/sortie-log-settings/sortie-log-settings.js"></script>
+    <script type="text/javascript" src="components/sortie-log-maps/sortie-log-maps.js"></script>
+    <script type="text/javascript" src="components/sortie-log-controls/sortie-log-controls.js"></script>
+    <script type="text/javascript" src="components/sortie-log-roster/sortie-log-roster.js"></script>
+    <script type="text/javascript" src="components/sortie-log-node/sortie-log-node.js"></script>
+    <script type="text/javascript" src="components/sortie-log-nodes/sortie-log-nodes.js"></script>
+    <script type="text/javascript" src="components/sortie-log-stat/sortie-log-stat.js"></script>
+    <script type="text/javascript" src="components/sortie-log-entry/sortie-log-entry.js"></script>
+    <script type="text/javascript" src="components/sortie-logs/sortie-logs.js"></script>
+    <script type="text/javascript" src="components/events/events.js"></script>
+    <script type="text/javascript" src="components/maps/maps.js"></script>
+
+    <!-- Page definitions -->
     <script type="text/javascript" src="pages/profile.js"></script>
     <script type="text/javascript" src="pages/resources.js"></script>
     <script type="text/javascript" src="pages/consumables.js"></script>
@@ -161,6 +208,9 @@
     <script type="text/javascript" src="pages/ships.js"></script>
     <script type="text/javascript" src="pages/locking.js"></script>
     <script type="text/javascript" src="pages/fleet.js"></script>
+    <script type="text/javascript" src="pages/events.js"></script>
+    <script type="text/javascript" src="pages/maps.js"></script>
+
     <script type="text/javascript" src="strategy2.js"></script>
   </body>
 </html>
