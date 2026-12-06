@@ -1,0 +1,67 @@
+<div class="tab_docking">
+  <div class="page_title">
+    <span>{{ $t('DockingTimePageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">{{ $t('DockingTimeHelp1Q') }}</div>
+    <div class="help_a">{{ $t('DockingTimeHelp1A') }}</div>
+    <div class="help_q">{{ $t('DockingTimeHelp2Q') }}</div>
+    <div class="help_a">{{ $t('DockingTimeHelp2A') }}</div>
+  </div>
+
+  <!-- SHIP LIST -->
+  <div class="page_padding">
+
+    <!-- HEADER LABELS AND ICONS -->
+    <div class="ship_header">
+      <div class="ship_item">
+        <div class="ship_field hover ship_id" @click="sortBy('id')">{{ $t('ShipListGridTitleId') }}</div>
+        <div class="ship_field hover ship_img" :title="$t('ShipListGridTitleSClassTip')" @click="sortBy('sortno')"></div>
+        <div class="ship_field hover ship_name" @click="sortBy('name')">{{ $t('ShipListGridTitleName') }}</div>
+        <div class="ship_field hover ship_type" @click="sortBy('type')">{{ $t('ShipListGridTitleSType') }}</div>
+        <div class="ship_field hover ship_lv" @click="sortBy('lv')">{{ $t('ShipListGridTitleLevel') }}</div>
+        <div class="ship_field hover ship_status" @click="sortBy('hp')">{{ $t('DockingTimeGridTitleHp') }}</div>
+        <div class="ship_field hover ship_bar" @click="sortBy('status')"></div>
+        <div class="ship_field hover ship_repair_docking" @click="sortBy('repair_docking')">{{ $t('DockingTimeGridTitleDocking') }}</div>
+        <div class="ship_field hover ship_repair_akashi" @click="sortBy('repair_akashi')">{{ $t('DockingTimeGridTitleFacility') }}</div>
+        <div class="ship_field ship_equip">{{ $t('ShipListGridTitleEquipment') }}</div>
+      </div>
+    </div>
+
+    <!-- SHIP LIST -->
+    <div class="ship_list" ref="list">
+      <template v-for="(row, index) in rows" :key="row.id">
+        <div class="ingame_page" v-if="index % 10 === 0">{{ pageLabel(index) }}</div>
+        <div class="ship_item" :class="row.rowClass">
+          <div class="ship_field ship_id">{{ row.id }}</div>
+          <div class="ship_field ship_img hover"><img class="ship_icon shipiconimg" :src="row.icon" :alt="row.masterId" @click="openShip(row.masterId)" /></div>
+          <div class="ship_field ship_name" :class="{ 'ship_kekkon-color': row.level >= 100 }">{{ row.name }}</div>
+          <div class="ship_field ship_type">{{ row.type }}</div>
+          <div class="ship_field ship_lv"><span>{{ $t('LevelShort') }}</span> <span class="value" :class="row.levelClass">{{ row.level }}</span></div>
+          <div class="ship_field ship_status" :class="'ship_' + row.damageStatus">{{ row.hpText }}</div>
+          <div class="ship_field ship_bar">
+            <div class="ship_hp_box">
+              <div class="ship_hp_val" :class="'ship_' + row.damageStatus" :style="{ width: row.hpWidth + 'px' }"></div>
+            </div>
+          </div>
+          <div class="ship_field ship_repair_docking">{{ row.dockingText }}</div>
+          <div class="ship_field ship_repair_akashi">{{ row.akashiText }}</div>
+          <div class="ship_field ship_equip">
+            <template v-for="equip in row.equips" :key="equip.num">
+              <div v-if="!equip.dummy" class="ship_equip_icon hover" :class="'ship_equip_' + equip.num">
+                <img v-if="equip.icon" :src="equip.icon" :title="equip.title" :alt="equip.masterId" @click="openGear(equip.masterId)" @error="iconFallback" />
+                <span :style="{ visibility: equip.slotText ? 'visible' : 'hidden' }">{{ equip.slotText }}</span>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+    </div>
+
+  </div>
+</div>

@@ -29,6 +29,7 @@
           "ships",
           "builds",
           "lscs",
+          "docking",
         ],
       },
       {
