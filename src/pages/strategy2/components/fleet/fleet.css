@@ -31,8 +31,14 @@
   margin: 0 0 5px 0;
 }
 
+/* No Bootstrap margins (radio 4px top, label 5px bottom), so flex centers them */
+.tab_fleet .fleet_type_field input[type=radio] {
+  margin: 0;
+}
+
 .tab_fleet .fleet_type_field label {
   width: 150px;
+  margin: 0;
 }
 
 .tab_fleet .fleet_type_field .control_input {
