@@ -1,0 +1,11 @@
+<div class="page_section">{{ $t('ProfileNewsfeed') }}</div>
+<div class="section_body newsfeed" v-if="hasNewsfeed">
+  <div v-for="item in feedItems" :key="item.index" class="feed_item" :class="'feed_item_' + (item.index + 1)">
+    <div class="colorbox bscolor3" :style="{ backgroundColor: item.color }"></div>
+    <div class="time bscolor3">{{ item.time }}</div>
+    <div class="feed_text bscolor3" :class="{ jp_fonts: showRawNewsfeed }" v-html="item.text"></div>
+  </div>
+  <div class="feed_button">
+    [ <a href="#" class="fscolor3" @click.prevent="toggleRaw">{{ $t('ProfileNewsfeedToggleButton') }}</a> ]
+  </div>
+</div>

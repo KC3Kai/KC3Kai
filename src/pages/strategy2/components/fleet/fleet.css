@@ -1,0 +1,344 @@
+.tab_fleet {
+  width: 100%;
+  max-width: 700px;
+}
+
+.tab_fleet .factory {
+  display: none;
+}
+
+.tab_fleet .fleet_list {
+  width: 100%;
+  padding: 10px 0 0;
+}
+
+.tab_fleet .fleet_control {
+  width: 100%;
+  margin: 10px 0 5px 0;
+  padding: 10px;
+}
+
+.tab_fleet .fleet_type_field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 5px 0;
+}
+
+.tab_fleet .fleet_type_field label {
+  width: 150px;
+}
+
+.tab_fleet .fleet_type_field .control_input {
+  width: 200px;
+}
+
+.tab_fleet .fleet_type_row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.tab_fleet .fleet_type_row .fleet_type_field {
+  flex: 1 1 300px;
+}
+
+.tab_fleet .fleet_type_row .control_input {
+  width: 130px;
+}
+
+.tab_fleet .fleet_control .fleet_error_msg {
+  font-weight: bold;
+  color: red;
+}
+
+.tab_fleet .fleet_control .export_label {
+  margin: 0 0 0 5px;
+}
+
+.tab_fleet .fleet_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.tab_fleet .fleet_actions .switch_view {
+  margin-left: auto;
+}
+
+/* FLEET BOX
+--------------------------------*/
+.tab_fleet .fleet_box {
+  width: 100%;
+  position: relative;
+}
+
+.tab_fleet .fleet_info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  height: auto;
+  min-height: 35px;
+}
+
+.tab_fleet .fleet_name {
+  width: 150px;
+  height: 25px;
+  line-height: 25px;
+  margin: 5px 0 0 5px;
+  padding: 0 0 0 5px;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab_fleet .fleet_details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  height: auto;
+  min-height: 25px;
+  line-height: 25px;
+  margin: 5px 0 0 5px;
+  flex: 1 1 auto;
+}
+
+.tab_fleet .detail_icon {
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  margin: 0 2px 0 0;
+}
+
+.tab_fleet .detail_icon img {
+  width: 17px;
+  height: 17px;
+  margin: 4px;
+}
+
+.tab_fleet .detail_field {
+  display: flex;
+  align-items: center;
+  width: 82px;
+  height: 25px;
+  margin: 0 4px 0 0;
+  padding: 0 0 0 5px;
+  font-weight: bold;
+}
+
+.tab_fleet .detail_field.detail_level {
+  width: 66px;
+}
+
+.tab_fleet .detail_field.detail_level .detail_value {
+  width: 30px;
+}
+
+.tab_fleet .detail_field.detail_air {
+  width: 110px;
+}
+
+.tab_fleet .detail_field.detail_air .detail_value {
+  width: 72px;
+}
+
+.tab_fleet .detail_field.detail_antiair {
+  width: 66px;
+}
+
+.tab_fleet .detail_field.detail_antiair .detail_value {
+  width: 30px;
+}
+
+.tab_fleet .detail_value {
+  width: 45px;
+  height: 25px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_fleet .detail_value:hover {
+  overflow: visible;
+}
+
+.tab_fleet .ss_button {
+  position: absolute;
+  right: 2px;
+  bottom: 15px;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  opacity: 0.05;
+  z-index: 10;
+}
+
+.tab_fleet .ss_button:hover {
+  opacity: 1;
+}
+
+.tab_fleet .ss_button img {
+  width: 30px;
+  height: 30px;
+}
+
+/* Ships */
+.tab_fleet .fleet_list .fleet_ships,
+.tab_fleet .fleet_list .fleet_ships.horizontal,
+.tab_fleet .fleet_list .fleet_ships.horizontal.max_slot5,
+.tab_fleet .fleet_list .fleet_ships.horizontal.max_slot6 {
+  width: auto;
+  height: auto;
+}
+
+.tab_fleet .fleet_ships {
+  display: flex;
+  flex-wrap: wrap;
+  width: auto;
+  margin: 0 4px;
+}
+
+.tab_fleet .fleet_ship {
+  display: flex;
+  width: calc(50% - 4px);
+  min-width: 0;
+  position: relative;
+}
+
+.tab_fleet .fleet_ship .ship_box {
+  flex: 0 0 110px;
+  width: 110px;
+}
+
+.tab_fleet .fleet_ship .ship_gear {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  line-height: 17px;
+  margin: 0 0 1px 0;
+  font-size: 10px;
+}
+
+.tab_fleet .fleet_ship.horizontal {
+  flex-direction: column;
+  width: 110px;
+  height: auto;
+  min-height: 172px;
+}
+
+.tab_fleet .fleet_ship.horizontal .ship_gear {
+  flex: 0 0 auto;
+  width: 110px;
+}
+
+.tab_fleet .fleet_ship .ship_gear > div {
+  display: flex;
+  align-items: center;
+  height: 17px;
+}
+
+.tab_fleet .fleet_ship .slot_capacity {
+  flex: 0 0 12px;
+  width: 12px;
+  text-align: right;
+}
+
+.tab_fleet .fleet_ship.horizontal .slot_capacity {
+  padding-left: 2px;
+}
+
+.tab_fleet .fleet_ship .gear_icon {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  margin: 0 1px 0 0;
+}
+
+.tab_fleet .fleet_ship .gear_icon img {
+  width: 17px;
+  height: 17px;
+  vertical-align: top;
+}
+
+.tab_fleet .fleet_ship .gear_name {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 17px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab_fleet .fleet_ship.horizontal .gear_name {
+  width: auto;
+  text-overflow: initial;
+}
+
+.tab_fleet .fleet_ship .gear_stars {
+  flex: 0 0 20px;
+  position: static;
+  padding-right: 2px;
+  text-align: right;
+  color: #45a9a5;
+}
+
+.tab_fleet .fleet_ship .gear_ace {
+  flex: 0 0 20px;
+  position: static;
+}
+
+.tab_fleet .fleet_ship .gear_ace img {
+  width: 20px;
+  height: 17px;
+  margin-left: -2px;
+  vertical-align: top;
+}
+
+.tab_fleet .fleet_ship .ship_lv {
+  display: flex;
+  align-items: center;
+}
+
+.tab_fleet .fleet_ship .ship_lv_lbl {
+  flex: 0 0 auto;
+}
+
+.tab_fleet .fleet_ship .ship_lv_val {
+  flex: 0 0 auto;
+  width: 30px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.tab_fleet .fleet_ship .ship_index {
+  position: absolute;
+}
+
+.tab_fleet .fleet_ship.horizontal .ship_index {
+  display: none;
+}
+
+@media (max-width: 849px) {
+  .tab_fleet .fleet_info .fleet_name {
+    width: 110px;
+  }
+
+  .tab_fleet .detail_field {
+    margin-right: 2px;
+  }
+
+  .tab_fleet .detail_field.detail_air {
+    width: 100px;
+  }
+
+  .tab_fleet .detail_field.detail_air .detail_value {
+    width: 62px;
+  }
+}

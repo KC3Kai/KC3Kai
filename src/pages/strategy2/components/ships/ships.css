@@ -1,0 +1,332 @@
+.tab_ships .ship_list_toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 2px 0;
+}
+
+.tab_ships .fleet_stats_label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 17px;
+  margin: 0 0 2px 0;
+}
+
+.tab_ships .fleet_stats_label .fold_button {
+  margin: 0;
+}
+
+.tab_ships .fleet_stats {
+  font-size: 12px;
+  height: auto;
+  margin: 0 0 2px 0;
+  padding: 0 10px 0 10px;
+}
+
+.tab_ships .stats_table {
+  border-collapse: collapse;
+}
+
+.tab_ships .stats_table th {
+  text-align: left;
+  font-size: 10px;
+  line-height: 15px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-weight: bold;
+}
+
+.tab_ships .stats_table td {
+  height: 16px;
+  line-height: 16px;
+}
+
+.tab_ships .stats_table th:first-child,
+.tab_ships .stats_table td:first-child {
+  width: 96px;
+}
+
+.tab_ships .stats_table .stats_total,
+.tab_ships .stats_table .stats_average {
+  text-align: right;
+  min-width: 130px;
+  padding-right: 28px;
+}
+
+.tab_ships .stats_table .stats_row_label {
+  font-weight: bold;
+}
+
+.tab_ships .ship_list_meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0 0 2px 0;
+  line-height: 18px;
+}
+
+.tab_ships .ship_count {
+  display: flex;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.tab_ships .ship_count .count_label {
+  font-weight: bold;
+}
+
+.tab_ships .ship_export {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.tab_ships .ship_export .export_label {
+  font-weight: bold;
+}
+
+.tab_ships .ship_export .hover {
+  font-weight: normal;
+  margin: 0 1px 0 0;
+}
+
+.tab_ships .control_buttons {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.tab_ships .control_buttons > div {
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 18px;
+  padding: 0 4px 0 4px;
+}
+
+.tab_ships .advanced_sorter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 2px 0;
+}
+
+.tab_ships .advanced_sorter .adv_label {
+  font-weight: bold;
+  font-size: 12px;
+  padding-right: 5px;
+}
+
+.tab_ships .advanced_sorter .adv_sorter {
+  display: flex;
+  align-items: center;
+  width: 80px;
+  height: 18px;
+  line-height: 18px;
+}
+
+.tab_ships .advanced_sorter .filter_box {
+  width: 10px;
+  height: 10px;
+  margin: 0 7px 0 3px;
+}
+
+.tab_ships .advanced_sorter .filter_check {
+  width: 6px;
+  height: 6px;
+  margin: 1px;
+}
+
+.tab_ships .advanced_sorter .filter_name {
+  width: 55px;
+  height: 18px;
+}
+
+.tab_ships .advanced_sorter .sorter_desc {
+  font-size: 12px;
+  color: #999;
+  padding: 0 0 0 10px;
+}
+
+/* HEADER
+------------------------------*/
+.tab_ships .ship_header {
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: var(--content-bg, #222222);
+  overflow: hidden;
+}
+
+body.menu_top .tab_ships .ship_header {
+  top: 32px;
+}
+
+.tab_ships .scroll_fix .ship_header {
+  width: calc(100% - 10px);
+}
+
+.tab_ships .ship_header .ship_item {
+  width: 100%;
+}
+
+.tab_ships .ship_header .ship_item .ship_id {
+  text-align: center;
+}
+
+.tab_ships .ship_header .ship_item .ship_img {
+  display: none;
+}
+
+.tab_ships .ship_header .ship_item .ship_name {
+  text-align: center;
+  min-width: 37px;
+}
+
+.tab_ships .ship_header .ship_morale img {
+  max-width: 19px;
+  height: 16px;
+  margin: 2px;
+  vertical-align: text-bottom;
+}
+
+.tab_ships .ship_header .ship_stat img {
+  margin: 2px;
+}
+
+.tab_ships .more_columns .ship_header .hidden {
+  display: block !important;
+  visibility: visible !important;
+}
+
+.tab_ships .more_columns .ship_header .ship_item {
+  min-width: calc(680px + var(--hiddenColumnsWidth) + 1px);
+}
+
+/* SHIP LIST
+------------------------------*/
+.tab_ships .ship_list {
+  display: flow-root;
+  width: 100%;
+  height: auto;
+  min-height: 50px;
+  margin: 0 0 5px 0;
+  overflow-x: auto;
+}
+
+.tab_ships .scroll_fix .ship_list {
+  height: calc(100vh - var(--shipListOffsetTop) - 5px);
+  overflow-y: scroll;
+}
+
+.tab_ships .ship_list.scroll_fix::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.tab_ships .ship_list.scroll_fix::-webkit-scrollbar-track {
+  background: #ddd;
+}
+
+.tab_ships .ship_list.scroll_fix::-webkit-scrollbar-thumb {
+  background: #666;
+}
+
+.tab_ships .more_columns .ship_list .ship_item {
+  min-width: calc(680px + var(--hiddenColumnsWidth) + 1px);
+}
+
+.tab_ships .ingame_page {
+  width: 100%;
+  line-height: 14px;
+  font-size: 14px;
+  margin: 0 0 2px 0;
+  text-align: left;
+  padding: 0 0 0 10px;
+  color: #aaa;
+}
+
+/* Fields: Basic */
+.tab_ships .ship_item .ship_img img.ship_icon {
+  min-width: 20px;
+}
+
+.tab_ships .ship_item .ship_kekkon-color {
+  color: #eec5c3;
+  text-shadow: #2f2727 -0px -0px 1px, #2f2727 1px 1px 1px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tab_ships .ship_item .ship_name {
+  min-width: 92px;
+}
+
+.tab_ships .ship_item .ship_lv {
+  width: 50px;
+  min-width: 50px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_ships .ship_header .ship_lv .level_short {
+  display: none;
+}
+
+.tab_ships .ship_item .ship_morale {
+  width: 20px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Fields: HeartLock and Marriage Ring */
+.tab_ships .ship_item .ship_stat_icon {
+  width: 0;
+  margin: 0;
+  overflow: visible;
+}
+
+.tab_ships .ship_item .ship_stat_icon img {
+  width: 20px;
+  display: none;
+}
+
+.tab_ships .ship_item .ship_marry {
+  display: none;
+}
+
+.tab_ships .ship_item .ship_marry img {
+  margin: -4px 0 0 -22px;
+  position: relative;
+  display: inline;
+}
+
+.tab_ships .ship_item .ship_lock img {
+  width: 13px;
+  height: 13px;
+  margin: 5px 0 0 -28px;
+  position: relative;
+  display: inline;
+  content: url("/assets/img/client/heartlock.png");
+}
+
+.tab_ships .ship_item .ship_lock.unlock img {
+  content: url("/assets/img/client/heartlock-x.png");
+}
+
+.tab_ships .more_columns .ship_item .hidden {
+  display: block !important;
+  visibility: visible !important;
+}
+
+.tab_ships .page_padding.scroll_fix {
+  padding: 0 5px 0;
+}

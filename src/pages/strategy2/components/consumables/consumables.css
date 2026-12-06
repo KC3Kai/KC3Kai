@@ -1,0 +1,42 @@
+.tab_consumables {
+  width: 680px;
+}
+
+.tab_consumables .page_help {
+  display: block;
+}
+
+.tab_consumables .item_list {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  height: auto;
+}
+
+.tab_consumables .item {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  line-height: 30px;
+}
+
+.tab_consumables .item img {
+  height: 30px;
+  margin-right: 5px;
+}
+
+.tab_consumables .item .name {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-right: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tab_consumables .item .value {
+  flex: 0 0 65px;
+  margin-right: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  font-weight: bold;
+}

@@ -1,0 +1,129 @@
+(() => {
+  "use strict";
+  /* global Vue, KC3Strategy2 */
+
+  const validTabId = (tabId) =>
+    Object.prototype.hasOwnProperty.call(KC3Strategy2.pages, tabId)
+      ? tabId
+      : KC3Strategy2.constants.DEFAULT_TAB;
+
+  const updateTitle = (tabId) => {
+    const page = KC3Strategy2.pages[tabId];
+    document.title = KC3Meta.term("StrategyRoomTitlePattern").format(
+      KC3Meta.term("StrategyRoomTitle"),
+      KC3Meta.term(page ? page.term : "StrategyRoomTitle")
+    );
+  };
+
+  const mountApp = () => {
+    const route = KC3Strategy2.utils.parseRoute();
+    const initialTab = validTabId(route.tabId);
+    if (route.tabId !== initialTab || !window.location.hash) {
+      window.history.replaceState(null, "", `#${initialTab}`);
+    }
+    updateTitle(initialTab);
+
+    const app = Vue.createApp({
+      data: () => ({
+        masterAvailable: KC3Master.available,
+        currentTab: initialTab,
+        tabKey: 0,
+        menuTop: ConfigManager.sr_menu_top,
+      }),
+      computed: {
+        currentPage() {
+          return KC3Strategy2.pages[this.currentTab]
+            || KC3Strategy2.pages[KC3Strategy2.constants.DEFAULT_TAB];
+        },
+        currentComponent() {
+          return this.currentPage.view;
+        },
+        menuGroups: () =>
+          KC3Strategy2.constants.MENU_GROUPS
+            .map((group) => ({
+              title: group.title,
+              pages: group.pages
+                .filter((pageId) => KC3Strategy2.pages[pageId])
+                .map((pageId) => ({
+                  id: pageId,
+                  term: KC3Strategy2.pages[pageId].term,
+                })),
+            }))
+            .filter((group) => group.pages.length > 0),
+      },
+      mounted() {
+        if (this.menuTop) {
+          // Extend all dropdown columns to the tallest one when the panel opens
+          $("#menu").on("mouseenter", () => {
+            const lists = $("#menu").find(".submenu ul.menulist");
+            const panelHeight = Math.max.apply(null, lists.map(function () {
+              return $(this).outerHeight();
+            }).get());
+            lists.css("min-height", panelHeight);
+          });
+        }
+      },
+      methods: {
+        selectTab(tabId) {
+          if (!KC3Strategy2.pages[tabId]) {
+            return;
+          }
+          if (this.currentTab === tabId) {
+            this.reloadTab();
+            return;
+          }
+          window.history.pushState(null, "", `#${tabId}`);
+          this.applyRoute();
+        },
+        reloadTab() {
+          this.tabKey += 1;
+        },
+        applyRoute() {
+          const nextRoute = KC3Strategy2.utils.parseRoute();
+          const tabId = validTabId(nextRoute.tabId);
+          if (tabId !== nextRoute.tabId) {
+            window.history.replaceState(null, "", `#${tabId}`);
+          }
+          this.currentTab = tabId;
+          this.reloadTab();
+          updateTitle(tabId);
+        },
+      },
+    });
+    app.config.globalProperties.$t = (key) => KC3Meta.term(key);
+    const vm = app.mount("#wrapper");
+    window.addEventListener("hashchange", () => vm.applyRoute());
+    window.addEventListener("popstate", () => vm.applyRoute());
+  };
+
+  $(document).ready(() => {
+    ConfigManager.load();
+    KC3Master.init();
+    KC3Meta.init("../../data/", true);
+    KC3Master.loadAbyssalShips("../../data/");
+    KC3Master.loadSeasonalShips("../../data/");
+    KC3Meta.defaultIcon("../../assets/img/ui/empty.png");
+    PlayerManager.init();
+    KC3ShipManager.load();
+    KC3GearManager.load();
+    KC3Database.init(PlayerManager.hq.id);
+    RemodelDb.init();
+    WhoCallsTheFleetDb.init("../../");
+
+    const themeName = ConfigManager.sr_theme || "dark";
+    KC3Strategy2.utils.appendStyle(`../strategy/themes/${themeName}.css`, "themeCSS");
+    $("body").addClass(themeName);
+
+    if (ConfigManager.sr_auto_width) {
+      KC3Strategy2.utils.appendStyle("../strategy/themes/wider.css", "widerCSS");
+    }
+    if (ConfigManager.sr_width_max > 0) {
+      $("#wrapper").css("max-width", ConfigManager.sr_width_max + "px");
+    }
+    if (ConfigManager.sr_menu_top) {
+      $("body").addClass("menu_top");
+    }
+
+    mountApp();
+  });
+})();

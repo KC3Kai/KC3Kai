@@ -1,0 +1,424 @@
+.tab_locking .planner_area {
+  user-select: none;
+  padding: 0 5px 0;
+}
+
+.tab_locking .planner_header {
+  position: sticky;
+  top: var(--plannerStickyTop, 0px);
+  z-index: 50;
+  display: flow-root;
+  background: var(--content-bg, #222222);
+}
+
+/* CONTROLS
+------------------------------*/
+.tab_locking .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 10px);
+  margin: 5px 0 5px 0;
+}
+
+.tab_locking .controls_left,
+.tab_locking .controls_right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tab_locking .controls_right {
+  margin-left: auto;
+}
+
+.tab_locking .control {
+  height: 20px;
+  line-height: 20px;
+  padding: 0 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* LOCKING MODES
+------------------------------*/
+.tab_locking .lock_modes {
+  width: calc(100% - 10px);
+}
+
+.tab_locking .lock_modes .tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  flex-wrap: wrap;
+  width: 100%;
+  height: auto;
+}
+
+.tab_locking .lock_mode {
+  flex: 1 1 70px;
+  padding: 5px;
+  margin: 0 0 5px 5px;
+}
+
+.tab_locking .map_area {
+  width: 100%;
+  margin: 0;
+}
+
+.tab_locking .ship_count {
+  width: 100%;
+  height: 13px;
+  line-height: 13px;
+  margin: 0 0 5px 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tab_locking .lock_mode .ships_area {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: space-evenly;
+  height: calc(100% - 18px - 55px);
+}
+
+.tab_locking .lock_mode .lship {
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  margin: 0 2px 2px 0;
+}
+
+.tab_locking .lock_mode .lship.gamelocked {
+  opacity: 0.5;
+}
+
+.tab_locking .lock_mode .lship.plannedlock {
+  cursor: move;
+}
+
+.tab_locking .lock_mode .lship img {
+  width: 28px;
+  height: 28px;
+  vertical-align: top;
+  border-radius: 3px;
+}
+
+.tab_locking .lock_mode .lship .level {
+  width: 18px;
+  height: 12px;
+  line-height: 12px;
+  border-radius: 6px;
+  margin: -12px 0 0 -4px;
+  position: relative;
+  font-size: 9px;
+  text-align: center;
+  text-shadow: 0 0 0 rgba(0, 0, 0, 0.7);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.tab_locking .lock_mode .drop_area {
+  background-color: rgba(255, 255, 255, 0.2);
+  background-repeat: no-repeat;
+  background-position: -2px -8px;
+  width: 100%;
+  height: 50px;
+  line-height: 20px;
+  margin: 5px 0 0 0;
+  padding-top: 6px;
+  padding-right: 3px;
+  font-size: 12px;
+  text-align: right;
+  color: rgba(0, 0, 0, 0.8);
+  cursor: default;
+  overflow: hidden;
+}
+
+.tab_locking .lock_mode_1 {
+  background: var(--lockColor1) !important;
+}
+
+.tab_locking .lock_mode_2 {
+  background: var(--lockColor2) !important;
+}
+
+.tab_locking .lock_mode_3 {
+  background: var(--lockColor3) !important;
+}
+
+.tab_locking .lock_mode_4 {
+  background: var(--lockColor4) !important;
+}
+
+.tab_locking .lock_mode_5 {
+  background: var(--lockColor5) !important;
+}
+
+.tab_locking .lock_mode_6 {
+  background: var(--lockColor6) !important;
+}
+
+.tab_locking .lock_mode_7 {
+  background: var(--lockColor7) !important;
+}
+
+.tab_locking .lock_mode_8 {
+  background: var(--lockColor8) !important;
+}
+
+.tab_locking .lock_mode_9 {
+  background: var(--lockColor9) !important;
+}
+
+.tab_locking .lock_mode_10 {
+  background: var(--lockColor10) !important;
+}
+
+.tab_locking .lock_mode_11 {
+  background: var(--lockColor11) !important;
+}
+
+.tab_locking .lock_mode_12 {
+  background: var(--lockColor12) !important;
+}
+
+.tab_locking .lock_mode_13 {
+  background: var(--lockColor13) !important;
+}
+
+.tab_locking .lock_mode_14 {
+  background: var(--lockColor14) !important;
+}
+
+.tab_locking .lock_mode_15 {
+  background: var(--lockColor15) !important;
+}
+
+.tab_locking .lock_mode_16 {
+  background: var(--lockColor16) !important;
+}
+
+.tab_locking .lock_mode_17 {
+  background: var(--lockColor17) !important;
+}
+
+.tab_locking .lock_mode_18 {
+  background: var(--lockColor18) !important;
+}
+
+.tab_locking .lock_mode_1 .drop_area {
+  background-image: url('/assets/img/client/tags/sally1.png');
+}
+
+.tab_locking .lock_mode_2 .drop_area {
+  background-image: url('/assets/img/client/tags/sally2.png');
+}
+
+.tab_locking .lock_mode_3 .drop_area {
+  background-image: url('/assets/img/client/tags/sally3.png');
+}
+
+.tab_locking .lock_mode_4 .drop_area {
+  background-image: url('/assets/img/client/tags/sally4.png');
+}
+
+.tab_locking .lock_mode_5 .drop_area {
+  background-image: url('/assets/img/client/tags/sally5.png');
+}
+
+.tab_locking .lock_mode_6 .drop_area {
+  background-image: url('/assets/img/client/tags/sally6.png');
+}
+
+.tab_locking .lock_mode_7 .drop_area {
+  background-image: url('/assets/img/client/tags/sally7.png');
+}
+
+.tab_locking .lock_mode_8 .drop_area {
+  background-image: url('/assets/img/client/tags/sally8.png');
+}
+
+.tab_locking .lock_mode_9 .drop_area {
+  background-image: url('/assets/img/client/tags/sally9.png');
+}
+
+.tab_locking .lock_mode_10 .drop_area {
+  background-image: url('/assets/img/client/tags/sally10.png');
+}
+
+.tab_locking .lock_mode_11 .drop_area {
+  background-image: url('/assets/img/client/tags/sally11.png');
+}
+
+.tab_locking .lock_mode_12 .drop_area {
+  background-image: url('/assets/img/client/tags/sally12.png');
+}
+
+.tab_locking .lock_mode_13 .drop_area {
+  background-image: url('/assets/img/client/tags/sally13.png');
+}
+
+.tab_locking .lock_mode_14 .drop_area {
+  background-image: url('/assets/img/client/tags/sally14.png');
+}
+
+.tab_locking .lock_mode_15 .drop_area {
+  background-image: url('/assets/img/client/tags/sally15.png');
+}
+
+.tab_locking .lock_mode_16 .drop_area {
+  background-image: url('/assets/img/client/tags/sally16.png');
+}
+
+.tab_locking .lock_mode_17 .drop_area {
+  background-image: url('/assets/img/client/tags/sally17.png');
+}
+
+.tab_locking .lock_mode_18 .drop_area {
+  background-image: url('/assets/img/client/tags/sally18.png');
+}
+
+/* SHIP LIST - HEADER
+------------------------------*/
+.tab_locking .ship_header {
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  position: sticky;
+  top: var(--plannerBodyTop, 0px);
+  z-index: 9;
+  background: var(--content-bg, #222222);
+}
+
+.tab_locking .ship_header .ship_item {
+  width: calc(100% - 5px);
+}
+
+.tab_locking .ship_header .ship_item .ship_sally {
+  font-weight: normal;
+}
+
+/* The header keeps a sortno cell the rows do not have; let the name column
+   absorb its width, or every column after it shifts when the name hits its
+   min-width. */
+.tab_locking .ship_header .ship_item .ship_name {
+  min-width: 0;
+}
+
+.tab_locking .ship_header .ship_stat img {
+  margin-top: 2px;
+}
+
+.tab_locking .ship_header .ship_lv .level_long {
+  display: none;
+}
+
+/* SHIP LIST - BODY
+------------------------------*/
+.tab_locking .ship_list {
+  width: 100%;
+  min-height: 65px;
+  margin: 0 0 5px 0;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
+.tab_locking .ship_list .ship_item {
+  touch-action: initial !important;
+}
+
+.tab_locking .ship_item .ship_name {
+  min-width: 70px;
+}
+
+.tab_locking .ship_item .ship_sally {
+  width: 20px;
+  min-width: 20px;
+  text-align: center;
+  position: relative;
+  font-weight: bold;
+}
+
+.tab_locking .ship_list .ship_item .ship_sally.lock_plan,
+.tab_locking .ship_list .ship_item .ship_sally:not([class*="lock_mode"]) {
+  cursor: pointer;
+}
+
+.tab_locking .ship_header .ship_lv,
+.tab_locking .ship_list .ship_item .ship_lv {
+  width: 25px;
+  min-width: 25px;
+}
+
+.tab_locking .ship_item .ship_lock {
+  width: 0;
+  pointer-events: none;
+  overflow: visible;
+  position: absolute;
+  left: 10px;
+  top: 3px;
+}
+
+.tab_locking .ship_item .ship_lock img {
+  width: 13px;
+  height: 13px;
+}
+
+.tab_locking .ship_item .ship_ribbon {
+  width: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.tab_locking .ship_list .ship_item .ship_equip .slot_open {
+  border-radius: 50%;
+}
+
+.tab_locking .ship_list .ship_item .lock_plan {
+  border: 3px dotted #FFF;
+  line-height: 16px;
+}
+
+/* FILTERS
+------------------------------*/
+.tab_locking .filters {
+  margin: 5px 0 0 0;
+}
+
+.tab_locking .filters input {
+  user-select: text;
+}
+
+.tab_locking .page_padding.scroll_fix .ship_list {
+  height: calc(100vh - var(--shipListOffsetTop) - 5px);
+}
+
+.tab_locking .ship_list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.tab_locking .ship_list::-webkit-scrollbar-track {
+  background: #ddd;
+}
+
+.tab_locking .ship_list::-webkit-scrollbar-thumb {
+  background: #666;
+}
+
+/* Drag preview from the ship list matches the 28px classic helper. */
+.ship_icon_dragged {
+  position: fixed;
+  top: -100px;
+  left: -100px;
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+}

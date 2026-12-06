@@ -1,0 +1,39 @@
+(() => {
+  "use strict";
+  /* global KC3Strategy2 */
+
+  window.KC3Strategy2 = window.KC3Strategy2 || {
+    components: {},
+    pages: {},
+    utils: {},
+    constants: {},
+  };
+
+  KC3Strategy2.constants = {
+    DEFAULT_TAB: "profile",
+    MENU_GROUPS: [
+      {
+        title: "TabTopMenuPlayer",
+        pages: [
+          "profile",
+          "resources",
+          "consumables",
+          "experience",
+        ],
+      },
+      {
+        title: "TabTopMenuShips",
+        pages: [
+          "ships",
+        ],
+      },
+      {
+        title: "TabTopMenuFleet",
+        pages: [
+          "fleet",
+          "locking",
+        ],
+      },
+    ],
+  };
+})();

@@ -1,0 +1,99 @@
+<div class="ship_list_block">
+  <ship-filter
+    v-model="filters"
+    :layout="filterLayout"
+    :display="displayState"
+    :visible-count="visibleCount"
+    :exslot-gears="exslotGears"
+    :show-column-toggle="mode === 'ships'"
+    @view-change="setView"
+    @view-reset="resetViewRows"
+    @fold="adjustHeight"
+    @toggle-columns="toggleHiddenColumns"
+  ></ship-filter>
+
+  <slot name="toolbar" :ships="sortedShips" :all-ships="decoratedShips" :total="ships.length" :view="view" :multi-key="multiKey" :sorter-description="sorterDescription"></slot>
+
+  <div class="page_padding" :class="{ scroll_fix: view.scroll, more_columns: showHiddenColumns }">
+    <ship-grid :rows="displayRows" :columns="columns" :sorters="sorters" :view="view" @sort="onSort" @ready="onGridReady" @row-dragstart="$emit('row-dragstart', $event)" @row-dragend="$emit('row-dragend')">
+      <template #row="{ ship, cellStyle, cellClass }">
+        <ship-row :ship="ship" :view="view" :mode="mode" :cell-style="cellStyle" :cell-class="cellClass" @sally-click="$emit('sally-click', $event)" @ready="onRowReady"></ship-row>
+      </template>
+    </ship-grid>
+  </div>
+
+  <div class="factory">
+    <div class="ship_tooltip" ref="tooltipTemplate">
+      <div class="ship_stats_row">
+        <div class="ship_full_name"><span class="ship_masterId"></span> <span class="value"></span> <span class="ship_yomi"></span></div>
+        <div class="ship_rosterId">#<span></span></div>
+      </div>
+      <div class="ship_stats_row">
+        <div class="ship_stype"></div>
+        <div class="ship_level"><span>{{ $t('LevelShort') }}</span> <span class="value"></span></div>
+        <div class="ship_exp_next"><span>{{ $t('LevelNext') }}</span> <span class="value"></span></div>
+        <div class="ship_morale"><img src="/assets/img/client/morale/3.png" /><span class="value"></span></div>
+        <div class="ship_hp"><span class="hp"></span> /<span class="mhp"></span></div>
+      </div>
+      <div class="ship_stats_col">
+        <div class="stat_icon" data-stat="hp"><img :src="statIcon('hp')" /><span class="stat_name">{{ $t('ShipHp') }}</span></div>
+        <div class="stat_value stat_hp"><span class="current"></span><span class="mod"></span></div>
+        <div class="stat_icon" data-stat="ar"><img :src="statIcon('ar')" /><span class="stat_name">{{ $t('ShipArmor') }}</span></div>
+        <div class="stat_value stat_ar"><span class="equip"></span><span class="current"></span><span class="sp"></span><span class="mod"></span></div>
+        <div class="stat_icon" data-stat="ev"><img :src="statIcon('ev')" /><span class="stat_name">{{ $t('ShipEvasion') }}</span></div>
+        <div class="stat_value stat_ev"><span class="equip"></span><span class="current"></span><span class="sp"></span><span class="level"></span></div>
+        <div class="stat_icon" data-stat="ac"><img :src="statIcon('ac')" /><span class="stat_name">{{ $t('ShipCarry') }}</span></div>
+        <div class="stat_value stat_ac"><span class="current"></span></div>
+        <div class="stat_icon" data-stat="sp"><img :src="statIcon('sp')" /><span class="stat_name">{{ $t('ShipSpeed') }}</span></div>
+        <div class="stat_value stat_sp text_center"></div>
+        <div class="stat_icon" data-stat="rn"><img :src="statIcon('rn')" /><span class="stat_name">{{ $t('ShipLength') }}</span></div>
+        <div class="stat_value stat_rn text_center"></div>
+      </div>
+      <div class="ship_stats_col">
+        <div class="stat_icon" data-stat="fp"><img :src="statIcon('fp')" /><span class="stat_name">{{ $t('ShipFire') }}</span></div>
+        <div class="stat_value stat_fp"><span class="equip"></span><span class="current"></span><span class="sp"></span><span class="mod"></span></div>
+        <div class="stat_icon" data-stat="tp"><img :src="statIcon('tp')" /><span class="stat_name">{{ $t('ShipTorpedo') }}</span></div>
+        <div class="stat_value stat_tp"><span class="equip"></span><span class="current"></span><span class="sp"></span><span class="mod"></span></div>
+        <div class="stat_icon" data-stat="aa"><img :src="statIcon('aa')" /><span class="stat_name">{{ $t('ShipAntiAir') }}</span></div>
+        <div class="stat_value stat_aa"><span class="equip"></span><span class="current"></span><span class="mod"></span></div>
+        <div class="stat_icon" data-stat="as"><img :src="statIcon('as')" /><span class="stat_name">{{ $t('ShipAsw') }}</span></div>
+        <div class="stat_value stat_as"><span class="equip"></span><span class="current"></span><span class="level"></span><span class="mod"></span></div>
+        <div class="stat_icon" data-stat="ls"><img :src="statIcon('ls')" /><span class="stat_name">{{ $t('ShipLos') }}</span></div>
+        <div class="stat_value stat_ls"><span class="equip"></span><span class="current"></span><span class="level"></span></div>
+        <div class="stat_icon" data-stat="lk"><img :src="statIcon('lk')" /><span class="stat_name">{{ $t('ShipLuck') }}</span></div>
+        <div class="stat_value stat_lk"><span class="equip"></span><span class="current"></span><span class="luck"></span></div>
+      </div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div class="dayAttack"></div>
+      </div></div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div class="dayAswPower"></div>
+      </div></div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div class="nightAttack"></div>
+      </div></div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div class="shellingAccuracy"></div>
+      </div></div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div class="shellingEvasion"></div>
+      </div></div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div><span class="adjustedAntiAir"></span>; <span class="aaciMaxBonus"></span></div>
+      </div></div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div><span class="propShotdownRate"></span>; <span class="fixedShotdown"></span></div>
+      </div></div>
+      <div class="ship_stats_row sd_title">
+        <div class="aa_col text_left">AA if</div>
+        <div class="aa_col">Both</div><div class="aa_col">Prop.</div>
+        <div class="aa_col">Fixed</div><div class="aa_col">Fail</div>
+      </div>
+      <div class="ship_stats_row">
+        <div class="aa_col text_left bomberSlot"><img src="/assets/img/items/7.png" /><span></span></div>
+        <div class="aa_col sd_both">-<span></span></div><div class="aa_col sd_prop">-<span></span></div>
+        <div class="aa_col sd_fixed">-<span></span></div><div class="aa_col sd_fail">-<span></span></div>
+      </div>
+    </div>
+  </div>
+</div>

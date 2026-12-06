@@ -1,0 +1,67 @@
+<div class="page_panel filters ship_filter_panel">
+  <div class="filters_label hover" @click="toggleFold">
+    <span v-html="$t('ShipListOptionsFiltersLabel')"></span>
+    <div class="filters_actions">
+      <span class="ship_count_value">{{ visibleCount }}</span>
+      <div class="fold_button" :class="folded ? 'glyph_plus' : 'glyph_minus'"></div>
+    </div>
+  </div>
+
+  <div class="filters_main" v-show="!folded">
+    <div class="massSelect filter_cards">
+      <div class="filter_card" v-for="card in cards" :key="card.group" :data-group="card.group">
+        <div class="filter_card_head">
+          <div class="filter_group_title">{{ $t(card.title) }}</div>
+          <div class="filter_group_reset" @click.stop="resetGroup(card)">{{ $t('ShipListGroupReset') }}</div>
+        </div>
+        <div class="filter_columns">
+          <div class="filter_column" v-for="(column, columnIndex) in card.columns" :key="columnIndex">
+            <div class="filter_row" v-for="filter in column" :key="filter.id" :data-filter="filter.id">
+              <div class="filter_row_label massLabel" :title="filter.title ? $t(filter.title) : null">{{ $t(filter.label) }}</div>
+              <div class="filter_row_options">
+                <div class="hover" v-for="option in filter.options" :key="option.value" :class="[filter.id + '_' + option.variant, { on: selected(filter, option) }]" :title="optionTitle(filter, option)" @click="selectOption(filter, option)">{{ optionText(option) }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter_card typecard" data-group="stype">
+        <div class="filter_card_head">
+          <div class="filter_group_title">{{ $t('ShipListShipTypeLabel') }}</div>
+          <select class="stype_order" :value="modelValue.stypeOrder" @change="setStypeOrder($event.target.value)">
+            <option value="default">{{ $t('ShipListSTypeOrderDefault') }}</option>
+            <option value="ingame">{{ $t('ShipListSTypeOrderIngame') }}</option>
+          </select>
+          <div class="type_controls">
+            <div class="hover all" @click="setAllTypes(true)">{{ $t('ShipListSTypeAll') }}</div>
+            <div class="hover none" @click="setAllTypes(false)">{{ $t('ShipListSTypeNone') }}</div>
+            <div class="hover invert" @click="invertTypes">{{ $t('ShipListSTypeInvert') }}</div>
+          </div>
+        </div>
+        <div class="ship_types">
+          <div class="ship_filter_type hover" v-for="stype in orderedTypes" :key="stype.id" :data-id="stype.id" @click="toggleType(stype, $event)">
+            <div class="filter_box"><div class="filter_check" v-show="typeChecked(stype.id)"></div></div>
+            <div class="filter_name">{{ stype.name }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ship_filter_inputs">
+      <div class="input_filter show_name_filter">
+        <div class="name_label">{{ $t('ShipListShowByNameLabel') }}</div>
+        <input type="text" class="name_criteria" :class="{ error: nameError }" :value="modelValue.showname" @input="setName($event.target.value)" @focus="$event.target.select()" />
+      </div>
+      <div class="input_filter ship_level_filter">
+        <div class="level_start_label">{{ $t('ShipListLevelFilterLabel') }}</div>
+        <input type="text" class="level_start_input" :class="{ error: levelErrors[0] }" :value="modelValue.levelrange[0]" @input="setLevel(0, $event.target.value)" @focus="$event.target.select()" />
+        <div class="level_end_label">{{ $t('ShipListLevelUpToLabel') }}</div>
+        <input type="text" class="level_end_input" :class="{ error: levelErrors[1] }" :value="modelValue.levelrange[1]" @input="setLevel(1, $event.target.value)" @focus="$event.target.select()" />
+      </div>
+      <div class="input_filter control_buttons" v-if="showColumnToggle">
+        <div class="show_hidden_columns hover" @click="$emit('toggle-columns')">{{ $t('ShipListColumnsToggle') }}</div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<div class="ship_header">
+  <div class="ship_item" :style="headerStyle">
+    <div class="ship_field hover ship_id" data-type="id" :style="cellStyle('id')" :class="[cellClass('id'), { sorted: isSorted('id') }]" @click="sort('id')">{{ $t('ShipListGridTitleId') }}</div>
+    <div class="ship_field ship_img" :style="cellStyle('img')" :class="cellClass('img')"></div>
+    <div class="ship_field hover ship_name" data-type="name" :style="cellStyle('name')" :class="[cellClass('name'), { sorted: isSorted('name') }]" @click="sort('name')">{{ $t('ShipListGridTitleName') }}</div>
+    <div class="ship_field hover ship_sortno" data-type="sortno" :title="$t('ShipListGridTitleSClassTip')" :style="cellStyle('sortno')" :class="[cellClass('sortno'), { sorted: isSorted('sortno') }]" @click="sort('sortno')">{{ $t('ShipListGridTitleSClassShort') }}</div>
+    <div class="ship_field hover ship_sally" data-type="sally" :style="cellStyle('sally')" :class="[cellClass('sally'), { sorted: isSorted('sally') }]" @click="sort('sally')">{{ $t('ShipListGridTitleTag') }}</div>
+    <div class="ship_field hover ship_type" data-type="type" :style="cellStyle('type')" :class="[cellClass('type'), { sorted: isSorted('type') }]" @click="sort('type')">{{ $t('ShipListGridTitleSType') }}</div>
+    <div class="ship_field hover ship_lv" data-type="lv" :title="$t('ShipListGridTitleLevel')" :style="cellStyle('lv')" :class="[cellClass('lv'), { sorted: isSorted('lv') }]" @click="sort('lv')">
+      <span class="level_long">{{ $t('ShipListGridTitleLevel') }}</span>
+      <span class="level_short">{{ $t('ShipListGridTitleLevelShort') }}</span>
+    </div>
+    <div class="ship_field hover ship_morale" data-type="morale" :title="$t('ShipMorale')" :style="cellStyle('morale')" :class="[cellClass('morale'), { sorted: isSorted('morale') }]" @click="sort('morale')"><img src="/assets/img/client/morale/3.png" /></div>
+
+    <div class="ship_field hover ship_stat ship_hp" data-type="hp" :title="$t('ShipHp')" :style="cellStyle('hp')" :class="[cellClass('hp'), { sorted: isSorted('hp') }]" @click="sort('hp')"><img :src="statIcon('hp')" /></div>
+    <div class="ship_field hover ship_stat ship_stat_mod ship_fp" data-type="fp" :title="$t('ShipFire')" :style="cellStyle('fp')" :class="[cellClass('fp'), { sorted: isSorted('fp') }]" @click="sort('fp')"><img :src="statIcon('fp')" /></div>
+    <div class="ship_field hover ship_stat ship_stat_mod ship_tp" data-type="tp" :title="$t('ShipTorpedo')" :style="cellStyle('tp')" :class="[cellClass('tp'), { sorted: isSorted('tp') }]" @click="sort('tp')"><img :src="statIcon('tp')" /></div>
+    <div class="ship_field hover ship_stat ship_stat_mod ship_aa" data-type="aa" :title="$t('ShipAntiAir')" :style="cellStyle('aa')" :class="[cellClass('aa'), { sorted: isSorted('aa') }]" @click="sort('aa')"><img :src="statIcon('aa')" /></div>
+    <div class="ship_field hover ship_stat ship_stat_mod ship_ar" data-type="ar" :title="$t('ShipArmor')" :style="cellStyle('ar')" :class="[cellClass('ar'), { sorted: isSorted('ar') }]" @click="sort('ar')"><img :src="statIcon('ar')" /></div>
+    <div class="ship_field hover ship_stat ship_as" data-type="as" :title="$t('ShipAsw')" :style="cellStyle('as')" :class="[cellClass('as'), { sorted: isSorted('as') }]" @click="sort('as')"><img :src="statIcon('as')" /></div>
+    <div class="ship_field hover ship_stat ship_ev" data-type="ev" :title="$t('ShipEvasion')" :style="cellStyle('ev')" :class="[cellClass('ev'), { sorted: isSorted('ev') }]" @click="sort('ev')"><img :src="statIcon('ev')" /></div>
+    <div class="ship_field hover ship_stat ship_ls" data-type="ls" :title="$t('ShipLos')" :style="cellStyle('ls')" :class="[cellClass('ls'), { sorted: isSorted('ls') }]" @click="sort('ls')"><img :src="statIcon('ls')" /></div>
+    <div class="ship_field hover ship_stat ship_lk" data-type="lk" :title="$t('ShipLuck')" :style="cellStyle('lk')" :class="[cellClass('lk'), { sorted: isSorted('lk') }]" @click="sort('lk')"><img :src="statIcon('lk')" /></div>
+    <div class="ship_field hover ship_stat ship_stat_mod ship_yasen" data-type="yasen" :title="$t('ShipYasenFp')" :style="cellStyle('yasen')" :class="[cellClass('yasen'), { sorted: isSorted('yasen') }]" @click="sort('yasen')"><img :src="statIcon('yasen')" /></div>
+
+    <div class="ship_field hover ship_stat ship_fuel not_stat" data-type="fuel" :title="$t('ShipFuel')" :style="cellStyle('fuel')" :class="[cellClass('fuel'), { sorted: isSorted('fuel') }]" @click="sort('fuel')"><img src="/assets/img/client/fuel.png" /></div>
+    <div class="ship_field hover ship_stat ship_ammo not_stat" data-type="ammo" :title="$t('ShipAmmo')" :style="cellStyle('ammo')" :class="[cellClass('ammo'), { sorted: isSorted('ammo') }]" @click="sort('ammo')"><img src="/assets/img/client/ammo.png" /></div>
+    <div class="ship_field hover ship_stat ship_cost not_stat" data-type="cost" :title="$t('ShipCost')" :style="cellStyle('cost')" :class="[cellClass('cost'), { sorted: isSorted('cost') }]" @click="sort('cost')"><img src="/assets/img/ui/dark_day.png" /></div>
+    <div class="ship_field hover ship_stat ship_sp" data-type="sp" :title="$t('ShipSpeed')" :style="cellStyle('sp')" :class="[cellClass('sp'), { sorted: isSorted('sp') }]" @click="sort('sp')"><img :src="statIcon('sp')" /></div>
+    <div class="ship_field hover ship_stat ship_rn" data-type="rn" :title="$t('ShipLength')" :style="cellStyle('rn')" :class="[cellClass('rn'), { sorted: isSorted('rn') }]" @click="sort('rn')"><img :src="statIcon('rn')" /></div>
+    <div class="ship_field hover ship_stat ship_ac" data-type="ac" :title="$t('ShipCarry')" :style="cellStyle('ac')" :class="[cellClass('ac'), { sorted: isSorted('ac') }]" @click="sort('ac')"><img :src="statIcon('ac')" /></div>
+
+    <div class="ship_field ship_equip" :style="cellStyle('equip')" :class="cellClass('equip')">{{ $t('ShipListGridTitleEquipment') }}</div>
+  </div>
+</div>
+
+<div class="ship_list" @scroll="onScroll">
+  <template v-for="row in rows" :key="row.ship.id">
+    <div class="ingame_page" v-if="view.page && row.visible && row.index % 10 === 0">{{ pageLabel(row.index) }}</div>
+    <div class="ship_item" :class="row.classes" :data-ship-id="row.ship.id" :draggable="row.draggable" @dragstart="onRowDragStart($event, row)" @dragend="onRowDragEnd">
+      <slot name="row" :ship="row.ship" :cell-style="cellStyle" :cell-class="cellClass"></slot>
+    </div>
+  </template>
+</div>
