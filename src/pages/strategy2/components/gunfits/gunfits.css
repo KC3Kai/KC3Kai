@@ -59,9 +59,15 @@
   padding-left: 5px;
 }
 
+/* the classic float icon puts the name and the owned count in lines next to it */
 .tab_gunfits .testitem .ship_gears .ship_gear {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
+}
+
+.tab_gunfits .testitem .ship_gears .gearsbox .gear_icon {
+  grid-row: span 2;
 }
 
 .tab_gunfits .testitem .ship_gears .gearsbox .gear_icon img {
