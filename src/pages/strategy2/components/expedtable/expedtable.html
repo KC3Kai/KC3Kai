@@ -238,21 +238,25 @@
       </template>
     </div>
     <div class="page_section">Cost Model</div>
-    <div class="section_body cost_model">
+    <div class="section_body cost_model" id="cost_model_content_root">
       <select class="cost_preset" v-model="costPreset" @change="applyCostPreset">
         <option value="title">Presets ...</option>
         <option v-for="(cost, index) in costGrouping" :key="index" :value="index">{{ costPresetText(cost) }}</option>
       </select>
       <div class="control_group">
+        <!-- the native range draws a tick for each option -->
+        <datalist id="cost_ticks">
+          <option v-for="tick in 11" :key="tick" :value="(tick - 1) * 10"></option>
+        </datalist>
         <div class="control_row fuel">
           <div class="view name">Fuel:</div>
           <div class="view val">{{ costFuel }}%</div>
-          <input class="slider" type="range" min="0" max="100" step="10" v-model.number="costFuel" @input="costPreset = 'title'">
+          <input class="slider" type="range" min="0" max="100" step="10" list="cost_ticks" v-model.number="costFuel" @input="costPreset = 'title'">
         </div>
         <div class="control_row ammo">
           <div class="view name">Ammo:</div>
           <div class="view val">{{ costAmmo }}%</div>
-          <input class="slider" type="range" min="0" max="100" step="10" v-model.number="costAmmo" @input="costPreset = 'title'">
+          <input class="slider" type="range" min="0" max="100" step="10" list="cost_ticks" v-model.number="costAmmo" @input="costPreset = 'title'">
         </div>
       </div>
       <table class="table">
