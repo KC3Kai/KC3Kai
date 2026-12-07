@@ -142,7 +142,7 @@ of 1240px and up; the column follows it, or the list covers the detail panel */
 }
 
 .tab_mstship .shipInfo .type {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   max-width: 15%;
 }
 
