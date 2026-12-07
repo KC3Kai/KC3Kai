@@ -101,12 +101,14 @@
           this.currentTab = tabId;
           this.reloadTab();
           updateTitle(tabId);
+          // the document stays, so the old scroll position stays too
+          this.scrollToEdge(false);
         },
       },
     });
     app.config.globalProperties.$t = (key) => KC3Meta.term(key);
     const vm = app.mount("#wrapper");
-    window.addEventListener("hashchange", () => vm.applyRoute());
+    // a hash change fires popstate too; a hashchange listener ran the route twice
     window.addEventListener("popstate", () => vm.applyRoute());
   };
 

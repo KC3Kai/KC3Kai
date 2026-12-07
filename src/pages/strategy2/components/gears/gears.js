@@ -531,7 +531,7 @@
         },
         /**
          * Change the route in place, like `syncRoute` in sortie-logs.
-         * `replaceState` fires no `hashchange`, so the page is not remounted
+         * `replaceState` fires no `popstate`, so the page is not remounted
          * and loaded data is kept; this avoids the empty-list flicker.
          */
         select(params) {
