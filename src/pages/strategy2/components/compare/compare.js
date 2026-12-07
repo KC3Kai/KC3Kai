@@ -75,7 +75,8 @@
       data: () => ({
         helpVisible: false,
         ships: [],
-        searchVal: "",
+        // null: not typed yet, the classic tab shows all ships until the first search
+        searchVal: null,
         // null: full view, else index of STAT_LIST
         selectedStat: null,
       }),
@@ -106,8 +107,8 @@
           return result;
         },
         suggestions() {
-          const searchVal = this.searchVal;
-          if (searchVal === "") return [];
+          if (this.searchVal === "") return [];
+          const searchVal = this.searchVal || "";
           return this.allShips.filter((ship) => !this.ships.includes(ship.id)
             && [ship.name, ship.romaji, ship.jpName, ship.yomi].some((v, i) => (
               i > 1 ? v.includes(searchVal) : v.toLowerCase().includes(searchVal.toLowerCase())
