@@ -98,6 +98,7 @@
           "logger",
           "translations",
           "quotes",
+          "iconmaker",
           "playground",
         ],
       },
