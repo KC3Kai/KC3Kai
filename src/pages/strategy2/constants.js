@@ -96,6 +96,7 @@
         devOnly: true,
         pages: [
           "logger",
+          "translations",
           "playground",
         ],
       },

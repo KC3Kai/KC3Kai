@@ -1,0 +1,45 @@
+<div class="tab_translations">
+  <div class="page_title">
+    <span>Translations</span>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="page_padding">
+    <div class="page_content">
+      <div class="options">
+        <select id="select-json-file" v-model="file" @change="loadFile">
+          <option v-for="name in files" :key="name" :value="name">{{ name }}</option>
+        </select>
+        <label><input type="checkbox" id="chk-missing-only" v-model="missingOnly"> Only show missing items</label>
+        <label><input type="checkbox" id="html-rendering" v-model="htmlRendering"> Render values as HTML</label>
+      </div>
+      <div id="tr-container">
+        <template v-for="row in rows" :key="row.key">
+          <div class="tr-item" v-if="row.kind === 'dict'" v-show="!missingOnly || row.status !== 'translation_done'" :class="row.status">
+            <div class="tr-head">
+              <div class="tr-key" @click="toggleJson(row.key)">{{ row.key }}</div>
+              <div class="tr-from">{{ row.from }}</div>
+            </div>
+            <div class="tr-content" v-if="row.contentIsHtml && (htmlRendering || row.alwaysHtml)" v-html="row.content"></div>
+            <div class="tr-content" v-else>{{ row.content }}</div>
+            <div class="tr-json" v-if="row.json && jsonVisible[row.key]">{{ row.json }}</div>
+          </div>
+          <div class="tq-item" v-else v-show="!missingOnly || row.status !== 'translation_done'" :class="row.status">
+            <div class="tq-head">
+              <div class="tq-key" @click="toggleJson(row.key)">{{ row.key }}</div>
+              <div class="tq-from">{{ row.from }}</div>
+            </div>
+            <div class="tq-name" :class="row.nameStatus">{{ row.name }}</div>
+            <div class="tq-desc" :class="row.descStatus">{{ row.desc }}</div>
+            <template v-if="row.memo">
+              <div class="tq-memo" v-if="htmlRendering" :class="row.memoStatus" v-html="row.memo.replace(/\n/g, '<br/>')"></div>
+              <div class="tq-memo" v-else :class="row.memoStatus">{{ row.memo.replace(/\n/g, "\\n") }}</div>
+            </template>
+            <div class="tq-trackingDesc" v-for="(track, index) in row.trackingDesc" :key="index" :class="track.status">{{ track.text }}</div>
+            <div class="tq-json" v-if="jsonVisible[row.key]">{{ row.json }}</div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+</div>
