@@ -1,0 +1,52 @@
+<div class="tab_quotes">
+  <div class="page_title">
+    <span>Quotes Checker</span>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="page_padding quotes_body">
+    <div class="ship_list" ref="shipList" :style="listHeight ? { height: listHeight + 'px' } : null">
+      <div class="ship_entity hover" v-for="ship in ships" :key="ship.id" :data-id="ship.id" @click="selectShip(ship.id)">
+        <div class="ship_head">
+          <div class="ship_icon shipiconbox"><img :src="ship.icon" loading="lazy"></div>
+          <div class="ship_name" :title="ship.graph">{{ ship.name }}</div>
+        </div>
+        <div class="ship_bar">
+          <div class="ship_pg_box">
+            <div class="ship_pg_val1" :style="{ width: ship.directWidth + 'px' }"></div>
+            <div class="ship_pg_val2" :style="{ width: ship.inheritedWidth + 'px' }"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="part_right" :style="listHeight ? { height: listHeight + 'px' } : null">
+      <div class="ship_info">
+        <div class="ship_name hover" @click="openShip">{{ shipName }}</div>
+        <div class="ctrl_button friend_lines hover" @click="showFriendLines = !showFriendLines">{{ $t('ToggleFriend') }}</div>
+        <div class="ctrl_button reload hover" @click="reloadQuotes">{{ $t('Reload') }}</div>
+        <div class="ctrl_button after_ship hover" v-if="afterShipId" @click="selectShip(afterShipId, true)">{{ $t('NextRemodel') }}</div>
+      </div>
+      <div class="voice_list" :style="listHeight ? { height: (listHeight - 32) + 'px' } : null">
+        <div class="voice_entity" v-for="voice in voices" :key="voice.num" :class="voice.state">
+          <div class="voice_head">
+            <div class="voice hover" @click="playVoice(voice)">{{ voice.label }}</div>
+            <div class="player">
+              <template v-if="playingVoice === voice.num">
+                <audio ref="audio" :key="playCount" controls autoplay controlslist="nodownload" :src="voiceSrc" @loadedmetadata="onAudioEvent" @timeupdate="onAudioEvent" @play="onAudioEvent" @ended="onAudioEvent"></audio>
+                <span>{{ playTime }}</span>
+              </template>
+            </div>
+            <div class="source" :class="{ hover: voice.sourceShipId }" @click="selectShip(voice.sourceShipId, true)">{{ voice.sourceText }}</div>
+          </div>
+          <div class="subtitle" :class="{ playing: subtitlePlaying === voice.num }" v-html="voice.subtitle"></div>
+          <div class="division hover" @click="toggleSources(voice.num)"></div>
+          <template v-if="sourcesVisible[voice.num]">
+            <div class="ref_sub jp_src" v-html="voice.jpSrc"></div>
+            <div class="ref_sub en_src" v-html="voice.enSrc"></div>
+          </template>
+          <div class="ref_sub seasonal" v-if="voice.seasonal" v-html="voice.seasonal"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

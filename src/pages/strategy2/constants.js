@@ -97,6 +97,7 @@
         pages: [
           "logger",
           "translations",
+          "quotes",
           "playground",
         ],
       },
