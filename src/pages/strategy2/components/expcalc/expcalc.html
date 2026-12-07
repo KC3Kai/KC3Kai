@@ -213,6 +213,10 @@
         <div class="section_body" :class="'box_' + section[0]">
           <div v-for="row in rows[section[0]]" :key="row.rosterId" class="ship_goal inactive" :class="highlighted[row.rosterId]">
             <div class="ship_col ship_icon shipiconbox hover"><img :src="row.icon" :title="row.title" @click="openShip(row)"></div>
+            <div class="ship_col ship_info ship_activeOnly">
+              <div class="ship_name">{{ row.name }}</div>
+              <div class="ship_type">{{ row.stype }}</div>
+            </div>
             <div class="ship_col ship_lv">
               <div class="ship_label">{{ $t('ExpcalcShipLevelLabel') }}</div>
               <div class="ship_value">{{ row.level }}</div>
