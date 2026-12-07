@@ -31,7 +31,8 @@ body.menu_top .tab_mstship {
 /* Stretches with the detail panel; `contain: size` keeps the list from adding height to the page */
 .tab_mstship .list_column {
   contain: size;
-  flex: 0 0 200px;
+  flex: 0 1 200px;
+  min-width: 200px;
 }
 
 /* The classic wider.css (with sr_auto_width) makes .shipRecords 480px wide on screens
@@ -43,6 +44,11 @@ of 1240px and up; the column follows it, or the list covers the detail panel */
 }
 
 /* #region SHIP RECORDS */
+
+/* Fills the column: the column width wins over the fixed width in the theme and wider.css */
+.tab_mstship .list_column .shipRecords {
+  width: auto;
+}
 
 .tab_mstship .shipRecords {
   /* The list never moves: pinList sets its top and height at page load.
@@ -109,8 +115,9 @@ of 1240px and up; the column follows it, or the list covers the detail panel */
 .tab_mstship .shipInfo {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: 1 1 0;
+  /* The classic outer width (content + padding + border): in wider mode with a max width, the list shrinks instead */
+  min-width: 492px;
   background: #eee;
   border: 1px solid #ccc;
   border-radius: 0 8px 8px 0;
