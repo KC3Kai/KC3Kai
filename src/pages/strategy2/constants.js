@@ -42,6 +42,7 @@
         pages: [
           "gears",
           "crafts",
+          "aircraft",
         ],
       },
       {

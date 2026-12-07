@@ -1,0 +1,244 @@
+/* #region PAGE */
+
+.tab_aircraft .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+.tab_aircraft .item_types {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.tab_aircraft .item_types .item_type {
+  width: 30px;
+  height: 30px;
+  margin: 2px 2px;
+}
+
+.tab_aircraft .item_types .item_type img {
+  width: 30px;
+  height: 30px;
+}
+
+/* #endregion */
+
+/* #region ITEM */
+
+.tab_aircraft .slotitem {
+  display: flex;
+  margin: 0 0 10px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.tab_aircraft .slotitem .info {
+  flex: none;
+  width: 230px;
+  margin: 0 30px 0 0;
+}
+
+.tab_aircraft .slotitem .info .info_head {
+  display: flex;
+}
+
+.tab_aircraft .slotitem .info .icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  line-height: 18px;
+  margin: 6px 5px 3px 0;
+  overflow: hidden;
+}
+
+.tab_aircraft .slotitem .info .icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.tab_aircraft .slotitem .info .english {
+  width: 200px;
+  line-height: 20px;
+  min-height: 30px;
+  margin: 0 0 3px 0;
+  font-weight: bold;
+}
+
+.tab_aircraft .slotitem .info .japanese {
+  max-height: 30px;
+  line-height: 20px;
+  margin: 0 0 10px 0;
+}
+
+.tab_aircraft .slotitem .info .stats {
+  display: flex;
+  flex-wrap: wrap;
+  line-height: 20px;
+  margin: 0 0 5px 0;
+}
+
+.tab_aircraft .slotitem .info .item_stat {
+  width: 40px;
+  height: 20px;
+  margin: 0 2px 2px 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tab_aircraft .slotitem .info .item_stat img {
+  max-width: 19px;
+  height: 16px;
+  margin: 0 2px 0 0;
+}
+
+/* #endregion */
+
+/* #region INSTANCES */
+
+.tab_aircraft .slotitem .instances {
+  width: 400px;
+}
+
+.tab_aircraft .slotitem .instance {
+  display: flex;
+  height: 26px;
+  line-height: 20px;
+  margin: 0 0 3px 0;
+  border-radius: 7px;
+  overflow: hidden;
+  padding: 3px 5px;
+}
+
+.tab_aircraft .slotitem .instance_field {
+  flex: none;
+  height: 20px;
+}
+
+.tab_aircraft .slotitem .instance_icon {
+  width: 20px;
+  margin: 0 1px 0 0;
+}
+
+.tab_aircraft .slotitem .instance_icon img {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+}
+
+.tab_aircraft .slotitem .instance_lock {
+  width: 0;
+  margin: 5px 0 0 -11px;
+  overflow: visible;
+  position: relative;
+  left: -11px;
+}
+
+.tab_aircraft .slotitem .instance_lock img {
+  width: 10px;
+  height: 10px;
+  vertical-align: top;
+}
+
+.tab_aircraft .slotitem .instance_star {
+  width: 20px;
+  font-size: 12px;
+  color: #45a9a5;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_aircraft .slotitem .instance_star img {
+  width: 9px;
+  height: 9px;
+  vertical-align: baseline;
+}
+
+.tab_aircraft .slotitem .instance_chev {
+  width: 11px;
+  margin: 0 2px 0 0;
+  overflow: hidden;
+}
+
+.tab_aircraft .slotitem .instance_chev img {
+  width: 30px;
+  height: 20px;
+  vertical-align: top;
+  position: relative;
+  margin: 0 0 0 -10px;
+}
+
+.tab_aircraft .slotitem .instance_slot {
+  width: 16px;
+  margin: 0 2px 0 0;
+  overflow: hidden;
+  font-size: 12px;
+}
+
+.tab_aircraft .slotitem .instance_aaicon {
+  width: 16px;
+  height: 16px;
+  margin: 2px 2px 0 0;
+}
+
+.tab_aircraft .slotitem .instance_aaicon img {
+  width: 16px;
+  height: 16px;
+  vertical-align: top;
+}
+
+.tab_aircraft .slotitem .instance_aaval {
+  width: 27px;
+  margin: 0 2px 0 0;
+  font-size: 12px;
+}
+
+.tab_aircraft .slotitem .instance_aaval.reserveSquad {
+  color: #aaa;
+}
+
+.tab_aircraft .slotitem .instance_name {
+  width: 115px;
+  margin: 0 5px 0 0;
+}
+
+.tab_aircraft .slotitem .instance_name input {
+  width: 115px;
+  height: 20px;
+  line-height: 20px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-size: 11px;
+  padding: 0;
+}
+
+.tab_aircraft .slotitem .holder_pic {
+  width: 20px;
+  height: 20px;
+  margin: 0 2px 0 0;
+}
+
+.tab_aircraft .slotitem .holder_pic img {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+  border-radius: 50%;
+}
+
+.tab_aircraft .slotitem .holder_name {
+  width: 90px;
+  margin: 0 2px 0 0;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.tab_aircraft .slotitem .holder_level {
+  width: 34px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+/* #endregion */
