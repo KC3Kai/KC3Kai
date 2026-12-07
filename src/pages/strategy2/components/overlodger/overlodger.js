@@ -6,6 +6,14 @@
   const Utils = KC3Strategy2.overlodgerUtils;
   const DATE_FORMAT = "yyyy-mm-dd'T'HH:00:00";
 
+  /**
+   * Read a datetime-local string as UTC, like the classic `valueAsNumber`.
+   * The ledger hour math adds the timezone offset itself.
+   * @param {string} text - Wall-clock date text.
+   * @returns {number} Milliseconds, or NaN.
+   */
+  const inputMs = (text) => Date.parse(text + "Z");
+
   const findDuration = (duration) => Constants.DURATIONS.find((entry) => entry.duration === duration)
     || Constants.DURATIONS[0];
   const findSortieFilter = (filter) => Constants.SORTIE_FILTERS.find((entry) => entry.value === filter)
@@ -17,7 +25,7 @@
       data() {
         return {
           helpVisible: false,
-          loading: false,
+          loading: true,
           // Time range
           duration: 1,
           scope: true,
@@ -55,7 +63,8 @@
           return Constants.SORTIE_FILTERS;
         },
         dbKinds() {
-          return Constants.DATA_TYPES[0].concat(Constants.DATA_TYPES[2]);
+          // "overall" (DATA_TYPES[2]) is the summary row, not a filter, as in classic
+          return Constants.DATA_TYPES[0];
         },
         msKinds() {
           return Constants.DATA_TYPES[1];
@@ -131,6 +140,7 @@
       mounted() {
         const maps = localStorage.getObject("maps");
         if (typeof maps === "undefined" || maps === null) {
+          this.loading = false;
           return;
         }
         const state = this.internal;
@@ -149,16 +159,23 @@
         toggleHelp() {
           this.helpVisible = !this.helpVisible;
         },
-        /** Load sortie map ranges and the ledger time bound, then refresh. */
-        loadInitialData() {
-          const state = this.internal;
-          const sortieIds = Object.keys(state.sortieBuffer);
-          const sortiePromise = new Promise((resolve) => {
-            KC3Database.get_sortie_maps([sortieIds.slice(-1).shift(), Infinity], (newBuffer) => {
-              Utils.createSortieRanges(newBuffer, state);
+        /**
+         * Load the sortie map ranges once, on first use. They read every full
+         * sortie record (seconds on a large history), and only the sortie
+         * filters need them.
+         * @returns {Promise}
+         */
+        loadSortieMaps() {
+          this.sortieMapsPromise = this.sortieMapsPromise || new Promise((resolve) => {
+            KC3Database.get_sortie_maps([0, Infinity], (newBuffer) => {
+              Utils.createSortieRanges(newBuffer, this.internal);
               resolve();
             });
           });
+          return this.sortieMapsPromise;
+        },
+        /** Load the ledger time bound, then refresh. */
+        loadInitialData() {
           const boundPromise = new Promise((resolve) => {
             KC3Database.get_lodger_bound((furthestBound) => {
               const maximumLookout = Date.now();
@@ -197,7 +214,7 @@
               resolve();
             });
           });
-          Promise.all([sortiePromise, boundPromise]).then(() => {
+          boundPromise.then(() => {
             if (!this.mountToken) {
               return;
             }
@@ -224,7 +241,7 @@
           if (!this.dateSource) {
             return null;
           }
-          const value = new Date(this.dateSource).getTime();
+          const value = inputMs(this.dateSource);
           return isNaN(value) ? null : value;
         },
         /** Recompute the read-only "travel back limit" date. */
@@ -247,7 +264,7 @@
          */
         computeLookupBound() {
           const sourceMs = this.dateSourceMs();
-          let lower = this.dateMaximum ? new Date(this.dateMaximum).getTime() : sourceMs;
+          let lower = this.dateMaximum ? inputMs(this.dateMaximum) : sourceMs;
           let upper = sourceMs;
           switch (true) {
             case !this.duration:
@@ -278,6 +295,21 @@
         refresh() {
           const state = this.internal;
           this.syncState();
+          // Same conditions as the sortie checks in Utils.refreshCurrentBuffer
+          const needsSortieMaps = (!state.timeRange.duration && Number(state.sortie.filter))
+            || (state.sortie.filter == 3 && state.sortie.world);
+          if (needsSortieMaps && !this.sortieMapsLoaded) {
+            const token = this.mountToken;
+            this.loading = true;
+            this.loadSortieMaps().then(() => {
+              if (token !== this.mountToken) {
+                return;
+              }
+              this.sortieMapsLoaded = true;
+              this.refresh();
+            });
+            return;
+          }
           state.lookupBound = this.computeLookupBound();
           const requestedBound = state.lookupBound.slice();
 
@@ -436,8 +468,8 @@
             nextStep = current.shiftDate(0, 1, { Hours: -1 }).getTime();
           }
           nextStep = Math.max(
-            new Date(this.boundMinText).getTime(),
-            Math.min(new Date(this.boundMaxText).getTime(), nextStep)
+            inputMs(this.boundMinText),
+            Math.min(inputMs(this.boundMaxText), nextStep)
           );
           const newValue = dateFormat(nextStep, DATE_FORMAT, true);
           if (newValue !== this.dateSource) {
