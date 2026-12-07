@@ -99,6 +99,7 @@
           "translations",
           "quotes",
           "iconmaker",
+          "mapmarkers",
           "playground",
         ],
       },
