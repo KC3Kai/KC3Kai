@@ -56,6 +56,7 @@
       {
         title: "TabTopMenuQuests",
         pages: [
+          "flowchart",
           "shipquests",
         ],
       },

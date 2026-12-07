@@ -1,0 +1,381 @@
+/* #region PAGE */
+
+.tab_flowchart .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+.tab_flowchart .questControls {
+  margin: 0 0 10px 0;
+  padding: 5px 10px;
+}
+
+.tab_flowchart .questControls .questControlLine {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tab_flowchart .questControls .questLabel {
+  height: 20px;
+  line-height: 20px;
+  margin-right: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.tab_flowchart .questControls .questControl {
+  width: 90px;
+  height: 20px;
+  line-height: 20px;
+  margin: 0 5px 2px 0;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center;
+  border-radius: 7px;
+}
+
+/* #endregion */
+
+/* #region FLOWCHART */
+
+.tab_flowchart .flowchart {
+  overflow: hidden;
+  min-height: 100px;
+  margin: 0 0 10px 0;
+}
+
+.tab_flowchart .flowchart ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tab_flowchart .questFlowItem {
+  line-height: 20px;
+  margin: 0 0 2px 0;
+  font-size: 12px;
+  position: relative;
+}
+
+.tab_flowchart .questFlowItem .questInfo {
+  display: flex;
+  height: 20px;
+  margin: 0 0 2px 0;
+}
+
+.tab_flowchart .questFlowItem .questChildren {
+  padding: 0 0 0 20px;
+  background: url(../../../../assets/img/ui/branch.png) repeat-y;
+}
+
+.tab_flowchart .questFlowItem .questTrunk {
+  flex: none;
+  margin: 0 0 0 -10px;
+  width: 10px;
+  height: 20px;
+  background: url(../../../../assets/img/ui/trunk.png);
+}
+
+.tab_flowchart .questFlowItem .questIcon {
+  flex: none;
+  width: 42px;
+  margin: 1px 5px 0 1px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  height: 18px;
+  line-height: 18px;
+}
+
+.tab_flowchart .questFlowItem .questIcon.progress {
+  background-image: url(../../../../assets/img/ui/quest_active.png);
+  background-repeat: no-repeat;
+  background-size: 20px 17px;
+  background-position-x: -7px;
+  background-position-y: 1px;
+}
+
+.tab_flowchart .questFlowItem .questIcon.ticked {
+  background-image: url(../../../../assets/img/ui/quest_check.png);
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  background-position-x: 28px;
+  background-position-y: 4px;
+  background-blend-mode: normal;
+}
+
+.tab_flowchart .questFlowItem .questIcon.ticked.label_daily,
+.tab_flowchart .questFlowItem .questIcon.ticked.label_weekly,
+.tab_flowchart .questFlowItem .questIcon.ticked.label_monthly,
+.tab_flowchart .questFlowItem .questIcon.ticked.label_quarterly,
+.tab_flowchart .questFlowItem .questIcon.ticked.label_yearly,
+.tab_flowchart .questFlowItem .questIcon.ticked.label_other {
+  background-position-x: 22px;
+}
+
+.tab_flowchart .questFlowItem .questDesc {
+  max-width: 64%;
+  margin: 0 5px 0 0;
+  height: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+}
+
+.tab_flowchart .questFlowItem .questTrack {
+  display: flex;
+  flex: none;
+  width: 135px;
+  height: 16px;
+  line-height: 16px;
+  overflow: hidden;
+  margin: 2px 2px 0 auto;
+  justify-content: center;
+  color: #999;
+}
+
+.tab_flowchart .questFlowItem .questOverride {
+  width: 16px;
+  height: 16px;
+  padding-left: 1px;
+  font: bold larger arial, sans-serif;
+  border-radius: 50%;
+  color: #fff;
+  text-align: center;
+  user-select: none;
+}
+
+.tab_flowchart .questFlowItem .questMinus {
+  background: #c55;
+}
+
+.tab_flowchart .questFlowItem .questAdd {
+  background: #5c5;
+}
+
+.tab_flowchart .questFlowItem .questCount {
+  width: 60px;
+  height: 16px;
+  margin: 0 2px;
+  text-align: center;
+}
+
+.tab_flowchart .questFlowItem .questToggle,
+.tab_flowchart .questFlowItem .questRemove {
+  width: 16px;
+  height: 16px;
+  margin: 0 0 0 4px;
+  border-radius: 50%;
+  user-select: none;
+}
+
+.tab_flowchart .questFlowItem .questRemove {
+  margin-left: 3px;
+}
+
+.tab_flowchart .questFlowItem .questToggle img,
+.tab_flowchart .questFlowItem .questRemove img {
+  width: 12px;
+  height: 12px;
+  margin: 2px;
+  vertical-align: top;
+}
+
+/* #endregion */
+
+/* #region ICON COLORS */
+
+.tab_flowchart .questIcon.type1 {
+  background: #33A459;
+  color: #fff;
+}
+
+.tab_flowchart .questIcon.type2,
+.tab_flowchart .questIcon.type8,
+.tab_flowchart .questIcon.type9,
+.tab_flowchart .questIcon.type10 {
+  background: #D75048;
+  color: #fff;
+}
+
+.tab_flowchart .questIcon.type3 {
+  background: #98E75F;
+}
+
+.tab_flowchart .questIcon.type4 {
+  background: #ace;
+}
+
+.tab_flowchart .questIcon.type5 {
+  background: #EDD286;
+}
+
+.tab_flowchart .questIcon.type6,
+.tab_flowchart .questIcon.type11 {
+  background: #996600;
+  color: #fff;
+}
+
+.tab_flowchart .questIcon.type7 {
+  background: #AE76FA;
+}
+
+.tab_flowchart .questIcon.label_daily {
+  border-left: 4px solid transparent;
+  border-right: 4px solid #6af;
+}
+
+.tab_flowchart .questIcon.label_weekly {
+  border-left: 4px solid transparent;
+  border-right: 4px solid #8ff;
+}
+
+.tab_flowchart .questIcon.label_monthly {
+  border-left: 4px solid transparent;
+  border-right: 4px solid #3f6;
+}
+
+.tab_flowchart .questIcon.label_quarterly {
+  border-left: 4px solid transparent;
+  border-right: 4px solid #f95;
+}
+
+.tab_flowchart .questIcon.label_yearly {
+  border-left: 4px solid transparent;
+  border-right: 4px solid #84f;
+}
+
+.tab_flowchart .questIcon.label_other {
+  border-left: 4px solid transparent;
+  border-right: 4px solid #fe6;
+}
+
+/* #endregion */
+
+/* #region STATUSES */
+
+.tab_flowchart .questInfo.disabled {
+  opacity: .4;
+}
+
+.tab_flowchart .questInfo.complete .questTrack {
+  display: none;
+}
+
+/* #endregion */
+
+/* #region OTHER QUESTS */
+
+.tab_flowchart .extraQuest {
+  font-weight: bold;
+}
+
+.tab_flowchart .extralist {
+  min-height: 100px;
+  margin: 0 0 10px 0;
+}
+
+.tab_flowchart .questExtraItem {
+  display: flex;
+  height: 20px;
+  line-height: 20px;
+  margin: 0 0 2px 0;
+  font-size: 12px;
+  position: relative;
+}
+
+.tab_flowchart .questExtraItem .questIcon {
+  flex: none;
+  width: 49px;
+  height: 18px;
+  margin: 1px 5px 0 1px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 18px;
+}
+
+.tab_flowchart .questExtraItem .questDesc {
+  width: 600px;
+  min-width: 0;
+  height: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 11px;
+}
+
+.tab_flowchart .questExtraItem .questRemove {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0 9px;
+  border-radius: 8px;
+  user-select: none;
+}
+
+.tab_flowchart .questExtraItem .questRemove img {
+  width: 12px;
+  height: 12px;
+  margin: 2px;
+  vertical-align: top;
+}
+
+.tab_flowchart .questExtraItem .questIcon.ticked {
+  background-image: url(../../../../assets/img/ui/quest_check.png);
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  background-position-x: 36px;
+  background-position-y: 4px;
+  background-blend-mode: normal;
+}
+
+/* #endregion */
+
+/* #region REWARD FILTERS */
+
+.tab_flowchart .questFlowItem.questFilterHidden,
+.tab_flowchart .questExtraItem.questFilterHidden {
+  display: none;
+}
+
+.tab_flowchart .questFlowItem[class*="contains"]:before,
+.tab_flowchart .questExtraItem[class*="contains"]:before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  position: absolute;
+  top: 3px;
+  left: 34px;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.tab_flowchart .questExtraItem[class*="contains"]:before {
+  left: 40px;
+}
+
+.tab_flowchart .questFlowItem.containsBuckets:before,
+.tab_flowchart .questExtraItem.containsBuckets:before {
+  background-image: url("/assets/img/client/bucket.png");
+}
+
+.tab_flowchart .questFlowItem.containsDevMats:before,
+.tab_flowchart .questExtraItem.containsDevMats:before {
+  background-image: url("/assets/img/client/devmat.png");
+}
+
+.tab_flowchart .questFlowItem.containsScrews:before,
+.tab_flowchart .questExtraItem.containsScrews:before {
+  background-image: url("/assets/img/client/screws.png");
+}
+
+.tab_flowchart .questFlowItem.containsTorches:before,
+.tab_flowchart .questExtraItem.containsTorches:before {
+  background-image: url("/assets/img/client/ibuild.png");
+}
+
+/* #endregion */
