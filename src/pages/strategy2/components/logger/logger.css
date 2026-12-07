@@ -1,0 +1,165 @@
+/* #region FILTERS AND SEARCH */
+
+.tab_logger .page_panel {
+  width: 100%;
+  margin: 0;
+  padding: 5px 10px 0;
+  border-bottom: 1px solid #369;
+}
+
+.tab_logger .filter_row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.tab_logger .filters {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tab_logger .filter_row .filters:nth-child(2) {
+  flex: 1;
+}
+
+.tab_logger .entry_filter {
+  margin-right: 10px;
+}
+
+.tab_logger .filter_label {
+  pointer-events: none;
+}
+
+.tab_logger .clear_logs {
+  flex: none;
+  width: 140px;
+  height: 20px;
+  line-height: 20px;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center;
+  border-radius: 7px;
+  background-color: #369;
+  color: #fff;
+}
+
+.tab_logger form#log_search {
+  display: flex;
+  margin-bottom: 5px;
+}
+
+.tab_logger form#log_search input {
+  flex: 2;
+}
+
+.tab_logger form#log_search button {
+  margin-left: 5px;
+}
+
+.tab_logger .pagination {
+  margin: 0;
+}
+
+/* #endregion */
+
+/* #region ENTRIES */
+
+.tab_logger .log_entry {
+  border-radius: 8px;
+  margin: 0 0 4px 0;
+  padding: 2px 10px;
+}
+
+.tab_logger .log_entry .data {
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.tab_logger .log_entry .data hr,
+.tab_logger .log_entry .stack hr {
+  margin-bottom: 5px !important;
+  margin-top: 5px !important;
+  border-top: 1px solid #fff !important;
+}
+
+.tab_logger .log_entry .data div,
+.tab_logger .log_entry .stack div {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.tab_logger .log_entry .stack {
+  color: #f14;
+  font-family: monospace;
+  font-size: 12px;
+  text-indent: 1em;
+}
+
+.tab_logger .log_entry .summary {
+  display: flex;
+  font-size: 12px;
+  line-height: 24px;
+  height: 24px;
+}
+
+.tab_logger .log_entry .summary .time {
+  flex: none;
+  line-height: 24px;
+  color: #888;
+  margin-right: 4px;
+}
+
+.tab_logger .log_entry .summary .msg {
+  flex: 1;
+  min-width: 0;
+  font-family: monospace;
+  line-height: 24px;
+  min-height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab_logger .log_entry .summary .msg .dataline {
+  color: #666;
+}
+
+.tab_logger .log_entry .summary .source {
+  flex: none;
+  color: #45b;
+  width: 116px;
+  line-height: 12px;
+  font-size: 10px;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+}
+
+.tab_logger .log_entry .summary .context {
+  flex: none;
+  color: #444;
+  width: 100px;
+  line-height: 12px;
+  font-size: 10px;
+  text-align: right;
+}
+
+/* #endregion */
+
+/* #region DATE SEPARATOR */
+
+.tab_logger .labelled_rule {
+  width: 100%;
+  text-align: center;
+  border-bottom: 1px solid #000;
+  line-height: 0.1em;
+  margin: 10px 0 20px;
+}
+
+.tab_logger .labelled_rule .date {
+  background: #fff;
+  padding: 0 10px;
+}
+
+/* #endregion */

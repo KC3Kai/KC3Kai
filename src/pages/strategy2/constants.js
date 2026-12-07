@@ -95,6 +95,7 @@
         title: "Dev-Only",
         devOnly: true,
         pages: [
+          "logger",
           "playground",
         ],
       },
