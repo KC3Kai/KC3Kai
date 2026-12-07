@@ -67,6 +67,7 @@
           "events",
           "encounters",
           "pvp",
+          "shipdrop",
           "eventstats",
         ],
       },

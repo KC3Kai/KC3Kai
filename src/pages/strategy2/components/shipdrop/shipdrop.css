@@ -1,0 +1,170 @@
+/* #region PAGE */
+
+.tab_shipdrop .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+.tab_shipdrop .loading {
+  margin: 8px 5px;
+}
+
+.tab_shipdrop .loading img {
+  content: url(/assets/img/ui/indicator.svg);
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+/* #endregion */
+
+/* #region DROP CONTENTS */
+
+.tab_shipdrop .node_drop .ships,
+.tab_shipdrop .node_drop .useitems {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tab_shipdrop .node_drop .ship {
+  display: flex;
+  min-width: 71px;
+  min-height: 30px;
+  margin: 0 4px 0 0;
+}
+
+.tab_shipdrop .node_drop .ship > * {
+  font-size: 13px;
+  height: 24px;
+  line-height: 24px;
+  margin: 3px 4px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.tab_shipdrop .node_drop .ship img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.tab_shipdrop .node_drop .node_name {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.tab_shipdrop .node_drop .node_name.unknown {
+  color: #aaa;
+}
+
+.tab_shipdrop .node_drop .node_name.boss {
+  color: #f15;
+}
+
+/* #endregion */
+
+/* #region CONTROL PANEL */
+
+.tab_shipdrop .control_panel {
+  margin: 0 0 10px 0;
+}
+
+.tab_shipdrop .selectors {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0 10px 10px;
+}
+
+.tab_shipdrop .selectors select {
+  height: 22px;
+}
+
+.tab_shipdrop .world_list {
+  min-width: 150px;
+}
+
+.tab_shipdrop .map_list {
+  min-width: 115px;
+}
+
+.tab_shipdrop .filters .ship_types {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 680px;
+  margin: 5px 10px 10px 10px;
+}
+
+.tab_shipdrop .filters .ship_filter_type {
+  display: flex;
+  width: 80px;
+  height: 18px;
+  line-height: 18px;
+  margin: 0 5px 2px 0;
+}
+
+.tab_shipdrop .ship_filter_type .filter_box {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 3px 7px 0 3px;
+}
+
+.tab_shipdrop .ship_filter_type .filter_check {
+  width: 6px;
+  height: 6px;
+  margin: 1px;
+}
+
+.tab_shipdrop .ship_filter_type .filter_name {
+  width: 55px;
+  height: 18px;
+  white-space: nowrap;
+}
+
+.tab_shipdrop .massSelect {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 10px 10px 0 10px;
+}
+
+.tab_shipdrop .massSelect dl {
+  display: flex;
+  width: 42%;
+  margin: 0 0 10px 0;
+  overflow: hidden;
+}
+
+.tab_shipdrop .massSelect dl dt,
+.tab_shipdrop .massSelect dl dd {
+  line-height: inherit;
+}
+
+.tab_shipdrop .massSelect .massLabel {
+  font-weight: bold;
+}
+
+.tab_shipdrop .massSelect .hover {
+  margin: 0 0 0 4px;
+  padding: 0 3px;
+  border-radius: 4px;
+}
+
+.tab_shipdrop .filters .time_range {
+  width: auto;
+}
+
+.tab_shipdrop .filters .time_label,
+.tab_shipdrop .filters .time_input {
+  height: 20px;
+  margin-right: 5px;
+}
+
+.tab_shipdrop .filters .time_input input {
+  width: 130px;
+  height: 20px;
+  font-size: 12px;
+}
+
+/* #endregion */

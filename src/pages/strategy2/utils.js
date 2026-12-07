@@ -159,6 +159,68 @@
 
   // #endregion
 
+  // #region MAP PICKERS
+
+  /**
+   * Maps from `localStorage.maps` in the classic picker order: regular worlds
+   * (world 7 after world 3), then event worlds, newest first.
+   * @returns {Object} maps by `m<id>` key, in display order
+   */
+  const loadSortedMaps = () => {
+    const maps = localStorage.getObject("maps") || {};
+    const regularMaps = Object.keys(maps).filter((id) => !KC3Meta.isEventWorld(id.slice(1, -1)));
+    const eventMaps = Object.keys(maps).filter((id) => KC3Meta.isEventWorld(id.slice(1, -1)));
+    const result = {};
+    regularMaps.sort((id1, id2) => {
+      const m1 = id1.slice(-1), m2 = id2.slice(-1);
+      let w1 = id1.slice(1, -1), w2 = id2.slice(1, -1);
+      if (w1 === "7") w1 = "3.5";
+      if (w2 === "7") w2 = "3.5";
+      return Number(w1) - Number(w2) || Number(m1) - Number(m2);
+    }).forEach((id) => {
+      result[id] = maps[id];
+    });
+    eventMaps.sort((id1, id2) => {
+      const m1 = id1.slice(-1), m2 = id2.slice(-1);
+      const w1 = id1.slice(1, -1), w2 = id2.slice(1, -1);
+      return Number(w2) - Number(w1) || Number(m1) - Number(m2);
+    }).forEach((id) => {
+      result[id] = maps[id];
+    });
+    return result;
+  };
+
+  /**
+   * World or map select options, one per value, from `loadSortedMaps`.
+   * @param {Object} maps - sorted maps
+   * @param {number} [worldId] - gives the maps of this world; omit for the worlds
+   * @returns {Array<{value: string, text: string, title: ?string}>}
+   */
+  const mapPickerOptions = (maps, worldId) => {
+    const isMap = worldId !== undefined;
+    const options = [];
+    Object.values(maps).forEach((map) => {
+      const world = String(map.id).slice(0, -1);
+      const mapNo = String(map.id).slice(-1);
+      if (isMap && world != worldId) return;
+      const value = isMap ? mapNo : world;
+      if (options.some((option) => option.value === value)) return;
+      const eventTerm = KC3Meta.eventWorldTerm(world);
+      let text = isMap ? KC3Meta.mapToDesc(world, mapNo) : KC3Meta.worldToDesc(world);
+      if (!isMap && eventTerm.label) {
+        text = "[{0}] {1}".format(world, KC3Meta.term(eventTerm.label));
+      }
+      options.push({
+        value,
+        text,
+        title: !isMap && eventTerm.tooltip ? KC3Meta.term(eventTerm.tooltip) : null,
+      });
+    });
+    return options;
+  };
+
+  // #endregion
+
   KC3Strategy2.utils = {
     parseRoute,
     hashRoute,
@@ -169,5 +231,7 @@
     afterPaint,
     afterTheme,
     pinList,
+    loadSortedMaps,
+    mapPickerOptions,
   };
 })();

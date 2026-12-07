@@ -4,27 +4,6 @@
 
   // #region HELPERS
 
-  /** Maps sorted like the classic picker: regular worlds (7 after 3), then events newest first. */
-  const loadMapsFromStorage = () => {
-    const maps = localStorage.getObject("maps") || {};
-    const regularMaps = Object.keys(maps).filter((id) => !KC3Meta.isEventWorld(id.slice(1, -1)));
-    const eventMaps = Object.keys(maps).filter((id) => KC3Meta.isEventWorld(id.slice(1, -1)));
-    const result = {};
-    regularMaps.sort((id1, id2) => {
-      const m1 = id1.slice(-1), m2 = id2.slice(-1);
-      let w1 = id1.slice(1, -1), w2 = id2.slice(1, -1);
-      if (w1 === "7") w1 = "3.5";
-      if (w2 === "7") w2 = "3.5";
-      return Number(w1) - Number(w2) || Number(m1) - Number(m2);
-    }).forEach((id) => { result[id] = maps[id]; });
-    eventMaps.sort((id1, id2) => {
-      const m1 = id1.slice(-1), m2 = id2.slice(-1);
-      const w1 = id1.slice(1, -1), w2 = id2.slice(1, -1);
-      return Number(w2) - Number(w1) || Number(m1) - Number(m2);
-    }).forEach((id) => { result[id] = maps[id]; });
-    return result;
-  };
-
   /** Enemy stats and equipment tooltip; data from encountered DB get priority than internal data set. */
   const buildShipTooltip = (shipId, db) => {
     const dummyNode = new KC3Node();
@@ -61,28 +40,10 @@
       }),
       computed: {
         worldOptions() {
-          const options = [];
-          Object.values(this.maps).forEach((map) => {
-            const world = String(map.id).slice(0, -1);
-            if (options.some((option) => option.value === world)) return;
-            const eventTerm = KC3Meta.eventWorldTerm(world);
-            options.push({
-              value: world,
-              text: eventTerm.label ? "[{0}] {1}".format(world, KC3Meta.term(eventTerm.label)) : KC3Meta.worldToDesc(world),
-              title: eventTerm.tooltip ? KC3Meta.term(eventTerm.tooltip) : null,
-            });
-          });
-          return options;
+          return KC3Strategy2.utils.mapPickerOptions(this.maps);
         },
         mapOptions() {
-          const options = [];
-          Object.values(this.maps).forEach((map) => {
-            const world = String(map.id).slice(0, -1);
-            const mapNo = String(map.id).slice(-1);
-            if (world != this.world || options.some((option) => option.value === mapNo)) return;
-            options.push({ value: mapNo, text: KC3Meta.mapToDesc(world, mapNo) });
-          });
-          return options;
+          return KC3Strategy2.utils.mapPickerOptions(this.maps, this.world);
         },
         difficultySet() {
           if (!this.world || !KC3Meta.isEventWorld(this.world)) return "";
@@ -95,7 +56,7 @@
         this.map = Number(params.get("map")) || 0;
         this.cleared = Number(params.get("clear")) || 0;
         this.diff = Number(params.get("diff")) || 0;
-        this.maps = loadMapsFromStorage();
+        this.maps = KC3Strategy2.utils.loadSortedMaps();
         // Encountered enemy stats from DB, by ship id
         this.enemyInfo = {};
         this.showMapEncounters();
