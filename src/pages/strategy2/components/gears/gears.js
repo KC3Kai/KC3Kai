@@ -182,7 +182,7 @@
                 return Array.isArray(ships) && {
                   label: Date.getDayName(dayIndex),
                   title: ships.map((shipId) => KC3Meta.shipName(shipId)).join(", "),
-                  href: `../strategy/strategy.html#akashi-${day}-${slotitem.id}`,
+                  href: KC3Strategy2.utils.hashRoute("akashi", { day, id: slotitem.id }),
                   selected: dayIndex === dayOfWeek,
                 };
               })

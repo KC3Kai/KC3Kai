@@ -1,0 +1,296 @@
+/* #region PAGE */
+
+.tab_akashi .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+.tab_akashi img {
+  border-radius: 50%;
+}
+
+.tab_akashi .controls {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+}
+
+.tab_akashi .controls .control {
+  width: 140px;
+  height: 20px;
+  line-height: 20px;
+  margin: 0 5px 0 0;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center;
+  border-radius: 7px;
+}
+
+.tab_akashi .controls .option {
+  margin: 0 5px;
+}
+
+.tab_akashi .controls .option label {
+  vertical-align: top;
+  margin: 0 0 0 2px;
+  font-weight: inherit;
+}
+
+.tab_akashi .loading {
+  margin: 2px 5px 2px auto;
+}
+
+.tab_akashi .loading img {
+  content: url(/assets/img/ui/indicator.svg);
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+/* #endregion */
+
+/* #region WEEKDAYS */
+
+.tab_akashi .weekdays {
+  display: flex;
+  gap: 5px;
+  height: 34px;
+  line-height: 24px;
+  padding: 5px 0;
+  margin: 0 0 5px 0;
+  font-weight: bold;
+}
+
+.tab_akashi .weekday {
+  width: 90px;
+  height: 24px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* #endregion */
+
+/* #region EQUIPMENT */
+
+.tab_akashi .equipment {
+  display: flex;
+  align-items: flex-start;
+  line-height: 24px;
+  margin: 0 0 5px 0;
+  padding: 5px;
+}
+
+.tab_akashi .equipment .eq_priority {
+  flex: none;
+  width: 16px;
+  margin: 0 1px;
+}
+
+.tab_akashi .equipment .eq_priority > div {
+  line-height: 16px;
+  height: 16px;
+  width: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.tab_akashi .equipment .eq_priority > div.off {
+  color: #353535;
+  cursor: default;
+  visibility: hidden;
+}
+
+.tab_akashi .equipment .eq_priority .eq_priority--up {
+  color: #7bcb52;
+}
+
+.tab_akashi .equipment .eq_priority .eq_priority--down {
+  color: #e88;
+}
+
+.tab_akashi .equipment .eq_priority .eq_priority--toggle,
+.tab_akashi .equipment .eq_priority .eq_priority--toggle.on:hover {
+  color: #aaa;
+}
+
+.tab_akashi .equipment .eq_priority .eq_priority--toggle:hover,
+.tab_akashi .equipment .eq_priority .eq_priority--toggle.on {
+  color: #ffcc66;
+}
+
+.tab_akashi .equipment .eq_icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 12px 1px 0;
+}
+
+.tab_akashi .equipment .eq_icon img {
+  width: 24px;
+  height: 24px;
+  vertical-align: top;
+}
+
+.tab_akashi .equipment .eq_name {
+  flex: none;
+  width: 152px;
+  height: 24px;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin: 12px 5px 0 0;
+}
+
+.tab_akashi .equipment .eq_ships {
+  flex: none;
+  width: 122px;
+  padding: 3px 0;
+  margin: 0 2px 0 0;
+  min-height: 24px;
+}
+
+.tab_akashi .eq_ship {
+  display: flex;
+  height: 24px;
+}
+
+.tab_akashi .eq_ship .eq_ship_icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.tab_akashi .eq_ship .eq_ship_icon img {
+  width: 20px;
+  height: 20px;
+  margin: 2px;
+  vertical-align: top;
+}
+
+.tab_akashi .eq_ship .eq_ship_name {
+  width: 95px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* #endregion */
+
+/* #region RESOURCES */
+
+.tab_akashi .equipment .eq_resources {
+  flex: 1;
+  min-width: 345px;
+  min-height: 78px;
+}
+
+.tab_akashi .eq_res {
+  margin: 0 0 2px 0;
+}
+
+.tab_akashi .eq_res .eq_res_line {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 24px;
+  border-radius: 7px;
+  margin: 0 0 1px 0;
+}
+
+.tab_akashi .eq_res .eq_res_label {
+  width: 65px;
+  font-size: 12px;
+  color: #45a9a5;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_akashi .eq_res .eq_res_label .req_ship {
+  width: 16px;
+  height: 16px;
+}
+
+.tab_akashi .eq_res .eq_res_icon {
+  width: 20px;
+  height: 20px;
+}
+
+.tab_akashi .eq_res .eq_res_value {
+  width: 50px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_akashi .eq_res .eq_res_value > span.cnt,
+.tab_akashi .eq_res .eq_res_value > div.cnt {
+  color: #7bcb52;
+}
+
+.tab_akashi .eq_res .eq_res_icon.consumed_icon img {
+  width: 20px;
+  height: 20px;
+}
+
+.tab_akashi .eq_res .eq_res_icon.useitem {
+  text-align: center;
+}
+
+.tab_akashi .eq_res .eq_res_icon.useitem img {
+  width: 18px;
+  height: 18px;
+  vertical-align: text-top;
+}
+
+.tab_akashi .eq_res .eq_res_value.consumed_name {
+  display: flex;
+  width: 120px;
+}
+
+.tab_akashi .eq_res .eq_res_value.consumed_name > div.val {
+  width: 100px;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tab_akashi .eq_res .eq_res_value.consumed_name > div.cnt {
+  width: 20px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tab_akashi .eq_res .eq_next {
+  display: flex;
+  margin-left: 42px;
+}
+
+.tab_akashi .eq_res .eq_next .eq_arrow {
+  color: #7bcb52;
+}
+
+.tab_akashi .eq_res .eq_next .eq_res_icon {
+  width: 24px;
+  height: 24px;
+}
+
+.tab_akashi .eq_res .eq_next .eq_res_icon img {
+  width: 24px;
+  height: 24px;
+  vertical-align: top;
+}
+
+.tab_akashi .eq_res .eq_next .eq_res_name {
+  width: 260px;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tab_akashi .eq_res .eq_next .eq_res_name .stars {
+  color: #45a9a5;
+}
+
+/* #endregion */

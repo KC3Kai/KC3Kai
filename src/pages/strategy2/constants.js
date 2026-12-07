@@ -43,6 +43,7 @@
           "gears",
           "crafts",
           "aircraft",
+          "akashi",
         ],
       },
       {
