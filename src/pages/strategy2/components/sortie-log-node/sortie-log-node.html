@@ -18,7 +18,7 @@
   </div>
   <div class="node_enemy" v-show="inner.node_enemy">
     <div class="node_eformation" :title="enemyFormationText"><img :src="enemyFormationIcon" /></div>
-    <div v-for="eship in eships" :key="eship.index" class="node_eship" :class="[eship.main ? 'main' : 'escort', 'node_eship_' + (eship.index + 1), eship.border, { hover: true, debuffed: eship.debuffed }]" style="display: block" :titlealt="null">
+    <div v-for="eship in eships" :key="eship.index" class="node_eship" :class="[eship.main ? 'main' : 'escort', 'node_eship_' + (eship.index + 1), eship.border, { hover: true, debuffed: eship.debuffed }]" style="display: block">
       <img :src="eship.icon" :alt="eship.id" @click="$emit('open-ship', eship.id)" />
     </div>
   </div>

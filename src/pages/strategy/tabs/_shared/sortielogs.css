@@ -3,7 +3,7 @@
   --event-node-cols-max: 7;
   --event-node-size: 26px;
   --event-node-size-two-lines: 22px;
-  --event-node-font: 9px;
+  --event-node-font: 11px;
   --event-node-gap: 2px;
   --event-ship-size: 26px;
   --event-ship-size-tight: 22px;
@@ -17,10 +17,10 @@
   --event-rep-width: 28px;
   --event-rep-height: 26px;
   --event-badge-height: 26px;
-  --event-badge-font: 13px;
+  --event-badge-font: 15px;
   --event-id-width: 54px;
-  --event-id-font: 14px;
-  --event-date-font: 10px;
+  --event-id-font: 16px;
+  --event-date-font: 12px;
   --event-diff-hard: #e05252;
   --event-diff-normal: #c9a63c;
   --event-diff-easy: #4f7fe0;
@@ -846,7 +846,7 @@ body.menu_top .sortie_logs .sortie_sticky {
 }
 
 .sortie_logs .sortie_edges .sortie_edge.long_name {
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: -1px;
 }
 

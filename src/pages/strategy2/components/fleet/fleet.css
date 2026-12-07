@@ -5,7 +5,6 @@
 
 .tab_fleet {
   width: 100%;
-  max-width: 700px;
 }
 
 .tab_fleet .factory {
@@ -285,6 +284,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* No proficiency icon: the name takes its column too, minus room for wide stars that grow to the left */
+.tab_fleet .fleet_ship .gear_name.no_ace {
+  grid-column: 3 / 5;
+  padding-right: 8px;
 }
 
 .tab_fleet .fleet_ship.horizontal .gear_name {

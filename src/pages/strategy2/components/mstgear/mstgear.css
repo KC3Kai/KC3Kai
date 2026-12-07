@@ -105,8 +105,8 @@ of 1240px and up; the column follows it, or the list covers the detail panel */
 
 .tab_mstgear .gearInfo {
   flex: 1 1 0;
-  /* The classic outer width (content + padding + border): in wider mode with a max width, the list shrinks instead */
-  min-width: 392px;
+  /* The classic width (Bootstrap border-box, so padding and border included): in wider mode with a max width, the list shrinks instead */
+  min-width: 380px;
   background: #eee;
   border: 1px solid #ccc;
   border-radius: 0 8px 8px 0;

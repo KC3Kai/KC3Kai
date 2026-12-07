@@ -174,12 +174,23 @@
 
 .tab_expedscorer .control_box.fleet .content {
   display: flex;
+  justify-content: space-evenly;
   padding-top: 7px;
 }
 
+.tab_expedscorer .control_box.fleet label {
+  margin: 0;
+}
+
 .tab_expedscorer .control_box.fleet .fleet_radio {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   height: 20px;
-  margin: 0 10px;
+}
+
+.tab_expedscorer .control_box.fleet .fleet_radio input {
+  margin: 0;
 }
 
 .tab_expedscorer .control_box.calc {

@@ -336,6 +336,7 @@
             const match = element.className.match(/node_eship_(\d+)/);
             const index = match ? Number(match[1]) - 1 : 0;
             $(element)
+              .attr("titlealt", "")
               .data("tooltipBuild", () => node.buildEnemyStatsMessage(index))
               .lazyInitTooltip({ content: $.lazyTooltipContent });
           });
