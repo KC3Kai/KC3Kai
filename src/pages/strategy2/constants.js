@@ -75,6 +75,7 @@
         title: "TabTopMenuExpeditions",
         pages: [
           "expedpast",
+          "expedscorer",
         ],
       },
       {
