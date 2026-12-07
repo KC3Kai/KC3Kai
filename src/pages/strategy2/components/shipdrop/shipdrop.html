@@ -15,7 +15,7 @@
     <div class="help_more" v-html="$t('ShipDropHelpMore')"></div>
   </div>
 
-  <div class="control_panel">
+  <div class="control_panel sticky_top">
     <!-- WORLD SELECTOR -->
     <div class="selectors">
       <select class="world_list" :disabled="loading" :value="String(world)" @change="changeWorld">

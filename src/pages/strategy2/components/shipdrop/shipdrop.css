@@ -1,5 +1,10 @@
 /* #region PAGE */
 
+.tab_shipdrop {
+  /* the flex ship rows have no line-box gap below them, as the classic inline-blocks had */
+  padding: 0 0 10px 0;
+}
+
 .tab_shipdrop .page_help {
   /* The theme hides `.page_help`; the template only renders it when open. */
   display: block;
