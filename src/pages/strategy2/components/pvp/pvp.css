@@ -166,6 +166,17 @@
   width: 57px;
 }
 
+/* the classic floats push the MVP icon to the end of the narrow box */
+.tab_pvp .mode_battle .pvp_player .pvp_ship_level {
+  display: flex;
+  /* a flex item drops the space after "Lv" */
+  white-space: pre;
+}
+
+.tab_pvp .mode_battle .pvp_ship_mvp_icon {
+  margin: -1px 0 0 auto;
+}
+
 /* #endregion */
 
 /* #region SHIP DETAILS */
@@ -199,17 +210,9 @@
 }
 
 .tab_pvp .pvp_ship_mvp_icon {
-  position: absolute;
-  left: 98px;
-  top: 18px;
   width: 15px;
   height: 15px;
-  line-height: 15px;
-}
-
-.tab_pvp .pvp_ship_mvp_icon img {
-  width: 15px;
-  height: 15px;
+  margin: -1px 0 0 2px;
   vertical-align: top;
 }
 

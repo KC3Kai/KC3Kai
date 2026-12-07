@@ -59,12 +59,11 @@
           <div class="pvp_ship_columm pvp_ship_icon shipiconbox hover" :class="'simg-' + ship.mstId"><img :src="ship.icon" :alt="ship.mstId" @click="openShip(ship.mstId)"></div>
           <div class="pvp_ship_columm pvp_ship_info">
             <div class="pvp_ship_infofield pvp_ship_name" :title="ship.name">{{ ship.name }}</div>
-            <div class="pvp_ship_infofield pvp_ship_level">Lv <span>{{ ship.level }}</span></div>
+            <div class="pvp_ship_infofield pvp_ship_level">Lv <span>{{ ship.level }}</span><img class="pvp_ship_mvp_icon" v-if="ship.mvp" src="/assets/img/ui/mvp.png"></div>
           </div>
           <div class="pvp_ship_columm pvp_ship_items">
             <div class="pvp_ship_item hover" v-for="(item, itemIndex) in ship.items" :key="itemIndex"><img :src="item.icon" :alt="item.id" :title="item.name" @click="openGear(item.id)"></div>
           </div>
-          <div class="pvp_ship_mvp_icon" v-if="ship.mvp"><img src="/assets/img/ui/mvp.png"></div>
           <div class="pvp_ship_ribbon" v-if="ship.ribbon > 0" :class="'r-' + ship.ribbon"><img src="/assets/img/client/ribbons/1.png"></div>
         </div>
       </div>
