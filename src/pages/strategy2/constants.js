@@ -33,6 +33,7 @@
           "lscs",
           "docking",
           "expcalc",
+          "badge",
         ],
       },
       {
