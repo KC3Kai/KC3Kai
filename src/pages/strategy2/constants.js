@@ -16,6 +16,7 @@
         title: "TabTopMenuPlayer",
         pages: [
           "profile",
+          "screenshots",
           "resources",
           "consumables",
           "experience",
