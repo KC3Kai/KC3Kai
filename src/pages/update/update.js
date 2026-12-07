@@ -1,5 +1,6 @@
 (function(){
 	"use strict";
+	/* global caches, Response */
 	_gaq.push(['_trackPageview']);
 
 	ConfigManager.load();
@@ -7,7 +8,9 @@
 	KC3Translation.execute();
 
 	const myVersion = chrome.runtime.getManifest().version;
-	const RELEASE_CACHE_KEY = "updatePageReleases";
+	const RELEASE_API_URL = "https://api.github.com/repos/KC3Kai/KC3Kai/pulls?state=all&base=webstore";
+	const RELEASE_CACHE_NAME = "updatePage";
+	const RELEASE_CACHE_TIME_HEADER = "x-kc3-cached-at";
 	const RELEASE_CACHE_TTL = 15 * 60 * 1000; // 15 minutes, max 4 API requests/hour per user
 	const RELEASE_LIST_URL = "https://github.com/KC3Kai/KC3Kai/pulls?q=is%3Apr+base%3Awebstore";
 
@@ -42,17 +45,30 @@
 			$("#updateReady").show();
 		}
 
+		// Old cache lived in localStorage and took ~500K of its 5M quota
+		localStorage.removeItem("updatePageReleases");
+
 		// Get all release pull request,
 		// cached because unauthenticated GitHub API allows only 60 requests/hour per IP
-		const cache = readReleaseCache();
-		if (cache && Date.now() - cache.time < RELEASE_CACHE_TTL) {
-			renderReleases(cache.data);
-			return;
-		}
+		readReleaseCache().then(cache => {
+			if (cache && Date.now() - cache.time < RELEASE_CACHE_TTL) {
+				$(".loading").hide();
+				renderReleases(cache.data);
+			} else {
+				fetchReleases(cache);
+			}
+		});
 
+	});
+
+	/**
+	 * Fetch the release list from GitHub, falling back to the stale cache on error.
+	 * @param {?{time: number, data: Object[]}} cache - stale cache, or null
+	 */
+	function fetchReleases(cache) {
 		$(".loading").show();
 		$.ajax({
-			url: "https://api.github.com/repos/KC3Kai/KC3Kai/pulls?state=all&base=webstore",
+			url: RELEASE_API_URL,
 			dataType: "JSON",
 			timeout: 15000,
 			complete: function(xhr, statusText){
@@ -74,24 +90,39 @@
 				}
 			},
 			success: function(response){
-				try {
-					localStorage[RELEASE_CACHE_KEY] = JSON.stringify({ time: Date.now(), data: response });
-				} catch (e) {
-					// ponytail: quota full only loses the cache, page still renders
-				}
+				writeReleaseCache(response);
 				renderReleases(response);
 			}
 		});
+	}
 
-	});
-
+	/**
+	 * Read the cached release list from the Cache API.
+	 * @returns {Promise<?{time: number, data: Object[]}>} null when missing or broken
+	 */
 	function readReleaseCache() {
-		try {
-			const cache = JSON.parse(localStorage[RELEASE_CACHE_KEY]);
-			return cache && Array.isArray(cache.data) && typeof cache.time === "number" ? cache : null;
-		} catch (e) {
-			return null;
-		}
+		return caches.open(RELEASE_CACHE_NAME)
+			.then(cache => cache.match(RELEASE_API_URL))
+			.then(cached => cached && cached.json().then(data => ({
+				time: Number(cached.headers.get(RELEASE_CACHE_TIME_HEADER)),
+				data,
+			})))
+			.then(cache => cache && Array.isArray(cache.data) && cache.time > 0 ? cache : null)
+			.catch(() => null);
+	}
+
+	/**
+	 * Save the release list to the Cache API, keyed by the API URL (keys must be http/https).
+	 * @param {Object[]} data - GitHub pull request list
+	 */
+	function writeReleaseCache(data) {
+		const cached = new Response(JSON.stringify(data), {
+			headers: { [RELEASE_CACHE_TIME_HEADER]: String(Date.now()) },
+		});
+		caches.open(RELEASE_CACHE_NAME)
+			.then(cache => cache.put(RELEASE_API_URL, cached))
+			// ponytail: a failed write only loses the cache, page still renders
+			.catch(() => {});
 	}
 
 	function renderReleases(response) {
