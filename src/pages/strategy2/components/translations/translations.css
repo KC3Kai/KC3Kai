@@ -1,3 +1,25 @@
+/* #region OPTIONS */
+
+.tab_translations .options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+.tab_translations .options label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+.tab_translations .options input {
+  margin: 0;
+}
+
+/* #endregion */
+
 /* #region ITEMS */
 
 .tab_translations .page_content {

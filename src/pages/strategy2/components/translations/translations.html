@@ -6,12 +6,12 @@
   <!-- CONTENT -->
   <div class="page_padding">
     <div class="page_content">
-      <div class="options">
+      <div class="options sticky_top">
         <select id="select-json-file" v-model="file" @change="loadFile">
           <option v-for="name in files" :key="name" :value="name">{{ name }}</option>
         </select>
-        <label><input type="checkbox" id="chk-missing-only" v-model="missingOnly"> Only show missing items</label>
-        <label><input type="checkbox" id="html-rendering" v-model="htmlRendering"> Render values as HTML</label>
+        <label><input type="checkbox" id="chk-missing-only" v-model="missingOnly">Only show missing items</label>
+        <label><input type="checkbox" id="html-rendering" v-model="htmlRendering">Render values as HTML</label>
       </div>
       <div id="tr-container">
         <template v-for="row in rows" :key="row.key">
