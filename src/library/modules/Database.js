@@ -949,30 +949,25 @@ Uses Dexie.js third-party plugin on the assets directory
 				) || Range(0,Infinity,0,1)
 			);
 			const hq = this.index;
-			let collection;
-			if(hourRange && isFinite(hourRange[0]) && isFinite(hourRange[1])){
-				collection = this.con.navaloverall
-					.where("hour").between(hourRange[0],hourRange[1],true,true)
-					.and(data => String(data.hq) === String(hq));
-			} else {
-				collection = this.con.navaloverall
-					.where("hq").equals(hq)
-					.and(function(data){
-						// hFilter Condition Definition:
-						// false: if specified id outside the boundary
-						// prec : undefined condition is towards infinite of its polar
-						return (0).inside.apply(data.id,iFilters);
-					});
-			}
+			const inHourRange = hourRange && isFinite(hourRange[0]) && isFinite(hourRange[1]);
+			// Plain index reads only: Dexie .and() and .reverse() make IndexedDB
+			// use a slow path (3-5x slower on 200k rows), so filter and reverse here
+			const collection = inHourRange
+				? this.con.navaloverall.where("hour").between(hourRange[0],hourRange[1],true,true)
+				: this.con.navaloverall.where("hq").equals(hq);
+			const keep = inHourRange
+				? data => String(data.hq) === String(hq)
+				// hFilter Condition Definition:
+				// false: if specified id outside the boundary
+				// prec : undefined condition is towards infinite of its polar
+				: data => (0).inside.apply(data.id,iFilters);
 			const
 				startedAt = Date.now(),
-				windowLabel = (hourRange && isFinite(hourRange[0]) && isFinite(hourRange[1]))
-					? (hourRange[1] - hourRange[0]) + "h"
-					: "full range";
+				windowLabel = inHourRange ? (hourRange[1] - hourRange[0]) + "h" : "full range";
 			collection
-				.reverse()
 				.toArray()
 				.then(rows => {
+					rows = rows.filter(keep).reverse();
 					console.debug("Ledger query (" + windowLabel + ") returned", rows.length, "rows in", Date.now() - startedAt, "ms");
 					return rows;
 				})
