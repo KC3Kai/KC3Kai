@@ -85,6 +85,7 @@
           "mstupdate",
           "mstship",
           "mstgear",
+          "compare",
           "jukebox",
         ],
       },
