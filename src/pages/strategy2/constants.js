@@ -86,6 +86,7 @@
           "mstship",
           "mstgear",
           "compare",
+          "gunfits",
           "jukebox",
         ],
       },
