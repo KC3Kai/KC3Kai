@@ -76,6 +76,7 @@
         pages: [
           "expedpast",
           "expedscorer",
+          "expedtable",
         ],
       },
       {
