@@ -1,0 +1,81 @@
+<div class="arsenal_history" :class="'tab_' + mode">
+  <div class="page_title">
+    <span>{{ $t(config.title) }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <div class="page_help" v-if="helpVisible">
+    <template v-for="n in 3" :key="n">
+      <div class="help_q">{{ $t(config.help + n + 'Q') }}</div>
+      <div class="help_a">{{ $t(config.help + n + 'A') }}</div>
+    </template>
+    <div class="help_more">
+      <a :href="'https://github.com/KC3Kai/KC3Kai/wiki/' + config.wiki">{{ $t('LearnMore') }}</a>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="page_panel filters">
+    <div class="filter_row">
+      <img class="build_icon" src="/assets/img/client/ship.png" />
+      <select class="build_name secretary_ship" :value="filters.flagship || 0" @change="selectFilter('flagship', $event)">
+        <option value="0"></option>
+        <option v-for="option in secretaryOptions" :key="option.id" :value="option.id">{{ option.name }}</option>
+      </select>
+      <template v-for="(rsc, index) in resources" :key="rsc.key">
+        <img class="build_icon" :src="'/assets/img/client/' + rsc.icon + '.png'" />
+        <input class="build_rsc" :class="'build_rsc' + (index + 1)" type="text" :title="rsc.title" :maxlength="rsc.maxlength" :pattern="rsc.pattern" v-model="inputs[rsc.key]" @focus="$event.target.select()" @input="$event.target.reportValidity()" @blur="applyResource(rsc.key, $event)" />
+      </template>
+      <template v-if="config.devmat">
+        <img class="build_icon" src="/assets/img/client/devmat.png" />
+        <select class="build_name build_devmat" :value="filters.devmat || 0" @change="selectFilter('devmat', $event)">
+          <option value="0"></option>
+          <option v-for="count in devmatOptions" :key="count" :value="count">{{ count }}</option>
+        </select>
+      </template>
+      <img class="build_icon" :src="'/assets/img/client/' + (config.result === 'gear' ? 'gear' : 'ship') + '.png'" />
+      <select class="build_name build_result" :value="filters.result || 0" @change="selectFilter('result', $event)">
+        <option value="0"></option>
+        <option v-if="config.result === 'gear'" value="-1" v-html="$t('DevelopmentFailureOption')"></option>
+        <option v-for="option in resultOptions" :key="option.id" :value="option.id">{{ option.name }}</option>
+      </select>
+      <div class="btn btn-primary reset_all" @click="resetFilters">{{ $t('ArsenalHistoryResetButton') }}</div>
+    </div>
+    <div class="page_items">
+      <select class="item_per_page" :value="itemsPerPage" @change="changePageSize">
+        <option v-for="size in pageSizes" :key="size" :value="size">{{ size }}</option>
+      </select><span v-html="pagingInfoHtml"></span>
+    </div>
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="page_panel build_pages">
+    <ul class="pagination pagination-sm" v-if="totalPages > 0">
+      <li :class="{ disabled: page <= 1 }"><a href="#" @click.prevent="go(1)">{{ $t('TwbsPaginationFirstLabel') }}</a></li>
+      <li :class="{ disabled: page <= 1 }"><a href="#" @click.prevent="go(page - 1)">{{ $t('TwbsPaginationPrevLabel') }}</a></li>
+      <li v-for="number in visiblePages" :key="number" :class="{ active: number === page }"><a href="#" @click.prevent="go(number)">{{ number }}</a></li>
+      <li :class="{ disabled: page >= totalPages }"><a href="#" @click.prevent="go(page + 1)">{{ $t('TwbsPaginationNextLabel') }}</a></li>
+      <li :class="{ disabled: page >= totalPages }"><a href="#" @click.prevent="go(totalPages)">{{ $t('TwbsPaginationLastLabel') }}</a></li>
+    </ul>
+  </div>
+
+  <!-- CURRENT PAGE -->
+  <div class="page_padding">
+    <div class="build_list">
+      <template v-if="failed">{{ $t('ArsenalHistoryDbFailure') }}</template>
+      <div v-for="row in rows" :key="row.id" class="build_item">
+        <div class="build_field build_id">{{ row.id }}</div>
+        <div class="build_field build_icon build_ficon shipiconbox hover"><img :src="row.secretaryIcon" @click="openShip(row.secretaryId)" /></div>
+        <div class="build_field build_name build_flag" :title="row.secretaryName">{{ row.secretaryName }}</div>
+        <div v-for="(value, index) in row.resources" :key="index" class="build_field build_rsc" :class="'build_rsc' + (index + 1)">{{ value }}</div>
+        <div v-if="config.devmat" class="build_field build_rsc build_devmat">{{ row.devmat }}</div>
+        <div class="build_field build_icon build_ricon shipiconbox" :class="{ hover: !row.resultFailed }"><img :src="row.resultIcon" @click="!row.resultFailed && openResult(row)" /></div>
+        <div v-if="row.resultFailed && config.result === 'gear'" class="build_field build_name build_result" v-html="$t('DevelopmentFailureOption')"></div>
+        <div v-else class="build_field build_name build_result" :title="row.resultName">{{ row.resultName }}</div>
+        <div class="build_field build_time">{{ row.time }}</div>
+      </div>
+    </div>
+  </div>
+</div>

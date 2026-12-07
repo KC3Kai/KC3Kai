@@ -1,0 +1,151 @@
+/* #region PICKERS */
+
+.tab_encounters .map_switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0 0 10px 0;
+  padding: 10px;
+}
+
+.tab_encounters .map_switcher select {
+  height: 22px;
+}
+
+.tab_encounters .world_list {
+  min-width: 150px;
+}
+
+.tab_encounters .map_list {
+  min-width: 115px;
+}
+
+.tab_encounters .difficulty {
+  min-width: 105px;
+}
+
+.tab_encounters .loading {
+  margin: 8px 5px;
+}
+
+.tab_encounters .loading img {
+  content: url(/assets/img/ui/indicator.svg);
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+/* #endregion */
+
+/* #region MAPS AND NODES */
+
+.tab_encounters .encounter_world_body {
+  padding: 0 0 0 20px;
+}
+
+.tab_encounters .encounter_node_head {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.tab_encounters .encounter_node_body {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 0 0 20px;
+}
+
+/* #endregion */
+
+/* #region RECORDS */
+
+.tab_encounters .encounter_record {
+  display: flex;
+  width: 260px;
+  margin: 0 20px 10px 0;
+  padding: 3px 5px;
+  background: #def;
+  border-radius: 8px;
+}
+
+.tab_encounters .encounter_formation {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  margin: 7px 5px 0 0;
+  border-radius: 15px;
+}
+
+.tab_encounters .encounter_formation img {
+  width: 30px;
+  height: 30px;
+  vertical-align: top;
+}
+
+.tab_encounters .encounter_ships {
+  display: flex;
+  flex-wrap: wrap;
+  width: 210px;
+}
+
+.tab_encounters .encounter_ships.combined {
+  width: 185px;
+}
+
+.tab_encounters .encounter_ship {
+  width: 30px;
+  height: 44px;
+  margin: 0 5px 0 0;
+}
+
+.tab_encounters .combined .encounter_ship {
+  transform: scale(0.75);
+  transform-origin: 24px 0;
+  width: 22px;
+  height: 34px;
+}
+
+.tab_encounters .encounter_ship.escort_flagship {
+  margin-left: 14px;
+}
+
+.tab_encounters .encounter_icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 15px;
+}
+
+.tab_encounters .encounter_icon img {
+  width: 30px;
+  height: 30px;
+  vertical-align: top;
+}
+
+.tab_encounters .encounter_ship .boss {
+  box-shadow: 0 0 1px 1px #5ef, 0 0 3px 2px #fe5;
+}
+
+.tab_encounters .encounter_ship .kai {
+  box-shadow: 0 0 3px 1px #2af;
+}
+
+.tab_encounters .encounter_ship .flagship {
+  box-shadow: 0 0 3px 1px #fc3;
+}
+
+.tab_encounters .encounter_ship .elite {
+  box-shadow: 0 0 3px 1px #f33;
+}
+
+.tab_encounters .encounter_ship .encounter_id {
+  width: 30px;
+  height: 14px;
+  line-height: 14px;
+  text-align: center;
+  color: #000;
+  font-size: 12px;
+}
+
+/* #endregion */

@@ -1,0 +1,41 @@
+<div class="sortie_roster_inner">
+  <div class="sortie_fleets">
+    <div v-for="fleet in fleets" :key="fleet.key" class="sortie_rfleet" :class="'rfleet_' + fleet.key">
+      <div class="rfleet_title">{{ $t(fleet.label) }}</div>
+      <div class="rfleet_body">
+        <div v-for="ship in fleet.ships" :key="ship.index" class="rfleet_ship">
+          <div class="rfleet_pic shipiconbox hover"><img :src="ship.icon" :alt="ship.mstId" /></div>
+          <div class="rfleet_detail">
+            <div class="rfleet_name" :title="ship.name">{{ ship.name }}</div>
+            <div class="rfleet_level">{{ $t('LevelText') }} {{ ship.level }}</div>
+          </div>
+          <div class="rfleet_equips">
+            <div v-for="slot in ship.equips" :key="slot.slot" class="rfleet_equip" :class="'rfleet_equip_' + slot.slot">
+              <img :src="slot.icon" :title="slot.name" :alt="slot.gearId" @click="$emit('open-gear', slot.gearId)" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sortie_lbas_panels" v-if="lbas.length">
+    <div v-for="(base, index) in lbas" :key="index" class="sortie_rfleet rfleet_lbas" :class="'rfleet_lbas' + (index + 1)">
+      <div class="rfleet_title" :title="base.rangeTitle">
+        <span>{{ $t('BattleHistoryFleetLabelLbas') }}</span>
+        <span class="num">#{{ base.rid }}</span>
+        <span class="action">{{ $t('LandBaseAction' + base.actionName) }}</span>
+      </div>
+      <div class="rfleet_body">
+        <div v-for="plane in base.planes" :key="plane.index" class="rfleet_lbas_plane">
+          <div class="rfleet_pic"><img :src="plane.icon" :alt="plane.mstId" @click="$emit('open-gear', plane.mstId)" /></div>
+          <div class="rfleet_detail">
+            <div class="rfleet_name" :title="plane.name">{{ plane.name }}</div>
+            <div class="rfleet_stars" v-if="plane.stars !== null"><img src="/assets/img/client/eqstar.png" /><span>{{ plane.stars }}</span></div>
+            <div class="rfleet_ace" v-if="plane.ace"><img :src="plane.ace" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

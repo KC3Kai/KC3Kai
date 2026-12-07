@@ -1,0 +1,58 @@
+<div class="tab_logger">
+  <div class="page_title">
+    <span>Console Logs</span>
+  </div>
+
+  <div class="page_panel">
+    <div class="filter_row">
+      <div class="filters" v-for="filterType in ['logTypes', 'contexts']" :key="filterType">
+        <label class="entry_filter" v-for="(isVisible, key) in filterState[filterType]" :key="key">
+          <input type="checkbox" :checked="isVisible" :name="key" @change="toggleFilter(filterType, key, $event)">
+          <span class="filter_label text-capitalize">{{ key }}</span>
+        </label>
+      </div>
+      <div class="clear_logs hover" @click="clearLogs">Clear logs</div>
+    </div>
+    <form id="log_search" @submit.prevent="search">
+      <input type="text" v-model="searchInput" @focus="$event.target.select()">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <div class="page_panel">
+    <ul class="pagination pagination-sm">
+      <li :class="{ disabled: page <= 1 }"><a href="#" @click.prevent="go(1)">{{ $t('TwbsPaginationFirstLabel') }}</a></li>
+      <li :class="{ disabled: page <= 1 }"><a href="#" @click.prevent="go(page - 1)">{{ $t('TwbsPaginationPrevLabel') }}</a></li>
+      <li v-for="number in visiblePages" :key="number" :class="{ active: number === page }"><a href="#" @click.prevent="go(number)">{{ number }}</a></li>
+      <li :class="{ disabled: page >= totalPages }"><a href="#" @click.prevent="go(page + 1)">{{ $t('TwbsPaginationNextLabel') }}</a></li>
+      <li :class="{ disabled: page >= totalPages }"><a href="#" @click.prevent="go(totalPages)">{{ $t('TwbsPaginationLastLabel') }}</a></li>
+    </ul>
+  </div>
+
+  <div class="page_padding">
+    <div class="log_list">
+      <template v-for="entry in entries" :key="entry.key">
+        <div class="date_separator" v-if="entry.type === 'dateSeparator'">
+          <h5 class="labelled_rule">
+            <span class="date">{{ entry.date }}</span>
+          </h5>
+        </div>
+        <div class="log_entry" v-else :class="entry.background">
+          <div class="summary" :class="{ hover: entry.expandable }" @click="toggleEntry(entry)">
+            <div class="time">[<span class="timestamp">{{ entry.timestamp }}</span>]</div>
+            <div class="msg"><span class="message">{{ entry.message }}</span> <span class="dataline">{{ entry.dataline }}</span></div>
+            <div class="context">{{ entry.context }}</div>
+            <div class="source" :title="entry.sourceFull">{{ entry.source }}</div>
+          </div>
+          <div class="data" v-if="entry.expanded && entry.data.length">
+            <template v-for="(item, index) in entry.data" :key="index">
+              <hr v-if="index !== 0">
+              <div>{{ item }}</div>
+            </template>
+          </div>
+          <div class="stack" v-if="entry.expanded && entry.stack"><div>{{ entry.stack }}</div></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</div>

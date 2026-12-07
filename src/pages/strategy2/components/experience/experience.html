@@ -1,0 +1,18 @@
+<div class="tab_experience">
+  <div class="page_title">
+    <span>{{ $t('ExperiencePageTitle') }}</span>
+    <div class="page_help_btn hover" @click="toggleHelp">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q"></div>
+    <div class="help_a"></div>
+    <div class="help_more">
+      <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Experience">{{ $t('LearnMore') }}</a>
+    </div>
+  </div>
+
+  <graph-panel table-name="experience" :items="graphItems" single-dataset></graph-panel>
+</div>

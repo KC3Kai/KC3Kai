@@ -246,6 +246,12 @@
     // Async content delays the tooltip open, so the element highlight paints first.
     // A registered `tooltipBuild` function makes the heavy content on first hover only.
     const tooltipHoverDelay = 150;
+    // Skip the open when the element was removed during the delay (a page change)
+    const respondLater = (el, response, html) => setTimeout(() => {
+      if (el[0] && el[0].isConnected) {
+        response(html);
+      }
+    }, tooltipHoverDelay);
     $.lazyTooltipContent = function (response) {
       const el = $(this);
       // The builder lives on the element, jQuery data is removed when
@@ -258,7 +264,7 @@
       if (typeof response !== "function") {
         return html;
       }
-      setTimeout(() => response(html), tooltipHoverDelay);
+      respondLater(el, response, html);
     };
 
     // Register a heavy content builder that runs on first show only.
@@ -287,7 +293,7 @@
       if (typeof response !== "function") {
         return html;
       }
-      setTimeout(() => response(html), tooltipHoverDelay);
+      respondLater(el, response, html);
     };
 
     // A lazy initializing method, prevent duplicate tooltip instance

@@ -1,0 +1,45 @@
+<div class="tab_compare">
+  <div class="page_title">
+    Compare Ships
+  </div>
+
+  <div class="page_padding">
+    <!-- ADD SHIP TO COMPARE -->
+    <div class="compare_add">
+      <div class="compare_add_col compare_add_label">Add Ship</div>
+      <div class="compare_add_col compare_input">
+        <input type="text" name="name" v-model="searchVal">
+      </div>
+      <div class="compare_add_col compare_suggest">
+        <div class="compare_suggest_item hover" v-for="ship in suggestions" :key="ship.id" @click="addShip(ship.id)">
+          <div class="compare_suggest_icon shipiconbox"><img :src="ship.icon"></div>
+          <div class="compare_suggest_name">{{ ship.name }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARED SHIPS LIST -->
+    <div class="compare_list">
+      <div class="compare_ship" v-for="row in rows" :key="row.id">
+        <div class="compare_ship_col compare_ship_icon shipiconbox"><img class="hover" :src="row.icon" :alt="row.id" @click="openShip(row.id)"></div>
+        <div class="compare_ship_col compare_ship_name">{{ row.name }}</div>
+        <template v-if="selectedStat === null">
+          <!-- Stats -->
+          <div class="compare_ship_col compare_ship_stat" v-for="stat in stats" :key="stat.code" :class="['compare_ship_' + stat.code, { mono: stat.mono }]" :data-alpha="row.alphas[stat.index]"><img :src="stat.icon"></div>
+          <div class="compare_ship_col compare_remove hover" @click="removeShip(row.id)">X</div>
+        </template>
+        <!-- Bar Graph -->
+        <div class="compare_ship_col compare_ship_graph" v-else>
+          <div class="compare_ship_bar" :style="{ width: row.barWidth + 'px' }"></div>
+          <div class="compare_ship_value">{{ row.values[selectedStat] }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAPH SELECTION -->
+    <div class="compare_selector">
+      <div class="compare_select_back hover" :class="{ active: selectedStat === null }" @click="selectedStat = null">FULL VIEW</div>
+      <div class="compare_select_stat hover" v-for="stat in stats" :key="stat.code" :class="{ active: selectedStat === stat.index, mono: stat.mono }" :title="stat.title" @click="selectedStat = stat.index"><img :src="stat.icon"></div>
+    </div>
+  </div>
+</div>

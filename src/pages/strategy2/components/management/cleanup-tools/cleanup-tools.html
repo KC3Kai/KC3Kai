@@ -1,0 +1,26 @@
+<strong class="fcolor1">{{ $t('ProfileManagementClearData') }}</strong>
+<ul class="fcolor2">
+  <li>
+    <a class="hover clear_storage fscolor3" @click.prevent="clearStorage">{{ $t('ProfileClearLocalStorage') }}</a>
+    (<em class="used" :class="{ warning: storageUsage.warning }">{{ storageUsage.text }}</em>)
+  </li>
+  <li><a class="hover clear_history fscolor3" @click.prevent="clearHistory">{{ $t('ProfileClearIndexedDatabase') }}</a></li>
+  <li><a class="hover clear_ledger fscolor3" @click.prevent="clearLedger">{{ $t('ProfileClearLedgerTable') }}</a></li>
+  <li><a class="hover clear_dismissed fscolor3" @click.prevent="clearDismissed">{{ $t('ProfileClearDismissedFlags') }}</a></li>
+</ul>
+
+<strong class="fcolor1">{{ $t('ProfileManagementBugFixes') }}</strong>
+<ul class="fcolor2">
+  <li><a class="hover clear_remodeldb fscolor3" @click.prevent="clearRemodelDb">{{ $t('ProfileBugFixRemodelCache') }}</a></li>
+  <li><a class="hover clear_localcache fscolor3" @click.prevent="clearLocalCache" v-html="$t('ProfileBugFixShipGearCache')"></a></li>
+  <li><a class="hover clear_questreset fscolor3" @click.prevent="clearQuestReset">{{ $t('ProfileBugFixQuestResetTime') }}</a></li>
+  <li><a class="hover clear_fcf fscolor3" @click.prevent="clearFcf">{{ $t('ProfileBugFixFcfStates') }}</a></li>
+  <li><a class="hover clear_encounters fscolor3" @click.prevent="clearEncounters">{{ $t('ProfileBugFixBadEncounters') }}</a></li>
+  <li><a class="hover clear_old_encounters fscolor3" @click.prevent="clearOldEncounters">{{ $t('ProfileBugFixClearNormalMapEncounters') }}</a></li>
+  <li><a class="hover fix_ledger fscolor3" @click.prevent="fixLedger">{{ $t('ProfileBugFixBadLedgerHistory') }}</a></li>
+  <li><a class="hover fix_pending_ledger fscolor3" @click.prevent="fixPendingLedger">{{ $t('ProfileBugFixBadShipLedger') }}</a></li>
+  <li><a class="hover fix_mapinfo fscolor3" @click.prevent="fixMapInfo">{{ $t('ProfileBugFixBuildEventMapInfo') }}</a></li>
+  <li><a class="hover fix_abyssal fscolor3" @click.prevent="fixAbyssal">{{ $t('ProfileBugFixAbyssalShipIds') }}</a></li>
+  <li><a class="hover fix_abyssalgear fscolor3" @click.prevent="fixAbyssalGear">{{ $t('ProfileBugFixAbyssalGearIds') }}</a></li>
+  <li><a class="hover fix_playerid fscolor3" @click.prevent="fixPlayerId">{{ $t('ProfileBugFixPlayerId') }}</a></li>
+</ul>

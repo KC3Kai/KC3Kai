@@ -1,0 +1,78 @@
+.tab_profile .statistics {
+  display: flex;
+  gap: 10px;
+}
+
+.tab_profile .stat_section {
+  flex: 0 0 215px;
+}
+
+.tab_profile .stat_head {
+  width: 215px;
+  height: 20px;
+  line-height: 20px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 8px 8px 0 0;
+  margin: 0 0 2px 0;
+}
+
+.tab_profile .stat_sortie .stat_head {
+  background: #fcc;
+}
+
+.tab_profile .stat_pvp .stat_head {
+  background: #ada;
+}
+
+.tab_profile .stat_exped .stat_head {
+  background: #ace;
+}
+
+.tab_profile .stat_body {
+  font-size: 12px;
+}
+
+.tab_profile .stat_field {
+  display: flex;
+  width: 215px;
+  min-height: 18px;
+  line-height: 18px;
+  margin: 0 0 2px 0;
+}
+
+.tab_profile .stat_label {
+  flex: 0 0 100px;
+  margin: 0 10px 0 0;
+  padding: 0 0 0 5px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.tab_profile .stat_value {
+  flex: 0 0 100px;
+  font-weight: bold;
+}
+
+.tab_profile .rank_field {
+  display: flex;
+  min-height: 20px;
+  line-height: 20px;
+  margin: 0 0 3px 0;
+}
+
+.tab_profile .rank_label {
+  flex: 0 0 250px;
+  margin: 0 5px 0 0;
+  white-space: nowrap;
+}
+
+.tab_profile .rank_content {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: bold;
+}
+
+.tab_profile .rank_content.warning {
+  color: orange;
+}

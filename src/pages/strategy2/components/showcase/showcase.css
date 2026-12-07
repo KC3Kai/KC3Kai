@@ -1,0 +1,267 @@
+/* #region PAGE */
+
+.tab_showcase .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+.tab_showcase label {
+  margin-bottom: 0;
+}
+
+.tab_showcase .option {
+  /* Vue drops the whitespace between label and input that spaced them in the classic room. */
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tab_showcase .option input {
+  /* Bootstrap gives checkboxes a top margin, which puts them off center. */
+  margin: 0;
+}
+
+/* #endregion */
+
+/* #region BUTTONS */
+
+.tab_showcase .controls {
+  padding: 5px 10px;
+}
+
+.tab_showcase .options,
+.tab_showcase .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tab_showcase .buttons {
+  margin-top: 5px;
+}
+
+.tab_showcase .controls .control {
+  min-width: 140px;
+  height: 20px;
+  line-height: 20px;
+  padding: 0 10px;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center;
+  border-radius: 7px;
+}
+
+.tab_showcase .control:hover {
+  background-color: #0066CC;
+}
+
+.tab_showcase .control.disabled,
+.tab_showcase .control.disabled:hover {
+  background-color: #eee;
+  cursor: default;
+}
+
+.tab_showcase .exportResults div:first-child {
+  margin-top: 10px;
+}
+
+.tab_showcase .exportResults a {
+  cursor: pointer;
+}
+
+.tab_showcase hr {
+  margin: 10px 0;
+}
+
+/* #endregion */
+
+/* #region SHIPS */
+
+.tab_showcase .stype_boxes,
+.tab_showcase .gtype_boxes {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tab_showcase .stype_box {
+  width: 335px;
+  height: 134px;
+  border-radius: 10px;
+  margin: 0 0 5px 5px;
+  overflow: hidden;
+}
+
+.tab_showcase .stype_title {
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.tab_showcase .stype_contents {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 5px;
+}
+
+.tab_showcase .show_ship {
+  width: 105px;
+  height: 50px;
+  margin: 0 0 3px 3px;
+  border-radius: 8px;
+}
+
+.tab_showcase .show_ship .ship_head {
+  display: flex;
+}
+
+.tab_showcase .show_ship .ship_pic {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  margin: 2px 5px 0 2px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.tab_showcase .show_ship .ship_pic img {
+  width: 30px;
+  height: 30px;
+  vertical-align: top;
+}
+
+.tab_showcase .show_ship .ship_name {
+  width: 65px;
+  height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 14px;
+  font-size: 12px;
+  margin: 3px 0 0 0;
+}
+
+.tab_showcase .show_ship .ship_mods {
+  display: flex;
+  width: 105px;
+  height: 14px;
+  margin: 2px 0 0 0;
+}
+
+.tab_showcase .show_ship .ship_mod {
+  width: 18px;
+  height: 12px;
+  line-height: 12px;
+  font-size: 10px;
+  text-align: center;
+  margin: 1px 0 0 2px;
+}
+
+.tab_showcase .show_ship .ship_mod_fp.max {
+  background: #ff8888;
+}
+
+.tab_showcase .show_ship .ship_mod_tp.max {
+  background: #00CCFF;
+}
+
+.tab_showcase .show_ship .ship_mod_aa.max {
+  background: #FF9900;
+}
+
+.tab_showcase .show_ship .ship_mod_ar.max {
+  background: #ffcc00;
+}
+
+.tab_showcase .show_ship .ship_mod_lk.max {
+  background: #66FF66;
+}
+
+/* #endregion */
+
+/* #region GEARS */
+
+.tab_showcase .gtype_boxes {
+  padding: 0 0 10px 0;
+}
+
+.tab_showcase .gtype_box {
+  width: 220px;
+  height: 102px;
+  border-radius: 10px;
+  margin: 0 0 5px 6px;
+  overflow: hidden;
+}
+
+.tab_showcase .gtype_title {
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.tab_showcase .gtype_contents {
+  height: 80px;
+}
+
+.tab_showcase .show_gear {
+  display: flex;
+  width: 210px;
+  height: 18px;
+  line-height: 18px;
+  margin: 2px 0 0 5px;
+}
+
+.tab_showcase .show_gear .gear_icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0 2px 0 0;
+}
+
+.tab_showcase .show_gear .gear_icon img {
+  width: 18px;
+  height: 18px;
+}
+
+.tab_showcase .show_gear .gear_name {
+  flex: 1;
+  min-width: 0;
+  height: 18px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab_showcase .show_gear .gear_stat_icon {
+  flex: none;
+  width: 20px;
+  height: 18px;
+  text-align: center;
+}
+
+.tab_showcase .show_gear .gear_stat_icon img {
+  max-width: 18px;
+  height: 16px;
+  margin: 1px;
+}
+
+.tab_showcase .show_gear .gear_stat_val,
+.tab_showcase .show_gear .gear_count {
+  flex: none;
+  width: 20px;
+  height: 18px;
+  font-size: 12px;
+}
+
+.tab_showcase .show_gear .gear_count {
+  font-weight: bold;
+  text-align: center;
+}
+
+/* #endregion */

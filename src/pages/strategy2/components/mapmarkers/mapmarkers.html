@@ -1,0 +1,78 @@
+<div class="tab_mapmarkers">
+  <div class="page_title">
+    <span>Map Markers</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">Basic Usages:</div>
+    <div class="help_a"><ul>
+      <li>Input the world and map ID wanna to be viewed;</li>
+      <li>Enabling <code>All Nodes</code> will show unlocked node detials if map data is ready (have sortied to this map once);</li>
+      <li>Enabling <code>Edge IDs</code>, <code>Arrows</code>, <code>Red BG</code> will add optional details to map rendering;</li>
+      <li>Enabling <code>Enemies</code> will show offical in-game abyssal ship icons (still no submarine icon for some nodes);</li>
+      <li>Input / paste makers JSON, both markers and JSON texts will be updated on focus out;</li>
+      <li>Drag markers to their proper position on map. Zoom to 100% if accurate coordinates needed;</li>
+      <li>To remove marker, delete JSON directly or drag it out of map.</li>
+    </ul></div>
+
+    <div class="help_q">How to show hidden nodes &amp; routes before unlocked in game?</div>
+    <div class="help_a">
+      Enabling the data digging flag will do, execute this code in console:<br>
+      <code>KC3Strategy2.mapmarkersState.digEventSpots = true</code><br>
+      NOTE: Will try to fetch JSON data from official server until 404 is responded.
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="page_padding">
+    <div class="map_params">
+      <div>
+        <label>World: <input class="world" type="number" v-model="worldInput" @change="changeWorld"></label>
+        <label>Map: <input class="map" type="number" v-model="mapInput" @change="changeMap"></label>
+        <label>Zoom: <input class="zoom" type="number" v-model.number="zoomInput" @change="changeZoom">
+          <input class="zoomSlider" type="range" min="50" max="100" step="1" v-model.number="zoomInput" @change="changeZoom">
+        </label>
+      </div>
+      <div>
+        <label>Markers: <input class="show_markers" type="checkbox" v-model="showMarkers" @change="changeShowMarkers"></label>
+        <label>All Nodes: <input class="show_edges" type="checkbox" v-model="showEdges" @change="loadMapAssets"></label>
+        <label>Edge IDs: <input class="show_edge_ids" type="checkbox" v-model="showEdgeIds" @change="loadMapAssets"></label>
+        <label>Arrows: <input class="show_arrows" type="checkbox" v-model="showArrows" @change="loadMapAssets"></label>
+        <label>Red BG: <input class="show_red_bg" type="checkbox" v-model="showRedBg" @change="loadMapAssets"></label>
+        <label>Enemies: <input class="show_enemies" type="checkbox" v-model="showEnemies" @change="loadMapAssets"></label>
+      </div>
+      <div>
+        <label>URL: <input class="map_url" type="text" :class="{ error: mapUrlError }" v-model="mapUrl"></label>
+        <img class="loading" src="/assets/img/ui/indicator.svg" :style="{ visibility: isLoading ? 'visible' : 'hidden' }">
+      </div>
+    </div>
+    <div class="scrollable" :style="{ height: `${720 * scale}px` }">
+      <div class="map_container" ref="mapContainer" :style="{ zoom: scale }"></div>
+      <div class="overlays" ref="overlays" v-show="overlaysVisible" :style="{ zoom: scale }">
+        <div class="overlay_markers" v-show="showMarkers"
+          @pointermove="dragMove" @pointerup="dragEnd" @pointerleave="dragLeave">
+          <div class="letter" v-for="letter in letters" :key="'l' + letter.name"
+            :class="{ moving: dragging && dragging.item === letter }" :style="letterStyle(letter)"
+            @pointerdown="dragStart($event, letter)">{{ letter.name }}</div>
+          <div class="icon" v-for="(icon, index) in icons" :key="'i' + index"
+            :class="{ moving: dragging && dragging.item === icon }"
+            :style="{ left: `${icon.left}px`, top: `${icon.top}px` }"
+            @pointerdown="dragStart($event, icon)"><img :src="`/assets/img/${icon.img}`" :width="icon.width" :height="icon.height"></div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="markers" :class="{ error: markersError }">
+        <textarea v-model="markersJson" @change="changeMarkersJson"></textarea>
+      </div>
+      <div class="buttons">
+        <button type="button" class="add_letter" @click="addLetter">Add letter</button>
+        <button type="button" class="add_icon" @click="addIcon">Add icon</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+<div class="page_section">{{ $t('ProfileAdmiralInfo') }}</div>
+<div class="section_body hq_info">
+  <div v-for="field in fields" :key="field.key" class="hq_field" :class="'hq_' + field.key">
+    <div class="hq_label bscolor3 fcolor2">{{ $t(field.label) }}</div>
+    <div class="hq_content bscolor3 fcolor1" :class="{ jp_fonts: field.jpFonts }" :title="field.title">{{ field.value }}</div>
+  </div>
+</div>

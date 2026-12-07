@@ -1,0 +1,11 @@
+<div class="map_scrollable">
+  <div class="world_list" :style="listStyle">
+    <div v-for="item in worlds" :key="item.id" class="world_box hover" :class="{ active: item.id === world }" :data-world_num="item.id" @click="$emit('update:world', item.id)">
+      <div class="world_icon"></div>
+      <div class="world_text">{{ $t(item.label) }}</div>
+    </div>
+    <div class="clear"></div>
+  </div>
+  <div class="world_shift left" :class="{ disabled: offset <= 0 }" @click="shift(-1)">&#9664;</div>
+  <div class="world_shift right" :class="{ disabled: offset >= maxOffset }" @click="shift(1)">&#9654;</div>
+</div>

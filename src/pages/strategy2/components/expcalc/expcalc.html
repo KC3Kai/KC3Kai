@@ -1,0 +1,234 @@
+<div class="tab_expcalc">
+  <div class="page_title">
+    <span>{{ $t('ExpcalcPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">What do these sections do?</div>
+    <div class="help_a">
+      <ul>
+        <li>In <strong>Current Goal</strong> section you can view and edit all current leveling goals.
+        </li>
+        <li><p><strong>Goal Template</strong> allows you to</p>
+          <ul>
+            <li>auto-apply some leveling settings when new leveling ship is added.</li>
+            <li>filter ships by their types</li>
+            <li>apply templates to existing leveling goals</li>
+          </ul>
+        </li>
+        <li>
+          <p><strong>Recommended</strong> and <strong>Other Ships</strong> list all your <strong>heartlocked</strong> ships not listed in <strong>Current Goals</strong>.
+            If one of your ships is not yet reaching her remodel level, she will show up in <strong>Recommended</strong> section with target level set to the minimal remodel level.
+            Otherwise she will appear in <strong>Other Ships</strong> section with more general goals (Level 99 or Level 180).</p>
+        </li>
+      </ul>
+    </div>
+    <div class="help_q">Where has map selector gone? What is <code>Base Exp</code>?</div>
+    <div class="help_a">
+      <p>Since game phase 2 has changed the experience distribution of normal maps, now exps gained from battles are different by enemy composites, no longer the same value by maps.</p>
+      <p>So instead of choosing a map to get the mapped Base Exp, now you can directly input the expected (maybe average) Base Exp value of the node(s) from where you are going to grind. <code>Base Exp</code> value can be found at right-top of in-game battle result screen, or the <code>Node EXP</code> after expanding Nodes in your Strategy Room Maps History page.</p>
+      <p>To account <code>Base Exp</code> from PvP battles, just use the one at right-top of in-game PvP battle result screen, or hover on the battle rank in your Strategy Room PvP History page, if no training cruiser involved. For average exp among PvP battles, you have to evaluate it by yourself, and take training cruiser modifier into account if any.</p>
+    </div>
+    <div class="help_q">How goal template works?</div>
+    <div class="help_a">
+      <p>When adding a ship leveling goal, all enabled templates are attempted in order and the first template that has a matching ship type will be applied to that ship.</p>
+      <p>For example, assume if you have the following templates in order:</p>
+      <ol style="list-style-type: decimal">
+        <li><code>CL,DD</code> with map 1-5 and some other settings</li>
+        <li><code>CL,DD,CAV</code> with map 5-4 and some other settings</li>
+        <li><code>Any</code> with map 3-2 and some other settings</li>
+      </ol>
+      <p>The first template matches ship type &quot;light cruisers(CL) or destroyers(DD)&quot;; the second template matches ship type &quot;light cruisers(CL) or destroyers(DD) or aviation cruisers(CAV)&quot;; and the third one matches any ship type.</p>
+      <p>When a destroyer is added to leveling goal, despite all 3 templates match her ship type, only the first template is applied, her map will be set to 1-5 and so does other leveling settings. When an aviation cruiser is added, the second template is applied because this is the first one that matches her ship type. Similarly when a battleship is added, the third template is applied.</p>
+    </div>
+    <div class="help_q">How to use goal templates?</div>
+    <div class="help_a">
+      <ul>
+        <li>&quot;New template&quot; link create a new template with lowest priority (at the end of the list)</li>
+        <li>click green buttons (up / down) to change template orders.</li>
+        <li>click &quot;Enabled&quot; / &quot;Disabled&quot; to toggle a template (a disabled template won't be applied automatically)</li>
+        <li>&quot;X&quot; removes a template, &quot;E&quot; changes a template to edit mode, &quot;S&quot; saves changes.</li>
+        <li>&quot;Apply to Current Goals&quot; does what its name suggests. Before template application, it will first pop up a confirm message listing all ships in current goals it can affect.</li>
+        <li>&quot;Highlight Coverage&quot; highlights all ships it can match. &quot;Clear Highlight&quot; can then be used to clear highlights. (Note that even if a template filter highlights a ship, that doesn't mean this template will be auto-applied to that ship, either because other templates have higher priority or this template is disabled)</li>
+      </ul>
+    </div>
+    <div class="help_q">Tell me more about ship type filters!</div>
+    <div class="help_a"><p>The ship type filter is a comma-separated list of ship types, for now only English abbrs and <code>*</code>(will be explained shortly) are accepted (case-insensitive), following inputs are all valid:</p>
+      <ul>
+        <li><code>cl, dd,ca</code></li>
+        <li><code>CL,    DD, CA, DD, CA</code></li>
+        <li><code>*</code></li>
+        <li><code>*, ca, dd</code></li>
+      </ul>
+      <p>Don't worry about case or putting extra spaces or having duplicated stuff when editing, they can be processed properly.</p>
+      <p>The English abbreviations of ship types is also used in &quot;Ship List&quot; tab of strategy room: setting ship type filter to <code>CL,DD,CA</code> selects exactly the same list of ships as only turning on <code>DD</code>, <code>CL</code>, <code>CA</code> filters in &quot;Ship List&quot; tab.</p>
+      <p><code>*</code> is a wildcard that matches all ship type, and any ship type filter containing <code>*</code> matches all ships. (Note that despite <code>*</code> is shown as <code>Any</code> in view mode, <code>Any</code> is an invalid ship type and you should always use <code>*</code> when editing.)</p>
+      <p>You can keep a template with ship type <code>*</code> at the end of the template list, to serve as a &quot;default setting&quot;.</p>
+    </div>
+  </div>
+
+  <div class="box_control">
+    <dl class="box_control_line">
+      <dt>{{ $t('ExpcalcSectionsLabel') }}</dt>
+      <dd class="hover toggle" :class="{ active: settings.showGoalTemplates }" @click="toggleSection('showGoalTemplates')">{{ $t('ExpcalcSectionsToggleGoalTemplates') }}</dd>
+      <dd class="hover toggle" :class="{ active: settings.showRecommended }" @click="toggleSection('showRecommended')">{{ $t('ExpcalcSectionsToggleRecommended') }}</dd>
+      <dd class="hover toggle" :class="{ active: settings.showOtherShips }" @click="toggleSection('showOtherShips')">{{ $t('ExpcalcSectionsToggleOtherShips') }}</dd>
+    </dl>
+    <dl class="box_control_line">
+      <dt>{{ $t('ExpcalcHighlightLabel') }}</dt>
+      <dd class="btn_hl_clear hover toggle" @click="setHighlight('')">{{ $t('ExpcalcHighlightButtonClearAll') }}</dd>
+      <dd class="btn_hl_close_to_remodel hover toggle" @click="setHighlight('closeToRemodel')">{{ $t('ExpcalcHighlightButtonCloseToRemodel') }}</dd>
+      <dd class="btn_hl_can_be_remodelled hover toggle" @click="setHighlight('canBeRemodelled')">{{ $t('ExpcalcHighlightButtonCanBeRemodelled') }}</dd>
+    </dl>
+    <!-- Shown only while "close to remodel" highlights are on -->
+    <dl class="box_control_line line_close_to_remodel" v-if="highlight.mode === 'closeToRemodel'">
+      <dt>{{ $t('ExpcalcHighlightLevelDiffLabel') }}</dt>
+      <dd><input type="text" id="inp_lvl_diff" v-model="levelDiffInput" @blur="saveLevelDiff" @keydown.enter.prevent="saveLevelDiff"></dd>
+    </dl>
+    <dl class="box_control_line order_line">
+      <dt>{{ $t('ExpcalcOrderByLabel') }}</dt>
+      <dd v-for="[type, term] in orderTypes" :key="type" class="hover toggle" :class="['order_' + type, orderClass(type)]"
+        @click="changeOrder(type, $event)">{{ $t(term) }}</dd>
+    </dl>
+  </div>
+
+  <div class="page_padding section_expcalc">
+    <div class="page_section sticky_top">{{ $t('ExpcalcCurrentGoalsLabel') }}</div>
+    <div class="section_body box_goals">
+      <div v-for="row in rows.goals" :key="row.rosterId" class="ship_goal"
+        :class="[highlighted[row.rosterId], { goaled: row.goaled, editing: editing[row.rosterId] }]">
+        <div class="ship_col ship_icon shipiconbox hover"><img :src="row.icon" :title="row.title" @click="openShip(row)"></div>
+        <div class="ship_col ship_info">
+          <div class="ship_name">{{ row.name }}</div>
+          <div class="ship_type">{{ row.stype }}</div>
+        </div>
+        <div class="ship_col ship_lv">
+          <div class="ship_label">{{ $t('ExpcalcShipLevelLabel') }}</div>
+          <div class="ship_value">{{ row.level }}</div>
+        </div>
+        <div class="ship_col ship_target">
+          <div class="ship_label">{{ $t('ExpcalcLevelGoalLabel') }}</div>
+          <div class="ship_input" v-if="editing[row.rosterId]"><input type="text" v-model="editing[row.rosterId].target"></div>
+          <div class="ship_value" v-else>{{ row.targetLevel }}</div>
+        </div>
+        <div class="ship_col ship_exp">
+          <div class="ship_label">{{ $t('ExpcalcExpLeftLabel') }}</div>
+          <div class="ship_value">{{ row.expLeft }}</div>
+        </div>
+        <div class="ship_col ship_result">
+          <div class="ship_label">{{ $t('ExpcalcBattlesLeftLabel') }}</div>
+          <div class="ship_value">{{ row.battlesLeft }}</div>
+        </div>
+        <div class="ship_col ship_baseexp">
+          <div class="ship_label">{{ $t('ExpcalcBaseExpLabel') }}</div>
+          <div class="ship_input" v-if="editing[row.rosterId]"><input type="text" v-model="editing[row.rosterId].baseExp"></div>
+          <div class="ship_value" v-else>{{ row.baseExp }}</div>
+        </div>
+        <div class="ship_col ship_rank">
+          <div class="ship_label">{{ $t('ExpcalcBattleRankLabel') }}</div>
+          <div class="ship_input" v-if="editing[row.rosterId]">
+            <select v-model.number="editing[row.rosterId].rank">
+              <option v-for="option in rankOptions" :key="option.value" :value="option.value">{{ option.name }}</option>
+            </select>
+          </div>
+          <div class="ship_value" v-else>{{ row.battleRank }}</div>
+        </div>
+        <div class="ship_col ship_fs">
+          <div class="ship_label">{{ $t('ExpcalcIsFlagshipLabel') }}</div>
+          <div class="ship_input" v-if="editing[row.rosterId]"><input type="checkbox" v-model="editing[row.rosterId].flagship"></div>
+          <div class="ship_value yes_or_no" :class="{ bool_no: !row.isFlagship }" v-else>{{ boolText(row.isFlagship) }}</div>
+        </div>
+        <div class="ship_col ship_mvp">
+          <div class="ship_label">{{ $t('ExpcalcIsMvpLabel') }}</div>
+          <div class="ship_input" v-if="editing[row.rosterId]"><input type="checkbox" v-model="editing[row.rosterId].mvp"></div>
+          <div class="ship_value yes_or_no" :class="{ bool_no: !row.isMvp }" v-else>{{ boolText(row.isMvp) }}</div>
+        </div>
+        <div class="ship_buttons">
+          <div class="ship_btn hover ship_save" v-if="editing[row.rosterId]" @click="saveGoal(row)">{{ $t('ExpcalcSaveButton') }}</div>
+          <div class="ship_btn hover ship_edit" v-else @click="editGoal(row)">{{ $t('ExpcalcEditButton') }}</div>
+          <div class="ship_btn hover ship_rem" @click="removeGoal(row)">{{ $t('ExpcalcRemoveButton') }}</div>
+        </div>
+      </div>
+    </div>
+
+    <template v-if="settings.showGoalTemplates">
+      <div class="page_section sticky_top">{{ $t('ExpcalcGoalTemplatesLabel') }}</div>
+      <div class="section_body box_goal_templates">
+        <div v-for="(item, index) in templates" :key="item.key" class="goal_template" :class="{ disabled: !item.data.enable }">
+          <div class="setting_group">
+            <div class="goal_col goal_type">
+              <div class="goal_label">{{ $t('ExpcalcTemplateShipTypesLabel') }}</div>
+              <div class="goal_input" v-if="item.form"><input type="text" name="stype" v-model="item.form.stype"></div>
+              <div class="goal_value" v-else>{{ templateStypeText(item) }}</div>
+            </div>
+            <div class="goal_col goal_baseexp">
+              <div class="goal_label">{{ $t('ExpcalcBaseExpLabel') }}</div>
+              <div class="goal_input" v-if="item.form"><input type="number" name="baseexp" v-model="item.form.baseExp"></div>
+              <div class="goal_value" v-else>{{ item.data.baseExp }}</div>
+            </div>
+            <div class="goal_col goal_rank">
+              <div class="goal_label">{{ $t('ExpcalcBattleRankLabel') }}</div>
+              <div class="goal_input" v-if="item.form">
+                <select v-model.number="item.form.rank">
+                  <option v-for="option in rankOptions" :key="option.value" :value="option.value">{{ option.name }}</option>
+                </select>
+              </div>
+              <div class="goal_value" v-else>{{ rankNames[item.data.rank] }}</div>
+            </div>
+            <div class="goal_col goal_fs">
+              <div class="goal_label">{{ $t('ExpcalcIsFlagshipLabel') }}</div>
+              <div class="goal_input" v-if="item.form"><input type="checkbox" v-model="item.form.flagship"></div>
+              <div class="goal_value yes_or_no" :class="{ bool_no: !item.data.flagship }" v-else>{{ boolText(item.data.flagship) }}</div>
+            </div>
+            <div class="goal_col goal_mvp">
+              <div class="goal_label">{{ $t('ExpcalcIsMvpLabel') }}</div>
+              <div class="goal_input" v-if="item.form"><input type="checkbox" v-model="item.form.mvp"></div>
+              <div class="goal_value yes_or_no" :class="{ bool_no: !item.data.mvp }" v-else>{{ boolText(item.data.mvp) }}</div>
+            </div>
+            <div class="goal_btn hover goal_save" v-if="item.form" @click="saveTemplate(item)">{{ $t('ExpcalcSaveButton') }}</div>
+            <div class="goal_btn hover goal_edit" v-else @click="editTemplate(item)">{{ $t('ExpcalcEditButton') }}</div>
+            <div class="goal_btn hover goal_rem" @click="removeTemplate(index)">{{ $t('ExpcalcRemoveButton') }}</div>
+          </div>
+          <div class="manage_buttons" v-if="!item.form">
+            <div class="goal_btn hover goal_up" @click="swapTemplates(index, index - 1)">{{ $t('ExpcalcTemplateMoveUpButton') }}</div>
+            <div class="goal_btn hover goal_down" @click="swapTemplates(index, index + 1)">{{ $t('ExpcalcTemplateMoveDownButton') }}</div>
+            <div class="goal_btn hover goal_hl_coverage" @click="highlightCoverage(item)">{{ $t('ExpcalcTemplateHighlightButton') }}</div>
+            <div class="goal_btn hover goal_onoff" @click="toggleTemplate(item)">{{ $t(item.data.enable ? 'ExpcalcTemplateEnabledButton' : 'ExpcalcTemplateDisabledButton') }}</div>
+            <div class="goal_btn hover goal_apply" @click="applyTemplate(item)">{{ $t('ExpcalcTemplateApplyButton') }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="section_body gt_content new_template">
+        <a href="#" @click.prevent="newTemplate">{{ $t('ExpcalcNewTemplateButton') }}</a>
+      </div>
+    </template>
+
+    <template v-for="section in [['recommend', 'showRecommended', 'ExpcalcRecommendedLabel'], ['other', 'showOtherShips', 'ExpcalcOtherShipsLabel']]" :key="section[0]">
+      <template v-if="settings[section[1]]">
+        <div class="page_section sticky_top">{{ $t(section[2]) }}</div>
+        <div class="section_body" :class="'box_' + section[0]">
+          <div v-for="row in rows[section[0]]" :key="row.rosterId" class="ship_goal inactive" :class="highlighted[row.rosterId]">
+            <div class="ship_col ship_icon shipiconbox hover"><img :src="row.icon" :title="row.title" @click="openShip(row)"></div>
+            <div class="ship_col ship_info ship_activeOnly">
+              <div class="ship_name">{{ row.name }}</div>
+              <div class="ship_type">{{ row.stype }}</div>
+            </div>
+            <div class="ship_col ship_lv">
+              <div class="ship_label">{{ $t('ExpcalcShipLevelLabel') }}</div>
+              <div class="ship_value">{{ row.level }}</div>
+            </div>
+            <div class="ship_col ship_target">
+              <div class="ship_label">{{ $t('ExpcalcLevelGoalLabel') }}</div>
+              <div class="ship_value">{{ row.targetLevel }}</div>
+            </div>
+            <div class="ship_btn hover ship_add" @click="addGoal(row)">+</div>
+          </div>
+        </div>
+      </template>
+    </template>
+  </div>
+</div>
