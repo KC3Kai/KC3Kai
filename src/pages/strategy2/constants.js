@@ -20,6 +20,7 @@
           "resources",
           "consumables",
           "experience",
+          "showcase",
           "overlodger",
           "databackup",
         ],

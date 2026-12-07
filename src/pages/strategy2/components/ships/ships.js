@@ -64,7 +64,7 @@
          * kancolle-calc.net has been discontinued since May 2026.
          */
         openShowcase() {
-          window.open("../strategy/strategy.html#showcase", "_blank");
+          KC3Strategy2.utils.openPage("showcase");
         },
       },
     }
