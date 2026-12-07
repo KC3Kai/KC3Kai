@@ -34,6 +34,7 @@
           "docking",
           "expcalc",
           "badge",
+          "blueprints",
         ],
       },
       {

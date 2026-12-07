@@ -1,0 +1,89 @@
+<div class="tab_blueprints">
+  <div class="page_title">
+    <span>{{ $t('BlueprintsPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <template v-for="number in 5" :key="number">
+      <div class="help_q" v-html="$t('BlueprintsHelp' + number + 'Q')"></div>
+      <div class="help_a" v-html="$t('BlueprintsHelp' + number + 'A')"></div>
+    </template>
+    <div class="help_more">
+      <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Blueprints" target="_blank">{{ $t('LearnMore') }}</a>
+    </div>
+  </div>
+
+  <div class="view_types">
+    <label class="view_type">
+      <input type="radio" name="view_type" value="owned" :checked="viewType === 'owned'" @change="setViewType('owned')"><span>{{ $t('BlueprintsViewTypeShipsInService') }}</span>
+    </label>
+    <label class="view_type">
+      <input type="radio" name="view_type" value="all" :checked="viewType === 'all'" @change="setViewType('all')"><span>{{ $t('BlueprintsViewTypeAllShips') }}</span>
+    </label>
+    <span class="view_type">{{ $t('BlueprintsFilterHideLabel') }}</span>
+    <label class="view_type">
+      <input type="checkbox" name="hide_unlock" :disabled="viewType === 'all'" :checked="hideUnlock && viewType === 'owned'" @change="toggleFilter('hideUnlock')"><span>{{ $t('BlueprintsFilterUnlockShips') }}</span>
+    </label>
+    <label class="view_type">
+      <input type="checkbox" name="hide_dupe" :disabled="viewType === 'all'" :checked="hideDupe && viewType === 'owned'" @change="toggleFilter('hideDupe')"><span>{{ $t('BlueprintsFilterDupeRemodels') }}</span>
+    </label>
+    <label class="view_type">
+      <input type="checkbox" name="hide_completed" :disabled="viewType === 'all'" :checked="hideCompleted && viewType === 'owned'" @change="toggleFilter('hideCompleted')"><span>{{ $t('BlueprintsFilterCompleted') }}</span>
+    </label>
+  </div>
+
+  <!-- SHIP LIST -->
+  <div class="page_padding">
+
+    <!-- HEADER LABELS AND ICONS -->
+    <div class="ship_header">
+      <div class="ship_item">
+        <div class="ship_field hover ship_id" @click="sortBy('id')">{{ $t('ShipListGridTitleId') }}</div>
+        <div class="ship_field hover ship_img" :title="$t('ShipListGridTitleSClassTip')" @click="sortBy('sortno')"></div>
+        <div class="ship_field hover ship_name" @click="sortBy('name')">{{ $t('ShipListGridTitleName') }}</div>
+        <div class="ship_field hover ship_type" @click="sortBy('type')">{{ $t('ShipListGridTitleSType') }}</div>
+        <div class="ship_field hover ship_lv" @click="sortBy('lv')">{{ $t('ShipListGridTitleLevel') }}</div>
+        <div class="ship_field hover need_materials" @click="sortBy('materials')">{{ $t('BlueprintsGridTitleRequirements') }}</div>
+      </div>
+    </div>
+
+    <div class="ship_list">
+      <div v-for="row in rows" :key="row.id" class="ship_item" :class="row.rowClass">
+        <div class="ship_field ship_id">{{ row.id }}</div>
+        <div class="ship_field ship_img hover"><img class="ship_icon shipiconimg" :src="row.icon" :alt="row.masterId" @click="openShip(row.masterId)"></div>
+        <div class="ship_field ship_name" :class="{ 'ship_kekkon-color': row.level >= 100 }">{{ row.name }}</div>
+        <div class="ship_field ship_type">{{ row.type }}</div>
+        <div class="ship_field ship_lv"><span>{{ $t('LevelShort') }}</span> <span class="value" :class="row.levelClass">{{ row.level }}</span></div>
+        <div class="ship_field need_materials">
+          <div v-for="(material, index) in row.materials" :key="index" class="ship_field icon" :class="{ limited: viewType === 'all' }" :data-from="material.from">
+            <img :src="material.icon"><span :class="{ used: material.used }">{{ material.name }}</span>
+          </div>
+          <div v-if="row.remodelTo" class="ship_field icon limited">
+            <img src="/assets/img/ui/arrow.png"><img class="shipiconimg hover" :src="row.remodelTo.icon" :alt="row.remodelTo.masterId" @click="openShip(row.remodelTo.masterId)"><span>{{ row.remodelTo.name }}</span>
+          </div>
+        </div>
+        <div class="ship_field ship_stat_icon ship_lock" v-if="row.unlocked"><img src="../../assets/img/client/heartlock-x.png"></div>
+      </div>
+    </div>
+
+    <template v-if="loaded">
+      <div class="total summary">
+        <div class="summary_item">{{ $t('BlueprintsFooterInDemandLabel') }}</div>
+        <div class="total_items">
+          <div class="summary_item"><img src="/assets/img/client/ship.png"><span>{{ summary.shipCount }}</span></div>
+          <div class="summary_item" v-for="item in summary.items" :key="item.icon"><img :src="item.icon" :title="item.title"><span>{{ item.text }}</span></div>
+        </div>
+      </div>
+      <div class="owned summary" v-if="summary.items.length">
+        <div class="summary_item">{{ $t('BlueprintsFooterInPossessionLabel') }}</div>
+        <div class="owned_items">
+          <div class="summary_item" v-for="item in summary.owned" :key="item.icon"><img :src="item.icon" :title="item.title"><span>{{ item.text }}</span></div>
+        </div>
+      </div>
+    </template>
+  </div>
+</div>
