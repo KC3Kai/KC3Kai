@@ -32,6 +32,7 @@
           "builds",
           "lscs",
           "docking",
+          "expcalc",
         ],
       },
       {

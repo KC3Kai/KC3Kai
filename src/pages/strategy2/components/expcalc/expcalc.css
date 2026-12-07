@@ -1,0 +1,369 @@
+/* #region PAGE */
+
+.tab_expcalc .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+.tab_expcalc .box_control {
+  margin: 0 0 3px 0;
+  line-height: 34px;
+  padding-bottom: 5px;
+}
+
+.tab_expcalc .box_control_line {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 5px 10px 0 10px;
+}
+
+.tab_expcalc .box_control_line dt {
+  font-weight: inherit;
+}
+
+.tab_expcalc .box_control_line #inp_lvl_diff {
+  width: 40px;
+  height: 20px;
+  margin-left: 5px;
+}
+
+.tab_expcalc .box_control_line .hover {
+  padding: 0 5px;
+  margin: 0 0 0 4px;
+}
+
+.tab_expcalc .box_control_line dd.up:after {
+  content: " ▲";
+  font-size: 12px;
+  vertical-align: text-top;
+}
+
+.tab_expcalc .box_control_line dd.down:after {
+  content: " ▼";
+  font-size: 12px;
+  vertical-align: text-top;
+}
+
+.tab_expcalc .box_goals,
+.tab_expcalc .box_recommend {
+  margin: 0 0 20px 0;
+}
+
+.tab_expcalc .box_other {
+  margin: 0 0 10px 0;
+}
+
+.tab_expcalc .box_recommend,
+.tab_expcalc .box_other {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* #endregion */
+
+/* #region RECORD */
+
+.tab_expcalc .ship_goal {
+  display: flex;
+  height: 40px;
+  border-radius: 8px;
+  margin: 0 0 3px 0;
+  padding: 2px 4px;
+  line-height: 34px;
+}
+
+.tab_expcalc .ship_goal .ship_col {
+  flex: none;
+  height: 34px;
+  margin: 0 2px 0 0;
+  overflow: hidden;
+}
+
+.tab_expcalc .ship_goal .ship_label {
+  height: 14px;
+  line-height: 14px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.tab_expcalc .ship_goal .ship_value {
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.tab_expcalc .ship_goal .ship_input {
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.tab_expcalc .ship_goal .ship_input input[type=text] {
+  width: 50px;
+  height: 20px;
+  border: 1px solid #a9a9a9;
+  text-align: center;
+}
+
+.tab_expcalc .ship_goal .ship_input select {
+  height: 20px;
+  border: 1px solid #a9a9a9;
+}
+
+/* #endregion */
+
+/* #region COLUMNS */
+
+.tab_expcalc .ship_goal .ship_icon {
+  width: 34px;
+  height: 34px;
+  line-height: 36px;
+  margin: 0 3px 0 0;
+  border-radius: 17px;
+  padding: 0;
+}
+
+.tab_expcalc .ship_goal .ship_icon img {
+  width: 36px;
+  height: 36px;
+  margin: -1px 0 0 -1px;
+  position: relative;
+  vertical-align: top;
+}
+
+.tab_expcalc .ship_goal .ship_info {
+  width: 110px;
+  padding: 3px 0 0 0;
+}
+
+.tab_expcalc .ship_goal .ship_name {
+  height: 16px;
+  line-height: 16px;
+  color: #039;
+  font-size: 12px;
+  overflow: hidden;
+  font-weight: bold;
+}
+
+.tab_expcalc .ship_goal .ship_type {
+  height: 12px;
+  line-height: 12px;
+  color: #8ac;
+  font-size: 12px;
+}
+
+.tab_expcalc .ship_goal .ship_lv,
+.tab_expcalc .ship_goal .ship_target,
+.tab_expcalc .ship_goal .ship_rank,
+.tab_expcalc .ship_goal .ship_fs,
+.tab_expcalc .ship_goal .ship_mvp {
+  width: 50px;
+}
+
+.tab_expcalc .ship_goal .ship_exp,
+.tab_expcalc .ship_goal .ship_baseexp {
+  width: 70px;
+}
+
+.tab_expcalc .ship_goal .ship_exp .ship_value {
+  font-size: 13px;
+}
+
+.tab_expcalc .ship_goal .ship_result {
+  width: 60px;
+}
+
+.tab_expcalc .ship_goal .ship_buttons {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 3px;
+  margin-left: auto;
+}
+
+.tab_expcalc .ship_goal .ship_btn {
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  border-radius: 17px;
+  margin: 5px 0 3px 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  padding: 0;
+}
+
+.tab_expcalc .ship_goal .ship_add {
+  margin-left: auto;
+  background: #3c9;
+  line-height: 22px;
+  font-size: 20px;
+}
+
+.tab_expcalc .ship_goal .ship_rem {
+  background: #c77;
+}
+
+.tab_expcalc .ship_goal .ship_edit {
+  background: #58b;
+}
+
+.tab_expcalc .ship_goal .ship_save {
+  background: #3c9;
+}
+
+/* #endregion */
+
+/* #region INACTIVE OVERRIDES */
+
+.tab_expcalc .ship_goal.inactive {
+  width: 160px;
+  margin: 0 5px 3px 0;
+}
+
+.tab_expcalc .ship_goal.inactive .ship_lv,
+.tab_expcalc .ship_goal.inactive .ship_target {
+  width: 40px;
+}
+
+/* #endregion */
+
+/* #region GOAL TEMPLATE */
+
+.tab_expcalc .goal_template {
+  min-height: 80px;
+  border-radius: 8px;
+  margin: 0 0 3px 0;
+  padding: 2px 4px;
+  line-height: 34px;
+}
+
+.tab_expcalc .goal_template.disabled {
+  background: #bbb;
+  border: 1px solid #555;
+}
+
+.tab_expcalc .goal_template .setting_group,
+.tab_expcalc .goal_template .manage_buttons {
+  display: flex;
+}
+
+.tab_expcalc .goal_template .goal_col {
+  overflow: hidden;
+}
+
+.tab_expcalc .goal_template .goal_label {
+  height: 14px;
+  line-height: 14px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.tab_expcalc .goal_template .goal_value {
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  color: #039;
+}
+
+.tab_expcalc .goal_template .goal_input {
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.tab_expcalc .goal_template .goal_input input[type=text],
+.tab_expcalc .goal_template .goal_input input[type=number] {
+  width: 90%;
+  height: 20px;
+  border: 1px solid #a9a9a9;
+}
+
+.tab_expcalc .goal_template .goal_input select {
+  height: 20px;
+}
+
+.tab_expcalc .goal_template .goal_baseexp .goal_input input {
+  text-align: center;
+}
+
+.tab_expcalc .goal_template .goal_btn {
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  border-radius: 17px;
+  margin: 5px 3px 3px 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  padding: 0;
+}
+
+.tab_expcalc .goal_template .goal_up {
+  background: #070;
+}
+
+.tab_expcalc .goal_template .goal_down {
+  background: #0A0;
+}
+
+.tab_expcalc .goal_template .goal_btn.goal_rem {
+  background: #c77;
+}
+
+.tab_expcalc .goal_template .goal_btn.goal_edit {
+  background: #58b;
+}
+
+.tab_expcalc .goal_template .goal_btn.goal_save {
+  background: #3c9;
+}
+
+.tab_expcalc .goal_template .goal_btn.goal_hl_coverage,
+.tab_expcalc .goal_template .goal_btn.goal_onoff,
+.tab_expcalc .goal_template .goal_btn.goal_apply {
+  background: #58b;
+}
+
+.tab_expcalc .goal_template .goal_btn.goal_hl_coverage {
+  margin-left: 50px;
+  width: 150px;
+}
+
+.tab_expcalc .goal_template .goal_btn.goal_onoff {
+  width: 100px;
+}
+
+.tab_expcalc .goal_template .goal_btn.goal_apply {
+  width: 190px;
+}
+
+.tab_expcalc .goal_template .goal_type {
+  width: 380px;
+}
+
+.tab_expcalc .goal_template .goal_baseexp {
+  width: 70px;
+}
+
+.tab_expcalc .goal_template .goal_rank,
+.tab_expcalc .goal_template .goal_fs,
+.tab_expcalc .goal_template .goal_mvp {
+  width: 50px;
+}
+
+.tab_expcalc .gt_content.new_template {
+  border-radius: 8px;
+  margin: 0 0 3px 0;
+  padding: 2px 4px;
+  line-height: 34px;
+  text-align: center;
+}
+
+/* #endregion */
