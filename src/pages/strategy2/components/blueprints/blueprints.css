@@ -31,14 +31,6 @@
 
 .tab_blueprints .ship_header {
   height: 22px;
-  position: sticky;
-  top: 0;
-  z-index: 9;
-  background: var(--content-bg, #222222);
-}
-
-body.menu_top .tab_blueprints .ship_header {
-  top: 32px;
 }
 
 .tab_blueprints .ship_header .ship_item {

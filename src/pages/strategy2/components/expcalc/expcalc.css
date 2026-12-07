@@ -62,22 +62,6 @@
 
 /* #endregion */
 
-/* #region SECTIONS */
-
-.tab_expcalc .section_expcalc .page_section {
-  /* Sibling headers: the next one scrolls up and covers the previous one. */
-  position: sticky;
-  top: 0;
-  z-index: 9;
-  background: var(--content-bg, #222222);
-}
-
-body.menu_top .tab_expcalc .section_expcalc .page_section {
-  top: 32px;
-}
-
-/* #endregion */
-
 /* #region RECORD */
 
 .tab_expcalc .ship_goal {

@@ -97,7 +97,7 @@
   </div>
 
   <div class="page_padding section_expcalc">
-    <div class="page_section">{{ $t('ExpcalcCurrentGoalsLabel') }}</div>
+    <div class="page_section sticky_top">{{ $t('ExpcalcCurrentGoalsLabel') }}</div>
     <div class="section_body box_goals">
       <div v-for="row in rows.goals" :key="row.rosterId" class="ship_goal"
         :class="[highlighted[row.rosterId], { goaled: row.goaled, editing: editing[row.rosterId] }]">
@@ -156,7 +156,7 @@
     </div>
 
     <template v-if="settings.showGoalTemplates">
-      <div class="page_section">{{ $t('ExpcalcGoalTemplatesLabel') }}</div>
+      <div class="page_section sticky_top">{{ $t('ExpcalcGoalTemplatesLabel') }}</div>
       <div class="section_body box_goal_templates">
         <div v-for="(item, index) in templates" :key="item.key" class="goal_template" :class="{ disabled: !item.data.enable }">
           <div class="setting_group">
@@ -209,7 +209,7 @@
 
     <template v-for="section in [['recommend', 'showRecommended', 'ExpcalcRecommendedLabel'], ['other', 'showOtherShips', 'ExpcalcOtherShipsLabel']]" :key="section[0]">
       <template v-if="settings[section[1]]">
-        <div class="page_section">{{ $t(section[2]) }}</div>
+        <div class="page_section sticky_top">{{ $t(section[2]) }}</div>
         <div class="section_body" :class="'box_' + section[0]">
           <div v-for="row in rows[section[0]]" :key="row.rosterId" class="ship_goal inactive" :class="highlighted[row.rosterId]">
             <div class="ship_col ship_icon shipiconbox hover"><img :src="row.icon" :title="row.title" @click="openShip(row)"></div>

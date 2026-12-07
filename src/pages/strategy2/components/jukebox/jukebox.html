@@ -29,7 +29,7 @@
 
   <div class="page_padding">
     <div class="music-container">
-      <div class="music-types">
+      <div class="music-types sticky_top">
         <div v-for="item in types" :key="item.type" class="type hover" :class="{ active: item.type === type }" @click="selectType(item.type)">{{ item.label }}</div>
       </div>
       <div class="music-list" :class="listClass">

@@ -54,16 +54,7 @@ body .tab_jukebox .music-player {
 .tab_jukebox .music-container .music-types {
   display: flex;
   gap: 8px;
-  position: sticky;
-  top: 0;
-  z-index: 9;
   padding: 4px 0;
-  background: var(--content-bg, #222222);
-}
-
-/* the top menu is 32px tall, see strategy.css `body.menu_top #menu` */
-body.menu_top .tab_jukebox .music-container .music-types {
-  top: 32px;
 }
 
 .tab_jukebox .music-container .music-types .type {

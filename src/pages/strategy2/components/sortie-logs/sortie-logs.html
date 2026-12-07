@@ -6,7 +6,7 @@
     <sortie-log-maps :maps="maps" :world="selectedWorld" :selected-map="selectedMap" :mode="mode" @select="onMap"></sortie-log-maps>
   </div>
 
-  <div class="sortie_sticky">
+  <div class="sortie_sticky sticky_top">
     <sortie-log-controls :page="page" :total-pages="totalPages" :total-count="totalCount" :items-per-page="itemsPerPage" :page-sizes="pageSizes" :loading="loading" :batch="batch" :mode="mode" @page="setPage" @page-size="setItemsPerPage" @batch-toggle="onBatchToggle"></sortie-log-controls>
   </div>
 

@@ -158,15 +158,6 @@
 .tab_shipquests .ship_header {
   width: 100%;
   height: 22px;
-  position: sticky;
-  top: 0;
-  z-index: 9;
-  background: var(--content-bg, #222222);
-}
-
-/* the top menu is 32px tall, see strategy.css `body.menu_top #menu` */
-body.menu_top .tab_shipquests .ship_header {
-  top: 32px;
 }
 
 .tab_shipquests .ship_header .ship_item {

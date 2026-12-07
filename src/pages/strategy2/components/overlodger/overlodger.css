@@ -274,18 +274,6 @@
 .tab_overlodger .lodger-data .materials .material.csm {
 }
 
-/* Keep the material icon header visible while the entries scroll */
-.tab_overlodger .lodger-data.materials-head {
-  position: sticky;
-  top: 0;
-  z-index: 9;
-  background: var(--content-bg, #222222);
-}
-/* the top menu is 32px tall, see strategy.css `body.menu_top #menu` */
-body.menu_top .tab_overlodger .lodger-data.materials-head {
-  top: 32px;
-}
-
 /* One icon header above the entries; row icons are hidden */
 .tab_overlodger .lodger-data:not(.materials-head) .materials .material img {
   display: none;

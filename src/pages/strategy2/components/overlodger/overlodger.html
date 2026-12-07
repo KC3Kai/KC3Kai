@@ -121,7 +121,7 @@
   <div class="page_padding">
     <div class="lodger-statistics">
       <p class="lodger-header">{{ header }}</p>
-      <div class="lodger-data materials-head">
+      <div class="lodger-data materials-head sticky_top">
         <div class="materials">
           <div v-for="(icon, index) in icons" :key="icon" class="material" :class="[icon, index < 4 ? 'rsc' : 'csm']">
             <img :src="'/assets/img/client/' + icon + '.png'" />

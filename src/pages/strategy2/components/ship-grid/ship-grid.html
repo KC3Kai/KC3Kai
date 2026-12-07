@@ -1,4 +1,4 @@
-<div class="ship_header">
+<div class="ship_header sticky_top">
   <div class="ship_item" :style="headerStyle">
     <div class="ship_field hover ship_id" data-type="id" :style="cellStyle('id')" :class="[cellClass('id'), { sorted: isSorted('id') }]" @click="sort('id')">{{ $t('ShipListGridTitleId') }}</div>
     <div class="ship_field ship_img" :style="cellStyle('img')" :class="cellClass('img')"></div>
