@@ -7,7 +7,18 @@
 
 .tab_showcase label {
   margin-bottom: 0;
-  font-weight: inherit;
+}
+
+.tab_showcase .option {
+  /* Vue drops the whitespace between label and input that spaced them in the classic room. */
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tab_showcase .option input {
+  /* Bootstrap gives checkboxes a top margin, which puts them off center. */
+  margin: 0;
 }
 
 /* #endregion */
