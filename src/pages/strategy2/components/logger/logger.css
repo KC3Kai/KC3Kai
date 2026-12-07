@@ -9,20 +9,31 @@
 
 .tab_logger .filter_row {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
 }
 
 .tab_logger .filters {
   display: flex;
   flex-wrap: wrap;
+  flex: 1;
+  gap: 0 10px;
 }
 
+/* the classic contexts line is below the log types and the clear button */
 .tab_logger .filter_row .filters:nth-child(2) {
-  flex: 1;
+  flex-basis: 100%;
+  order: 1;
 }
 
 .tab_logger .entry_filter {
-  margin-right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tab_logger .entry_filter input {
+  margin: 0;
 }
 
 .tab_logger .filter_label {
