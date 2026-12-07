@@ -1,0 +1,231 @@
+/* #region LAYOUT */
+
+.tab_quotes .quotes_body {
+  display: flex;
+}
+
+.tab_quotes .ship_list {
+  flex: none;
+  width: 180px;
+  height: 800px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  border: 1px solid #ccc;
+  background: #ffc;
+  border-radius: 8px 0 0 8px;
+  margin-top: 10px;
+}
+
+.tab_quotes .part_right {
+  flex: 1;
+  min-width: 0;
+  max-width: 495px;
+  height: 800px;
+  border: 1px solid #ccc;
+  border-radius: 0 8px 8px 0;
+  padding-left: 5px;
+  margin-top: 10px;
+}
+
+/* #endregion */
+
+/* #region SHIP LIST */
+
+.tab_quotes .ship_list .ship_entity:hover {
+  background: #cfc;
+}
+
+.tab_quotes .ship_list .ship_head {
+  display: flex;
+}
+
+.tab_quotes .ship_list .ship_entity .ship_icon {
+  width: 20px;
+  height: 20px;
+}
+
+.tab_quotes .ship_list .ship_entity .ship_icon img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.tab_quotes .ship_list .ship_entity .ship_name {
+  width: 141px;
+  height: 20px;
+  padding: 0 0 0 1px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tab_quotes .ship_list .ship_entity .ship_pg_box {
+  display: flex;
+  width: 152px;
+  height: 12px;
+  margin: 4px 3px 0;
+  background: #777;
+  border: 1px solid #333;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.tab_quotes .ship_list .ship_entity .ship_pg_val1 {
+  height: 10px;
+  background: #66ff66;
+}
+
+.tab_quotes .ship_list .ship_entity .ship_pg_val2 {
+  height: 10px;
+  background: #6666ff;
+}
+
+/* #endregion */
+
+/* #region SHIP INFO */
+
+.tab_quotes .part_right .ship_info {
+  display: flex;
+  width: 100%;
+  height: 30px;
+}
+
+.tab_quotes .part_right .ship_info .ship_name {
+  flex: 1;
+  min-width: 0;
+  font-size: large;
+  height: 30px;
+  line-height: 30px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_quotes .part_right .ship_info .ctrl_button {
+  height: 24px;
+  line-height: 24px;
+  white-space: nowrap;
+  border-radius: 3px;
+  text-align: center;
+  padding: 1px 5px;
+  margin: 3px 8px 3px 0;
+  border: 1px solid #242;
+  background: #77f;
+}
+
+.tab_quotes .part_right .ship_info .ctrl_button:hover {
+  background: #cfc;
+}
+
+/* #endregion */
+
+/* #region VOICES */
+
+.tab_quotes .part_right .voice_list {
+  overflow-y: scroll;
+  height: 770px;
+}
+
+.tab_quotes .part_right .voice_entity {
+  margin: 2px 0;
+}
+
+.tab_quotes .part_right .voice_entity.missing {
+  background: #ffcccc;
+}
+
+.tab_quotes .part_right .voice_head {
+  display: flex;
+}
+
+.tab_quotes .part_right .voice_entity .division {
+  height: 3px;
+  background: #9ad;
+}
+
+.tab_quotes .part_right .voice_entity .subtitle,
+.tab_quotes .part_right .voice_entity .ref_sub {
+  line-break: strict;
+  word-wrap: normal;
+  overflow-wrap: anywhere;
+}
+
+.tab_quotes .part_right .voice_entity .seasonal {
+  font-size: 12px;
+}
+
+.tab_quotes .part_right .voice_entity .voice {
+  flex: none;
+  width: 110px;
+  height: 20px;
+  line-height: 18px;
+  border-radius: 3px;
+  font-size: 12px;
+  padding-left: 5px;
+  white-space: nowrap;
+}
+
+.tab_quotes .part_right .voice_entity .player {
+  display: flex;
+  justify-content: space-between;
+  flex: none;
+  width: 200px;
+  height: 20px;
+  margin-left: 5px;
+  font-size: 11px;
+  line-height: 20px;
+}
+
+.tab_quotes .part_right .voice_entity .player audio {
+  position: relative;
+  width: 132px;
+  height: 20px;
+  margin-left: -3px;
+}
+
+.tab_quotes .part_right .voice_entity .player audio::-webkit-media-controls {
+  overflow: hidden;
+  background: inherit;
+}
+
+.tab_quotes .part_right .voice_entity .player audio::-webkit-media-controls-enclosure {
+  background: inherit;
+  border-radius: 0;
+  min-height: 20px;
+  height: 20px;
+}
+
+.tab_quotes .part_right .voice_entity .player audio::-webkit-media-controls-panel {
+  background: inherit;
+  height: 20px;
+  padding: 0;
+}
+
+.tab_quotes .part_right .voice_entity .player audio::-webkit-media-controls-mute-button,
+.tab_quotes .part_right .voice_entity .player audio::-webkit-media-controls-volume-slider,
+.tab_quotes .part_right .voice_entity .player audio::-webkit-media-controls-time-remaining-display,
+.tab_quotes .part_right .voice_entity .player audio::-webkit-media-controls-current-time-display {
+  display: none;
+}
+
+.tab_quotes .part_right .voice_entity .player audio::-webkit-media-controls-timeline {
+  padding: 0;
+  margin: 0 15px 0 10px;
+}
+
+.tab_quotes .part_right .voice_entity .player span {
+  margin-right: 5px;
+}
+
+.tab_quotes .part_right .voice_entity.missing .source {
+  color: red;
+}
+
+.tab_quotes .part_right .voice_entity .source {
+  margin-left: auto;
+  max-width: 155px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* #endregion */

@@ -1,0 +1,64 @@
+<div class="tab_badge">
+  <div class="page_title">
+    <span>KanColle Badge Generator</span>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="page_padding">
+    <div class="page_section">Introduction</div>
+    <div class="section_body">
+      This page will export your data to <a href="https://tsunkit.net/fleet/" target="_blank">TsunKit Fleet Roster</a> to generate 'badge' images and allow <a href="https://tsunkit.net/nav/" target="_blank">KCNav</a> to highlight unobtained ships for you in drop results.
+    </div>
+
+    <div class="page_section">Data to include</div>
+    <div class="export_box section_body export_parts bscolor2">
+      <div class="export_field" v-for="field in fields" :key="field.id">
+        <div class="export_col export_check"><input type="checkbox" :id="'ep_' + field.id" v-model="field.checked"></div>
+        <div class="export_col export_name"><label :for="'ep_' + field.id">{{ field.label }}</label></div>
+        <div class="export_col export_value">{{ field.value }}</div>
+      </div>
+    </div>
+
+    <div class="page_section">Data source</div>
+    <div class="export_box section_body export_method bscolor2">
+      <div class="method_choices">
+        <label class="method_choice hover">
+          <input type="radio" id="radio_sl" name="emethod" value="shiplist" v-model="method">
+          <span>From Current Ship List</span>
+        </label>
+        <label class="method_choice hover">
+          <input type="radio" id="radio_pb" name="emethod" value="picturebook" v-model="method">
+          <span>From In-Game Picture Book</span>
+        </label>
+      </div>
+      <div class="desc" v-if="method === 'shiplist'">
+        <div>Use data from the current ship list. Please note that ships that you had before but somehow scrapped, modfodded, or sunk in favor of more ship slots will not show up. If you want to show everything that you had so far, even in the past, use the Picture Book option.</div>
+      </div>
+      <div class="desc" v-else>
+        <div>Use data from the in-game picture book / album / kandex / library. This will export ships you had even in the past which had been lost, probably in favor of more ship slots. This however, will require you to visit the MAIN pages on the IN-GAME picture book for us to collect data. You just need to visit all the MAIN pages (not the sub-pages). Also, you DO NOT need to wait for all images to load.</div>
+        <div>Status:</div>
+        <div v-for="line in pictureBookStatus" :key="line">{{ line }}</div>
+        <div>Refresh this page to update the states. And No, we will not add the feature to re-select the previous choice when you refresh.</div>
+      </div>
+    </div>
+
+    <div class="page_section">Language</div>
+    <div class="export_box section_body export_lang bscolor2">
+      <label class="lang_choice" v-for="language in languages" :key="language.id" :for="'radio_' + language.id">
+        <input type="radio" :id="'radio_' + language.id" class="hover" name="lang" :value="language.value" v-model="lang">
+        <span class="hover" :class="language.font">{{ language.label }}</span>
+      </label>
+    </div>
+
+    <div class="page_section">Confirm</div>
+    <div class="export_box section_body export_control bscolor2">
+      <a class="do_export hover fscolor3" @click="doExport">Export</a>
+    </div>
+
+    <!-- Starting from chrome 56, a form needs to be attached to document
+      for the submit action to work. See https://github.com/KC3Kai/KC3Kai/issues/1781 -->
+    <form ref="submitForm" class="submit_form" :action="'https://tsunkit.net/fleet/post?lang=' + lang" method="post" target="_blank">
+      <input type="hidden" v-for="(value, name) in postData" :key="name" :name="name" :value="value">
+    </form>
+  </div>
+</div>

@@ -1097,7 +1097,7 @@
 		"hash": -393525169
 	},
 	"381": {
-		"hash": 587145157
+		"hash": 1262955079
 	},
 	"382": {
 		"unlock": [383, 1048],
@@ -1112,6 +1112,9 @@
 	},
 	"385": {
 		"hash": 1590684280
+	},
+	"386": {
+		"hash": 475448355
 	},
 	"401": {},
 	"402": {
@@ -2050,15 +2053,15 @@
 	"865": {},
 	"866": {
 		"unlock": [369],
-		"hash": 1138488451
+		"hash": -2043683727
 	},
 	"867": {
 		"unlock": [868, 1110],
-		"hash": -813984489
+		"hash": 1832867665
 	},
 	"868": {
 		"unlock": [1144],
-		"hash": 1812165432
+		"hash": 1786437169
 	},
 	"869": {
 		"unlock": [427, 874, 982]
@@ -2767,7 +2770,7 @@
 		"rewardConsumables": [8, 0, 8, 4]
 	},
 	"1102": {
-		"unlock": [1116, 1118],
+		"unlock": [1116, 1118, 1172],
 		"rewardConsumables": [0, 0, 10, 4]
 	},
 	"1103": {
@@ -2804,7 +2807,7 @@
 	"1109": {},
 	"1110": {
 		"unlock": [1144],
-		"hash": 1612649284
+		"hash": -681426165
 	},
 	"1111": {
 		"unlock": [1142]
@@ -2901,7 +2904,7 @@
 	"1142": {},
 	"1143": {},
 	"1144": {
-		"hash": 803353603
+		"hash": -1185269476
 	},
 	"1145": {},
 	"1146": {
@@ -2982,6 +2985,7 @@
 	"1171": {
 		"hash": -2068761457
 	},
+	"1172": {},
 	"EoF&RemarksOfDataFormat": {
 		"unlock": ["ID list of quests can be unlocked by this"],
 		"tracking": ["arrays of progress requirements:", ["current progress counter, always 0-started", "counter max value for repeating times of one requirement condition"]],

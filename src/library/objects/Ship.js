@@ -188,8 +188,9 @@ KC3改 Ship Object
 	KC3Ship.prototype.isDummy = function(){ return ! this.exists(); };
 	KC3Ship.prototype.master = function(){ return KC3Master.ship( this.masterId ); };
 	KC3Ship.prototype.name = function(){ return KC3Meta.shipNameById( this.masterId ); };
-	KC3Ship.prototype.stype = function(){
+	KC3Ship.prototype.stype = function(ignoreAlt){
 		var stype = this.master().api_stype;
+		if(ignoreAlt) return KC3Meta.stype(stype);
 		var useAlt = ConfigManager.info_stype_cve && stype === 7 && this.isEscortLightCarrier();
 		return KC3Meta.shipTypeNameSp(this.masterId, stype, useAlt);
 	};
@@ -875,10 +876,30 @@ KC3改 Ship Object
 		isOnShipBonusIncluded = true, isOnShipBonusOnly = false,
 		includeEquipTypes = null, includeEquipIds = null,
 		excludeEquipTypes = null, excludeEquipIds = null){
+		// The frequent calls take all gear and the on-ship bonus. Cache that pair,
+		// keyed by the gear instance ids, so naked stats and tooltips share one pass.
+		const isCacheable = isExslotIncluded === true
+			&& !includeEquipTypes && !includeEquipIds
+			&& !excludeEquipTypes && !excludeEquipIds;
+		const cached = isCacheable && this.statsCache && this.statsCache.equipStats
+			&& this.statsCache.equipStats.exItem === this.ex_item
+			&& this.items.equals(this.statsCache.equipStats.items)
+			? this.statsCache.equipStats.values[apiName] : undefined;
+		if (cached) {
+			if (isOnShipBonusOnly === "both") return [cached.total + cached.bonus, cached.bonus];
+			if (isOnShipBonusOnly) return cached.bonus;
+			return isOnShipBonusIncluded ? cached.total + cached.bonus : cached.total;
+		}
 		var total = 0;
-		const bonusDefs = isOnShipBonusIncluded || isOnShipBonusOnly ? KC3Gear.explicitStatsBonusGears() : false;
+		const equips = this.equipment(isExslotIncluded);
+		let bonusDefs = false;
+		if(isOnShipBonusIncluded || isOnShipBonusOnly) {
+			// The explicit bonus table is heavy to build, and gearless ships have no bonus.
+			// An empty table keeps the `isOnShipBonusOnly === "both"` return shape.
+			bonusDefs = equips.some(equip => equip.exists()) ? KC3Gear.explicitStatsBonusGears() : {};
+		}
 		// Accumulates displayed stats from equipment, and count for special equipment
-		this.equipment(isExslotIncluded).forEach(equip => {
+		equips.forEach(equip => {
 			if(equip.exists()) {
 				const gearMst = equip.master(),
 					mstId = gearMst.api_id,
@@ -899,6 +920,16 @@ KC3改 Ship Object
 		// Add explicit stats bonuses (not masked, displayed on ship) from equipment on specific ship
 		if(bonusDefs) {
 			const onShipBonus = KC3Gear.equipmentTotalStatsOnShipBonus(bonusDefs, this, apiName);
+			if (isCacheable) {
+				this.statsCache = this.statsCache || {};
+				const cache = this.statsCache.equipStats
+					&& this.statsCache.equipStats.exItem === this.ex_item
+					&& this.items.equals(this.statsCache.equipStats.items)
+					? this.statsCache.equipStats
+					: { items: this.items.slice(0), exItem: this.ex_item, values: {} };
+				cache.values[apiName] = { total, bonus: onShipBonus };
+				this.statsCache.equipStats = cache;
+			}
 			if(isOnShipBonusOnly === "both") return [total + onShipBonus, onShipBonus];
 			total = isOnShipBonusOnly ? onShipBonus : total + onShipBonus;
 		}
@@ -5817,7 +5848,7 @@ KC3改 Ship Object
 			KC3Meta.shipReadingName(shipObj.master().api_yomi)
 		);
 		$(".ship_rosterId span", tooltipBox).text(shipObj.rosterId);
-		$(".ship_stype", tooltipBox).text(shipObj.stype());
+		$(".ship_stype", tooltipBox).text(shipObj.stype(true));
 		$(".ship_level span.value", tooltipBox).text(shipObj.level);
 		//$(".ship_level span.value", tooltipBox).addClass(shipObj.levelClass());
 		$(".ship_hp span.hp", tooltipBox).text(shipObj.hp[0]);

@@ -53,6 +53,18 @@
 				}
 			},
 			{
+				"id": "datetime_format",
+				"name": "SettingsDatetimeFormat",
+				"type": "dropdown",
+				"options" : {
+					"tooltip": "SettingsDatetimeFormatTip",
+					"choices" : [
+						[ "default", "SettingsDatetimeFormatDefault" ],
+						[ "iso", "SettingsDatetimeFormatISO" ]
+					]
+				}
+			},
+			{
 				"id": "checkLiveQuests",
 				"name": "SettingsCheckLiveQuests",
 				"type": "check"
@@ -1083,6 +1095,12 @@
 				"options" : {}
 			},
 			{
+				"id" : "api_askReload",
+				"name" : "SettingsReloadIframeConfirmation",
+				"type" : "check",
+				"options" : {}
+			},
+			{
 				"id" : "api_mustPanel",
 				"name" : "SettingsPanelRequirement",
 				"type" : "check",
@@ -1241,6 +1259,20 @@
 				"type" : "check",
 				"options" : {
 					"tooltip": "SettingsFocusGameTabTip"
+				}
+			},
+			{
+				"id" : "game_fps",
+				"name" : "SettingsGameFps",
+				"type" : "dropdown",
+				"options" : {
+					"tooltip": "SettingsGameFpsTip",
+					"casting": "Number",
+					"choices" : [
+						[ "30", "30" ],
+						[ "60", "60" ],
+						[ "120", "120" ]
+					]
 				}
 			},
 			{
@@ -1538,6 +1570,29 @@
 					"tooltip" : "SettingsPanelPvPFriendsTip"
 				}
 			}
+		]
+	},
+	{
+		"section": "SettingsHotkeys",
+		"contents" : [
+			{ "id" : "hotkeys_enabled", "name" : "SettingsHotkeysEnabled", "type" : "check", "options" : {} },
+			{ "id" : "hotkey_toggle", "name" : "SettingsHotkeyToggle", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_fleet_1", "name" : "SettingsHotkeyFleet1", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_fleet_2", "name" : "SettingsHotkeyFleet2", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_fleet_3", "name" : "SettingsHotkeyFleet3", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_fleet_4", "name" : "SettingsHotkeyFleet4", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_fleet_combined", "name" : "SettingsHotkeyFleetCombined", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_lbas", "name" : "SettingsHotkeyLbas", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_activity_basic", "name" : "SettingsHotkeyActivityBasic", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_activity_battle", "name" : "SettingsHotkeyActivityBattle", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_activity_quest", "name" : "SettingsHotkeyActivityQuest", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_activity_exped", "name" : "SettingsHotkeyActivityExped", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_reload_iframe", "name" : "SettingsHotkeyReloadIframe", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_mute", "name" : "SettingsHotkeyMute", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_alert", "name" : "SettingsHotkeyAlert", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_screenshot", "name" : "SettingsHotkeyScreenshot", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_export", "name" : "SettingsHotkeyExport", "type" : "hotkey", "options" : {} },
+			{ "id" : "hotkey_clear_overlays", "name" : "SettingsHotkeyClearOverlays", "type" : "hotkey", "options" : {} }
 		]
 	},
 	{
@@ -1880,6 +1935,28 @@
 				"type" : "check",
 				"options" : {
 					"tooltip" : "SettingsWiderStylesTip"
+				}
+			},
+			{
+				"id" : "sr_width_max",
+				"name" : "SettingsWidthMax",
+				"type" : "small_text",
+				"bound" : {
+					"min" : 0,
+					"max" : 10000,
+					"type" : "Integer"
+				},
+				"options" : {
+					"label" : "px",
+					"tooltip" : "SettingsWidthMaxTip"
+				}
+			},
+			{
+				"id" : "sr_menu_top",
+				"name" : "SettingsMenuTop",
+				"type" : "check",
+				"options" : {
+					"tooltip" : "SettingsMenuTopTip"
 				}
 			},
 			{

@@ -1,0 +1,99 @@
+<div class="tab_locking" @dragover="onPlannerDragOver">
+  <div class="page_title">
+    <span>{{ $t('LockingPlannerPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="toggleHelp">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">How do I mark a ship for a color?</div>
+    <div class="help_a">Drag her icon from the ship list at the bottom, onto designated dropping boxes for each color.</div>
+
+    <div class="help_q">How do I remove a ship from a colored box?</div>
+    <div class="help_a">Double click on her face at box, drag her out of box, or click her tag cell at list repeatedly.</div>
+
+    <div class="help_q">I cannot remove a ship from a colored box?</div>
+    <div class="help_a">You cannot removed ships already locked in game, and are signified by the icon's transparency.</div>
+
+    <div class="help_q">When I click "Clear All", some ships remained</div>
+    <div class="help_a">As I said, ships already locked in game are also locked on the colored boxes here.</div>
+
+    <div class="help_q">The ships get re-arranged after refreshing</div>
+    <div class="help_a">Do not mind the arrangements. This page's goal is to let you plan for the whole fleet's separation into different operations, not to arrange your compositions.</div>
+
+    <div class="help_q">What does <b>Tag</b> column mean?</div>
+    <div class="help_a">If you see number in tag column it means that ship is already locked in game. You can't do anything about game locked ships.
+      Otherwise try clicking inside cell. It should cycle through tags of that ship.
+    </div>
+
+    <div class="help_q">What could I do if tags are less than current in-game event's?</div>
+    <div class="help_a">Please wait for a KC3 update for tag amount, colors and images after event information confirmed.
+      Or you can temporarily set a greater value in settings page, then reload Strategy Room to apply the change.
+    </div>
+
+    <div class="help_q">How to change tag colors via Custom CSS?</div>
+    <div class="help_a"><p>To customize Strategy Room Locking Planner's colors, repeat <code>--lockColor<b>N</b>:</code> line and use your favorite color codes:</p>
+    <pre style="padding:5px 10px 5px 10px;"><code>.tab_locking .planner_area {
+  --lockColor1: #555555 !important;
+  --lockColor2: #aaaaaa !important;
+}</code></pre>
+    <p>To customize devtools info panel's colors, repeat <code>.color-<b>N</b></code> line and set the bgcolors:</p>
+    <pre style="padding:5px 10px 5px 10px;"><code>.module.fleet .locktag.color-1 { background-color: #555555 !important; }
+.module.fleet .locktag.color-2 { background-color: #aaaaaa !important; }</code></pre>
+    </div>
+
+    <div class="help_more">
+      <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Locking">{{ $t('LearnMore') }}</a>
+    </div>
+  </div>
+
+  <div class="planner_area" :style="lockColors">
+    <ship-list
+      ref="list"
+      mode="locking"
+      :columns="columns"
+      :filter-layout="filterLayout"
+      :initial-settings="settings"
+      :lock-plans="lockPlans"
+      @change="saveSettings"
+      @ready="onListReady"
+      @sally-click="cycleLock"
+      @row-dragstart="onRowDragStart"
+      @row-dragend="onRowDragEnd"
+    >
+      <template #toolbar="{ allShips }">
+        <div class="planner_header">
+          <div class="controls">
+            <div class="controls_left" v-show="showLockTabs">
+              <div class="control selectTab tab_all hover" :class="lockTab === 'all' ? 'bscolor1' : 'bscolor3'" @click="switchLockTab('all')">{{ $t('LockingPlannerOperationTypeAll') }}</div>
+              <div class="control selectTab tab_mo hover" :class="lockTab === 'mo' ? 'bscolor1' : 'bscolor3'" @click="switchLockTab('mo')">{{ $t('LockingPlannerOperationTypeMain') }}</div>
+              <div class="control selectTab tab_eo hover" :class="lockTab === 'eo' ? 'bscolor1' : 'bscolor3'" @click="switchLockTab('eo')">{{ $t('LockingPlannerOperationTypeExtra') }}</div>
+            </div>
+            <div class="controls_right">
+              <div class="control toggleFixedScroll hover bscolor1" @click="toggleFixedScroll">{{ $t('LockingPlannerScrollToggleButton') }}</div>
+              <div class="control clearAllPlans hover bscolor1" @click="clearAllPlans">{{ $t('LockingPlannerClearLocksButton') }}</div>
+              <div class="control resetFilters hover bscolor1" @click="resetFilters">{{ $t('LockingPlannerResetFilterButton') }}</div>
+            </div>
+          </div>
+
+          <div class="lock_modes">
+            <div class="tabs">
+              <div class="lock_mode" v-for="index in lockLimit" :key="index" v-show="boxVisible(index - 1)" :class="['lock_mode_' + index, boxClass(index - 1)]" @drop.prevent="dropToBox($event, index - 1)">
+                <div class="map_area"></div>
+                <div class="ship_count">{{ lockBoxShips(index - 1, allShips).planned }} /{{ lockBoxShips(index - 1, allShips).total }}</div>
+                <div class="ships_area">
+                  <div class="lship" v-for="ship in lockBoxShips(index - 1, allShips).ships" :key="ship.id" :class="{ gamelocked: !!ship.sally, plannedlock: !ship.sally }" :draggable="!ship.sally" :title="boxShipTitle(ship)" @dragstart="onBoxDragStart($event, ship)" @dragend="onBoxDragEnd($event, ship)" @dblclick="removePlan(ship)">
+                    <img class="shipiconimg" :src="shipIcon(ship)" />
+                    <div class="level" v-show="showShipLevel">{{ ship.level }}</div>
+                  </div>
+                </div>
+                <div class="drop_area" :title="lockTagTitle(index - 1)" v-html="$t('LockingPlannerDragDropLabel')"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </ship-list>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<strong class="fcolor1">{{ $t('ProfileManagementExport') }}</strong>
+<ul class="fcolor2">
+  <li>
+    <a class="hover export_data fscolor3" @click.prevent="exportProfileData">{{ $t('ProfileExportLocalStorage') }}</a>
+    <span v-html="$t('ProfileExportLocalStorageTip')"></span>
+  </li>
+  <li><a class="hover export_config fscolor3" @click.prevent="exportConfig">{{ $t('ProfileExportConfigs') }}</a></li>
+  <li>
+    <a class="hover export_csv_exped fscolor3" @click.prevent="exportExpedCsv(false)">{{ $t('ProfileExportExpedsCsvAll') }}</a>
+    /
+    <a class="hover export_csv_exped_asw fscolor3" @click.prevent="exportExpedCsv(true)">{{ $t('ProfileExportExpedsCsvNew') }}</a>
+  </li>
+  <li><a class="hover export_csv_build fscolor3" @click.prevent="exportBuild">{{ $t('ProfileExportBuildHistoryCsv') }}</a></li>
+  <li><a class="hover export_csv_craft fscolor3" @click.prevent="exportCraft">{{ $t('ProfileExportCraftHistoryCsv') }}</a></li>
+  <li><a class="hover export_csv_lsc fscolor3" @click.prevent="exportLSC">{{ $t('ProfileExportLscHistoryCsv') }}</a></li>
+  <li><a class="hover export_csv_shiplist fscolor3" @click.prevent="exportShipList">{{ $t('ProfileExportShipListCsv') }}</a></li>
+  <li><a class="hover export_csv_equiplist fscolor3" @click.prevent="exportEquipList">{{ $t('ProfileExportEquipListCsv') }}</a></li>
+  <li><a class="hover export_csv_shipgirl fscolor3" @click.prevent="exportShipgirls($event)">{{ $t('ProfileExportMstShipCsv') }}</a></li>
+  <li><a class="hover export_csv_equipment fscolor3" @click.prevent="exportEquipment($event)">{{ $t('ProfileExportMstGearCsv') }}</a></li>
+  <li><a class="hover export_csv_abyssal fscolor3" @click.prevent="exportAbyssal">{{ $t('ProfileExportAbyssalCsv') }}</a></li>
+  <li><a class="hover export_json_logs fscolor3" @click.prevent="exportLogs">{{ $t('ProfileExportErrorLogs') }}</a></li>
+</ul>

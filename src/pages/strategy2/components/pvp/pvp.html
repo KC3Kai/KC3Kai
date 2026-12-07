@@ -1,0 +1,128 @@
+<div class="tab_pvp">
+  <div class="page_title">
+    <span>{{ $t('PvpHistoryPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <!-- REPLAY NOTICE -->
+    <div class="help_q">About <strong>REPLAY FEATURE</strong></div>
+    <div class="help_a"><p>
+      Left click on a <kbd>REPLAY</kbd> button to download sortie card images. You may watch it at the <strong><a href="https://kc3kai.github.io/kancolle-replay/battleplayer.html" target="_blank"
+      >REPLAY WEBSITE</a></strong>. You can also share this to your friends so they can watch it too. Be careful though, do not upload directly to Facebook or other websites that resize or change the quality of the picture. Try using imgur, puush, Twitter, etc.
+      </p><p>
+      Right clicking on the <kbd>REPLAY</kbd> button will automatically open the <strong><a href="https://kc3kai.github.io/kancolle-replay/battleplayer.html" target="_blank">REPLAY WEBSITE</a></strong> with your replay.<br/>
+      Holding <kbd>Alt</kbd> key and right clicking on the <kbd>REPLAY</kbd> button will open the battle logs instead.
+      </p><p>
+      Hold <kbd>Alt</kbd> key and left click on the <kbd>REPLAY</kbd> button to just copy your replay data (JSON text) to clipboard.
+      </p><p>
+      Hold <kbd>Ctrl</kbd> or <kbd>Meta</kbd> key and left click on the <kbd>REPLAY</kbd> button to upload your replay data to <strong><a href="https://kcrdb.hitomaru.dev/docs" target="_blank">kcrdb.hitomaru.dev</a></strong> and copy a shareable link to clipboard.
+      </p>
+    </div>
+    <div class="help_more">
+      <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-PvP" target="_blank">Learn more</a>
+    </div>
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="page_list page_panel" v-if="totalPages > 0">
+    <ul class="pagination pagination-sm">
+      <li :class="{ disabled: page <= 1 }"><a href="#" @click.prevent="go(1)">{{ $t('TwbsPaginationFirstLabel') }}</a></li>
+      <li :class="{ disabled: page <= 1 }"><a href="#" @click.prevent="go(page - 1)">{{ $t('TwbsPaginationPrevLabel') }}</a></li>
+      <li v-for="number in visiblePages" :key="number" :class="{ active: number === page }"><a href="#" @click.prevent="go(number)">{{ number }}</a></li>
+      <li :class="{ disabled: page >= totalPages }"><a href="#" @click.prevent="go(page + 1)">{{ $t('TwbsPaginationNextLabel') }}</a></li>
+      <li :class="{ disabled: page >= totalPages }"><a href="#" @click.prevent="go(totalPages)">{{ $t('TwbsPaginationLastLabel') }}</a></li>
+    </ul>
+  </div>
+
+  <!-- TOGGLES -->
+  <div class="toggles">
+    <div class="pvp_toggle hover pvp_toggle_ships" :class="{ active: toggleMode === 1 }" @click="toggleMode = 1">{{ $t('PvpHistoryToggleShipData') }}</div>
+    <div class="pvp_toggle hover pvp_toggle_battle" :class="{ active: toggleMode === 2 }" @click="toggleMode = 2">{{ $t('PvpHistoryToggleBattleInfo') }}</div>
+    <div class="pvp_count">{{ countLine }}</div>
+  </div>
+
+  <!-- RECORDS LIST -->
+  <div class="pvp_list page_padding" :class="{ mode_battle: toggleMode === 2 }">
+    <div class="pvp_record" v-for="record in records" :key="record.id">
+      <div class="pvp_column pvp_info">
+        <div class="pvp_id">{{ record.id }}</div>
+        <div class="pvp_date" :title="record.dateTitle">{{ record.date }}</div>
+        <div class="pvp_result"><img :src="'/assets/img/client/ratings/' + record.rating + '.png'" :titlealt="record.resultTip"></div>
+        <div class="pvp_dl hover" @click.prevent="downloadReplay(record.id, $event)" @contextmenu.prevent="downloadReplay(record.id, $event)">{{ $t('PvpHistoryReplayButton') }}</div>
+      </div>
+      <div class="pvp_column pvp_player">
+        <div class="pvp_details_ship" v-for="(ship, index) in record.player" :key="index">
+          <div class="pvp_ship_columm pvp_ship_icon shipiconbox hover" :class="'simg-' + ship.mstId"><img :src="ship.icon" :alt="ship.mstId" @click="openShip(ship.mstId)"></div>
+          <div class="pvp_ship_columm pvp_ship_info">
+            <div class="pvp_ship_infofield pvp_ship_name" :title="ship.name">{{ ship.name }}</div>
+            <div class="pvp_ship_infofield pvp_ship_level">Lv <span>{{ ship.level }}</span><img class="pvp_ship_mvp_icon" v-if="ship.mvp" src="/assets/img/ui/mvp.png"></div>
+          </div>
+          <div class="pvp_ship_columm pvp_ship_items">
+            <div class="pvp_ship_item hover" v-for="(item, itemIndex) in ship.items" :key="itemIndex"><img :src="item.icon" :alt="item.id" :title="item.name" @click="openGear(item.id)"></div>
+          </div>
+          <div class="pvp_ship_ribbon" v-if="ship.ribbon > 0" :class="'r-' + ship.ribbon"><img src="/assets/img/client/ribbons/1.png"></div>
+        </div>
+      </div>
+      <div class="pvp_column pvp_battle">
+        <div class="pvp_battle_box pvp_battle_day">
+          <div class="node_conds">
+            <div class="node_cond node_formation">
+              <div class="node_cond_label">{{ $t('BattleFormation') }}</div>
+              <div class="node_cond_value node_formation">
+                <img class="f" :src="record.battle.fformationIcon" :title="record.battle.fformationText"><span class="vs">vs</span><img class="e" :src="record.battle.eformationIcon" :title="record.battle.eformationText">
+              </div>
+            </div>
+            <div class="node_cond node_cond_detect">
+              <div class="node_cond_label">{{ $t('BattleDetection') }}</div>
+              <div class="node_cond_value node_detect" :class="record.battle.detectClass">{{ record.battle.detect }}</div>
+            </div>
+            <div class="node_cond node_cond_engage">
+              <div class="node_cond_label">{{ $t('BattleEngangement') }}</div>
+              <div class="node_cond_value node_engage" :class="record.battle.engageClass">{{ record.battle.engage }}</div>
+            </div>
+            <div class="node_cond node_cond_contact">
+              <div class="node_cond_label">{{ $t('BattleContact') }}</div>
+              <div class="node_cond_value node_contact">{{ record.battle.contact }}</div>
+            </div>
+            <div class="node_cond node_cond_airbattle">
+              <div class="node_cond_label">{{ $t('BattleAirBattle') }}</div>
+              <div class="node_cond_value node_airbattle" :class="record.battle.airbattleClass">{{ record.battle.airbattle }}</div>
+            </div>
+          </div>
+          <div class="node_planes" :title="record.battle.planesTip">
+            <div class="node_airtype" v-for="plane in record.battle.planes" :key="plane.icon">
+              <div class="node_planeside" v-for="(side, sideIndex) in plane.sides" :key="sideIndex">
+                <div class="node_airicon"><img :src="'/assets/img/items/' + plane.icon + '.png'"></div>
+                <div class="node_airtext">
+                  <span class="node_total">{{ side.total }}</span>
+                  <span class="node_loss">{{ side.loss }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pvp_column pvp_opponent">
+        <div class="pvp_details_ship" v-for="(ship, index) in record.opponent" :key="index">
+          <div class="pvp_ship_columm pvp_ship_icon shipiconbox hover" :class="'simg-' + ship.mstId"><img :src="ship.icon" :alt="ship.mstId" @click="openShip(ship.mstId)"></div>
+          <div class="pvp_ship_columm pvp_ship_info">
+            <div class="pvp_ship_infofield pvp_ship_name" :title="ship.name">{{ ship.name }}</div>
+            <div class="pvp_ship_infofield pvp_ship_level" :title="'HP ' + ship.hp">Lv <span>{{ ship.level }}</span></div>
+            <div class="pvp_ship_infofield pvp_ship_hp">HP <span>{{ ship.hp }}</span></div>
+          </div>
+          <div class="pvp_ship_columm pvp_ship_stats">
+            <div class="pvp_ship_stat" v-for="(stat, statIndex) in ['fp', 'tp', 'aa', 'ar']" :key="stat" :class="['pvp_ship_' + stat, { long: ship.stats[statIndex] > 99 }]">{{ ship.stats[statIndex] }}</div>
+          </div>
+          <div class="pvp_ship_columm pvp_ship_items">
+            <div class="pvp_ship_item hover" v-for="(item, itemIndex) in ship.items" :key="itemIndex"><img :src="item.icon" :alt="item.id" :title="item.name" @click="openGear(item.id)"></div>
+          </div>
+          <div class="pvp_ship_ribbon" v-if="ship.ribbon > 0" :class="'r-' + ship.ribbon"><img src="/assets/img/client/ribbons/1.png"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -12,7 +12,8 @@
         init() {
             this.defineSorters();
             //this.showListRowCallback = this.showShipLockingRow;
-            this.showListRowCallback = (ship, shipRow) => KC3QueueManager.deferTooltip(() => this.showShipLockingRow(ship, shipRow));
+            this.showListRowCallback = (ship, shipRow) => KC3QueueManager.deferTooltip(
+                () => this.showShipLockingRow(ship, shipRow), 5, this.limiter);
             // Amount of locking tags depends on MO/EO settings of each event,
             // order and colors of tag texture see: main.js#BannerPlate.prototype._getTexture,
             // texture sample: http://203.104.209.71/kcs2/img/common/common_event.png
@@ -30,16 +31,35 @@
             this.scrollFixed = !!ConfigManager.sr_locking_fscroll;
             this.currentTab = "all";
             this.isAutoWidthName = true;
+            this.equipMode = 0;
+            this.showEquipIcons = true;
+        }
+
+        /* LEAVE
+        Releases row observers and queued tooltip work.
+        ---------------------------------*/
+        leave() {
+            if (this.limiter) {
+                KC3QueueManager.cancelTooltips(this.limiter);
+                this.limiter = undefined;
+            }
+            KC3ShipListGrid.resetRowTooltips(this.shipListDiv);
         }
 
         /* RELOAD
         Loads latest player or game data if needed.
         ---------------------------------*/
         reload() {
+            PlayerManager.loadFleets();
             KC3ShipManager.load();
             KC3GearManager.load();
+            this.exslotGearsByType = {
+                secGun: KC3Master.equip_exslot_ship(0, "type2", [4]),
+                radar: KC3Master.equip_exslot_ship(0, "type3", [11]),
+                depthCharge: KC3Master.equip_exslot_ship(0, "type2", [15]),
+                landingCraft: KC3Master.equip_exslot_ship(0, "type2", [24, 46]),
+            };
             this.loadShipLockPlan();
-            this.prepareFilters();
             this.prepareShipList(true, this.mapShipLockingStatus);
         }
 
@@ -48,6 +68,10 @@
         ---------------------------------*/
         execute() {
             this.tab = $(".tab_locking");
+            KC3ShipListGrid.applyColumnLayout(this.tab,
+                KC3StrategyConfig.locking.shipColumns);
+            this.loadFilterSettings();
+            this.limiter = KC3QueueManager.newTooltipLimiter(10);
             this.addLockBoxes();
             this.loadLockModeColors();
             $(".map_area, .ships_area", $(".lock_modes")).empty();
@@ -62,6 +86,7 @@
                 }
             });
             $(".clearAllPlans", this.tab).on("click", this.clearAllPlannedLocks.bind(this));
+            $(".resetFilters", this.tab).on("click", () => this.resetAllFilters());
             $(".toggleShipLevel", this.tab).on("click", (e) => {
                 this.showShipLevel = !this.showShipLevel;
                 $(".ships_area .lship .level", this.tab).toggle(this.showShipLevel);
@@ -84,20 +109,72 @@
             });
             this.shipListDiv.on("postShow", ()=> {
                 $(".filters input").each((_, elem) => { elem.disabled = false; });
+                this.filterPanel.applyInputFilters();
                 this.adjustHeight();
                 // Defer another adjustment because at this timing new version chrome still hide dom (fail to get element's size and offset)
                 // `postShow` event no longer effective, schedule to row callbacks limiter queue instead
                 KC3QueueManager.deferTooltip(() => {
-                //setTimeout(() => {
+                    // the tab can be left before this runs, then its DOM is gone
+                    if (!this.tab || !this.tab[0] || !this.tab[0].isConnected) {
+                        return;
+                    }
                     this.switchToLockTab(this.currentTab);
                     this.adjustHeight();
-                //}, Date.now() - startTime);
-                });
+                }, 5, this.limiter);
             });
             this.shipRowTemplateDiv = $(".factory .ship_item", this.tab);
-            this.addFilterUI();
+            this.filterPanel = new KC3ShipFilterPanel(this, {
+                root: this.tab,
+                layout: KC3StrategyConfig.locking.filterLayout,
+                savedFilters: this.filterSettings,
+                exslotGears: this.exslotGearsByType,
+                getEquipMode: () => this.equipMode,
+                getViewValue: (name) => {
+                    if (name === "equip") {
+                        return this.equipMode ? "yes" : "no";
+                    }
+                    if (name === "equipicons") {
+                        return this.showEquipIcons ? "yes" : "no";
+                    }
+                    if (name === "lock") {
+                        return [
+                            "none",
+                            "yes",
+                            "no",
+                        ][this.heartLockMode];
+                    }
+                    return "";
+                },
+                setViewValue: (name, value) => {
+                    if (name === "equip") {
+                        this.equipMode = value === "yes" ? 1 : 0;
+                    } else if (name === "equipicons") {
+                        this.showEquipIcons = value === "yes";
+                    } else if (name === "lock") {
+                        this.heartLockMode = [
+                            "none",
+                            "yes",
+                            "no",
+                        ].indexOf(value);
+                    }
+                },
+                onFilterChange: () => {
+                    this.saveFilterSettings();
+                    this.showListGrid();
+                },
+                onInputFilter: () => this.saveFilterSettings(),
+                onStypeOrderChange: () => this.saveFilterSettings(),
+                onResetRow: (name) => {
+                    if (name === "equip") this.equipMode = 0;
+                    if (name === "equipicons") this.showEquipIcons = true;
+                    if (name === "lock") this.heartLockMode = 2;
+                },
+                onFold: () => this.adjustHeight(),
+                getShipList: () => this.shipList,
+            });
+            this.filterPanel.init();
             this.showListGrid();
-            $(".ship_header .ship_stat img").each((_, img) => {
+            $(".ship_header .ship_stat:not(.not_stat) img", this.tab).each((_, img) => {
                 $(img).attr("src", KC3Meta.statIcon($(img).parent().data("type")));
             });
             this.shipListHeaderDiv = $(".ship_header .ship_field.hover", this.tab);
@@ -132,7 +209,6 @@
                     lockBox.addClass("lock_eo");
                 }
             }
-            this.currentTab = "all";
             // No tabbed boxes needed, hide all control buttons
             if (!this.moLocks.length || !this.eoLocks.length) {
                 this.currentTab = "all";
@@ -144,6 +220,10 @@
 
         switchToLockTab(newTab) {
             this.currentTab = newTab;
+            const saved = JSON.parse(localStorage.srLocking || "{}");
+            saved.views = saved.views || { version: 2 };
+            saved.views.locktab = newTab;
+            localStorage.srLocking = JSON.stringify(saved);
             $(".selectTab", this.tab).addClass("bscolor3");
             $(".selectTab.tab_" + this.currentTab, this.tab).removeClass("bscolor3").addClass("bscolor1");
             if (this.currentTab === "all") {
@@ -158,7 +238,9 @@
         }
 
         clearAllPlannedLocks() {
-            if (!confirm(KC3Meta.term("LockingPlannerClearLocksConfirm"))) return;
+            if (!confirm(KC3Meta.term("LockingPlannerClearLocksConfirm"))) {
+                return;
+            }
             localStorage.removeItem("lock_plan");
             $(".ships_area .plannedlock", this.tab).remove();
             this.shipList.forEach(ship => {
@@ -192,15 +274,42 @@
         adjustHeight() {
             this.setStyleVar("--shipListOffsetTop",
                 $(".ship_list", this.tab).offset().top + "px");
+            // sticky positions measured from the viewport:
+            // header sticks below the top menu, list header and filters stick below the header
+            const menuHeight = $("body").hasClass("menu_top") ? ($("#menu").outerHeight() || 0) : 0;
+            const headerHeight = $(".planner_header", this.tab).outerHeight() || 0;
+            const bodyBottom = $(".planner_body", this.tab).offset().top
+                + $(".planner_body", this.tab).outerHeight();
+            this.setStyleVar("--plannerStickyTop", menuHeight + "px");
+            this.setStyleVar("--plannerBodyTop", (menuHeight + headerHeight) + "px");
+            // space below the body (page margins): the sticky panel must not poke into it
+            // when the page is scrolled to the bottom, or its top would hide under the header
+            this.setStyleVar("--plannerBottomSlack",
+                Math.max(0, $(document).height() - bodyBottom) + "px");
             this.updateLockCount();
         }
 
         mapShipLockingStatus(shipObj) {
             const mappedObj = this.defaultShipDataMapping(shipObj);
             const shipMaster = shipObj.master();
-            const shipNakedStats = shipObj.nakedStats();
+            // Only ev and ls are used here. nakedStats() would compute 10 stats.
+            const shipNakedEv = shipObj.ev[0] - shipObj.equipmentTotalStats("houk");
+            const shipNakedLs = shipObj.nakedLoS();
+            const hp = [
+                shipObj.hp[1],
+                shipObj.maxHp(true),
+                shipMaster.api_taik[0],
+                shipObj.maxHp(false),
+            ];
+            const as = [
+                shipObj.nakedAsw(),
+                shipObj.maxAswMod(),
+                shipObj.nakedAsw() - shipObj.mod[6],
+                shipObj.as[0],
+            ];
             Object.assign(mappedObj, {
-                hp: shipObj.hp[1],
+                hp: hp,
+                as: as,
                 sally: shipObj.sally,
                 // [master maxed, master init + modded, current with equipment stats]
                 fp: [shipMaster.api_houg[1], shipMaster.api_houg[0] + shipObj.mod[0], shipObj.fp[0] ],
@@ -212,21 +321,55 @@
                 aa: [shipMaster.api_tyku[1], shipMaster.api_tyku[0] + shipObj.mod[2], shipObj.aa[0] ],
                 ar: [shipMaster.api_souk[1], shipMaster.api_souk[0] + shipObj.mod[3], shipObj.ar[0] ],
                 // [maxed with leveling, naked current, current with equipment stats]
-                as: [shipObj.as[1], shipNakedStats.as, shipObj.as[0] ],
-                ev: [shipObj.ev[1], shipNakedStats.ev, shipObj.ev[0] ],
-                ls: [shipObj.ls[1], shipNakedStats.ls, shipObj.ls[0] ],
+                ev: [shipObj.ev[1], shipNakedEv, shipObj.ev[0] ],
+                ls: [shipObj.ls[1], shipNakedLs, shipObj.ls[0] ],
                 // [maxed modded, current + modded, dupe, master init]
                 lk: [shipObj.lk[1], shipObj.lk[0], shipObj.lk[0], shipMaster.api_luck[0]],
 
                 slotCount: shipObj.slotnum,
                 slotMaxSize: shipObj.slotsMax || shipMaster.api_maxeq,
+                mstSlots: shipMaster.api_maxeq,
+                carry: shipObj.carrySlots(),
                 exSlot: shipObj.ex_item,
+                sp: shipObj.speed,
+                isp: shipMaster.api_soku,
+                range: shipObj.range,
+                irange: shipMaster.api_leng,
 
+                isMarried: shipObj.level >= 100,
+                remodel: RemodelDb.isFinalForm(shipObj.masterId),
+                canOTorp: shipObj.canDoOpeningTorpedo(),
+                canOAsw: shipObj.canDoOASW(),
                 canEquipDaihatsu: shipObj.canEquipDaihatsu(),
                 canEquipTank: shipObj.canEquipTank(),
                 canEquipFCF: shipObj.canEquipFCF(),
                 canEquipSPF: shipObj.canEquip(45),
+                canEquipSPB: shipObj.canEquip(11),
+                canEquipLFB: shipObj.canEquip(41),
+                canEquipBulge: shipObj.canEquip(27, 268) || shipObj.canEquip(28),
+                canEquipMinisub: shipObj.canEquip(22),
+                canExslotEquipSecGun: shipObj.exslotCanEquip(this.exslotGearsByType.secGun),
+                canExslotEquipRadar: shipObj.exslotCanEquip(this.exslotGearsByType.radar),
+                canExslotEquipDcharge: shipObj.exslotCanEquip(this.exslotGearsByType.depthCharge),
+                canExslotEquipLanding: shipObj.exslotCanEquip(this.exslotGearsByType.landingCraft),
+                canExslotEquipEtsFcf: shipObj.exslotCanEquip([413]),
+                canExslotEquipBoiler: shipObj.exslotCanEquip([34, 87]),
+                canExslotEquipSpec: KC3Master.equip_exslot_ship(shipObj.masterId)
+                    .filter(id => KC3Master.equip_on(id).exslotIncludes.includes(shipObj.masterId)).length > 0,
             });
+
+            mappedObj.statmax = (
+                mappedObj.fp[0] === mappedObj.fp[1]
+                && mappedObj.tp[0] === mappedObj.tp[1]
+                && mappedObj.aa[0] === mappedObj.aa[1]
+                && mappedObj.ar[0] === mappedObj.ar[1]
+            ) ? 1 : 0;
+            mappedObj.statspmod = (
+                shipObj.slotsMax
+                || hp[0] > hp[3]
+                || shipObj.lk[0] > shipMaster.api_luck[0]
+                || as[0] > as[2]
+            ) ? 1 : 0;
 
             this.lockPlans.forEach((tagPlan, tagId) => {
                 if (tagPlan.indexOf(mappedObj.id) !== -1)
@@ -261,21 +404,23 @@
             const define = this.defineSimpleSorter.bind(this);
             define("sally", "LockingTag",   ship =>
                 -ship.sally || -((ship.lockPlan === undefined ? -1 : ship.lockPlan) + 1) || ship.id);
-            define("hp",    "MaxHp",        ship => -ship.hp);
-            define("fp",    "FirePower",    ship => -ship.fp[1 + (this.filterValues.equipStats & 1)]);
-            define("tp",    "Torpedo",      ship => -ship.tp[1 + (this.filterValues.equipStats & 1)]);
-            define("aa",    "AntiAir",      ship => -ship.aa[1 + (this.filterValues.equipStats & 1)]);
-            define("ar",    "Armor",        ship => -ship.ar[1 + (this.filterValues.equipStats & 1)]);
-            define("as",    "AntiSubmarine",ship => -ship.as[1 + (this.filterValues.equipStats & 1)]);
-            define("ev",    "Evasion",      ship => -ship.ev[1 + (this.filterValues.equipStats & 1)]);
-            define("ls",    "LineOfSight",  ship => -ship.ls[1 + (this.filterValues.equipStats & 1)]);
+            define("hp",    "MaxHp",        ship => -ship.hp[0]);
+            define("fp",    "FirePower",    ship => -ship.fp[1 + this.equipMode]);
+            define("tp",    "Torpedo",      ship => -ship.tp[1 + this.equipMode]);
+            define("aa",    "AntiAir",      ship => -ship.aa[1 + this.equipMode]);
+            define("ar",    "Armor",        ship => -ship.ar[1 + this.equipMode]);
+            define("as",    "AntiSubmarine",ship => -[ship.as[0], ship.as[3]][this.equipMode]);
+            define("ev",    "Evasion",      ship => -ship.ev[1 + this.equipMode]);
+            define("ls",    "LineOfSight",  ship => -ship.ls[1 + this.equipMode]);
             define("lk",    "Luck",         ship => -ship.lk[1]);
-            define("yasen", "Yasen",        ship => -ship.yasen[1 + (this.filterValues.equipStats & 1)]);
+            define("yasen", "Yasen",        ship => -ship.yasen[1 + this.equipMode]);
+            define("ac",    "ShipCarry",    ship => -ship.carry);
         }
 
         showShipLockingRow(ship, shipRow) {
             shipRow.data("ship_id", ship.id);
             ship.row = shipRow;
+            $(".ship_name", shipRow).attr("title", $(".ship_name", shipRow).text());
 
             if(ship.sally !== 0){
                 $(".ship_field.ship_sally", shipRow).text(ship.sally)
@@ -298,202 +443,137 @@
                 }
             }
 
-            ["hp","fp","tp","aa","ar","as","ev","ls","lk","yasen"].forEach(stat => {
-                const statVal = ship[stat];
-                const el = $(`.ship_stat.ship_${stat}`, shipRow);
+            KC3ShipListGrid.modernizableStat(shipRow, "hp", ship.hp, this.equipMode, 0, 0, true);
+            KC3ShipListGrid.modernizableStat(shipRow, "fp", ship.fp, this.equipMode);
+            KC3ShipListGrid.modernizableStat(shipRow, "tp", ship.tp, this.equipMode);
+            KC3ShipListGrid.modernizableStat(shipRow, "aa", ship.aa, this.equipMode);
+            KC3ShipListGrid.modernizableStat(shipRow, "ar", ship.ar, this.equipMode);
+            KC3ShipListGrid.modernizableStat(shipRow, "as", ship.as, this.equipMode, 3, 0, true);
+            KC3ShipListGrid.modernizableStat(shipRow, "yasen", ship.yasen, this.equipMode);
+            // [current, max, master init], matching the Ships tuple
+            KC3ShipListGrid.modernizableStat(shipRow, "lk",
+                [ship.lk[1], ship.lk[0], ship.lk[3]], this.equipMode, 0, 0, true);
+            $(".ship_ev .stat_value", shipRow).text(ship.ev[1 + this.equipMode]);
+            $(".ship_ls .stat_value", shipRow).text(ship.ls[1 + this.equipMode]);
 
-                if(Array.isArray(statVal)) {
-                    // 0: maxed modded, 1: naked + modded, 2: with equipment
-                    $(".stat_value", el).text(statVal[1 + (this.filterValues.equipStats & 1)]);
-                    el.toggleClass("max", statVal[1] >= statVal[0]);
-                } else {
-                    $(".stat_value", el).text(statVal);
-                }
-
-                // for mod-able stats, modded value: [1] - [0]
-                if(["tp","fp","aa","ar","yasen"].includes(stat) && statVal[0] > statVal[1]) {
-                    $(".stat_left", el).text(`+${statVal[0] - statVal[1]}`);
-                } else {
-                    $(".stat_left", el).hide();
-                }
-                // for luck value, 0: maxed modded, 1: current, 2: current again, 3: master init
-                if(stat === "lk" && statVal[1] > statVal[3] && statVal[1] < statVal[0]) {
-                    $("sup", el).text(statVal[1] - statVal[3]);
-                } else {
-                    $("sup", el).hide();
-                }
-            });
+            $(".ship_stat.ship_ac", shipRow).text(ship.carry);
 
             $(".ship_nation img", shipRow)
                 .addClass("flags flag-" + KC3Meta.codeByCountryName(ship.nation));
             [0,1,2,3,4].forEach(i => {
                 this.showEquipSlot(shipRow, i + 1, ship.slotCount,
-                    ship.slotMaxSize[i], ship.slots[i], ship.equip[i]);
+                    [ship.slotMaxSize[i], ship.mstSlots[i]],
+                    ship.slots[i], ship.equip[i], ship.id);
             });
-            // for ex-slot, although it's hidden
-            this.showEquipSlot(shipRow, 6, ship.slotCount, 0, 0, ship.exSlot);
+            if (ship.exSlot !== 0) {
+                this.showEquipSlot(shipRow, "ex", ship.slotCount, [0, 0], -2, ship.exSlot, ship.id);
+            }
+            $(".ship_equip", shipRow).toggleClass("slot5",
+                ship.slotCount + ((ship.exSlot !== 0) & 1) > 5);
+            KC3ShipListGrid.addRowTooltips(this.shipListDiv, shipRow);
         }
 
-        showEquipSlot(rowElem, index, slotCount, slotMaxSize, slotCurrentSize, equipId) {
-            const element = $(".ship_equip_" + (index > 5 ? "ex" : index), rowElem);
-            const isShowCurrent = !!this.filterValues.equipIcons;
-            if(equipId > 0 && isShowCurrent) {
-                const gear = KC3GearManager.get(equipId);
-                if(gear.exists()) {
-                    $("img", element)
-                        .attr("src", KC3Meta.itemIcon(gear.master().api_type[3]))
+        showEquipSlot(rowElem, index, slotCount, maxSize, slotSize, equipId, shipId) {
+            const element = $(".ship_equip_" + (index === "ex" ? "ex" : index), rowElem);
+            const sizeSpan = $("span", element);
+            if (this.showEquipIcons) {
+                if (maxSize[0] > 0 && slotSize !== undefined) {
+                    sizeSpan.text(slotSize);
+                }
+                if (equipId > 0) {
+                    const gear = KC3GearManager.get(equipId);
+                    if (gear.isDummy()) {
+                        element.toggleDisplay(false);
+                        return;
+                    }
+                    const img = $("img", element);
+                    img.attr("src", KC3Meta.itemIcon(gear.master().api_type[3]))
                         .attr("alt", gear.master().api_id)
                         .click(this.gearClickFunc)
                         .error(function() {
                             $(this).unbind("error").attr("src", "/assets/img/ui/empty.png");
                         });
-                    $("span", element).hide();
-                    element.addClass("hover");
-                } else {
-                    equipId = 0;
+                    const ship = shipId > 0 ? KC3ShipManager.get(shipId) : undefined;
+                    KC3ShipListGrid.addRowTooltipBuild(this.shipListDiv, rowElem, () => {
+                        // Build the heavy tooltip content on first hover only.
+                        // Keep the builder on the element, jQuery data is removed
+                        // when a cached row is cleared on a filter change.
+                        img[0].tooltipBuild = () => gear.htmlTooltip(slotSize, ship);
+                        img.attr("titlealt", "");
+                        img.toggleDisplay(true, "inline");
+                    });
+                    sizeSpan.addClass("sub").toggleDisplay(maxSize[0] > 0);
+                    sizeSpan.toggleClass("expand", maxSize[0] > maxSize[1]);
+                    element.addClass("hover").toggleDisplay(true);
+                    return;
                 }
+                if (index === "ex" || index <= Math.max(4, slotCount)) {
+                    $("img", element).toggleDisplay(false);
+                    sizeSpan.toggleClass("empty", slotSize === -2)
+                        .toggleDisplay(slotSize === -2 || maxSize[0] > 0)
+                        .toggleClass("expand", maxSize[0] > maxSize[1]);
+                    element.toggleDisplay(true);
+                    return;
+                }
+                element.toggleDisplay(false);
+                return;
             }
-            if(equipId <= 0 || !isShowCurrent) {
-                $("img", element).hide();
-                const slotSize = isShowCurrent ? slotCurrentSize : slotMaxSize;
-                $("span", element).text(slotSize).toggle(slotMaxSize > 0);
-                element.toggleClass("slot_open", index <= slotCount);
+            // slot size mode
+            $("img", element).toggleDisplay(false);
+            sizeSpan.removeClass("sub expand empty")
+                .text(maxSize[0])
+                .toggleDisplay(maxSize[0] > 0);
+            element.toggleClass("slot_open", index <= slotCount);
+            if (index > slotCount) {
+                element.toggleDisplay(false);
             }
-            if(slotCount > 4) element.parent().addClass("slot5");
-            // hide ex-slot or closed-slot elements
-            if(index > slotCount) element.hide();
         }
 
-        addFilterUI() {
-            // Ship type
-            $.each(KC3Meta.sortedStypes(), (i, stype) => {
-                if(stype.id && stype.order < 999) {
-                    const elm = $(".factory .ship_filter_type", this.tab).clone()
-                        .appendTo(".tab_locking .filters .ship_types");
-                    elm.data("id", stype.id);
-                    $("input[type='checkbox']", elm).attr("id", "shipType_" + stype.id)
-                        .data("typeId", stype.id);
-                    $("label", elm).attr("for", "shipType_" + stype.id);
-                    $(".filter_name label", elm).text(stype.name);
-                }
-            });
+        executeFilters(ship) {
+            return this.filterPanel.executeFilters(ship);
+        }
 
-            // Speed
-            $(".ship_filter_speed", this.tab).empty();
-            [KC3Meta.term("LockingPlannerFilterSpeedAll"), KC3Meta.term("LockingPlannerFilterSpeedSlow"),
-             KC3Meta.term("LockingPlannerFilterSpeedFast+")].forEach((speed, i) => {
-                const elm = $(".factory .ship_filter_radio", this.tab).clone()
-                    .appendTo(".tab_locking .filters .ship_filter_speed");
-                $("input[type='radio']", elm).val(i).attr("name", "filter_speed")
-                    .attr("id", "filter_speed_" + i);
-                $("label", elm).text(speed).attr("for", "filter_speed_" + i);
-                if(i === 0) $("input[type='radio']", elm)[0].checked = true;
-            });
+        loadFilterSettings() {
+            const saved = JSON.parse(localStorage.srLocking || "{}");
+            const views = saved.views || {};
+            this.filterSettings = saved.filters || {};
+            this.equipMode = views.equip ? 1 : 0;
+            this.showEquipIcons = views.version >= 2 ? !!views.equipicons : true;
+            this.heartLockMode = typeof views.lock === "number" ? views.lock : 2;
+            this.currentTab = ["all", "mo", "eo"].includes(views.locktab) ? views.locktab : "all";
+        }
 
-            // Daihatsu/Amphibious Tank
-            [KC3Meta.term("LockingPlannerFilterCanEquipAll"), KC3Meta.term("LockingPlannerFilterCanEquipDaihatsu"),
-             KC3Meta.term("LockingPlannerFilterCanEquipDaihatsuOnly"), KC3Meta.term("LockingPlannerFilterCanEquipTank"),
-             KC3Meta.term("LockingPlannerFilterCanEquipTankOnly"), KC3Meta.term("LockingPlannerFilterCanEquipBoth"),
-             KC3Meta.term("LockingPlannerFilterCanEquipEither"), KC3Meta.term("LockingPlannerFilterCanEquipNeither"),
-             KC3Meta.term("LockingPlannerFilterCanEquipFcf"),
-             KC3Meta.term("LockingPlannerFilterCanEquipSpf"),
-            ].forEach((val, i) => {
-                const elm = $(".factory .ship_filter_radio", this.tab).clone()
-                    .appendTo(".tab_locking .filters .ship_filter_daihatsu");
-                $("input[type='radio']", elm).val(i).attr("name", "filter_daihatsu")
-                    .attr("id", "filter_daihatsu_" + i);
-                $("label", elm).text(val).attr("for", "filter_daihatsu_" + i);
-                if(i === 0) $("input[type='radio']", elm)[0].checked = true;
-            });
-
-            // Hide tag locked (not heart-locked)
-            let elm = $(".factory .ship_filter_checkbox", this.tab).clone()
-                .appendTo(".tab_locking .filters .ship_filter_taglocked");
-            $("input[type='checkbox']", elm).attr("id", "taglocked");
-            $(".filter_name label", elm).attr("for", "taglocked").text(KC3Meta.term("LockingPlannerFilterLockedHide"));
-
-            // Equip stats
-            elm = $(".factory .ship_filter_checkbox", this.tab).clone()
-                .appendTo(".tab_locking .filters .ship_filter_equipstats");
-            $("input[type='checkbox']", elm).attr("id", "equipstats");
-            $(".filter_name label", elm).attr("for", "equipstats").text(KC3Meta.term("LockingPlannerFilterEquipStats"));
-            // Equip icons
-            elm = $(".factory .ship_filter_checkbox", this.tab).clone()
-                .appendTo(".tab_locking .filters .ship_filter_equipicons");
-            $("input[type='checkbox']", elm).attr("id", "equipicons");
-            $(".filter_name label", elm).attr("for", "equipicons").text(KC3Meta.term("LockingPlannerFilterEquipIcons"));
-            // Ex-slot opened
-            elm = $(".factory .ship_filter_checkbox", this.tab).clone()
-                .appendTo(".tab_locking .filters .ship_filter_exslotopen");
-            $("input[type='checkbox']", elm).attr("id", "exslotopen");
-            $(".filter_name label", elm).attr("for", "exslotopen").text(KC3Meta.term("LockingPlannerFilterEquipExslot"));
-
-            this.updateFilters();
-
-            $(".filters", this.tab).change(() => {
-                this.updateFilters();
-                this.showListGrid();
+        saveFilterSettings() {
+            localStorage.srLocking = JSON.stringify({
+                filters: this.filterPanel.getSavedFilters(),
+                views: {
+                    version: 2,
+                    equip: this.equipMode,
+                    equipicons: this.showEquipIcons,
+                    lock: this.heartLockMode,
+                    locktab: this.currentTab,
+                },
             });
         }
 
-        updateFilters() {
-            this.filterValues = {
-                speed : Number($("input[name='filter_speed']:checked", this.tab).val()),
-                daihatsu : Number($("input[name='filter_daihatsu']:checked", this.tab).val()),
-                tagLocked : $(".filters .ship_filter_taglocked input[type='checkbox']", this.tab)
-                    .prop("checked"),
-                equipStats : $(".filters .ship_filter_equipstats input[type='checkbox']", this.tab)
-                    .prop("checked"),
-                equipIcons : $(".filters .ship_filter_equipicons input[type='checkbox']", this.tab)
-                    .prop("checked"),
-                exslotOpen : $(".filters .ship_filter_exslotopen input[type='checkbox']", this.tab)
-                    .prop("checked"),
-                stypes : $(".filters .ship_types input[type='checkbox']:checked", this.tab)
-                    .toArray().map( el => Number($(el).data("typeId")) )
-            };
-        }
-
-        prepareFilters() {
-            this.defineSimpleFilter("speed", [], 0,
-                (filterDef, ship) => {
-                    return (this.filterValues.speed === 0)
-                        || (this.filterValues.speed === 1 && ship.speed < 10)
-                        || (this.filterValues.speed === 2 && ship.speed >= 10);
-                }
-            );
-            this.defineSimpleFilter("daihatsu", [], 0,
-                (filterDef, ship) => {
-                    return (this.filterValues.daihatsu === 0)
-                        || (this.filterValues.daihatsu === 1 && ship.canEquipDaihatsu)
-                        || (this.filterValues.daihatsu === 2 && ship.canEquipDaihatsu && !ship.canEquipTank)
-                        || (this.filterValues.daihatsu === 3 && ship.canEquipTank)
-                        || (this.filterValues.daihatsu === 4 && !ship.canEquipDaihatsu && ship.canEquipTank)
-                        || (this.filterValues.daihatsu === 5 && ship.canEquipDaihatsu && ship.canEquipTank)
-                        || (this.filterValues.daihatsu === 6 && (ship.canEquipDaihatsu || ship.canEquipTank))
-                        || (this.filterValues.daihatsu === 7 && !(ship.canEquipDaihatsu || ship.canEquipTank))
-                        || (this.filterValues.daihatsu === 8 && ship.canEquipFCF)
-                        || (this.filterValues.daihatsu === 9 && ship.canEquipSPF);
-                }
-            );
-            this.defineSimpleFilter("tagLocked", [], 0,
-                (filterDef, ship) => {
-                    return (!this.filterValues.tagLocked)
-                        || (this.filterValues.tagLocked && !ship.sally);
-                }
-            );
-            this.defineSimpleFilter("exslotOpen", [], 0,
-                (filterDef, ship) => {
-                    return (this.filterValues.exslotOpen && (ship.exSlot > 0 || ship.exSlot === -1))
-                        || (!this.filterValues.exslotOpen);
-                }
-            );
-
-            this.defineSimpleFilter("shipType", [], 0,
-                (filterDef, ship) => {
-                    return (this.filterValues.stypes.length === 0)
-                        || (this.filterValues.stypes.indexOf(ship.stype) !== -1);
-                }
-            );
+        resetAllFilters() {
+            // keep the type order, reset ignores it
+            const stypeOrder = this.filterPanel.stypeOrder;
+            this.equipMode = 0;
+            this.showEquipIcons = true;
+            this.heartLockMode = 2;
+            // reset the sort order too, same as a page reload
+            this.sorters = [{ name: "lv", reverse: false }];
+            $(".ship_header .ship_field.hover", this.tab)
+                .removeClass("sorted")
+                .filter(".ship_lv")
+                .addClass("sorted");
+            localStorage.srLocking = JSON.stringify({
+                filters: { stypeOrder },
+                views: { locktab: this.currentTab },
+            });
+            this.filterPanel.resetAll();
+            this.showListGrid();
         }
 
         loadShipLockPlan() {

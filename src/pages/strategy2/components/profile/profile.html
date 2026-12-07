@@ -1,0 +1,41 @@
+<div class="tab_profile">
+  <div class="page_title">
+    <span>{{ $t('ProfilePageTitle') }}</span>
+    <div class="page_help_btn hover" @click="toggleHelp">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q" v-html="$t('ProfileHelp1Q')"></div>
+    <div class="help_a" v-html="$t('ProfileHelp1A')"></div>
+    <div class="help_q" v-html="$t('ProfileHelp2Q')"></div>
+    <div class="help_a" v-html="$t('ProfileHelp2A')"></div>
+    <div class="help_q" v-html="$t('ProfileHelp3Q')"></div>
+    <div class="help_a" v-html="$t('ProfileHelp3A')"></div>
+    <div class="help_q" v-html="$t('ProfileHelp4Q')"></div>
+    <div class="help_a" v-html="$t('ProfileHelp4A')"></div>
+    <div class="help_q" v-html="$t('ProfileHelp5Q')"></div>
+    <div class="help_a" v-html="$t('ProfileHelp5A')"></div>
+    <div class="help_q" v-html="$t('ProfileHelp6Q')"></div>
+    <div class="help_a" v-html="$t('ProfileHelp6A')"></div>
+    <div class="help_q" v-html="$t('ProfileHelp7Q')"></div>
+    <div class="help_a" v-html="$t('ProfileHelp7A')"></div>
+    <div class="help_q" v-html="$t('ProfileHelp8Q')"></div>
+    <div class="help_a" v-html="$t('ProfileHelp8A')"></div>
+    <div class="help_q" v-html="$t('ProfileHelp9Q')"></div>
+    <div class="help_a" v-html="$t('ProfileHelp9A')"></div>
+  </div>
+
+  <div class="page_padding">
+    <div class="homepage_hints" v-if="hintsVisible" title="Click to dismiss." @click="dismissHints" v-html="$t('ProfileFirstTimeHints')"></div>
+
+    <admiral-info></admiral-info>
+    <br />
+    <newsfeed></newsfeed>
+    <br />
+    <player-stats></player-stats>
+    <br />
+    <management></management>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+.tab_profile .feed_item {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  font-size: 12px;
+}
+
+.tab_profile .feed_item .colorbox {
+  flex: 0 0 20px;
+  height: 20px;
+  border-radius: 5px;
+  margin: 1px;
+}
+
+.tab_profile .feed_item .time {
+  flex: 0 0 80px;
+  height: 20px;
+  line-height: 20px;
+  padding: 0 0 0 5px;
+  margin: 1px 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.tab_profile .feed_item .feed_text {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 20px;
+  line-height: 20px;
+  padding: 0 0 0 5px;
+  margin: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}

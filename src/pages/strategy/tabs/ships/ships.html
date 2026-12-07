@@ -21,194 +21,305 @@
 </div>
 
 <!-- TOGGLE FILTERS -->
-<div class="page_panel filters">
-	<div class="filters_label hover"><span class="i18n">ShipListOptionsFiltersLabel</span><div class="fold_button glyph_minus"></div></div>
+<div class="page_panel filters ship_filter_panel">
+	<div class="filters_label hover">
+		<span class="i18n">ShipListOptionsFiltersLabel</span>
+		<div class="filters_actions">
+			<span class="ship_count_value">0</span>
+			<div class="fold_button glyph_minus"></div>
+		</div>
+	</div>
 
-	<div class="massSelect">
-		<dl>
-			<dt class="massLabel i18n">ShipListEquipStatsLabel</dt>
-			<dd class="hover equip_yes i18n">ShipListFilterYes</dd>
-			<dd class="hover equip_no i18n">ShipListFilterNo</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListRemodelLabel</dt>
-			<dd class="hover remodel_all i18n">ShipListFilterAll</dd>
-			<dd class="hover remodel_max i18n">ShipListRemodelMax</dd>
-			<dd class="hover remodel_nomax i18n">ShipListRemodelNonMax</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListModernLabel</dt>
-			<dd class="hover modernization_all i18n">ShipListFilterAll</dd>
-			<dd class="hover modernization_max i18n">ShipListModernMax</dd>
-			<dd class="hover modernization_nomax i18n">ShipListModernNonMax</dd>
-			<dd class="hover modernization_extra i18n">ShipListModernExtra</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListMarriedLabel</dt>
-			<dd class="hover marriage_in i18n">ShipListFilterAll</dd>
-			<dd class="hover marriage_on i18n">ShipListFilterYes</dd>
-			<dd class="hover marriage_ex i18n">ShipListFilterNo</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListInFleetLabel</dt>
-			<dd class="hover fleet_all i18n">ShipListFilterAll</dd>
-			<dd class="hover fleet_yes i18n">ShipListFilterYes</dd>
-			<dd class="hover fleet_no i18n">ShipListFilterNo</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListHeartlockLabel</dt>
-			<dd class="hover heartlock_all i18n">ShipListFilterAll</dd>
-			<dd class="hover heartlock_yes i18n">ShipListFilterYes</dd>
-			<dd class="hover heartlock_no i18n">ShipListFilterNo</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListSpeedLabel</dt>
-			<dd class="hover speed_all i18n">ShipListFilterAll</dd>
-			<dd class="hover speed_slow i18n">ShipListSpeedSlow</dd>
-			<dd class="hover speed_fast i18n">ShipListSpeedFast</dd>
-			<dd class="hover speed_faster i18n">ShipListSpeedFaster</dd>
-			<dd class="hover speed_fastest i18n">ShipListSpeedFastest</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListRangeLabel</dt>
-			<dd class="hover range_all i18n">ShipListFilterAll</dd>
-			<dd class="hover range_short i18n">ShipListRangeShort</dd>
-			<dd class="hover range_medium i18n">ShipListRangeMedium</dd>
-			<dd class="hover range_long i18n">ShipListRangeLong</dd>
-			<dd class="hover range_verylong i18n">ShipListRangeVeryLong</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListSparkledLabel</dt>
-			<dd class="hover sparkle_all i18n">ShipListFilterAll</dd>
-			<dd class="hover sparkle_yes i18n">ShipListFilterYes</dd>
-			<dd class="hover sparkle_no i18n">ShipListFilterNo</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListOpeningLabel</dt>
-			<dd class="hover opatk_all i18n">ShipListFilterAll</dd>
-			<dd class="hover opatk_yes1 i18n">ShipListOpeningAsw</dd>
-			<dd class="hover opatk_yes2 i18n">ShipListOpeningTorp</dd>
-			<dd class="hover opatk_both i18n">ShipListOpeningBoth</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListExslotOpenLabel</dt>
-			<dd class="hover exslot_all i18n">ShipListFilterAll</dd>
-			<dd class="hover exslot_yes i18n">ShipListFilterYes</dd>
-			<dd class="hover exslot_no i18n">ShipListFilterNo</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListDuplicatedLabel</dt>
-			<dd class="hover dupe_all i18n">ShipListFilterAll</dd>
-			<dd class="hover dupe_yes i18n">ShipListFilterYes</dd>
-			<dd class="hover dupe_no i18n">ShipListFilterNo</dd>
-		</dl>
-		<dl class="halfwide">
-			<dt class="massLabel i18n">ShipListEquipableLabel</dt>
-			<dd class="hover daihatsu_all i18n">ShipListFilterAll</dd>
-			<dd class="hover daihatsu_dlc i18n" type2id="24">ShipListEquipDaihatsu</dd>
-			<dd class="hover daihatsu_dlconly i18n_title" title="ShipListEquipDaihatsuTip">-o</dd>
-			<dd class="hover daihatsu_tank i18n" type2id="46">ShipListEquipTank</dd>
-			<dd class="hover daihatsu_tankonly i18n_title" title="ShipListEquipTankTip">-o</dd>
-			<dd class="hover daihatsu_both i18n">ShipListEquipBoth</dd>
-			<dd class="hover daihatsu_either i18n">ShipListEquipEither</dd>
-			<dd class="hover daihatsu_neither i18n">ShipListEquipNeither</dd>
-		</dl>
-		<dl class="halfwide">
-			<dt class="massLabel i18n">ShipListSpecificLabel</dt>
-			<dd class="hover spgear_all i18n">ShipListFilterAll</dd>
-			<dd class="hover spgear_fcf i18n" type2id="34">ShipListEquipFcf</dd>
-			<dd class="hover spgear_spf i18n" type2id="45">ShipListEquipSpf</dd>
-			<dd class="hover spgear_spb i18n" type2id="11">ShipListEquipSpb</dd>
-			<dd class="hover spgear_lfb i18n" type2id="41">ShipListEquipLfb</dd>
-			<dd class="hover spgear_bulge i18n" type3id="23">ShipListEquipBulge</dd>
-			<dd class="hover spgear_minisub i18n" type2id="22">ShipListEquipSub</dd>
-		</dl>
-		<dl class="fullwide">
-			<dt class="massLabel i18n">ShipListExslotSpecLabel</dt>
-			<dd class="hover exspgear_all i18n">ShipListFilterAll</dd>
-			<dd class="hover exspgear_secgun i18n" gearid="{secGun}">ShipListEquipSecGun</dd>
-			<dd class="hover exspgear_radar i18n" gearid="{radar}">ShipListEquipRadar</dd>
-			<dd class="hover exspgear_dcharge i18n" gearid="{depthCharge}">ShipListEquipDcharge</dd>
-			<dd class="hover exspgear_landing i18n" gearid="{landingCraft}">ShipListEquipLanding</dd>
-			<dd class="hover exspgear_etsfcf i18n" gearid="413">ShipListEquipFcf</dd>
-			<dd class="hover exspgear_boiler i18n" gearid="[34,87]">ShipListEquipBoiler</dd>
-			<dd class="hover exspgear_exids i18n i18n_title" title="ShipListEquipExSpecTip">ShipListEquipExSpec</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListPagesLabel</dt>
-			<dd class="hover pages_yes i18n">ShipListShow</dd>
-			<dd class="hover pages_no i18n">ShipListHide</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListScrollbarLabel</dt>
-			<dd class="hover scroll_fix i18n">ShipListFixed</dd>
-			<dd class="hover scroll_none i18n">ShipListNormal</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListLockIconsLabel</dt>
-			<dd class="hover lock_none i18n">ShipListHide</dd>
-			<dd class="hover lock_yes i18n">ShipListLocked</dd>
-			<dd class="hover lock_no i18n">ShipListUnlock</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListShipTypeLabel</dt>
-			<dd class="hover all i18n">ShipListSTypeAll</dd>
-			<dd class="hover none i18n">ShipListSTypeNone</dd>
-			<dd class="hover invert i18n">ShipListSTypeInvert</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListShipClassLabel</dt>
-			<dd class="hover class_yes i18n">ShipListShow</dd>
-			<dd class="hover class_no i18n">ShipListHide</dd>
-		</dl>
-		<dl>
-			<dt class="massLabel i18n">ShipListTooltipLabel</dt>
-			<dd class="hover tooltip_yes i18n">ShipListShow</dd>
-			<dd class="hover tooltip_no i18n">ShipListHide</dd>
-		</dl>
-	</div>
-	<div class="clear"></div>
+	<div class="filters_main">
+		<div class="massSelect filter_cards">
+			<div class="filter_card" data-group="status">
+				<div class="filter_card_head">
+					<div class="filter_group_title i18n">ShipListGroupStatus</div>
+					<div class="filter_group_reset i18n">ShipListGroupReset</div>
+				</div>
+				<div class="filter_columns">
+					<div class="filter_row" data-filter="marriage">
+						<div class="filter_row_label massLabel i18n">ShipListMarriedLabel</div>
+						<div class="filter_row_options">
+							<div class="hover marriage_in i18n">ShipListFilterAll</div>
+							<div class="hover marriage_on i18n">ShipListFilterYes</div>
+							<div class="hover marriage_ex i18n">ShipListFilterNo</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="fleet">
+						<div class="filter_row_label massLabel i18n">ShipListInFleetLabel</div>
+						<div class="filter_row_options">
+							<div class="hover fleet_all i18n">ShipListFilterAll</div>
+							<div class="hover fleet_yes i18n">ShipListFilterYes</div>
+							<div class="hover fleet_no i18n">ShipListFilterNo</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="hp_4n">
+						<div class="filter_row_label massLabel i18n i18n_title" title="ShipListHp4nTip">ShipListHp4nLabel</div>
+						<div class="filter_row_options">
+							<div class="hover hp_4n_all i18n">ShipListFilterAll</div>
+							<div class="hover hp_4n_n0">+0</div>
+							<div class="hover hp_4n_n1">+1</div>
+							<div class="hover hp_4n_n2">+2</div>
+							<div class="hover hp_4n_n3">+3</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="hp_mod">
+						<div class="filter_row_label massLabel i18n i18n_title" title="ShipListHpModTip">ShipListHpModLabel</div>
+						<div class="filter_row_options">
+							<div class="hover hp_mod_all i18n">ShipListFilterAll</div>
+							<div class="hover hp_mod_max i18n">ShipListFilterMax</div>
+							<div class="hover hp_mod_yes i18n">ShipListFilterYes</div>
+							<div class="hover hp_mod_no i18n">ShipListFilterNo</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="asw_mod">
+						<div class="filter_row_label massLabel i18n i18n_title" title="ShipListAswModTip">ShipListAswModLabel</div>
+						<div class="filter_row_options">
+							<div class="hover asw_mod_all i18n">ShipListFilterAll</div>
+							<div class="hover asw_mod_max i18n">ShipListFilterMax</div>
+							<div class="hover asw_mod_yes i18n">ShipListFilterYes</div>
+							<div class="hover asw_mod_no i18n">ShipListFilterNo</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="heartlock">
+						<div class="filter_row_label massLabel i18n">ShipListHeartlockLabel</div>
+						<div class="filter_row_options">
+							<div class="hover heartlock_all i18n">ShipListFilterAll</div>
+							<div class="hover heartlock_yes i18n">ShipListFilterYes</div>
+							<div class="hover heartlock_no i18n">ShipListFilterNo</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="sparkle">
+						<div class="filter_row_label massLabel i18n">ShipListSparkledLabel</div>
+						<div class="filter_row_options">
+							<div class="hover sparkle_all i18n">ShipListFilterAll</div>
+							<div class="hover sparkle_yes i18n">ShipListFilterYes</div>
+							<div class="hover sparkle_no i18n">ShipListFilterNo</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="remodel">
+						<div class="filter_row_label massLabel i18n">ShipListRemodelLabel</div>
+						<div class="filter_row_options">
+							<div class="hover remodel_all i18n">ShipListFilterAll</div>
+							<div class="hover remodel_max i18n">ShipListRemodelMax</div>
+							<div class="hover remodel_nomax i18n">ShipListRemodelNonMax</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="modernization">
+						<div class="filter_row_label massLabel i18n">ShipListModernLabel</div>
+						<div class="filter_row_options">
+							<div class="hover modernization_all i18n">ShipListFilterAll</div>
+							<div class="hover modernization_max i18n">ShipListModernMax</div>
+							<div class="hover modernization_nomax i18n">ShipListModernNonMax</div>
+							<div class="hover modernization_extra i18n">ShipListModernExtra</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="speed">
+						<div class="filter_row_label massLabel i18n">ShipListSpeedLabel</div>
+						<div class="filter_row_options">
+							<div class="hover speed_all i18n">ShipListFilterAll</div>
+							<div class="hover speed_slow i18n">ShipListSpeedSlow</div>
+							<div class="hover speed_fast i18n">ShipListSpeedFast</div>
+							<div class="hover speed_faster i18n">ShipListSpeedFaster</div>
+							<div class="hover speed_fastest i18n">ShipListSpeedFastest</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="range">
+						<div class="filter_row_label massLabel i18n">ShipListRangeLabel</div>
+						<div class="filter_row_options">
+							<div class="hover range_all i18n">ShipListFilterAll</div>
+							<div class="hover range_short i18n">ShipListRangeShort</div>
+							<div class="hover range_medium i18n">ShipListRangeMedium</div>
+							<div class="hover range_long i18n">ShipListRangeLong</div>
+							<div class="hover range_verylong i18n">ShipListRangeVeryLong</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="opatk">
+						<div class="filter_row_label massLabel i18n">ShipListOpeningLabel</div>
+						<div class="filter_row_options">
+							<div class="hover opatk_all i18n">ShipListFilterAll</div>
+							<div class="hover opatk_yes1 i18n">ShipListOpeningAsw</div>
+							<div class="hover opatk_yes2 i18n">ShipListOpeningTorp</div>
+							<div class="hover opatk_both i18n">ShipListOpeningBoth</div>
+						</div>
+					</div>
+				</div>
+			</div>
 
-	<div class="ship_types">
-	</div>
-	<div class="clear"></div>
+			<div class="filter_card" data-group="equipment">
+				<div class="filter_card_head">
+					<div class="filter_group_title i18n">ShipListGroupEquipment</div>
+					<div class="filter_group_reset i18n">ShipListGroupReset</div>
+				</div>
+				<div class="filter_columns">
+					<div class="filter_row" data-filter="equip">
+						<div class="filter_row_label massLabel i18n">ShipListEquipStatsLabel</div>
+						<div class="filter_row_options">
+							<div class="hover equip_yes i18n">ShipListFilterYes</div>
+							<div class="hover equip_no i18n">ShipListFilterNo</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="daihatsu">
+						<div class="filter_row_label massLabel i18n">ShipListEquipableLabel</div>
+						<div class="filter_row_options">
+							<div class="hover daihatsu_all i18n">ShipListFilterAll</div>
+							<div class="hover daihatsu_dlc i18n" type2id="24">ShipListEquipDaihatsu</div>
+							<div class="hover daihatsu_dlconly i18n_title" title="ShipListEquipDaihatsuTip">-o</div>
+							<div class="hover daihatsu_tank i18n" type2id="46">ShipListEquipTank</div>
+							<div class="hover daihatsu_tankonly i18n_title" title="ShipListEquipTankTip">-o</div>
+							<div class="hover daihatsu_both i18n">ShipListEquipBoth</div>
+							<div class="hover daihatsu_either i18n">ShipListEquipEither</div>
+							<div class="hover daihatsu_neither i18n">ShipListEquipNeither</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="spgear">
+						<div class="filter_row_label massLabel i18n">ShipListSpecificLabel</div>
+						<div class="filter_row_options">
+							<div class="hover spgear_all i18n">ShipListFilterAll</div>
+							<div class="hover spgear_fcf i18n" type2id="34">ShipListEquipFcf</div>
+							<div class="hover spgear_spf i18n" type2id="45">ShipListEquipSpf</div>
+							<div class="hover spgear_spb i18n" type2id="11">ShipListEquipSpb</div>
+							<div class="hover spgear_lfb i18n" type2id="41">ShipListEquipLfb</div>
+							<div class="hover spgear_bulge i18n" type3id="23">ShipListEquipBulge</div>
+							<div class="hover spgear_minisub i18n" type2id="22">ShipListEquipSub</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="exspgear">
+						<div class="filter_row_label massLabel i18n">ShipListExslotSpecLabel</div>
+						<div class="filter_row_options">
+							<div class="hover exspgear_all i18n">ShipListFilterAll</div>
+							<div class="hover exspgear_secgun i18n" gearid="{secGun}">ShipListEquipSecGun</div>
+							<div class="hover exspgear_radar i18n" gearid="{radar}">ShipListEquipRadar</div>
+							<div class="hover exspgear_dcharge i18n" gearid="{depthCharge}">ShipListEquipDcharge</div>
+							<div class="hover exspgear_landing i18n" gearid="{landingCraft}">ShipListEquipLanding</div>
+							<div class="hover exspgear_etsfcf i18n" gearid="413">ShipListEquipFcf</div>
+							<div class="hover exspgear_boiler i18n" gearid="[34,87]">ShipListEquipBoiler</div>
+							<div class="hover exspgear_exids i18n i18n_title" title="ShipListEquipExSpecTip">ShipListEquipExSpec</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="exslot">
+						<div class="filter_row_label massLabel i18n">ShipListExslotOpenLabel</div>
+						<div class="filter_row_options">
+							<div class="hover exslot_all i18n">ShipListFilterAll</div>
+							<div class="hover exslot_yes i18n">ShipListFilterYes</div>
+							<div class="hover exslot_no i18n">ShipListFilterNo</div>
+						</div>
+					</div>
+				</div>
+			</div>
 
-	<div class="input_filter show_name_filter">
-		<div class="name_label i18n">ShipListShowByNameLabel</div>
-		<input type="text" class="name_criteria" />
+			<div class="filter_card" data-group="display">
+				<div class="filter_card_head">
+					<div class="filter_group_title i18n">ShipListGroupDisplay</div>
+					<div class="filter_group_reset i18n">ShipListGroupReset</div>
+				</div>
+				<div class="filter_columns">
+					<div class="filter_row" data-filter="pages">
+						<div class="filter_row_label massLabel i18n">ShipListPagesLabel</div>
+						<div class="filter_row_options">
+							<div class="hover pages_yes i18n">ShipListShow</div>
+							<div class="hover pages_no i18n">ShipListHide</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="scroll">
+						<div class="filter_row_label massLabel i18n">ShipListScrollbarLabel</div>
+						<div class="filter_row_options">
+							<div class="hover scroll_fix i18n">ShipListFixed</div>
+							<div class="hover scroll_none i18n">ShipListNormal</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="lock">
+						<div class="filter_row_label massLabel i18n">ShipListLockIconsLabel</div>
+						<div class="filter_row_options">
+							<div class="hover lock_none i18n">ShipListHide</div>
+							<div class="hover lock_yes i18n">ShipListLocked</div>
+							<div class="hover lock_no i18n">ShipListUnlock</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="class">
+						<div class="filter_row_label massLabel i18n">ShipListShipClassLabel</div>
+						<div class="filter_row_options">
+							<div class="hover class_yes i18n">ShipListShow</div>
+							<div class="hover class_no i18n">ShipListHide</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="tooltip">
+						<div class="filter_row_label massLabel i18n">ShipListTooltipLabel</div>
+						<div class="filter_row_options">
+							<div class="hover tooltip_yes i18n">ShipListShow</div>
+							<div class="hover tooltip_no i18n">ShipListHide</div>
+						</div>
+					</div>
+					<div class="filter_row" data-filter="dupe">
+						<div class="filter_row_label massLabel i18n">ShipListDuplicatedLabel</div>
+						<div class="filter_row_options">
+							<div class="hover dupe_all i18n">ShipListFilterAll</div>
+							<div class="hover dupe_yes i18n">ShipListFilterYes</div>
+							<div class="hover dupe_no i18n">ShipListFilterNo</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="filter_card typecard" data-group="stype">
+				<div class="filter_card_head">
+					<div class="filter_group_title i18n">ShipListShipTypeLabel</div>
+					<div class="type_controls">
+						<div class="hover all i18n">ShipListSTypeAll</div>
+						<div class="hover none i18n">ShipListSTypeNone</div>
+						<div class="hover invert i18n">ShipListSTypeInvert</div>
+					</div>
+				</div>
+				<div class="ship_types"></div>
+			</div>
+		</div>
+
+		<div class="input_filter show_name_filter">
+			<div class="name_label i18n">ShipListShowByNameLabel</div>
+			<input type="text" class="name_criteria" />
+		</div>
+		<div class="input_filter ship_level_filter">
+			<div class="level_start_label i18n">ShipListLevelFilterLabel</div>
+			<input type="text" class="level_start_input" />
+			<div class="level_end_label i18n">ShipListLevelUpToLabel</div>
+			<input type="text" class="level_end_input" />
+		</div>
+		<div class="input_filter control_buttons">
+			<div class="show_hidden_columns hover i18n">ShipListColumnsToggle</div>
+		</div>
+		<div class="clear"></div>
 	</div>
-	<div class="input_filter ship_level_filter">
-		<div class="level_start_label i18n">ShipListLevelFilterLabel</div>
-		<input type="text" class="level_start_input" />
-		<div class="level_end_label i18n">ShipListLevelUpToLabel</div>
-		<input type="text" class="level_end_input" />
-	</div>
-	<div class="input_filter control_buttons">
-		<div class="show_hidden_columns hover i18n">ShipListColumnsToggle</div>
-	</div>
-	<div class="clear"></div>
 
 	<div class="fleet_stats_label hover">
 		<span class="i18n">ShipListStatisticsLabel</span>
-		<span class="sum_ships"></span><div class="fold_button glyph_plus"></div></div>
-	<div class="fleet_stats">
-		<div class="fleet_stat">
-			<div class="stats_label i18n">ShipListSumLevelLabel</div>
-			<div class="stats_value"><span class="sum_level">?</span></div>
-		</div>
-		<div class="fleet_stat">
-			<div class="stats_label i18n">ShipListAverageLevelLabel</div>
-			<div class="stats_value"><span class="average_level">?</span></div>
-		</div>
-		<div class="fleet_stat">
-			<div class="stats_label i18n">ShipListSumExpLabel</div>
-			<div class="stats_value"><span class="sum_exp">?</span></div>
-		</div>
-		<div class="fleet_stat">
-			<div class="stats_label i18n">ShipListAverageExpLabel</div>
-			<div class="stats_value"><span class="average_exp">?</span></div>
-		</div>
+		<div class="fold_button glyph_plus"></div>
 	</div>
+
+	<div class="fleet_stats">
+		<table class="stats_table">
+			<thead>
+				<tr>
+					<th></th>
+					<th class="stats_total i18n">ShipListStatsTotal</th>
+					<th class="stats_average i18n">ShipListStatsAverage</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td class="stats_row_label i18n">ShipListStatsLevel</td>
+					<td class="stats_total"><span class="sum_level">?</span></td>
+					<td class="stats_average"><span class="average_level">?</span></td>
+				</tr>
+				<tr>
+					<td class="stats_row_label i18n">ShipListStatsExperience</td>
+					<td class="stats_total"><span class="sum_exp">?</span></td>
+					<td class="stats_average"><span class="average_exp">?</span></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="clear"></div>
 
 	<div class="ship_count">
 		<div class="count_label i18n">ShipListListedShipsLabel</div>
@@ -216,7 +327,6 @@
 	</div>
 	<div class="ship_export">
 		<div class="export_label i18n">ShipListExportToLabel</div>
-		<!--<div class="export_to_kanmusu_list hover">kanmusu_list</div>-->
 		<div class="export_to_kancepts hover">kancepts</div>
 		<div class="export_to_kcweb hover i18n">ShipListExportAirCalcLink</div>
 	</div>
@@ -224,7 +334,7 @@
 		<div class="reset_default hover i18n">ShipListResetAll</div>
 	</div>
 	<div class="clear"></div>
-	
+
 	<div class="advanced_sorter">
 		<div class="adv_label i18n">ShipListSortKeysLabel</div>
 		<div class="adv_sorter hover">
@@ -244,12 +354,15 @@
 	<div class="ship_header">
 		<div class="ship_item">
 			<div class="ship_field hover ship_id i18n" data-type="id">ShipListGridTitleId</div>
-			<!--<div class="ship_field ship_lock"></div>-->
 			<div class="ship_field ship_img"></div>
 			<div class="ship_field hover ship_name i18n" data-type="name">ShipListGridTitleName</div>
 			<div class="ship_field hover ship_sortno i18n i18n_title" data-type="sortno" title="ShipListGridTitleSClassTip">ShipListGridTitleSClassShort</div>
+			<div class="ship_field hover ship_sally i18n" data-type="sally">ShipListGridTitleTag</div>
 			<div class="ship_field hover ship_type i18n" data-type="type">ShipListGridTitleSType</div>
-			<div class="ship_field hover ship_lv i18n" data-type="lv">ShipListGridTitleLevel</div>
+			<div class="ship_field hover ship_lv sorted i18n_title" data-type="lv" title="ShipListGridTitleLevel">
+				<span class="i18n level_long">ShipListGridTitleLevel</span>
+				<span class="i18n level_short">ShipListGridTitleLevelShort</span>
+			</div>
 			<div class="ship_field hover ship_morale i18n_title" title="ShipMorale" data-type="morale"><img src="/assets/img/client/morale/3.png" /></div>
 
 			<div class="ship_field hover ship_stat ship_hp i18n_title" title="ShipHp" data-type="hp"><img src="/assets/img/stats/hp.png" /></div>
@@ -263,12 +376,12 @@
 			<div class="ship_field hover ship_stat ship_lk i18n_title" title="ShipLuck" data-type="lk"><img src="/assets/img/stats/lk.png" /></div>
 			<div class="ship_field hover ship_stat ship_stat_mod ship_yasen i18n_title" title="ShipYasenFp" data-type="yasen"><img src="/assets/img/stats/yasen.png" /></div>
 
-			<div class="ship_field hover ship_stat ship_fuel i18n_title not_stat hidden" title="ShipFuel" data-type="fuel"><img src="/assets/img/client/fuel.png" /></div>
-			<div class="ship_field hover ship_stat ship_ammo i18n_title not_stat hidden" title="ShipAmmo" data-type="ammo"><img src="/assets/img/client/ammo.png" /></div>
-			<div class="ship_field hover ship_stat ship_cost i18n_title not_stat hidden" title="ShipCost" data-type="cost"><img src="/assets/img/ui/dark_day.png" /></div>
-			<div class="ship_field hover ship_stat ship_sp i18n_title hidden" title="ShipSpeed" data-type="sp"><img src="/assets/img/stats/sp.png" /></div>
-			<div class="ship_field hover ship_stat ship_rn i18n_title hidden" title="ShipLength" data-type="rn"><img src="/assets/img/stats/rn.png" /></div>
-			<div class="ship_field hover ship_stat ship_ac i18n_title hidden" title="ShipCarry" data-type="ac"><img src="/assets/img/stats/ac.png" /></div>
+			<div class="ship_field hover ship_stat ship_fuel i18n_title not_stat" title="ShipFuel" data-type="fuel"><img src="/assets/img/client/fuel.png" /></div>
+			<div class="ship_field hover ship_stat ship_ammo i18n_title not_stat" title="ShipAmmo" data-type="ammo"><img src="/assets/img/client/ammo.png" /></div>
+			<div class="ship_field hover ship_stat ship_cost i18n_title not_stat" title="ShipCost" data-type="cost"><img src="/assets/img/ui/dark_day.png" /></div>
+			<div class="ship_field hover ship_stat ship_sp i18n_title" title="ShipSpeed" data-type="sp"><img src="/assets/img/stats/sp.png" /></div>
+			<div class="ship_field hover ship_stat ship_rn i18n_title" title="ShipLength" data-type="rn"><img src="/assets/img/stats/rn.png" /></div>
+			<div class="ship_field hover ship_stat ship_ac i18n_title" title="ShipCarry" data-type="ac"><img src="/assets/img/stats/ac.png" /></div>
 
 			<div class="ship_field ship_equip i18n">ShipListGridTitleEquipment</div>
 			<div class="clear"></div>
@@ -281,49 +394,50 @@
 
 	<div class="factory">
 		<!-- SHIP RECORD -->
-		<div class="ship_item">
-			<div class="ship_field ship_id"></div>
-			<div class="ship_field ship_img hover"><img class="ship_icon shipiconimg" /></div>
-			<div class="ship_field ship_stat_icon ship_lock"><img src="/assets/img/client/heartlock.png" /></div>
-			<div class="ship_field ship_stat_icon ship_marry"><img src="/assets/img/client/kekkon.png" /></div>
-			<div class="ship_field ship_name"></div>
-			<div class="ship_field ship_stat_icon ship_ribbon"><img src="/assets/img/client/ribbons/1.png" /></div>
-			<div class="ship_field ship_type"></div>
-			<div class="ship_field ship_lv"><span class="i18n">LevelShort</span> <span class="value"></span></div>
-			<div class="ship_field ship_morale"></div>
+			<div class="ship_item">
+				<div class="ship_field ship_id"></div>
+				<div class="ship_field ship_img hover"><img class="ship_icon shipiconimg" /></div>
+				<div class="ship_field ship_stat_icon ship_lock"><img src="/assets/img/client/heartlock.png" /></div>
+				<div class="ship_field ship_stat_icon ship_marry"><img src="/assets/img/client/kekkon.png" /></div>
+				<div class="ship_field ship_name"></div>
+				<div class="ship_field ship_stat_icon ship_ribbon"><img src="/assets/img/client/ribbons/1.png" /></div>
+				<div class="ship_field ship_sally"></div>
+				<div class="ship_field ship_type"></div>
+				<div class="ship_field ship_lv"><span class="value"></span></div>
+				<div class="ship_field ship_morale"></div>
 
-			<div class="ship_field ship_stat ship_hp"><span class="stat_value"></span><sup class="sup"></sup></div>
+				<div class="ship_field ship_stat ship_hp"><span class="stat_value"></span><sup class="sup"></sup></div>
 
-			<div class="ship_field ship_stat ship_stat_mod ship_fp"><span class="stat_value"></span><span class="stat_left"></span></div>
-			<div class="ship_field ship_stat ship_stat_mod ship_tp"><span class="stat_value"></span><span class="stat_left"></span></div>
-			<div class="ship_field ship_stat ship_stat_mod ship_aa"><span class="stat_value"></span><span class="stat_left"></span></div>
-			<div class="ship_field ship_stat ship_stat_mod ship_ar"><span class="stat_value"></span><span class="stat_left"></span></div>
+				<div class="ship_field ship_stat ship_stat_mod ship_fp"><span class="stat_value"></span><span class="stat_left"></span></div>
+				<div class="ship_field ship_stat ship_stat_mod ship_tp"><span class="stat_value"></span><span class="stat_left"></span></div>
+				<div class="ship_field ship_stat ship_stat_mod ship_aa"><span class="stat_value"></span><span class="stat_left"></span></div>
+				<div class="ship_field ship_stat ship_stat_mod ship_ar"><span class="stat_value"></span><span class="stat_left"></span></div>
 
-			<div class="ship_field ship_stat ship_as"><span class="stat_value"></span><sup class="sup"></sup></div>
-			<div class="ship_field ship_stat ship_ev"></div>
-			<div class="ship_field ship_stat ship_ls"></div>
-			<div class="ship_field ship_stat ship_lk"><span class="stat_value"></span><sup class="sup"></sup></div>
-			<div class="ship_field ship_stat ship_stat_mod ship_yasen"><span class="stat_value"></span><span class="stat_left"></span></div>
+				<div class="ship_field ship_stat ship_as"><span class="stat_value"></span><sup class="sup"></sup></div>
+				<div class="ship_field ship_stat ship_ev"><span class="stat_value"></span></div>
+				<div class="ship_field ship_stat ship_ls"><span class="stat_value"></span></div>
+				<div class="ship_field ship_stat ship_lk"><span class="stat_value"></span><sup class="sup"></sup></div>
+				<div class="ship_field ship_stat ship_stat_mod ship_yasen"><span class="stat_value"></span><span class="stat_left"></span></div>
 
-			<div class="ship_field ship_stat ship_fuel hidden"><span class="stat_value"></span><sub class="sub"></sub></div>
-			<div class="ship_field ship_stat ship_ammo hidden"><span class="stat_value"></span><sub class="sub"></sub></div>
-			<div class="ship_field ship_stat ship_cost hidden"></div>
-			<div class="ship_field ship_stat ship_sp hidden"></div>
-			<div class="ship_field ship_stat ship_rn hidden"></div>
-			<div class="ship_field ship_stat ship_ac hidden"></div>
+				<div class="ship_field ship_stat ship_fuel"><span class="stat_value"></span><sub class="sub"></sub></div>
+				<div class="ship_field ship_stat ship_ammo"><span class="stat_value"></span><sub class="sub"></sub></div>
+				<div class="ship_field ship_stat ship_cost"></div>
+				<div class="ship_field ship_stat ship_sp"></div>
+				<div class="ship_field ship_stat ship_rn"></div>
+				<div class="ship_field ship_stat ship_ac"></div>
 
-			<div class="ship_field ship_equip">
-				<div class="ship_equip_icon ship_equip_1 hover"><img/><span></span></div>
-				<div class="ship_equip_icon ship_equip_2 hover"><img/><span></span></div>
-				<div class="ship_equip_icon ship_equip_3 hover"><img/><span></span></div>
-				<div class="ship_equip_icon ship_equip_4 hover"><img/><span></span></div>
-				<div class="ship_equip_icon ship_equip_5 hover"><img/><span></span></div>
-				<div class="ship_equip_icon ship_equip_ex hover"><img/><span></span></div>
+				<div class="ship_field ship_equip">
+					<div class="ship_equip_icon ship_equip_1 hover"><img/><span></span></div>
+					<div class="ship_equip_icon ship_equip_2 hover"><img/><span></span></div>
+					<div class="ship_equip_icon ship_equip_3 hover"><img/><span></span></div>
+					<div class="ship_equip_icon ship_equip_4 hover"><img/><span></span></div>
+					<div class="ship_equip_icon ship_equip_5 hover"><img/><span></span></div>
+					<div class="ship_equip_icon ship_equip_ex hover"><img/><span></span></div>
+					<div class="clear"></div>
+				</div>
+
 				<div class="clear"></div>
 			</div>
-
-			<div class="clear"></div>
-		</div>
 
 		<!-- SHIP TYPE CHECKBOX -->
 		<div class="ship_filter_type hover">

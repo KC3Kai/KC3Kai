@@ -384,58 +384,6 @@
 			}
 		});
 
-		// Handle keyboard events passed to panel for hotkeys
-		$(document).on("keydown", function(e){
-			// Disable Tab key to prevent it scrolling any window
-			if(e.which === 9) {
-				e.stopPropagation();
-				e.preventDefault();
-			}
-			switch(e.keyCode) {
-				case 49: // 1 key switch to fleet #1 view
-					$(".module.controls .fleet_num:contains('1')").trigger("click");
-					break;
-				case 50: // 2 key switch to fleet #2 view
-					$(".module.controls .fleet_num:contains('2')").trigger("click");
-					break;
-				case 51: // 3 key switch to fleet #3 view
-					$(".module.controls .fleet_num:contains('3')").trigger("click");
-					break;
-				case 52: // 4 key switch to fleet #4 view
-					$(".module.controls .fleet_num:contains('4')").trigger("click");
-					break;
-				case 53: // 5 key switch to combined fleet view
-					$(".module.controls .fleet_rengo").trigger("click");
-					break;
-				case 54: // 6 key switch to LBAS view
-					$(".module.controls .fleet_lbas").trigger("click");
-					break;
-				case 81: // Q key switch to basic tab
-					$(".module.activity #atab_basic").trigger("click");
-					break;
-				case 87: // W key switch to battle tab
-					$(".module.activity #atab_battle").trigger("click");
-					break;
-				case 69: // E key switch to quest tab
-					if(ConfigManager.info_quest_activity)
-						$(".module.activity #atab_quest").trigger("click");
-					break;
-				case 82: // R key switch to exped planner tab
-					$(".module.activity #atab_expeditionPlanner").trigger("click");
-					break;
-				case 119: // F8 mute toggle OR Shift+F8 alert sound toggle
-					if(e.shiftKey) {
-						$(".module.controls .btn_alert_toggle").trigger("click");
-					} else {
-						$(".module.controls .btn_mute").trigger("click");
-					}
-					break;
-				case 120: // F9 screenshot
-					$(".module.controls .btn_ss1").trigger("click");
-					break;
-			}
-		});
-
 		// Close CatBomb modal
 		$(".modalBox").on("click", ".closebtn", function(){
 			$(this).parent().parent().fadeOut(300);
@@ -569,29 +517,6 @@
 			ConfigManager.scrollTimerType();
 			UpdateRepairTimerDisplays();
 		}).addClass("hover");
-
-		// Export button
-		$(".module.controls .btn_export").on("click", function(e){
-			if(window.KC3ImageBuilder) {
-				if(e.altKey) {
-					KC3ThemeUtils.copyToClipboard(JSON.stringify(PlayerManager.prepareDeckbuilder())).catch(e => {
-						console.debug("Browser does not support Clipboard event", e);
-						KC3ImageBuilder.exportCurrentFleets();
-					});
-					return;
-				}
-				if(e.ctrlKey || e.metaKey) {
-					KC3ImageBuilder.exportCurrentFleets(undefined, "kcweb");
-					return;
-				}
-				KC3ImageBuilder.exportCurrentFleets();
-			}
-			/*
-			window.open("http://www.kancolle-calc.net/deckbuilder.html?predeck=".concat(encodeURI(
-				JSON.stringify(PlayerManager.prepareDeckbuilder())
-			)));
-			*/
-		});
 
 		function changeLayout(type) {
 			ConfigManager.setLayout(type);
@@ -1833,27 +1758,27 @@
 			// Fleet Summary Stats
 			$(".module.summary").hideChildrenTooltips();
 			$(".summary-level .summary_text").text( FleetSummary.lv );
-			$(".module.admiral .admiral_rank")
-				.attr("title", (fleetNum => {
-					let tips = fleetNum > 1 ? "" :
-						KC3Meta.term("FirstFleetLevelTip").format(FleetSummary.baseExp.base, FleetSummary.baseExp.rankSingame) + "\n";
-					tips += KC3Calc.buildFleetsTotalStatsText(MainFleet, EscortFleet);
-					if (fleetNum >= 1 && fleetNum <= 4) {
-						const fstats = PlayerManager.fleets[fleetNum - 1].totalStats(true, false, false);
-						const fstatsExped = PlayerManager.fleets[fleetNum - 1].totalStats(true, "exped", true);
-						$(".summary-sumfp .summed").text(fstats.fp);
-						$(".summary-sumfp .summed_imp").text(Math.qckInt("floor", fstatsExped.fp, 1));
-						$(".summary-sumtp .summed").text(fstats.tp);
-						$(".summary-sumtp .summed_imp").text(Math.qckInt("floor", fstatsExped.tp, 1));
-						$(".summary-sumaa .summed").text(fstats.aa);
-						$(".summary-sumaa .summed_imp").text(Math.qckInt("floor", fstatsExped.aa, 1));
-						$(".summary-sumasw .summed").text(fstats.as);
-						$(".summary-sumasw .summed_imp").text(Math.qckInt("floor", fstatsExped.as, 1));
-						$(".summary-sumlos .summed").text(fstats.ls);
-						$(".summary-sumlos .summed_imp").text(Math.qckInt("floor", fstatsExped.ls, 1));
-					}
-					return tips;
-				})(selectedFleet)).lazyInitTooltip();
+			// The visible fleet sums stay in the render; only the tips build on hover
+			const fleetNum = selectedFleet;
+			if (fleetNum >= 1 && fleetNum <= 4) {
+				const fstats = PlayerManager.fleets[fleetNum - 1].totalStats(true, false, false);
+				const fstatsExped = PlayerManager.fleets[fleetNum - 1].totalStats(true, "exped", true);
+				$(".summary-sumfp .summed").text(fstats.fp);
+				$(".summary-sumfp .summed_imp").text(Math.qckInt("floor", fstatsExped.fp, 1));
+				$(".summary-sumtp .summed").text(fstats.tp);
+				$(".summary-sumtp .summed_imp").text(Math.qckInt("floor", fstatsExped.tp, 1));
+				$(".summary-sumaa .summed").text(fstats.aa);
+				$(".summary-sumaa .summed_imp").text(Math.qckInt("floor", fstatsExped.aa, 1));
+				$(".summary-sumasw .summed").text(fstats.as);
+				$(".summary-sumasw .summed_imp").text(Math.qckInt("floor", fstatsExped.as, 1));
+				$(".summary-sumlos .summed").text(fstats.ls);
+				$(".summary-sumlos .summed_imp").text(Math.qckInt("floor", fstatsExped.ls, 1));
+			}
+			$(".module.admiral .admiral_rank").lazyTooltip(() => {
+				let tips = fleetNum > 1 ? "" :
+					KC3Meta.term("FirstFleetLevelTip").format(FleetSummary.baseExp.base, FleetSummary.baseExp.rankSingame) + "\n";
+				return tips + KC3Calc.buildFleetsTotalStatsText(MainFleet, EscortFleet);
+			});
 			$(".summary-transport").attr("title",
 				[KC3Meta.term("PanelTransportPoints").format(
 					FleetSummary.tpValueSum.isNaN() ? "?" : FleetSummary.tpValueSum.valueOfRankA(),
@@ -1870,19 +1795,11 @@
 			$(".summary-saury .summary_text").text( PlayerManager.consumables.mackerel );
 			$(".summary-sardines .summary_text").text( PlayerManager.consumables.sardine );
 			$(".summary-eqlos .summary_text").text(KC3Meta.term("ShipLos"));
-			KC3QueueManager.deferTooltip(() => {
-				if (selectedFleet < 5) {
-					$(".summary-eqlos .summary_text")
-						.attr("titlealt", KC3Calc.buildFleetsElosText(MainFleet))
-						.lazyInitTooltip();
-				} else if (selectedFleet === 5) {
-					$(".summary-eqlos .summary_text")
-						.attr("titlealt", KC3Calc.buildFleetsElosText(MainFleet, EscortFleet, 5))
-						.lazyInitTooltip();
-				} else {
-					$(".summary-eqlos .summary_text").attr("titlealt", "");
-				}
-			}, 5);
+			$(".summary-eqlos .summary_text").lazyTooltip(() => {
+				if (selectedFleet < 5) return KC3Calc.buildFleetsElosText(MainFleet);
+				if (selectedFleet === 5) return KC3Calc.buildFleetsElosText(MainFleet, EscortFleet, 5);
+				return "";
+			});
 			$(".summary-transport .summary_text").text(KC3Meta.term("PanelTransportPointsAbbr"));
 			$(".summary-transport .summary_textS").text("S: " + (FleetSummary.tpValueSum.isNaN() ? "?" : FleetSummary.tpValueSum.valueOf()));
 			$(".summary-transport .summary_textA").text("A: " + (FleetSummary.tpValueSum.isNaN() ? "?" : FleetSummary.tpValueSum.valueOfRankA()));
@@ -3833,7 +3750,8 @@
 			$(".remodel_slotlist", remodelListBox).empty();
 			$.each(data.currentList, (idx, recipe) => {
 				const itemBox = $("#factory .remodelSlotItem").clone();
-				fillRemodelSlotItemBox(this, itemBox, recipe)
+				fillRemodelSlotItemBox(this, itemBox, recipe,
+					undefined, recipe.api_max_level > -1 ? null : undefined)
 					.appendTo($(".remodel_slotlist", remodelListBox));
 			});
 			$(".module.activity .activity_remodel").createChildrenTooltips();
@@ -4904,10 +4822,10 @@
 			stars = KC3GearManager.get(rosterId).stars;
 		}
 		if(stars !== undefined) {
-			$(".remodel_slot_star span", itemBox).text(stars);
+			$(".remodel_slot_star span", itemBox).text(stars === null ? recipe.api_max_level : stars);
 			$(".remodel_slot_star", itemBox).show();
 			itemBox.addClass("withStar");
-			if(akashiMstId) {
+			if(stars != null && akashiMstId) {
 				const percent = KC3Meta.akashiRemodelSuccessRate(akashiMstId, stars);
 				if(percent) {
 					$(".remodel_slot_success span", itemBox).text(percent);

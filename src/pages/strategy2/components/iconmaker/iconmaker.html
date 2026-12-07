@@ -1,0 +1,63 @@
+<div class="tab_iconmaker">
+  <div class="page_title">
+    <span>Icon Maker</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">Basic Usages:</div>
+    <div class="help_a"><ul>
+      <li>To start up, input the ID of a shipgirl first, her image URL will be auto generated.
+      <ul>
+        <li>Auto generated image URL from <a href="http://fleet.moe" target="_blank">http://fleet.moe</a> by default, also using its seasonal index.</li>
+        <li>Will generate game official image URL (from your server) if <code>Official</code> checkbox enabled.</li>
+        <li>Can paste any cross-site referable image URL to replace auto generated one.</li>
+        <li>Should enable <code>Abyssal</code> checkbox beofre inputing ID for an Abyssal ship.</li>
+      </ul></li>
+      <li>To cancel image loading or clear all existed icons, refresh this page.</li>
+      <li>To crop a face icon, adjust coordicate and zoom by aligning her hair edges, eyes, lower jaw and etc.</li>
+      <li>To remove a reference or cropped icon, left click on it.</li>
+      <li>To save a cropped icon, use `Save image as` in its context menu.</li>
+    </ul></div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="page_padding">
+    <div class="notes">Click <b>&#8599;Help Topics</b> for usages.</div>
+    <div class="ship_params">
+      <label>ID: <input class="ship_id" type="number" v-model="shipIdInput" @blur="changeShip"></label>
+      <label>Damaged: <input class="damaged" type="checkbox" v-model="damagedInput" @change="changeShip"></label>
+      <label>Seasonal: <input class="seasonal" type="number" v-model="seasonalInput" @change="changeShip"></label>
+      <label>Abyssal: <input class="abyssal" type="checkbox" v-model="abyssalInput" @change="changeAbyssal"></label>
+      <label>Official: <input class="official" type="checkbox" v-model="officialInput" @change="changeShip"></label>
+      <br>
+      <label>URL: <input class="img_url" type="text" :class="{ error: urlError }" v-model="urlInput" @blur="changeUrl"></label>
+      <img class="loading" src="/assets/img/ui/indicator.svg" :style="{ visibility: isLoading ? 'visible' : 'hidden' }">
+    </div>
+    <div class="crop_container" ref="crop"></div>
+    <div class="crop_info">{{ cropInfo }}</div>
+    <div class="crop_controls">
+      <label>Left: <input class="point left" type="number" v-model="leftInput" @blur="changePoint('pointX')"></label>
+      <label>Top: <input class="point top" type="number" v-model="topInput" @blur="changePoint('pointY')"></label>
+      <label>Zoom: <input class="zoom" type="number" v-model="zoomInput" @blur="changeZoom"></label>
+      <button class="get_result btn btn-primary" @click="getResult">Crop</button>
+    </div>
+    <div class="preview" v-if="previewSrc">
+      <span>Panel: </span><div class="devpanel"><img :src="previewSrc"></div>
+      <span>Fleet (Legacy): </span><div class="fleet_legacy"><img :src="previewSrc"></div>
+      <span>Fleet (Dark): </span><div class="fleet_dark"><img :src="previewSrc"></div>
+    </div>
+    <div class="cropped_container" v-if="croppedVisible">
+      <div class="cropped_controls">
+        <div class="btn btn-primary list_all" title="List completed seasonal" @click="listAll">A</div>
+        <div class="btn btn-primary clear_all" title="Clear all" @click="cropped = []">X</div>
+      </div>
+      <div class="cropped">
+        <img v-for="(icon, index) in cropped" :key="index" :class="icon.existed ? 'existed_icon' : 'cropped_icon'" :src="icon.src" :alt="icon.alt" :title="icon.title" @click="removeIcon(index)">
+      </div>
+    </div>
+  </div>
+</div>

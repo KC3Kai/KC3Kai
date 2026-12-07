@@ -1,0 +1,81 @@
+<div class="tab_mstupdate">
+  <div class="page_title">
+    <span>{{ $t('MasterUpdatePageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">{{ $t('MasterUpdateHelp1Q') }}</div>
+    <div class="help_a">{{ $t('MasterUpdateHelp1A') }}</div>
+  </div>
+
+  <div class="page_padding">
+    <!-- NEW PLAYER SHIPS -->
+    <div class="page_section">{{ $t('MasterUpdateNewPlayerShips') }}</div>
+    <div class="section_body mstships">
+      <div class="mstship" v-for="card in newShips" :key="card.id">
+        <div class="ship_cg"><img :src="card.image" loading="lazy"></div>
+        <div class="ship_name hover" :title="card.title" @click="openShip(card)">{{ card.name }}</div>
+      </div>
+    </div>
+
+    <!-- NEW PLAYER EQUIPMENT -->
+    <div class="page_section">{{ $t('MasterUpdateNewEquipment') }}</div>
+    <div class="section_body mstgears">
+      <div class="mstgear" v-for="card in newGears" :key="card.id">
+        <div class="gear_cg"><img :src="card.image" loading="lazy" @error="onIconError"></div>
+        <div class="gear_name hover" :title="card.title" @click="openGear(card)">{{ card.name }}</div>
+      </div>
+    </div>
+
+    <!-- NEW ABYSSAL SHIPS -->
+    <div class="page_section">{{ $t('MasterUpdateNewAbyssalShips') }}</div>
+    <div class="section_body mstabyss">
+      <div class="mstship" v-for="card in newAbyssals" :key="card.id">
+        <div class="ship_cg"><img :src="card.image" loading="lazy"></div>
+        <div class="ship_name hover" :title="card.title" @click="openShip(card)">{{ card.name }}</div>
+      </div>
+    </div>
+
+    <!-- RECENTLY ADDED SEASONAL CG -->
+    <div class="page_section" :title="$t('MasterUpdateNewSeasonalTips')">{{ $t('MasterUpdateNewSeasonalOrUpdated') }}</div>
+    <div class="section_body mstgraph">
+      <div class="mstship" v-for="card in newCgs" :key="card.id">
+        <div class="icon shipiconbox" v-if="iconsVisible"><img :src="card.icon"></div>
+        <div class="ship_cg"><img :src="card.image" loading="lazy"></div>
+        <div class="ship_name hover" :title="card.title" @click="openShip(card)">{{ card.name }}</div>
+      </div>
+    </div>
+
+    <!-- RECENTLY REMOVED SEASONAL CG -->
+    <div class="page_section">{{ $t('MasterUpdateArchivedSeasonal') }}</div>
+    <div class="section_body mstseason">
+      <div class="mstship" v-for="card in archivedCgs" :key="card.id">
+        <div class="ship_cg"><img :src="card.image" loading="lazy"></div>
+        <div class="ship_name" :class="{ hover: card.link }" :title="card.title" @click="openShip(card)">{{ card.name }}</div>
+      </div>
+    </div>
+
+    <div class="dev_only" v-if="devOnly">
+      <!-- LIST UP ALL SHIPGIRLS CG (for checking CG or cache preloading) -->
+      <div class="page_section">{{ $t('MasterUpdateListAllPlayerShips') }}</div>
+      <div class="section_body allships">
+        <div class="mstship smaller" v-for="card in allShips" :key="card.id">
+          <div class="ship_cg hover" :class="{ char_image: card.charImage }" @click="card.charImage = !card.charImage">
+            <img :src="card.charImage ? card.char : card.full" loading="lazy">
+          </div>
+          <div class="ship_name hover" @click="openShip({ id: card.id, link: true })">{{ card.name }}</div>
+        </div>
+      </div>
+      <div class="dev_buttons">
+        <template v-if="moreVisible">
+          <div class="btn btn-primary hover" @click="showMoreShips">{{ $t('MasterUpdateListMoreButton') }}</div>
+          <div class="btn btn-primary hover" @click="showAllShips">{{ $t('MasterUpdateListAllButton') }}</div>
+        </template>
+        <div class="btn btn-primary hover" @click="toggleIcons">{{ $t('MasterUpdateListToggleButton') }}</div>
+      </div>
+    </div>
+  </div>
+</div>

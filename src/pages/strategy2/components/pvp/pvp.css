@@ -1,0 +1,425 @@
+/* #region PAGE */
+
+.tab_pvp {
+  padding: 0 0 10px 0;
+}
+
+.tab_pvp .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+.tab_pvp .page_list {
+  background: #f0f5ff;
+  border-bottom: 1px solid #369;
+  padding: 5px 5px 0;
+}
+
+.tab_pvp .page_list .pagination {
+  margin: 0;
+}
+
+/* #endregion */
+
+/* #region TOGGLES */
+
+.tab_pvp .toggles {
+  display: flex;
+  align-items: center;
+  background: #f0f5ff;
+  border-bottom: 1px solid #369;
+  padding: 5px;
+}
+
+.tab_pvp .toggles .pvp_toggle {
+  height: 24px;
+  line-height: 24px;
+  margin: 0 0 0 10px;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 0 10px;
+}
+
+.tab_pvp .toggles .pvp_toggle.active {
+  background: #369;
+  border-radius: 5px;
+  color: #fff;
+}
+
+.tab_pvp .toggles .pvp_count {
+  font-size: 12px;
+  line-height: 12px;
+  margin: 0 10px 0 auto;
+}
+
+/* #endregion */
+
+/* #region PVP RECORD */
+
+.tab_pvp .pvp_record {
+  display: flex;
+  width: 680px;
+  height: 120px;
+  background: #def;
+  border-radius: 10px;
+  margin: 8px 0 0 0;
+  padding: 5px;
+}
+
+.tab_pvp .pvp_column {
+  flex: none;
+  height: 110px;
+  transition: width 0.5s;
+}
+
+.tab_pvp .pvp_info {
+  width: 70px;
+  margin: 0 5px 0 0;
+}
+
+.tab_pvp .pvp_info .pvp_id {
+  height: 24px;
+  line-height: 24px;
+  margin: 0 0 3px 0;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tab_pvp .pvp_info .pvp_date {
+  height: 16px;
+  line-height: 16px;
+  margin: 0 0 3px 0;
+  font-size: 12px;
+  color: #579;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tab_pvp .pvp_info .pvp_result {
+  height: 26px;
+  line-height: 26px;
+  margin: 0 0 10px 0;
+  text-align: center;
+}
+
+.tab_pvp .pvp_info .pvp_result img {
+  width: 26px;
+  height: 26px;
+}
+
+.tab_pvp .pvp_info .pvp_dl {
+  width: 60px;
+  height: 20px;
+  line-height: 18px;
+  border-radius: 5px;
+  margin: 0 5px;
+  text-align: center;
+  font-size: 10px;
+}
+
+.tab_pvp .pvp_player,
+.tab_pvp .pvp_opponent {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  width: 290px;
+}
+
+.tab_pvp .pvp_player {
+  margin: 0 5px 0 0;
+}
+
+.tab_pvp .pvp_player .pvp_ship_info,
+.tab_pvp .pvp_player .pvp_ship_infofield {
+  width: 72px;
+}
+
+.tab_pvp .pvp_opponent .pvp_ship_info,
+.tab_pvp .pvp_opponent .pvp_ship_infofield {
+  width: 40px;
+}
+
+/* Battle info mode: the fleets shrink and the battle box shows (classic jQuery animate) */
+.tab_pvp .mode_battle .pvp_player {
+  width: 230px;
+}
+
+.tab_pvp .mode_battle .pvp_opponent {
+  width: 200px;
+}
+
+.tab_pvp .mode_battle .pvp_battle {
+  width: 150px;
+}
+
+.tab_pvp .mode_battle .pvp_player .pvp_details_ship {
+  width: 110px;
+}
+
+.tab_pvp .mode_battle .pvp_opponent .pvp_details_ship {
+  width: 95px;
+}
+
+.tab_pvp .mode_battle .pvp_opponent .pvp_ship_name {
+  width: 57px;
+}
+
+/* the classic floats push the MVP icon to the end of the narrow box */
+.tab_pvp .mode_battle .pvp_player .pvp_ship_level {
+  display: flex;
+  /* a flex item drops the space after "Lv" */
+  white-space: pre;
+}
+
+.tab_pvp .mode_battle .pvp_ship_mvp_icon {
+  margin: -1px 0 0 auto;
+}
+
+/* #endregion */
+
+/* #region SHIP DETAILS */
+
+.tab_pvp .pvp_details_ship {
+  position: relative;
+  display: flex;
+  width: 140px;
+  height: 34px;
+  margin: 0 5px 3px 0;
+  background: #fff;
+  border-radius: 17px 5px 5px 17px;
+  overflow: hidden;
+  transition: width 0.5s;
+}
+
+.tab_pvp .pvp_ship_columm {
+  flex: none;
+  height: 32px;
+}
+
+.tab_pvp .pvp_ship_icon {
+  width: 32px;
+  margin: 0 2px 0 0;
+}
+
+.tab_pvp .pvp_ship_icon img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.tab_pvp .pvp_ship_mvp_icon {
+  width: 15px;
+  height: 15px;
+  margin: -1px 0 0 2px;
+  vertical-align: top;
+}
+
+.tab_pvp .pvp_ship_ribbon {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 8px;
+  height: 32px;
+  pointer-events: none;
+}
+
+.tab_pvp .pvp_ship_ribbon img {
+  width: 8px;
+  height: 32px;
+  vertical-align: top;
+}
+
+.tab_pvp .pvp_ship_ribbon.r-1 img {
+  content: url("/assets/img/client/ribbons/1.png");
+  filter: drop-shadow(-1px 0 1px rgba(255, 243, 140, 1));
+}
+
+.tab_pvp .pvp_ship_ribbon.r-2 img {
+  content: url("/assets/img/client/ribbons/2.png");
+  filter: drop-shadow(-1px 0 1px rgba(255, 87, 112, 1));
+}
+
+.tab_pvp .pvp_ship_info {
+  width: 40px;
+  margin: 0 2px 0 0;
+  padding: 2px 0;
+}
+
+.tab_pvp .pvp_ship_infofield {
+  width: 40px;
+  height: 14px;
+  line-height: 14px;
+  font-size: 11px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_pvp .pvp_ship_stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  width: 30px;
+  margin: 0 2px 0 0;
+}
+
+.tab_pvp .pvp_ship_stats .pvp_ship_stat {
+  width: 13px;
+  height: 13px;
+  line-height: 13px;
+  margin: 1px;
+  border-radius: 7px;
+  color: #000;
+  font-size: 10px;
+  text-align: center;
+}
+
+.tab_pvp .pvp_ship_stats .pvp_ship_fp {
+  background: #ff8888;
+}
+
+.tab_pvp .pvp_ship_stats .pvp_ship_tp {
+  background: #00ccff;
+}
+
+.tab_pvp .pvp_ship_stats .pvp_ship_aa {
+  background: #ff9900;
+}
+
+.tab_pvp .pvp_ship_stats .pvp_ship_ar {
+  background: #ffcc00;
+}
+
+.tab_pvp .pvp_ship_stats .pvp_ship_stat.long {
+  font-size: 9px;
+  width: 15px;
+  margin: 1px 0;
+}
+
+.tab_pvp .pvp_ship_items {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  width: 30px;
+}
+
+.tab_pvp .pvp_ship_items .pvp_ship_item {
+  width: 15px;
+  height: 15px;
+  line-height: 15px;
+}
+
+.tab_pvp .pvp_ship_items .pvp_ship_item img {
+  width: 15px;
+  height: 15px;
+  vertical-align: top;
+}
+
+/* #endregion */
+
+/* #region BATTLE DETAILS */
+
+.tab_pvp .pvp_battle {
+  width: 0;
+  overflow: hidden;
+  margin: 0 8px 0 0;
+  border-left: 1px solid #a9caea;
+  border-right: 1px solid #a9caea;
+}
+
+.tab_pvp .pvp_battle_box {
+  width: 130px;
+  height: 110px;
+  border-radius: 8px;
+  padding: 3px 5px;
+  color: #fff;
+  text-shadow: 1px 1px #222;
+}
+
+.tab_pvp .pvp_battle_day {
+  margin: 0 0 0 8px;
+  background-image: url("/assets/img/client/map.jpg");
+  background-size: 315px 110px;
+}
+
+.tab_pvp .node_conds {
+  width: 120px;
+  margin-bottom: 1px;
+}
+
+.tab_pvp .node_cond {
+  display: flex;
+  width: 120px;
+  height: 15px;
+  line-height: 15px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tab_pvp .node_cond_label {
+  flex: none;
+  width: 50px;
+}
+
+.tab_pvp .node_cond_value {
+  flex: none;
+  width: 70px;
+  font-weight: bold;
+}
+
+.tab_pvp .node_cond_value img {
+  width: 15px;
+  height: 15px;
+  vertical-align: top;
+}
+
+.tab_pvp .node_cond_value.node_formation img {
+  background-color: #fff;
+  border-radius: 50%;
+}
+
+.tab_pvp .node_cond_value span.vs {
+  margin: 0 4px;
+}
+
+.tab_pvp .node_planes {
+  width: 120px;
+}
+
+.tab_pvp .node_airtype {
+  display: flex;
+  width: 120px;
+}
+
+.tab_pvp .node_planeside {
+  display: flex;
+  width: 60px;
+}
+
+.tab_pvp .node_airicon {
+  width: 18px;
+  height: 14px;
+  line-height: 14px;
+  margin: 0 2px 0 0;
+}
+
+.tab_pvp .node_airicon img {
+  width: 16px;
+  height: 16px;
+  vertical-align: top;
+  margin: -2px 1px 0 1px;
+}
+
+.tab_pvp .node_airtext {
+  width: 40px;
+  height: 14px;
+  font-size: 11px;
+}
+
+.tab_pvp .node_airtext .node_loss {
+  color: #faa;
+}
+
+/* #endregion */

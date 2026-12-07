@@ -388,14 +388,16 @@ body {
 /* CONTENT
 -------------------------------*/
 #content {
+	--content-bg:#ffffff;
 	width:calc(100% - 100px);
 	min-height:960px;
 	float:left;
-	background:#fff;
+	background:var(--content-bg);
 	border-radius:10px;
 	border:1px solid #369;
 	box-shadow:-1px 1px 3px #888;
-	overflow:hidden;
+	/* clip, not hidden: overflow:hidden makes this a scroll container and breaks position:sticky */
+	overflow:clip;
 	margin:0px 0px 60px 0px;
 }
 #content.dev-only {
@@ -403,6 +405,24 @@ body {
 }
 #contentHtml {
 	width:calc(100% + 2px);
+}
+
+/* TOP MENU MODE
+-------------------------------*/
+body.menu_top #menu {
+	background:#def;
+	box-shadow:0 1px 3px #888;
+}
+body.menu_top #menu .submenu ul.menulist {
+	background:#f0f0f0;
+	border:1px solid #ace;
+	box-shadow:0 2px 4px #888;
+}
+body.menu_top #menu .submenu ul.menulist li {
+	border-radius:0;
+}
+body.menu_top #menu .submenu:has(li.active) .title {
+	color:#000;
 }
 
 /* COMMONS
@@ -717,27 +737,59 @@ body {
 }
 
 /* Ship List */
-.tab_ships .filters .fold_button {
-	background:#333;
+.ship_filter_panel .fold_button {
+	color:#333;
 }
-.tab_ships .massSelect .hover,
+.ship_filter_panel .massSelect .hover,
 .tab_ships .ship_export .hover {
 	border-radius: 4px;
 	color:#00f;
 }
-.tab_ships .massSelect .hover.on {
+.ship_filter_panel .massSelect .hover.on {
 	color:#fff;
 	background: hsl(220, 100%, 60%);
 }
-.tab_ships .filters .massSelect .hover:hover,
-.tab_ships .filters .ship_filter_type:hover,
+.ship_filter_panel .massSelect .hover:hover,
+.ship_filter_panel .ship_filter_type:hover,
 .tab_ships .ship_export .hover:hover,
 .tab_ships .advanced_sorter .hover:hover,
 .tab_ships .control_buttons .hover:hover {
 	background:#cfc;
 }
-.tab_ships .show_name_filter .name_criteria,
-.tab_ships .ship_level_filter input {
+.ship_filter_panel .filter_card {
+	background:#f8faff;
+	border:1px solid #ccd6e8;
+}
+.ship_filter_panel .filter_group_title {
+	color:#778899;
+}
+.ship_filter_panel .massSelect .filter_group_reset {
+	color:#8899aa;
+}
+.ship_filter_panel .massSelect .filter_group_reset:hover {
+	color:#000000;
+	background:#e2e8f5;
+}
+.ship_filter_panel .massSelect .type_controls .hover {
+	color:#334455;
+	border:1px solid #aabbcc;
+	border-radius:4px;
+}
+.ship_filter_panel .massSelect .type_controls .hover:hover {
+	color:#000000;
+	background:#e2e8f5;
+}
+.tab_ships .stats_table th {
+	color:#778899;
+}
+.tab_ships .stats_table td {
+	color:#223344;
+}
+.tab_ships .stats_table .stats_row_label {
+	color:#334455;
+}
+.ship_filter_panel .show_name_filter .name_criteria,
+.ship_filter_panel .ship_level_filter input {
 	border:1px solid #000;
 }
 .tab_ships .advanced_sorter .filter_box {
@@ -746,10 +798,10 @@ body {
 .tab_ships .advanced_sorter .filter_check {
 	background:#000;
 }
-.tab_ships .ship_filter_type .filter_box {
+.ship_filter_panel .ship_filter_type .filter_box {
 	border:1px solid #000;
 }
-.tab_ships .ship_filter_type .filter_check {
+.ship_filter_panel .ship_filter_type .filter_check {
 	background:#000;
 }
 .tab_ships .ship_item.odd .ship_field {
@@ -799,7 +851,7 @@ body {
 .tab_ships .ship_item .ship_ar.max {
 	background:#ffcc00;
 }
-.tab_ships .ship_item .ship_as.max {
+.ship_list .ship_item .ship_as.max {
 	background:#9080f0;
 }
 .tab_ships .ship_item .ship_stat span.stat_left {
@@ -1445,9 +1497,6 @@ body {
 
 /* LOCKING
 --------------------------------*/
-.tab_locking .ship_list .ship_item .ship_equip span {
-	color:#333;
-}
 .tab_locking .ship_list .ship_item .ship_equip .slot_open {
 	background:#b7b7b7;
 }
@@ -1635,6 +1684,10 @@ body {
 .tab_event .sortie_list .sortie_map.loading,
 .tab_maps .sortie_list .sortie_map.loading {
 	border-left-color: #29f;
+}
+.tab_event .sortie_list .sortie_box,
+.tab_maps .sortie_list .sortie_box {
+	border-color:#bcd;
 }
 .tab_event .sortie_list .sortie_ship,
 .tab_maps .sortie_list .sortie_ship {

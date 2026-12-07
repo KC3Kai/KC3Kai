@@ -219,11 +219,10 @@
 					$(".build_result", buildBox).text(resultShipName)
 						.attr("title", resultShipName);
 					
-					$(".build_time", buildBox).text(
-						new Date(thisBuild.time * 1000)
-							// format date time following KC3 global language setting
-							.toLocaleString(this.locale, this.dateTimeOptions)
-					);
+					$(".build_time", buildBox).text(KC3StrategyTabs.formatDate(
+						new Date(thisBuild.time * 1000), "yyyy-mm-dd HH:MM:ss",
+						this.locale, this.dateTimeOptions
+					));
 				}
 			}).catch(error => {
 				console.error("Retrieving large ship building history failed", error);

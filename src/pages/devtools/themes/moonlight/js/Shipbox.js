@@ -41,55 +41,36 @@
 		//var shipDb = WhoCallsTheFleetDb.getShipStat(this.shipData.masterId);
 		var tooltipBox = $("#factory .ship_face_tooltip_outer").clone();
 		tooltipBox.hide().appendTo(this.element);
-		KC3QueueManager.deferTooltip(() => {
-			this.shipData.htmlTooltip(tooltipBox);
-			// Show a rich text tool-tip like stats in game
-			if ($(".wrapper").hasClass("h")) {
-				$(".ship_img", this.element).tooltip({
-					position: {
-						my: !!isCombinedEscort ? "right-170 top" : "right-25 top",
-						at: "right top",
-						of: $(".module.fleet")
-					},
-					items: "div",
-					content: tooltipBox.html(),
-					open: KC3Ship.onShipTooltipOpen
-				});
-			} else if ($(".wrapper").hasClass("v")) {
-				$(".ship_img", this.element).tooltip({
-					position: {
-						my: !!isCombinedEscort ? "right+60 top" : "right-105 top",
-						at: "right top",
-						of: $(".module.fleet")
-					},
-					items: "div",
-					content: tooltipBox.html(),
-					open: KC3Ship.onShipTooltipOpen
-				});
-			} else if ($(".wrapper").hasClass("c")) {
-				$(".ship_img", this.element).tooltip({
-					position: {
-						my: !!isCombinedEscort ? "right+135 top" : "right-35 top",
-						at: "right top",
-						of: $(".module.fleet")
-					},
-					items: "div",
-					content: tooltipBox.html(),
-					open: KC3Ship.onShipTooltipOpen
-				});
-			} else if ($(".wrapper").hasClass("t")) {
-				$(".ship_img", this.element).tooltip({
-					position: {
-						my: !!isCombinedEscort ? "right top" : "right top",
-						at: "right top",
-						of: $(".module.quests")
-					},
-					items: "div",
-					content: tooltipBox.html(),
-					open: KC3Ship.onShipTooltipOpen
-				});
-			}
-		}, 7);
+		// Show a rich text tool-tip like stats in game, built on first hover
+		const wrapper = $(".wrapper");
+		const tooltipPosition = wrapper.hasClass("h") ? {
+				my: !!isCombinedEscort ? "right-170 top" : "right-25 top",
+				at: "right top",
+				of: $(".module.fleet")
+			} : wrapper.hasClass("v") ? {
+				my: !!isCombinedEscort ? "right+60 top" : "right-105 top",
+				at: "right top",
+				of: $(".module.fleet")
+			} : wrapper.hasClass("c") ? {
+				my: !!isCombinedEscort ? "right+135 top" : "right-35 top",
+				at: "right top",
+				of: $(".module.fleet")
+			} : wrapper.hasClass("t") ? {
+				my: "right top",
+				at: "right top",
+				of: $(".module.quests")
+			} : undefined;
+		if (tooltipPosition) {
+			$(".ship_img", this.element).lazyTooltip(() => {
+				this.shipData.htmlTooltip(tooltipBox);
+				return tooltipBox.html();
+			}, {
+				position: tooltipPosition,
+				items: "div",
+				content: $.lazyTooltipContentRaw,
+				open: KC3Ship.onShipTooltipOpen
+			});
+		}
 		// Double click on icon to show Strategy Room Ship Library page
 		$(".ship_img", this.element).data("masterId", this.shipData.masterId)
 			.on("dblclick", function(e){
@@ -104,7 +85,8 @@
 			$(".module.Partner .partner img").attr("src", KC3Ship.shipIcon(partnerID, 2, 2));
 		}*/
 		$(".ship_name", this.element).text( this.shipData.name() );
-		$(".ship_type", this.element).text( this.shipData.stype() );
+		$(".ship_type", this.element).text( this.shipData.stype() )
+			.attr("title", this.shipData.stype(true)).lazyInitTooltip();
 		
 		$(this.element)
 			.addClass((this.shipData.level >= 100) && 'sWife')
@@ -125,11 +107,8 @@
 						tabPath: "mstgear-{0}".format($(this).data("masterId"))
 					})).execute();
 				});
-			KC3QueueManager.deferTooltip(() => {
-				$(".ex_item .gear_icon img", this.element)
-					.attr("title", myExItem.htmlTooltip(undefined, this.shipData))
-					.lazyInitTooltip();
-			}, 9);
+			$(".ex_item .gear_icon img", this.element)
+				.lazyTooltip(() => myExItem.htmlTooltip(undefined, this.shipData));
 			$(".ex_item", this.element).attr("data-mst-id", myExItem.masterId)
 				.toggleClass("goddess", myExItem.masterId == 43);
 			if (myExItem.stars > 0) {
@@ -536,11 +515,8 @@
 							tabPath: "mstgear-{0}".format($(this).data("masterId"))
 						})).execute();
 					});
-				KC3QueueManager.deferTooltip(() => {
-					$(".ship_gear_" + (slot + 1) + " .ship_gear_icon", this.element)
-						.attr("titlealt", thisGear.htmlTooltip(this.shipData.slotSize(slot), this.shipData))
-						.lazyInitTooltip();
-				}, 9);
+				$(".ship_gear_" + (slot + 1) + " .ship_gear_icon", this.element)
+					.lazyTooltip(() => thisGear.htmlTooltip(this.shipData.slotSize(slot), this.shipData));
 				
 				$(".ship_gear_"+(slot+1)+" .ship_gear_icon", this.element)
 					.attr("data-mst-id", thisGear.masterId)

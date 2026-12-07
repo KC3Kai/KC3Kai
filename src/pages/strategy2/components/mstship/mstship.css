@@ -1,0 +1,1019 @@
+.tab_mstship .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+.tab_mstship ol,
+.tab_mstship ul {
+  padding-left: 1em;
+}
+
+/* LAYOUT
+The page fills the window height (the same as `#contentHtml` min-height in
+strategy2.css). A taller detail panel makes it grow and the page scrolls, as in
+the classic tab; the list then stays in view and scrolls on its own. */
+.tab_mstship {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 20px);
+}
+
+body.menu_top .tab_mstship {
+  min-height: calc(100vh - 52px);
+}
+
+.tab_mstship .mstship_body {
+  display: flex;
+  flex: 1 0 auto;
+  padding-bottom: 10px;
+}
+
+/* Stretches with the detail panel; `contain: size` keeps the list from adding height to the page */
+.tab_mstship .list_column {
+  contain: size;
+  flex: 0 0 200px;
+}
+
+/* The classic wider.css (with sr_auto_width) makes .shipRecords 480px wide on screens
+of 1240px and up; the column follows it, or the list covers the detail panel */
+@media screen and (min-width: 1240px) {
+  html:has(#widerCSS) .tab_mstship .list_column {
+    flex-basis: 480px;
+  }
+}
+
+/* #region SHIP RECORDS */
+
+.tab_mstship .shipRecords {
+  /* The list never moves: pinList sets its top and height at page load.
+  Also the offset parent of the rows, for the scroll to the selected one. */
+  position: sticky;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding: 5px 0;
+  border: 1px solid #ccc;
+  background: #ffc;
+  border-radius: 8px 0 0 8px;
+}
+
+.tab_mstship .shipRecord {
+  display: flex;
+  height: 20px;
+  line-height: 20px;
+  margin: 0 0 2px 0;
+  padding-left: 5px;
+  /* skip layout and paint of rows out of view */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 20px;
+}
+
+.tab_mstship .shipRecord:hover {
+  background: #cfc;
+}
+
+.tab_mstship .shipRecord.active {
+  box-shadow: inset 0 0 0 100px rgba(128, 128, 128, 0.35);
+}
+
+.tab_mstship .shipRecord .shipIcon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.tab_mstship .shipRecord .shipIcon img {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+}
+
+.tab_mstship .shipRecord .shipName {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 0 0 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* salt check */
+.tab_mstship .shipRecord.salted {
+  /* trans salt */
+  opacity: 0;
+}
+
+/* #endregion */
+
+/* #region SHIP INFO */
+
+.tab_mstship .shipInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 0 8px 8px 0;
+  padding: 5px;
+}
+
+/* #endregion */
+
+/* #region BASIC */
+
+.tab_mstship .shipInfo .basic_head {
+  display: flex;
+  gap: 5px;
+}
+
+.tab_mstship .shipInfo .name,
+.tab_mstship .shipInfo .type {
+  height: 30px;
+  line-height: 30px;
+  font-size: 20px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_mstship .shipInfo .name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tab_mstship .shipInfo .type {
+  flex: 0 0 auto;
+  max-width: 15%;
+}
+
+.tab_mstship .shipInfo .name_jp {
+  min-height: 20px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_mstship .shipInfo .basic_body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* CG viewer */
+.tab_mstship .shipInfo .cgswf {
+  position: relative;
+  flex: none;
+  margin: 5px 5px 5px 0;
+  background: #006c91;
+  overflow: hidden;
+  text-align: center;
+}
+
+.tab_mstship .shipInfo .cgswf .image {
+  width: 100%;
+  height: 100%;
+}
+
+.tab_mstship .shipInfo .cgswf .big_mode,
+.tab_mstship .shipInfo .cgswf .dmg_mode {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 32px;
+  z-index: 999;
+  cursor: pointer;
+}
+
+.tab_mstship .shipInfo .cgswf .big_mode {
+  left: 0;
+}
+
+.tab_mstship .shipInfo .cgswf .big_mode:hover {
+  background: rgba(0, 0, 255, 0.5);
+}
+
+.tab_mstship .shipInfo .cgswf .dmg_mode {
+  right: 0;
+}
+
+.tab_mstship .shipInfo .cgswf .dmg_mode:hover {
+  background: rgba(255, 0, 0, 0.5);
+}
+
+.tab_mstship .shipInfo .cglist {
+  width: 100%;
+}
+
+.tab_mstship .shipInfo .cglist img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Stats, equipment and intro at the right of the card;
+   below the full-width viewer for abyssal ships */
+.tab_mstship .shipInfo .basic_side {
+  display: flex;
+  flex-direction: column;
+  width: 245px;
+}
+
+.tab_mstship .shipInfo.kind_abyssal .basic_side {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Ship stats */
+.tab_mstship .shipInfo .stats {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  width: 245px;
+  min-height: 132px;
+  margin: 5px 0 2px 0;
+}
+
+.tab_mstship .shipInfo.kind_abyssal .stats {
+  align-content: flex-start;
+  width: 220px;
+  margin-right: 5px;
+}
+
+.tab_mstship .shipInfo .ship_stat {
+  display: flex;
+  width: 119px;
+  height: 20px;
+  line-height: 20px;
+}
+
+.tab_mstship .shipInfo .ship_stat_icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.tab_mstship .shipInfo .ship_stat_icon img {
+  max-width: 19px;
+  height: 16px;
+  margin: 2px 1px 2px 0;
+}
+
+.tab_mstship .shipInfo .ship_stat_name {
+  flex: none;
+  width: 45px;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.tab_mstship .shipInfo .ship_stat_text {
+  font-size: 12px;
+  padding: 0 0 0 5px;
+  white-space: nowrap;
+}
+
+.tab_mstship .shipInfo .ship_stat_value {
+  min-width: 25px;
+  font-size: 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Abyssal boss flag & encounter, at the top right of the stats */
+.tab_mstship .shipInfo .abyssal_marks {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 5px;
+}
+
+.tab_mstship .shipInfo .abyssal_marks .boss img {
+  width: 15px;
+  height: 15px;
+}
+
+.tab_mstship .shipInfo .abyssal_marks .encounter img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Equipment */
+.tab_mstship .shipInfo .equipments {
+  width: 245px;
+  min-height: 92px;
+  margin: 2px 0;
+}
+
+.tab_mstship .shipInfo .equipment {
+  display: flex;
+  height: 20px;
+  margin: 0 0 3px 0;
+}
+
+.tab_mstship .shipInfo .equipment .capacity {
+  flex: none;
+  width: 30px;
+  margin: 0 5px 0 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.tab_mstship .shipInfo .equipment .sloticon {
+  flex: none;
+  position: relative;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  background: #444;
+  border-radius: 10px;
+}
+
+.tab_mstship .shipInfo .equipment .sloticon img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.tab_mstship .shipInfo .equipment .slotitem {
+  position: relative;
+  z-index: 1;
+  width: 200px;
+  height: 16px;
+  line-height: 16px;
+  margin: 2px 0 0 -10px;
+  padding-left: 12px;
+  color: white;
+  background: #444;
+  border-radius: 0 3px 3px 0;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_mstship .shipInfo .equipment .slotitem .star {
+  color: #45a9a5;
+  font-size: 11px;
+}
+
+/* Abyssal JSON */
+.tab_mstship .shipInfo .json {
+  width: 100%;
+  height: 75px;
+  word-wrap: break-word;
+  word-break: break-all;
+  overflow: auto;
+  border: 2px inset #555;
+  background: #ffc;
+  padding: 5px;
+}
+
+/* Intro message */
+.tab_mstship .shipInfo .intro {
+  width: 245px;
+  max-height: 69px;
+  font-size: 12px;
+  overflow: auto;
+}
+
+/* #endregion */
+
+/* #region MORE INFORMATION */
+
+.tab_mstship .shipInfo .more {
+  margin: 5px 0 10px 0;
+}
+
+.tab_mstship .shipInfo .more .moreinfo_box,
+.tab_mstship .shipInfo .more .at_level_row {
+  display: flex;
+  align-items: flex-start;
+  width: 470px;
+  min-height: 20px;
+  line-height: 20px;
+  margin: 0 0 5px 0;
+  overflow: hidden;
+}
+
+.tab_mstship .shipInfo .more .ship_label {
+  flex: none;
+  width: 90px;
+  font-size: 12px;
+  color: #888;
+  font-weight: bold;
+  margin: 0 5px 0 0;
+}
+
+.tab_mstship .shipInfo .more .rsc {
+  display: flex;
+  flex: none;
+  width: 70px;
+  margin: 0 5px 0 0;
+}
+
+.tab_mstship .shipInfo .more .rsc_icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.tab_mstship .shipInfo .more .rsc_icon img {
+  max-width: 19px;
+  height: 16px;
+  margin: 2px 1px;
+}
+
+.tab_mstship .shipInfo .more .rsc_value {
+  padding: 0 0 0 5px;
+}
+
+.tab_mstship .shipInfo .more .rsc.remodel_blueprint {
+  width: 20px;
+  margin: 0;
+}
+
+/* Remodel */
+.tab_mstship .shipInfo .more .remodel_name {
+  flex: none;
+  width: 145px;
+  margin: 0 5px 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: bold;
+  font-size: 14px;
+  color: #039;
+}
+
+.tab_mstship .shipInfo .more .remodel_name:hover {
+  overflow: visible;
+  width: auto;
+  min-width: 145px;
+}
+
+.tab_mstship .shipInfo .more .remodel_level {
+  flex: none;
+  width: 40px;
+  margin: 0 5px 0 0;
+  font-size: 12px;
+}
+
+.tab_mstship .shipInfo .more .remodel_level span {
+  font-weight: bold;
+}
+
+/* Other forms and seasonal CGs */
+.tab_mstship .shipInfo .more .other_forms_list,
+.tab_mstship .shipInfo .more .seasonal_cg_list {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.tab_mstship .shipInfo .more .other_forms_list {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_mstship .shipInfo .more .other_forms_list a,
+.tab_mstship .shipInfo .more .seasonal_cg_list a {
+  margin: 0 10px 0 0;
+}
+
+/* Level-dependent Stats */
+.tab_mstship .shipInfo .more .at_level {
+  flex-direction: column;
+}
+
+.tab_mstship .shipInfo .more .at_level_row {
+  margin: 0;
+}
+
+.tab_mstship .shipInfo .more .at_level .level-val {
+  flex: none;
+  width: 20px;
+}
+
+.tab_mstship .shipInfo .more .at_level .stat-detail {
+  display: flex;
+  margin-left: 55px;
+}
+
+.tab_mstship .shipInfo .more .at_level .level_slider {
+  width: 400px;
+  margin: 5px 0 0 10px;
+}
+
+/* #endregion */
+
+/* #region VOICES and HOURLIES */
+
+.tab_mstship .shipInfo .voices,
+.tab_mstship .shipInfo .hourlies {
+  display: flex;
+  flex-wrap: wrap;
+  width: 470px;
+}
+
+.tab_mstship .shipInfo .voice {
+  height: 20px;
+  line-height: 18px;
+  border: 1px solid #039;
+  background: #def;
+  border-radius: 3px;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Subtitles */
+.tab_mstship .shipInfo .subtitles {
+  width: 470px;
+  margin: 10px 0 20px 0;
+  font-weight: normal;
+  font-size: 12px;
+  text-align: center;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+/* Regular Voices */
+.tab_mstship .shipInfo .voices {
+  margin: 10px 0;
+}
+
+.tab_mstship .shipInfo .voices .voice {
+  width: 90px;
+  margin: 0 2px 2px 2px;
+}
+
+/* Hourlies */
+.tab_mstship .shipInfo .hourlies {
+  margin: 0 0 10px 0;
+}
+
+.tab_mstship .shipInfo .hourlies .voice {
+  width: 60px;
+  margin: 0 3px 2px 3px;
+}
+
+/* Accordion like */
+.tab_mstship .shipInfo .accordion {
+  margin-bottom: 10px;
+}
+
+.tab_mstship .shipInfo .accordion .head {
+  height: 24px;
+  line-height: 20px;
+  color: #888;
+  background: #def;
+  border: 1px solid #039;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 1px 5px;
+  margin: 2px 3px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tab_mstship .shipInfo .accordion .body {
+  width: 468px;
+  margin: 5px 0;
+  padding: 0 5px 0 10px;
+}
+
+/* #endregion */
+
+/* #region EQUIPPABLE */
+
+.tab_mstship .shipInfo .equipSlots,
+.tab_mstship .shipInfo .equipExSlot {
+  width: 453px;
+}
+
+.tab_mstship .shipInfo .equipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 2px;
+}
+
+.tab_mstship .shipInfo .equippableType {
+  display: flex;
+  width: 224px;
+  height: 20px;
+  font-size: 12px;
+  line-height: 20px;
+  border-radius: 6px;
+}
+
+.tab_mstship .shipInfo .equippableType .typeIcon,
+.tab_mstship .shipInfo .equippableType .typeIcon img {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+}
+
+.tab_mstship .shipInfo .equippableType .typeName {
+  width: 200px;
+  margin: 0 2px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_mstship .shipInfo .equipExSlot .typeName .star {
+  color: #45a9a5;
+  font-size: 11px;
+  margin-right: 2px;
+}
+
+.tab_mstship .shipInfo .equipExSlot .label {
+  color: inherit;
+}
+
+/* #endregion */
+
+/* #region AACI */
+
+.tab_mstship .shipInfo .aaci {
+  width: 458px;
+}
+
+.tab_mstship .shipInfo .aaci .aaciPattern {
+  display: flex;
+  width: 290px;
+  height: 22px;
+  margin: 0 0 1px 0;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tab_mstship .shipInfo .aaci .aaciPattern > div {
+  flex: none;
+  height: 20px;
+  padding: 2px 5px;
+}
+
+.tab_mstship .shipInfo .aaci .apiId {
+  width: 40px;
+  margin: 0 5px 0 0;
+}
+
+.tab_mstship .shipInfo .aaci .shipIcon {
+  width: 20px;
+  margin: 0 1px 0 0;
+  box-sizing: content-box;
+}
+
+.tab_mstship .shipInfo .aaci .shipIcon img {
+  width: 20px;
+  height: 20px;
+  margin-top: -2px;
+  border-radius: 50%;
+}
+
+.tab_mstship .shipInfo .aaci .equipIcons {
+  width: 100px;
+  margin: 0 5px 0 0;
+}
+
+.tab_mstship .shipInfo .aaci .equipIcons img {
+  width: 20px;
+  height: 20px;
+}
+
+.tab_mstship .shipInfo .aaci .equipIcons .plusIcon,
+.tab_mstship .shipInfo .aaci .equipIcons .minusIcon {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  margin: 6px 0 0 -12px;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+
+.tab_mstship .shipInfo .aaci .equipIcons .plusIcon {
+  filter: hue-rotate(75deg);
+}
+
+.tab_mstship .shipInfo .aaci .equipIcons .minusIcon {
+  filter: hue-rotate(-90deg);
+}
+
+.tab_mstship .shipInfo .aaci .fixed,
+.tab_mstship .shipInfo .aaci .modifier {
+  width: 50px;
+  margin: 0 5px 0 0;
+}
+
+.tab_mstship .shipInfo .aaci .aaciPattern.odd {
+  background: #ddd;
+}
+
+.tab_mstship .shipInfo .aaci .aaciPattern.even {
+  background: #ccc;
+}
+
+/* #endregion */
+
+/* #region GUNFIT */
+
+.tab_mstship .shipInfo .gunfit {
+  width: 458px;
+}
+
+.tab_mstship .shipInfo .gunfit .fitgear {
+  display: flex;
+  width: 400px;
+  height: 24px;
+  margin: 0 0 3px 0;
+  padding: 2px 5px;
+  border-radius: 6px;
+  line-height: 20px;
+}
+
+.tab_mstship .shipInfo .gunfit .fitgear.odd {
+  background: #ddd;
+}
+
+.tab_mstship .shipInfo .gunfit .fitgear.even {
+  background: #ccc;
+}
+
+.tab_mstship .shipInfo .gunfit .fitgear .gearName {
+  flex: none;
+  width: 230px;
+  margin: 0 5px 0 0;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab_mstship .shipInfo .gunfit .fitgear .gearFitDay,
+.tab_mstship .shipInfo .gunfit .fitgear .gearFitNight {
+  flex: none;
+  width: 75px;
+  border-radius: 3px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tab_mstship .shipInfo .gunfit .fitgear .gearFitDay {
+  text-shadow: 0 0 7px #777, 1px 1px 1px #555;
+  background: #ace;
+}
+
+.tab_mstship .shipInfo .gunfit .fitgear .gearFitNight {
+  text-shadow: 0 0 7px #eee, 1px 1px 1px #ccc;
+  background: #258;
+}
+
+.tab_mstship .shipInfo .gunfit .fitgear .fit_bonus {
+  color: #8f1;
+}
+
+.tab_mstship .shipInfo .gunfit .fitgear .fit_neutral {
+  color: #333;
+}
+
+.tab_mstship .shipInfo .gunfit .fitgear .fit_penalty {
+  color: #d11;
+}
+
+.tab_mstship .shipInfo .gunfit .fitgear .fit_unknown {
+  width: 150px;
+  font-weight: normal;
+  background: inherit;
+  text-shadow: inherit;
+}
+
+/* #endregion */
+
+/* #region GEAR BONUS */
+
+.tab_mstship .shipInfo .bonusList {
+  width: 455px;
+}
+
+.tab_mstship .shipInfo .bonusList .synergyIcon img,
+.tab_mstship .shipInfo .bonusList .gearIcon img,
+.tab_mstship .shipInfo .bonusList .gearType img {
+  width: 30px;
+  height: 30px;
+}
+
+.tab_mstship .shipInfo .bonusList hr {
+  margin: 7px auto;
+  opacity: 0.3;
+  border-color: #000;
+}
+
+.tab_mstship .shipInfo .bonusList .basicBonusInfo,
+.tab_mstship .shipInfo .bonusList .bonusStatsList,
+.tab_mstship .shipInfo .bonusList .gearStatBonus,
+.tab_mstship .shipInfo .bonusList .gearLevelBonus,
+.tab_mstship .shipInfo .bonusList .synergyFlag,
+.tab_mstship .shipInfo .bonusList .synergyBonusRow {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.tab_mstship .shipInfo .bonusList .gearBonuses {
+  padding: 5px 0;
+}
+
+.tab_mstship .shipInfo .gearBonuses {
+  background: #ddd;
+  border-radius: 5px;
+  margin: 5px 0;
+}
+
+.tab_mstship .shipInfo .gearBonuses:nth-child(2n+1) {
+  background: #ccc;
+}
+
+.tab_mstship .shipInfo .bonusList .gearId {
+  padding-left: 10px;
+}
+
+.tab_mstship .shipInfo .bonusList .gearId,
+.tab_mstship .shipInfo .bonusList .gearName,
+.tab_mstship .shipInfo .bonusList .synergyType,
+.tab_mstship .shipInfo .bonusList .gearCount,
+.tab_mstship .shipInfo .bonusList .bonusStatsList,
+.tab_mstship .shipInfo .bonusList .gearLevel {
+  line-height: 30px;
+  height: 30px;
+  vertical-align: middle;
+}
+
+.tab_mstship .shipInfo .bonusList .synergyType {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tab_mstship .shipInfo .bonusList .gearName {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 375px;
+  overflow: hidden;
+}
+
+.tab_mstship .shipInfo .bonusList .gearId,
+.tab_mstship .shipInfo .bonusList .gearIcon,
+.tab_mstship .shipInfo .bonusList .gearLevel,
+.tab_mstship .shipInfo .bonusList .synergyIcon,
+.tab_mstship .shipInfo .bonusList .gearType {
+  flex: none;
+  width: 45px;
+}
+
+.tab_mstship .shipInfo .bonusList .gearIcon {
+  width: 35px;
+}
+
+.tab_mstship .shipInfo .bonusList .gearType span.stacked {
+  vertical-align: top;
+  color: #ff5151;
+  font-weight: bold;
+  font-size: large;
+  margin-left: -2px;
+  cursor: default;
+}
+
+.tab_mstship .shipInfo .bonusList .gearType span.one-time {
+  vertical-align: top;
+  color: #ff5151;
+  font-weight: bold;
+  font-size: smaller;
+  margin-left: -5px;
+  cursor: default;
+}
+
+.tab_mstship .shipInfo .bonusList .synergy .synergyFlag span {
+  font-size: 20px;
+  line-height: 30px;
+  vertical-align: middle;
+}
+
+.tab_mstship .shipInfo .bonusList .synergy .synergyFlag .synergyType span {
+  font-size: inherit;
+}
+
+.tab_mstship .shipInfo .bonusList .synergy .synergyFlag .synergyType span.distinct {
+  vertical-align: top;
+  color: #ff5151;
+  font-weight: 700;
+  font-size: 20px;
+  margin-left: 4px;
+  cursor: default;
+}
+
+.tab_mstship .shipInfo .bonusList .synergyFlags {
+  padding-left: 9px;
+}
+
+.tab_mstship .shipInfo .bonusList .gearLevel {
+  text-align: right;
+}
+
+.tab_mstship .shipInfo .bonusList .leveledBonusStatsList,
+.tab_mstship .shipInfo .bonusList .synergyGears {
+  padding-left: 40px;
+}
+
+.tab_mstship .shipInfo .bonusList .leveledBonusStatsList .bonusStatsList,
+.tab_mstship .shipInfo .bonusList .synergyGears .bonusStatsList {
+  padding-left: 20px;
+}
+
+.tab_mstship .shipInfo .bonusList .gearCount {
+  flex: none;
+  width: 20px;
+  text-align: right;
+}
+
+.tab_mstship .shipInfo .bonusList .gearStatBonus {
+  margin-right: 5px;
+}
+
+.tab_mstship .shipInfo .bonusList .gearStatBonus .statIcon {
+  margin-right: 2px;
+}
+
+.tab_mstship .shipInfo .bonusList .gearStatBonus .statIcon img {
+  max-width: 22px;
+  height: 18px;
+}
+
+.tab_mstship .shipInfo .bonusList .statValue {
+  margin-right: 2px;
+}
+
+/* #endregion */
+
+/* #region SPECIAL BUTTONS */
+/* At the end of the panel, right aligned (the classic one floated over the content). */
+
+.tab_mstship .shipInfo .tokubest {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  margin: auto 2px 0 2px;
+}
+
+.tab_mstship .shipInfo .tokubest > div {
+  min-width: 120px;
+  height: 20px;
+  line-height: 16px;
+  border-radius: 3px;
+  font-size: 12px;
+  text-align: center;
+  padding: 1px 4px;
+  margin: 2px;
+}
+
+.tab_mstship .shipInfo:not(.salted) .tokubest .salty-zone {
+  border: 1px solid #242;
+  background: #8c8;
+}
+
+.tab_mstship .shipInfo.salted .tokubest .salty-zone {
+  border: 1px solid #422;
+  background: #c88;
+}
+
+.tab_mstship .shipInfo .tokubest .to-quotes {
+  border: 1px solid #242;
+  background: #77f;
+}
+
+.tab_mstship .shipInfo .tokubest .go-back {
+  border: 1px solid #039;
+  background: #def;
+}
+
+/* salt check */
+.tab_mstship .shipInfo.salted #saltable {
+  /* blur salt */
+  filter: blur(24px);
+}
+
+/* #endregion */

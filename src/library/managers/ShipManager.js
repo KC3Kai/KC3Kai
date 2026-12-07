@@ -45,7 +45,8 @@ Saves and loads list to and from localStorage
 		},
 		
 		// Add or replace a ship on the list
-		add :function(data){
+		// `pendingBaseShipIds` collects picture book updates for one batch write.
+		add :function(data, pendingBaseShipIds){
 			const self   = this,
 				tempData = {};
 			var cky, cShip, oShip, isNewShip;
@@ -191,7 +192,11 @@ Saves and loads list to and from localStorage
 			
 			// update picture book base form info
 			if(PictureBook) {
-				PictureBook.updateBaseShip(cShip.masterId);
+				if(Array.isArray(pendingBaseShipIds)) {
+					pendingBaseShipIds.push(cShip.masterId);
+				} else {
+					PictureBook.updateBaseShip(cShip.masterId);
+				}
 			}
 		},
 		
@@ -203,6 +208,7 @@ Saves and loads list to and from localStorage
 		 */
 		set :function(data, repl, port){
 			const self = this;
+			const pendingBaseShipIds = [];
 			if(port) this.enteringPort = true;
 			var rem = Object.keys(this.list);
 			// console.log.apply(console,["Current list"].concat(rem.map(function(x){return x.slice(1);})));
@@ -210,12 +216,16 @@ Saves and loads list to and from localStorage
 				if(!!data[ctr]){
 					var cky = 'x' + data[ctr].api_id;
 					var kid = rem.indexOf(cky);
-					this.add(data[ctr]);
+					this.add(data[ctr], pendingBaseShipIds);
 					if(kid >= 0)
 						rem.splice(kid, 1);
 				}
 			}
 			this.enteringPort = false;
+			// one storage write for the whole batch
+			if(PictureBook && pendingBaseShipIds.length) {
+				PictureBook.updateBaseShip(...pendingBaseShipIds);
+			}
 			if(!repl) rem.splice(0);
 			// console.log.apply(console,["Removed ship"].concat(rem.map(function(x){return x.slice(1);})));
 			rem.forEach(function(rosterId){
@@ -301,8 +311,13 @@ Saves and loads list to and from localStorage
 			if(typeof localStorage.ships != "undefined"){
 				this.clear();
 				var ShipList = JSON.parse(localStorage.ships);
+				const pendingBaseShipIds = [];
 				for(var ctr in ShipList){
-					this.add( ShipList[ctr] );
+					this.add( ShipList[ctr], pendingBaseShipIds );
+				}
+				// one storage write for the whole batch
+				if(PictureBook && pendingBaseShipIds.length) {
+					PictureBook.updateBaseShip(...pendingBaseShipIds);
 				}
 				return true;
 			}

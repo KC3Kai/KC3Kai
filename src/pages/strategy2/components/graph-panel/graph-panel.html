@@ -1,0 +1,67 @@
+<div class="graph_panel">
+  <div class="page_panel legend_list">
+    <div class="legend_item" v-for="(dbkey, index) in items.dbkey" :key="dbkey">
+      <label>
+        <div class="legend_toggle">
+          <input v-if="singleDataset" type="radio" name="graphLegend" class="graph_input" :value="dbkey" :checked="selected === dbkey" :disabled="loading" @change="selectDataset(dbkey)" />
+          <input v-else type="checkbox" class="graph_input" v-model="enabled[dbkey]" :disabled="loading" @change="refresh" />
+        </div>
+        <div class="legend_color" :style="{ backgroundColor: '#' + items.colorhex[index] }"></div>
+        <div class="legend_icon" v-if="items.icons"><img :src="'../../assets/img/client/' + items.icons[index] + '.png'" /></div>
+        <div class="legend_label">{{ $t(items.full[index]) }}</div>
+      </label>
+    </div>
+  </div>
+
+  <div class="page_panel graph_options">
+    <div class="graph_option graph_date">
+      <div class="date_label"><label for="startDate">{{ $t('GraphStartDateLabel') }}</label></div>
+      <div class="date_input">
+        <input type="date" id="startDate" class="graph_input" v-model="start" :disabled="loading" @blur="refresh" />
+      </div>
+    </div>
+    <div class="graph_option graph_date">
+      <div class="date_label"><label for="endDate">{{ $t('GraphEndDateLabel') }}</label></div>
+      <div class="date_input">
+        <input type="date" id="endDate" class="graph_input" v-model="end" :disabled="loading" @blur="refresh" />
+      </div>
+    </div>
+    <div class="graph_option graph_dropdown">
+      <div class="dropdown_label"><label for="graphInterval">{{ $t('GraphIntervalLabel') }}</label></div>
+      <div class="dropdown_input">
+        <select id="graphInterval" class="graph_input" v-model.number="interval" :disabled="loading" @change="refresh">
+          <option v-for="option in intervalOptions" :key="option.value" :value="option.value">{{ $t(option.term) }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="graph_option option_preset hover" @click="applyPreset('day')">{{ $t('GraphPresetDay') }}</div>
+    <div class="graph_option option_preset hover" @click="applyPreset('week')">{{ $t('GraphPresetWeek') }}</div>
+    <div class="graph_option option_preset hover" @click="applyPreset('month')">{{ $t('GraphPresetMonth') }}</div>
+  </div>
+
+  <div class="page_panel graph_checks">
+    <div class="graph_option graph_check">
+      <div class="checkbox_input"><input type="checkbox" id="startZero" class="graph_input" v-model="startZero" :disabled="loading" @change="refresh" /></div>
+      <div class="checkbox_label"><label for="startZero">{{ $t('GraphOptionStartZero') }}</label></div>
+    </div>
+    <div class="graph_option graph_check">
+      <div class="checkbox_input"><input type="checkbox" id="deltaMode" class="graph_input" v-model="delta" :disabled="loading" @change="refresh" /></div>
+      <div class="checkbox_label"><label for="deltaMode">{{ $t('GraphOptionDeltaMode') }}</label></div>
+    </div>
+    <div class="graph_option graph_check">
+      <div class="checkbox_input"><input type="checkbox" id="showTooltips" class="graph_input" v-model="showTooltips" :disabled="loading" @change="refresh" /></div>
+      <div class="checkbox_label"><label for="showTooltips">{{ $t('GraphOptionTooltips') }}</label></div>
+    </div>
+  </div>
+
+  <div class="page_padding" :class="{ main_graph: mainGraph }">
+    <div class="graph_header">
+      <div class="loading" v-if="loading"><img /></div>
+      <div class="page_section graph_title">{{ title }}</div>
+    </div>
+    <div class="section_body">
+      <canvas ref="chart" width="680" height="350"></canvas>
+    </div>
+    <slot name="after"></slot>
+  </div>
+</div>

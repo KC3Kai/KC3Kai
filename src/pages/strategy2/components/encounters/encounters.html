@@ -1,0 +1,62 @@
+<div class="tab_encounters">
+  <div class="page_title">
+    <span>{{ $t('EncountersPageTitle') }}</span>
+  </div>
+
+  <!-- MAP SWITCHER -->
+  <div class="map_switcher">
+    <select class="world_list" :disabled="loading" :value="String(world)" @change="changeWorld">
+      <option value="0">{{ $t('EncountersWorldPickerDefaultOption') }}</option>
+      <option v-for="option in worldOptions" :key="option.value" :value="option.value" :title="option.title">{{ option.text }}</option>
+    </select>
+    <select class="map_list" :disabled="loading" :value="String(map)" @change="change('map', $event)">
+      <option value="0">{{ $t('EncountersMapPickerDefaultOption') }}</option>
+      <option v-for="option in mapOptions" :key="option.value" :value="option.value">{{ option.text }}</option>
+    </select>
+    <select class="clear_state" :disabled="loading" :value="String(cleared)" @change="change('cleared', $event)">
+      <option value="0">{{ $t('EncountersClearPickerDefaultOption') }}</option>
+      <option value="1">{{ $t('EncountersClearPickerOption1') }}</option>
+      <option value="2">{{ $t('EncountersClearPickerOption2') }}</option>
+      <option value="3">{{ $t('EncountersClearPickerOption3') }}</option>
+    </select>
+    <select class="difficulty oldSet" v-if="difficultySet === 'oldSet'" :disabled="loading" :value="String(diff)" @change="change('diff', $event)">
+      <option value="0">{{ $t('EncountersDifficultyPickerDefaultOption') }}</option>
+      <option value="3">{{ $t('EncountersDifficultyPickerOptionHard') }}</option>
+      <option value="2">{{ $t('EncountersDifficultyPickerOptionNormal') }}</option>
+      <option value="1">{{ $t('EncountersDifficultyPickerOptionEasy') }}</option>
+    </select>
+    <select class="difficulty newSet" v-if="difficultySet === 'newSet'" :disabled="loading" :value="String(diff)" @change="change('diff', $event)">
+      <option value="0">{{ $t('EncountersDifficultyPickerDefaultOption') }}</option>
+      <option value="4">{{ $t('EncountersDifficultyPickerOptionHard') }}</option>
+      <option value="3">{{ $t('EncountersDifficultyPickerOptionNormal') }}</option>
+      <option value="2">{{ $t('EncountersDifficultyPickerOptionEasy') }}</option>
+      <option value="1">{{ $t('EncountersDifficultyPickerOptionCasual') }}</option>
+    </select>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="page_padding">
+    <div class="loading" v-if="loading"><img></div>
+    <div class="encounter_list" v-show="!loading">
+      <div class="encounter_map" v-for="mapBox in mapBoxes" :key="mapBox.key" :id="'encounter-' + mapBox.key">
+        <div class="encounter_world_head page_section">{{ mapBox.title }}</div>
+        <div class="encounter_world_body section_body">
+          <div class="encounter_node" v-for="nodeBox in mapBox.nodes" :key="nodeBox.key" :class="'node-' + nodeBox.key">
+            <div class="encounter_node_head jp_fonts" :title="nodeBox.tip">{{ nodeBox.title }}</div>
+            <div class="encounter_node_body">
+              <div class="encounter_record" v-for="record in nodeBox.records" :key="record.key" :class="record.key">
+                <div class="encounter_formation" :title="record.tip"><img :src="record.formIcon"></div>
+                <div class="encounter_ships" :class="{ combined: record.combined }">
+                  <div class="encounter_ship" v-for="(ship, index) in record.ships" :key="index" :data-ship="ship.id" :class="{ escort_flagship: ship.escortFlagship }">
+                    <div class="encounter_icon hover" :class="ship.borderClass"><img :src="ship.icon" :alt="ship.id" @click="openShip(ship.id)"></div>
+                    <div class="encounter_id">{{ ship.id }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -26,6 +26,8 @@ Saves and loads significant data for future use
 		maxStypeCount: 0,
 
 		_raw: {},
+		_equipOnCache: {},
+		_equipExslotShipCache: {},
 		_abyssalShips: {},
 		_seasonalShips: {},
 		_equipShipTypes: false,
@@ -413,10 +415,16 @@ Saves and loads significant data for future use
 		 */
 		equip_exslot_ship :function(shipId, matchType, equipTypeIds){
 			if(!this.available) return [];
+			// Same ship and match arguments are queried many times, cache the result per master data.
+			const cacheKey = shipId + "|" + (matchType || "") + "|" +
+				(Array.isArray(equipTypeIds) ? equipTypeIds.join(",") : "");
+			if(this._equipExslotShipCache[cacheKey]) {
+				return this._equipExslotShipCache[cacheKey];
+			}
 			const exslotShips = this._raw.equip_exslot_ship || {};
 			const shipMst = this.ship(shipId) || {};
 			// find and remap ship specified exslot items
-			return Object.keys(exslotShips).filter(gearId => {
+			const result = Object.keys(exslotShips).filter(gearId => {
 				if(Array.isArray(equipTypeIds)) {
 					const gearMst = this.slotitem(gearId);
 					return equipTypeIds.includes(gearMst.api_type[matchType === "type3" ? 3 : 2]);
@@ -435,6 +443,8 @@ Saves and loads significant data for future use
 					stypes.some(id => id == "99") ||
 					stypes.includes(String(shipMst.api_stype));
 			}).map(id => Number(id)) || [];
+			this._equipExslotShipCache[cacheKey] = result;
+			return result;
 		},
 
 		/** Find and remap gear specified ship id list (extending ctype to id for compatibility) and ship type list (extending 99 to all types). Results cached */
@@ -488,6 +498,8 @@ Saves and loads significant data for future use
 		 *   * [743/744/745] Yuugumo-class K2Ho can equip only aa gun/ration [21, 43] in slot 4;
 		 *   * [1071] Kitakami K3 can NOT equip small/medium/torpedo/seaplane [1, 2, 5, 10, 11, 45] in slot 4/5;
 		 *   * [748/749] Fusou-class K2Ho can equip only seaplane bomber/t3 shell/ap shell/aa gun/ration/tank [11, 18, 19, 21, 43, 46] in slot 4/5;
+		 *   * [753] Aoba Kai Tei can NOT equip small/medium/seaplane/large radar/minisub/daihtasu/tank [1, 2, 10, 11, 13, 22, 24, 45, 46] in slot 4/5;
+		 *   * [750/751/752] Yura/Sendai/Takanami K2Tei can NOT equip small/medium/torpedo/large radar/minisub/daihatsu/tank [1, 2, 5, 13, 22, 24, 46] in slot 4;
 		 *
 		 *   * Hard-coded exceptions are removed and defined in API since 2025-06-27, following notes deprecated:
 		 *   * [392/724] Richelieu-class Kai can equip seaplane bomber [194] Laté 298B only,
@@ -510,6 +522,12 @@ Saves and loads significant data for future use
 				const slotitem = this.slotitem(gearId);
 				if(!slotitem) return false;
 				type2Id = this.equip_type_sp(slotitem.api_id, slotitem.api_type[2]);
+			}
+			// Same gear is checked for every ship, cache the result per master data.
+			const cacheKey = gearId + "|" + type2Id;
+			this._equipOnCache = this._equipOnCache || {};
+			if (this._equipOnCache[cacheKey]) {
+				return this._equipOnCache[cacheKey];
 			}
 			const capableStypes = [];
 			$.each(this._raw.stype, (_, stype) => {
@@ -582,7 +600,7 @@ Saves and loads significant data for future use
 			//   Gotland base, Tama base, Kiso base, Abukuma ex all, Tashkent all, Gangut all, Ootomari all, Kirov all
 			excludeTypedGearsOnShips(27, [268], [200, 574, 100, 101, 114, 290, 516, 395, 511, 512, 513, 995, 1000, 1001, 1006]);
 			*/
-			return {
+			const result = {
 				stypes: capableStypes,
 				includes: capableShips,
 				excludes: incapableShips,
@@ -592,6 +610,8 @@ Saves and loads significant data for future use
 				exslotStypes: exslotCapableStypes,
 				exslotMinStars: exslotMinStars,
 			};
+			this._equipOnCache[cacheKey] = result;
+			return result;
 		},
 
 		/**
@@ -793,9 +813,13 @@ Saves and loads significant data for future use
 			var keyStor = {
 				raw: function fnlRaw(data){
 					this._raw = data;
+					this._equipOnCache = {};
+					this._equipExslotShipCache = {};
 					return true;
 				},
 				master: function fnlMaster(data){
+					this._equipOnCache = {};
+					this._equipExslotShipCache = {};
 					this._raw.ship = data.ship;
 					this._raw.shipgraph = data.graph || {};
 					this._raw.slotitem = data.slotitem;

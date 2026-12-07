@@ -1,0 +1,10 @@
+<div class="world_dropdownmenu">
+  <select class="world-select" :value="world" @change="onWorldChange">
+    <option v-for="option in options" :key="option.id" :value="option.id" :title="option.tooltip">{{ option.text }}</option>
+  </select>
+  <select class="clear-mode-select" :value="clearMode" @change="onClearModeChange">
+    <option value="all">{{ $t('BattleHistoryClearOption1') }}</option>
+    <option value="pre">{{ $t('BattleHistoryClearOption2') }}</option>
+    <option value="post">{{ $t('BattleHistoryClearOption3') }}</option>
+  </select>
+</div>

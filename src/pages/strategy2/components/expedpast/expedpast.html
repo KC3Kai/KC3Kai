@@ -1,0 +1,97 @@
+<div class="tab_expedpast">
+  <div class="page_title">
+    <span>{{ $t('ExpedPastPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">{{ $t('ExpedPastHelp1Q') }}</div>
+    <div class="help_a">{{ $t('ExpedPastHelp1A') }}</div>
+    <div class="help_q">{{ $t('ExpedPastHelp2Q') }}</div>
+    <div class="help_a">{{ $t('ExpedPastHelp2A') }}</div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="expedNumBoxes page_panel" ref="filters">
+    <div v-for="box in worldBoxes" :key="box.world" class="expedNumBox" :class="'expedNumBox_' + box.world">
+      <div class="expedWhole">
+        <label>
+          <div class="expedCheck"><input type="checkbox" :checked="isWorldChecked(box)" @click="clickWorld(box, $event)" /></div>
+          <div class="expedText" :title="box.title">{{ box.label }}</div>
+        </label>
+      </div>
+      <div v-for="exped in box.expeds" :key="exped.id" class="expedNum">
+        <label>
+          <div class="expedCheck"><input type="checkbox" :checked="expedFilters.includes(exped.id)" @click="clickExped(exped.id, $event)" /></div>
+          <div class="expedText" :class="{ monthly: exped.monthly }" :title="exped.title"><span class="disp">{{ exped.disp }}</span><span class="retflag">{{ exped.retflag }}</span></div>
+        </label>
+        <div class="expedTime" :class="{ combat: exped.combat }">{{ exped.time }}</div>
+      </div>
+    </div>
+    <div class="expedNumBox fleetCounts">
+      <div v-for="fleet in [2, 3, 4]" :key="fleet" class="fleetCount">
+        <label>
+          <div class="fleetRadio"><input type="checkbox" :checked="fleetFilters.includes(fleet)" @click="clickFleet(fleet, $event)" /></div>
+          <div class="fleetText">{{ $t('ExpedPastFleet' + fleet + 'Label') }}</div>
+        </label>
+      </div>
+      <div class="fleetSparkles">
+        <label>
+          <div class="sparkleText">{{ $t('ExpedPastSparklesLabel') }}</div>
+          <div class="sparkleInputs">
+            <div class="typeSelect">
+              <select v-model.number="typeSelect">
+                <option :value="0">&gt;</option>
+                <option :value="1">≥</option>
+                <option :value="2">=</option>
+              </select>
+            </div>
+            <div class="fleetDropdown"><input type="number" min="0" max="6" v-model.number="sparkleAmount" /></div>
+          </div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="exped_pages page_panel">
+    <ul class="pagination pagination-sm" v-if="totalPages > 0">
+      <li :class="{ disabled: page <= 1 }"><a href="#" @click.prevent="go(1)">{{ $t('TwbsPaginationFirstLabel') }}</a></li>
+      <li :class="{ disabled: page <= 1 }"><a href="#" @click.prevent="go(page - 1)">{{ $t('TwbsPaginationPrevLabel') }}</a></li>
+      <li v-for="number in visiblePages" :key="number" :class="{ active: number === page }"><a href="#" @click.prevent="go(number)">{{ number }}</a></li>
+      <li :class="{ disabled: page >= totalPages }"><a href="#" @click.prevent="go(page + 1)">{{ $t('TwbsPaginationNextLabel') }}</a></li>
+      <li :class="{ disabled: page >= totalPages }"><a href="#" @click.prevent="go(totalPages)">{{ $t('TwbsPaginationLastLabel') }}</a></li>
+    </ul>
+  </div>
+
+  <div class="page_padding">
+    <div class="exped_count" v-if="totalPages > 0">{{ countLine }}</div>
+    <div class="exped_list">
+      <div v-for="row in rows" :key="row.id" class="exped_item">
+        <div class="exped_col exped_info" :title="row.infoTitle">
+          <div class="exped_date">{{ row.date }}</div>
+          <div class="exped_time">{{ row.time }}</div>
+        </div>
+        <div class="exped_col exped_number">{{ row.number }}</div>
+        <div class="exped_col exped_exp" :title="$t('ExpedPastListExpTip')">{{ row.admiralXP }}</div>
+        <div class="exped_col exped_ships hover" @click="openFleet(row.id, $event)">
+          <div v-for="(ship, index) in row.ships" :key="index" class="exped_ship">
+            <div class="exped_ship_img shipiconbox" :class="{ sparkled: ship.sparkled }"><img :src="ship.icon" /></div>
+            <div class="exped_ship_exp">{{ ship.exp }}</div>
+          </div>
+        </div>
+        <div class="exped_col exped_drums" :title="$t('ExpedPastListDrumTip')">{{ row.drums }}</div>
+        <div v-for="(rsc, index) in row.resources" :key="index" class="exped_col exped_rsc" :class="['exped_rsc' + (index + 1), { empty: rsc.empty }]">{{ rsc.text }}</div>
+        <div class="exped_col exped_result" :title="row.resultTitle"><img :src="row.resultIcon" /></div>
+        <div v-for="(item, index) in row.items" :key="index" class="exped_col exped_reward" :class="'exped_item' + (index + 1)">
+          <template v-if="item">
+            <img :src="item.icon" :title="item.title" /><span>{{ item.count }}</span>
+          </template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

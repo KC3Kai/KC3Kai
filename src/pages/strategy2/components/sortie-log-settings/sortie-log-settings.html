@@ -1,0 +1,6 @@
+<div class="settings">
+  <label v-for="item in items" :key="item.key" class="item" :title="$t(item.tip)">
+    <input type="checkbox" :id="item.id" :checked="settings[item.key]" :disabled="isDisabled(item)" @change="onToggle(item, $event)" />
+    <span>{{ $t(item.label) }}</span>
+  </label>
+</div>

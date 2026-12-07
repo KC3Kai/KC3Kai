@@ -1,0 +1,180 @@
+/* #region PAGE */
+
+.tab_blueprints .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+.tab_blueprints .view_types {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  margin: 0 0 5px 0;
+  padding: 5px 10px;
+  min-height: 30px;
+}
+
+.tab_blueprints .view_type {
+  margin: 0;
+  font-weight: inherit;
+}
+
+.tab_blueprints .view_type span {
+  margin-left: 4px;
+  vertical-align: text-bottom;
+}
+
+/* #endregion */
+
+/* #region LIST */
+
+.tab_blueprints .ship_header {
+  height: 22px;
+}
+
+.tab_blueprints .ship_header .ship_item {
+  display: flex;
+  height: 20px;
+  line-height: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 0 0 3px 0;
+}
+
+.tab_blueprints .ship_list {
+  min-height: 50px;
+  margin: 0 0 5px 0;
+}
+
+.tab_blueprints .ship_list .ship_item {
+  display: flex;
+  height: 20px;
+  line-height: 20px;
+  font-size: 12px;
+  margin: 0 0 2px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.tab_blueprints .ship_item .ship_field {
+  height: 20px;
+  margin: 0 2px 0 0;
+}
+
+.tab_blueprints .ship_item .ship_id {
+  width: 44px;
+  min-width: 44px;
+  text-align: center;
+}
+
+.tab_blueprints .ship_item .ship_img {
+  position: relative;
+  width: 20px;
+  min-width: 20px;
+}
+
+.tab_blueprints .ship_item .ship_img img.ship_icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+}
+
+.tab_blueprints .ship_item .ship_kekkon-color {
+  color: #eec5c3;
+  text-shadow: #2f2727 -0px -0px 1px, #2f2727 1px 1px 1px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tab_blueprints .ship_item .ship_name {
+  width: 92px;
+  min-width: 92px;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.tab_blueprints .ship_item .ship_type {
+  width: 30px;
+  min-width: 30px;
+  text-align: center;
+}
+
+.tab_blueprints .ship_item .ship_lv {
+  width: 50px;
+  min-width: 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_blueprints .ship_item .need_materials {
+  min-width: 430px;
+  flex-grow: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tab_blueprints .ship_item .need_materials .icon {
+  display: inline-block;
+  margin: 0 5px 0 0;
+}
+
+.tab_blueprints .ship_item .need_materials .icon.limited {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab_blueprints .ship_item .need_materials .icon img {
+  width: 18px;
+  height: 18px;
+  margin: 0 2px 0 0;
+  vertical-align: top;
+}
+
+.tab_blueprints .ship_item .ship_lock {
+  width: 0;
+  pointer-events: none;
+  overflow: visible;
+  position: absolute;
+  left: 56px;
+  top: 3px;
+}
+
+.tab_blueprints .ship_item .ship_lock img {
+  width: 13px;
+  height: 13px;
+  vertical-align: top;
+}
+
+/* #endregion */
+
+/* #region SUMMARY */
+
+.tab_blueprints .summary {
+  margin: 5px 0 5px 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tab_blueprints .summary .total_items,
+.tab_blueprints .summary .owned_items {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tab_blueprints .summary .summary_item {
+  margin: 0 5px 0 0;
+}
+
+.tab_blueprints .summary .summary_item img {
+  width: 16px;
+  height: 16px;
+  margin: 0 2px 0 0;
+  vertical-align: top;
+}
+
+/* #endregion */

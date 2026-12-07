@@ -1,0 +1,76 @@
+<div class="ship_cells">
+  <div class="ship_field ship_id" :style="cellStyle('id')" :class="cellClass('id')">{{ ship.id }}</div>
+  <div class="ship_field ship_img hover" :style="cellStyle('img')" :class="cellClass('img')">
+    <img class="ship_icon shipiconimg" :src="shipIcon(ship)" :alt="ship.bid" @click="openShip(ship)" />
+  </div>
+  <div class="ship_field ship_stat_icon ship_lock" :style="[cellStyle('lock'), { display: lockVisible(ship) ? '' : 'none' }]" :class="[cellClass('lock'), { unlock: view.lock === 2 }]">
+    <img v-if="lockVisible(ship)" :src="lockIcon(ship)" />
+  </div>
+  <div class="ship_field ship_stat_icon ship_marry" :style="cellStyle('marry')" :class="cellClass('marry')">
+    <img v-if="mode === 'locking'" src="/assets/img/client/kekkon.png" />
+  </div>
+  <div class="ship_field ship_name" :style="cellStyle('name')" :class="[cellClass('name'), nameClass(ship)]">{{ shipName(ship) }}</div>
+  <div class="ship_field ship_stat_icon ship_ribbon" :style="[cellStyle('ribbon'), { display: ship.ribbon > 0 ? 'block' : 'none' }]" :class="[cellClass('ribbon'), ribbonClass(ship)]">
+    <img v-if="ship.ribbon > 0" src="/assets/img/client/ribbons/1.png" />
+  </div>
+  <div class="ship_field ship_sally" :style="cellStyle('sally')" :class="[cellClass('sally'), sallyClass(ship)]" @click="onSallyClick(ship)">{{ sallyText(ship) }}</div>
+  <div class="ship_field ship_type" :style="cellStyle('type')" :class="cellClass('type')">{{ shipType(ship) }}</div>
+  <div class="ship_field ship_lv" :style="cellStyle('lv')" :class="cellClass('lv')"><span class="value" :class="ship.levelClass">{{ ship.level }}</span></div>
+  <div class="ship_field ship_morale" :style="cellStyle('morale')" :class="[cellClass('morale'), { sparkled: ship.morale >= 50 }]">{{ ship.morale }}</div>
+
+  <div class="ship_field ship_stat ship_hp" :style="cellStyle('hp')" :class="[cellClass('hp'), { max: statMax(ship, 'hp') }]" :titlealt="statSupTitle(ship, 'hp')">
+    <span class="stat_value">{{ statValue(ship, 'hp') }}</span>
+    <sup class="sup" v-if="statSupExtra(ship, 'hp')">{{ statSupExtra(ship, 'hp') }}</sup>
+  </div>
+
+  <div class="ship_field ship_stat ship_stat_mod ship_fp" :style="cellStyle('fp')" :class="[cellClass('fp'), { max: statMax(ship, 'fp') }]">
+    <span class="stat_value">{{ statValue(ship, 'fp') }}</span>
+    <span class="stat_left" v-if="statLeft(ship, 'fp')">{{ statLeft(ship, 'fp') }}</span>
+  </div>
+  <div class="ship_field ship_stat ship_stat_mod ship_tp" :style="cellStyle('tp')" :class="[cellClass('tp'), { max: statMax(ship, 'tp') }]">
+    <span class="stat_value">{{ statValue(ship, 'tp') }}</span>
+    <span class="stat_left" v-if="statLeft(ship, 'tp')">{{ statLeft(ship, 'tp') }}</span>
+  </div>
+  <div class="ship_field ship_stat ship_stat_mod ship_aa" :style="cellStyle('aa')" :class="[cellClass('aa'), { max: statMax(ship, 'aa') }]">
+    <span class="stat_value">{{ statValue(ship, 'aa') }}</span>
+    <span class="stat_left" v-if="statLeft(ship, 'aa')">{{ statLeft(ship, 'aa') }}</span>
+  </div>
+  <div class="ship_field ship_stat ship_stat_mod ship_ar" :style="cellStyle('ar')" :class="[cellClass('ar'), { max: statMax(ship, 'ar') }]">
+    <span class="stat_value">{{ statValue(ship, 'ar') }}</span>
+    <span class="stat_left" v-if="statLeft(ship, 'ar')">{{ statLeft(ship, 'ar') }}</span>
+  </div>
+
+  <div class="ship_field ship_stat ship_as" :style="cellStyle('as')" :class="[cellClass('as'), { max: statMax(ship, 'as') }]" :titlealt="statSupTitle(ship, 'as')">
+    <span class="stat_value">{{ statValue(ship, 'as') }}</span>
+    <sup class="sup" v-if="statSupExtra(ship, 'as')">{{ statSupExtra(ship, 'as') }}</sup>
+  </div>
+  <div class="ship_field ship_stat ship_ev" :style="cellStyle('ev')" :class="cellClass('ev')"><span class="stat_value">{{ statValue(ship, 'ev') }}</span></div>
+  <div class="ship_field ship_stat ship_ls" :style="cellStyle('ls')" :class="cellClass('ls')"><span class="stat_value">{{ statValue(ship, 'ls') }}</span></div>
+  <div class="ship_field ship_stat ship_lk" :style="cellStyle('lk')" :class="[cellClass('lk'), { max: statMax(ship, 'lk') }]" :titlealt="statSupTitle(ship, 'lk')">
+    <span class="stat_value">{{ statValue(ship, 'lk') }}</span>
+    <sup class="sup" v-if="statSupExtra(ship, 'lk')">{{ statSupExtra(ship, 'lk') }}</sup>
+  </div>
+  <div class="ship_field ship_stat ship_stat_mod ship_yasen" :style="cellStyle('yasen')" :class="[cellClass('yasen'), { max: statMax(ship, 'yasen') }]">
+    <span class="stat_value">{{ statValue(ship, 'yasen') }}</span>
+    <span class="stat_left" v-if="statLeft(ship, 'yasen')">{{ statLeft(ship, 'yasen') }}</span>
+  </div>
+
+  <div class="ship_field ship_stat ship_fuel" :style="cellStyle('fuel')" :class="[cellClass('fuel'), { nonmax: fuelNonmax(ship, 'fuel') }]" :title="fuelTitle(ship, 'fuel')">
+    <span class="stat_value">{{ statValue(ship, 'fuel') }}</span>
+  </div>
+  <div class="ship_field ship_stat ship_ammo" :style="cellStyle('ammo')" :class="[cellClass('ammo'), { nonmax: fuelNonmax(ship, 'ammo') }]" :title="fuelTitle(ship, 'ammo')">
+    <span class="stat_value">{{ statValue(ship, 'ammo') }}</span>
+  </div>
+  <div class="ship_field ship_stat ship_cost" :style="cellStyle('cost')" :class="cellClass('cost')">{{ statValue(ship, 'cost') }}</div>
+  <div class="ship_field ship_stat ship_sp" :style="cellStyle('sp')" :class="cellClass('sp')">{{ statValue(ship, 'sp') }}</div>
+  <div class="ship_field ship_stat ship_rn" :style="cellStyle('rn')" :class="cellClass('rn')">{{ statValue(ship, 'rn') }}</div>
+  <div class="ship_field ship_stat ship_ac" :style="cellStyle('ac')" :class="cellClass('ac')">{{ statValue(ship, 'ac') }}</div>
+
+  <div class="ship_field ship_equip" :style="cellStyle('equip')" :class="[cellClass('equip'), { slot5: hasFiveSlots(ship) }]">
+    <div class="ship_equip_icon hover" v-for="cell in equipCells(ship)" :key="cell.key" :class="['ship_equip_' + cell.key, { slot_open: !view.equipicons && cell.key !== 'ex' && cell.key <= ship.slotNum }]" :style="{ display: equipCellVisible(ship, cell) ? '' : 'none' }" :data-gear-id="cell.gearId" :data-slot-size="cell.slotSize">
+      <img v-if="view.equipicons && cell.src" :style="{ display: cell.imgVisible ? 'inline' : 'none' }" :src="cell.src" :alt="cell.alt" @click="openGear(ship, cell.gearId)" />
+      <span v-if="view.equipicons" :class="cell.spanClass" v-show="cell.spanVisible">{{ cell.text }}</span>
+      <span v-else v-show="cell.size > 0">{{ cell.size }}</span>
+    </div>
+  </div>
+</div>

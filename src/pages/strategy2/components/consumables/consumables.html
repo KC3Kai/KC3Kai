@@ -1,0 +1,31 @@
+<div class="tab_consumables">
+  <div class="page_title">
+    <span>{{ $t('ConsumablesPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="toggleHelp">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q"></div>
+    <div class="help_a"></div>
+    <div class="help_more">
+      <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Consumables">{{ $t('LearnMore') }}</a>
+    </div>
+  </div>
+
+  <graph-panel table-name="useitem" :items="graphItems">
+    <template #after>
+      <div class="section_body">
+        <div class="page_section">{{ $t('ConsumablesItemsInPossession') }}</div>
+        <div class="item_list">
+          <div class="item" v-for="item in items" :key="item.id">
+            <img :src="item.icon" :title="item.id" />
+            <div class="name" :title="item.name">{{ item.name }}</div>
+            <div class="value">{{ item.value }}</div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </graph-panel>
+</div>
