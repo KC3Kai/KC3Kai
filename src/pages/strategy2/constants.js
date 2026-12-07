@@ -66,6 +66,7 @@
           "maps",
           "events",
           "encounters",
+          "pvp",
           "eventstats",
         ],
       },
