@@ -8,7 +8,6 @@
 .tab_blueprints .view_types {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 0 10px;
   margin: 0 0 5px 0;
   padding: 5px 10px;
@@ -17,6 +16,12 @@
 
 .tab_blueprints .view_type {
   margin: 0;
+  font-weight: bold;
+}
+
+.tab_blueprints span.view_type {
+  padding-left: 10px;
+  border-left: 1px solid #888;
 }
 
 .tab_blueprints .view_type span {
