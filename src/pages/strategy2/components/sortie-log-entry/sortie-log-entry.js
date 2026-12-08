@@ -19,7 +19,8 @@
         settings: { type: Object, required: true },
         mode: { type: String, required: true },
         batch: { type: Object, required: true },
-        ledgerLimiter: { type: Object, default: null },
+        queueLedger: { type: Function, default: null },
+        ledgerTips: { type: Map, default: null },
       },
       emits: [
         "view-fleet",
@@ -306,11 +307,23 @@
             }
             return;
           }
+          // Loaded before this remount (page or setting change): reuse the tooltip, no new load
+          if (!refreshCache && this.ledgerTips && this.ledgerTips.has(this.sortie.id)) {
+            const text = this.ledgerTips.get(this.sortie.id);
+            if (text) {
+              $(mapElm).attr("titlealt", text).lazyInitTooltip();
+            }
+            mapElm.classList.add("loaded");
+            if (fromClick && text) {
+              $(mapElm).tooltip("open");
+            }
+            return;
+          }
           mapElm.classList.add("queued");
           mapElm.classList.remove("loaded");
           const run = () => this.showLedger(mapElm, fromClick, refreshCache);
-          if (this.ledgerLimiter) {
-            this.ledgerLimiter.schedule(run);
+          if (this.queueLedger) {
+            this.queueLedger(mapElm, run);
           } else {
             run();
           }
@@ -327,6 +340,9 @@
           const lbasKey = "navaloverall:lbas:" + sortieId;
           let tooltip = "";
           const setTitle = (text) => {
+            if (this.ledgerTips) {
+              this.ledgerTips.set(sortieId, text);
+            }
             $map.attr("titlealt", text).lazyInitTooltip();
           };
           return KC3Cache.get(sortieKey)
@@ -393,6 +409,10 @@
                 });
             })
             .finally(() => {
+              if (this.ledgerTips && !this.ledgerTips.has(sortieId)) {
+                // No ledger rows: remember that too
+                this.ledgerTips.set(sortieId, "");
+              }
               $map.removeClass("queued loading").addClass("loaded");
               if (fromClick && $map.tooltip("instance")) {
                 $map.tooltip("open");

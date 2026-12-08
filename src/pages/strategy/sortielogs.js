@@ -41,6 +41,8 @@
 		this.exportingReplay = false;
 		this.scrollVars     = {};
 		this.ledgerMaxConcurrent = 2;
+		// Ledger tooltip per sortie id, kept across list rebuilds (page or setting change)
+		this.ledgerTips = new Map();
 		this.defaultSettings = {
 			regular: { world: 0, map: 0 },
 			event: { world: 0, map: 0 },
@@ -76,6 +78,7 @@
 		---------------------------------*/
 		this.leave = function () {
 			this.stopLimiters();
+			this.ledgerTips.clear();
 		};
 
 		/* EXECUTE
@@ -1059,6 +1062,7 @@
 							});
 					})
 					.finally(() => {
+						self.ledgerTips.set(sortieId, mapNameElm.attr("titlealt") || "");
 						mapNameElm.toggleClass("loading loaded");
 						if (fromClick && mapNameElm.tooltip("instance")) {
 							mapNameElm.tooltip("open");
@@ -1105,7 +1109,14 @@
 					$(".sortie_map", sortieBox).text(
 						(KC3Meta.isEventWorld(sortie.world) ? "E" : sortie.world) + "-" + sortie.mapnum
 					).data("id", sortie.id).data("world", sortie.world).on("click", queueLedgerLoadingFunc);
-					if (self.settings.loadLedger && sortie.battles.length > 0) {
+					if (self.settings.loadLedger && sortie.battles.length > 0 && self.ledgerTips.has(sortie.id)) {
+						// Loaded before this rebuild: reuse the tooltip, no new load
+						const ledgerTip = self.ledgerTips.get(sortie.id);
+						if (ledgerTip) {
+							$(".sortie_map", sortieBox).attr("titlealt", ledgerTip).lazyInitTooltip();
+						}
+						$(".sortie_map", sortieBox).addClass("loaded");
+					} else if (self.settings.loadLedger && sortie.battles.length > 0) {
 						$(".sortie_map", sortieBox).toggleClass('queued');
 						// schedule `showSortieLedger` as this take tons of time
 						self.ledgerLimiter.schedule(showSortieLedger, sortie.id, sortieBox, sortie.world);

@@ -55,6 +55,8 @@
         },
       },
       created() {
+        // Ledger tooltip per sortie id, kept across list reloads; not reactive
+        this.ledgerTips = new Map();
         ConfigManager.load();
         this.itemsPerPage = Number(ConfigManager.sr_items_per_page) || Constants.DEFAULT_PAGE_SIZE;
         this.maps = localStorage.getObject("maps") || {};
@@ -74,6 +76,7 @@
         // Styled tooltips like the classic sortie list, made on first hover
         KC3Strategy2.utils.lazyTooltips(this.$el);
         this.ledgerLimiter = KC3QueueManager.newTooltipLimiter(Constants.LEDGER_LIMIT);
+        this.ledgerPending = [];
         this.cancelLoad = KC3Strategy2.utils.afterPaint(() => this.loadList());
       },
       beforeUnmount() {
@@ -87,6 +90,27 @@
         }
       },
       methods: {
+        /**
+         * Queue a ledger load. Loads asked in the same tick go to the limiter in page order:
+         * Vue mounts a replaced keyed list from the last entry up.
+         * @param {Element} el - the sortie map label
+         * @param {Function} run - the load
+         */
+        queueLedger(el, run) {
+          this.ledgerPending.push({ el, run });
+          if (this.ledgerPending.length > 1) {
+            return;
+          }
+          Promise.resolve().then(() => {
+            const pending = this.ledgerPending.splice(0);
+            if (!this.ledgerLimiter) {
+              return;
+            }
+            pending
+              .sort((a, b) => (a.el.compareDocumentPosition(b.el) & window.Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+              .forEach((item) => this.ledgerLimiter.schedule(item.run));
+          });
+        },
         saveSettings() {
           localStorage.setObject(Constants.STORAGE_KEY, this.settings);
         },
@@ -160,6 +184,11 @@
           return query.then((list) => {
             if (request !== this.enterCount) {
               return;
+            }
+            // Drop the loads still waiting for the old entries
+            if (this.ledgerLimiter) {
+              KC3QueueManager.cancelTooltips(this.ledgerLimiter);
+              this.ledgerLimiter = KC3QueueManager.newTooltipLimiter(Constants.LEDGER_LIMIT);
             }
             this.sorties = Object.keys(list).map((key) => Vue.markRaw(list[key]));
             this.listKey += 1;
