@@ -164,14 +164,8 @@
           for (let index = 1; index <= 14; index++) {
             const edge = this.edges[index - 1];
             const extra = index > 10;
-            let display = "none";
-            if (!this.noBattles) {
-              if (extra) {
-                display = this.moreEdges ? "inline-flex" : "none";
-              } else if (edge) {
-                display = "inline-flex";
-              }
-            }
+            // Only slots with a node, like classic: 11 nodes show no empty slots 12-14
+            const display = !this.noBattles && edge ? "inline-flex" : "none";
             slots.push({
               index,
               visible: !!edge,

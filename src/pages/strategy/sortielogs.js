@@ -1185,7 +1185,8 @@
 
 							if(index === 10) {
 								$(".sortie_edges", sortieBox).addClass("more_edges");
-								$(".sortie_edges .extra_node", sortieBox).show();
+								// show() would set display:block (CSS hides .extra_node) and lose the inline-flex centering
+								$(".sortie_edges .extra_node", sortieBox).css("display", "inline-flex");
 							}
 						});
 					}
