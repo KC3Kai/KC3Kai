@@ -1,8 +1,9 @@
-(() => {
-  "use strict";
-  /* global KC3Strategy2 */
+var KC3Strategy2 = KC3Strategy2 || {};
 
-  KC3Strategy2.mstgearConstants = {
+KC3Strategy2.mstgearConstants = (() => {
+  "use strict";
+
+  return {
     /** Gear shown when the route has no id. */
     DEFAULT_GEAR_ID: 124,
     /** List rows rendered per frame, so the first paint is not blocked. */

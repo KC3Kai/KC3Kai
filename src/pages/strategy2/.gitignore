@@ -1,0 +1,2 @@
+# The root .gitignore ignores jsconfig.json; keep this one (editor navigation)
+!jsconfig.json

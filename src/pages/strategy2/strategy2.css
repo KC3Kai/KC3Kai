@@ -36,6 +36,8 @@ body #content {
 
 body #contentHtml {
   min-height: calc(100vh - 20px);
+  /* #content has no bottom margin here (classic: 60px), so keep pages off the bottom edge */
+  padding-bottom: 20px;
 }
 
 /* #endregion */

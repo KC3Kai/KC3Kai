@@ -64,7 +64,7 @@
             </ul>
           </div>
         </li>
-        <p>
+        <div style="margin: 10px 0">
           <div>
             Read following notes and the <a class="warningbtn fscolor3 hover" @click.prevent="toggleWarning('notes')">WARNINGS</a> first!
             <div class="warning" :style="{ display: warnings.notes ? 'block' : 'none' }">
@@ -76,7 +76,7 @@
               </ul>
             </div>
           </div>
-        </p>
+        </div>
         <p>
           This is a successor backup feature that provides more stability at the cost of speed.<br />
           It also allows for updating existing backup files without having to perform a full backup.<br />

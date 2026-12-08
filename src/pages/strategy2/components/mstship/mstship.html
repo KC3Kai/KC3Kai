@@ -158,22 +158,7 @@
               <div class="rsc_value">{{ regular.more.ammo }}</div>
             </div>
           </div>
-          <div class="at_level moreinfo_box">
-            <div class="at_level_row">
-              <div class="ship_label">{{ $t('MasterShipStatsAtLevelLabel') }}</div>
-              <div class="level-val">{{ level }}</div>
-              <div class="stat-detail">
-                <div v-for="stat in levelStats" :key="stat.key" class="rsc">
-                  <div class="rsc_icon stat_icon" :title="stat.title"><img :src="stat.icon" /></div>
-                  <div class="rsc_value">{{ stat.text }}</div>
-                </div>
-              </div>
-            </div>
-            <input class="level_slider" type="range" :min="levelRange.min" :max="levelRange.max" v-model.number="level" list="mstship_level_ticks" />
-            <datalist id="mstship_level_ticks">
-              <option v-for="tick in levelRange.ticks" :key="tick" :value="tick"></option>
-            </datalist>
-          </div>
+          <mstship-level-stats :key="shipId" :ship-id="shipId" />
         </div>
       </div>
 

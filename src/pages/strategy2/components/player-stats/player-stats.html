@@ -73,7 +73,8 @@
     <div class="rank_content bscolor3 fcolor1">{{ rank.current }}</div>
   </div>
   <div class="rank_field">
-    [ <a href="#" class="fscolor3" @click.prevent="manualCutOff">{{ $t('ProfileManuallyCutoffButton') }}</a> ]
+    <!-- span: the flex row trims the spaces inside the brackets -->
+    <span>[ <a href="#" class="fscolor3" @click.prevent="manualCutOff">{{ $t('ProfileManuallyCutoffButton') }}</a> ]</span>
   </div>
 </div>
 <br />

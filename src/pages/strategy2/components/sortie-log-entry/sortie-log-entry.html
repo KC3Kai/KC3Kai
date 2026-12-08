@@ -9,7 +9,7 @@
     <div class="sortie_column sortie_map hover" @click.stop="onMapClick">{{ mapText }}</div>
     <div class="sortie_column sortie_fleet">
       <div v-for="slot in faceSlots" :key="slot.index" class="sortie_ship shipiconbox" :class="[{ seven_ships: sevenShips }, slot.mstId ? 'simg-' + slot.mstId : '']" v-show="slot.visible">
-        <img :src="slot.icon" :alt="slot.mstId" style="visibility: visible" @click.stop="$emit('open-ship', slot.mstId)" />
+        <img :src="slot.icon" :alt="slot.mstId" :style="{ visibility: slot.mstId ? 'visible' : 'hidden' }" @click.stop="$emit('open-ship', slot.mstId)" />
         <div v-if="slot.combinedMstId" class="sortie_combined_ship shipiconbox" :class="'simg-' + slot.combinedMstId" style="display: block">
           <img :src="slot.combinedIcon" :alt="slot.combinedMstId" style="visibility: visible" @click.stop="$emit('open-ship', slot.combinedMstId)" />
         </div>

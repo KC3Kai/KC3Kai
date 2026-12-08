@@ -1,15 +1,20 @@
 /* #region PICKERS */
 
+/* Classic sizes. The themes override them with the same selectors (dark.css: height 30px,
+select margins 5px 10px), so no padding or gap here: they would add to the theme values. */
 .tab_encounters .map_switcher {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 20px;
+  height: 45px;
   margin: 0 0 10px 0;
-  padding: 10px;
 }
 
-.tab_encounters .map_switcher select {
+.tab_encounters .world_list,
+.tab_encounters .map_list,
+.tab_encounters .clear_state,
+.tab_encounters .difficulty {
   height: 22px;
+  margin: 10px;
 }
 
 .tab_encounters .world_list {

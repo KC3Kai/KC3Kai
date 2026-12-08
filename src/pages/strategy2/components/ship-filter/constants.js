@@ -1,6 +1,7 @@
-(() => {
+var KC3Strategy2 = KC3Strategy2 || {};
+
+KC3Strategy2.shipFilterConstants = (() => {
   "use strict";
-  /* global KC3Strategy2 */
 
   /*
    * Rows shown by the shared filter panel.
@@ -8,7 +9,7 @@
    * `kind: "view"` rows change how the list is displayed.
    * `value` keeps the classic numeric filter index, or the view value.
    */
-  KC3Strategy2.shipFilterConstants = {
+  return {
     FILTERS: {
       heartlock: {
         label: "ShipListHeartlockLabel",

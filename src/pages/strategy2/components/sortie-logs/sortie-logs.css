@@ -3,7 +3,7 @@
   --event-node-cols-max: 7;
   --event-node-size: 26px;
   --event-node-size-two-lines: 22px;
-  --event-node-font: 9px;
+  --event-node-font: 11px;
   --event-node-gap: 2px;
   --event-ship-size: 26px;
   --event-ship-size-tight: 22px;
@@ -17,10 +17,10 @@
   --event-rep-width: 28px;
   --event-rep-height: 26px;
   --event-badge-height: 26px;
-  --event-badge-font: 13px;
+  --event-badge-font: 15px;
   --event-id-width: 54px;
-  --event-id-font: 14px;
-  --event-date-font: 10px;
+  --event-id-font: 16px;
+  --event-date-font: 12px;
   --event-diff-hard: #e05252;
   --event-diff-normal: #c9a63c;
   --event-diff-easy: #4f7fe0;
@@ -41,6 +41,10 @@
 Keep the pagination and sortie controls visible while the sortie list scrolls */
 .sortie_logs .sortie_header {
   display: flow-root;
+}
+
+.sortie_logs .sortie_sticky {
+  margin-top: 5px;
 }
 
 /* Sortie Roster */
@@ -834,7 +838,7 @@ Keep the pagination and sortie controls visible while the sortie list scrolls */
 }
 
 .sortie_logs .sortie_edges .sortie_edge.long_name {
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: -1px;
 }
 
@@ -1195,8 +1199,8 @@ Keep the pagination and sortie controls visible while the sortie list scrolls */
 }
 
 .sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_detail > .rfleet_stars {
-  flex: 0 0 32px;
-  width: 32px;
+  flex: 0 0 24px;
+  width: 24px;
   margin-left: 0;
   text-align: right;
   white-space: nowrap;
@@ -1266,6 +1270,7 @@ Keep the pagination and sortie controls visible while the sortie list scrolls */
   margin-top: 4px;
   padding-right: 16px;
 }
+
 .sortie_logs .sortie_controls_main {
   display: flex;
   align-items: center;
@@ -1273,6 +1278,7 @@ Keep the pagination and sortie controls visible while the sortie list scrolls */
   flex: 1 1 auto;
   min-width: 0;
 }
+
 .sortie_logs .sortie_controls .sortie_controls_main .sortie_count {
   flex: 1 1 auto;
   width: auto;
@@ -1282,12 +1288,14 @@ Keep the pagination and sortie controls visible while the sortie list scrolls */
   float: none;
   white-space: nowrap;
 }
+
 .sortie_logs .sortie_controls_side {
   display: flex;
   align-items: center;
   flex: none;
   margin-left: auto;
 }
+
 .sortie_logs .sortie_controls .sortie_batch_toggles {
   display: flex;
   align-items: center;
@@ -1296,6 +1304,7 @@ Keep the pagination and sortie controls visible while the sortie list scrolls */
   margin: 0;
   padding: 0;
 }
+
 .sortie_logs .sortie_controls .sortie_batch_toggles .sortie_toggles {
   width: auto;
   margin: 0;
@@ -1303,6 +1312,7 @@ Keep the pagination and sortie controls visible while the sortie list scrolls */
   display: flex;
   gap: 3px;
 }
+
 .sortie_logs .sortie_controls .sortie_batch_toggles .sortie_toggle {
   width: var(--event-helper-size);
   height: var(--event-helper-size);
@@ -1310,6 +1320,17 @@ Keep the pagination and sortie controls visible while the sortie list scrolls */
   font-size: 12px;
   margin: 0;
   float: none;
+}
+
+/* #endregion */
+
+/* #region TOOLTIPS */
+
+/* Tooltip content lives under <body>, not under .sortie_logs */
+.sr2_ledger_icon {
+  width: 13px;
+  height: 13px;
+  margin: -3px 2px 0 0;
 }
 
 /* #endregion */

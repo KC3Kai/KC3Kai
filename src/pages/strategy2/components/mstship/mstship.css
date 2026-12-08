@@ -68,9 +68,7 @@ of 1240px and up; the column follows it, or the list covers the detail panel */
   line-height: 20px;
   margin: 0 0 2px 0;
   padding-left: 5px;
-  /* skip layout and paint of rows out of view */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 20px;
+  /* no content-visibility: its per-frame lock checks made the level slider drag lag */
 }
 
 .tab_mstship .shipRecord:hover {
@@ -116,8 +114,8 @@ of 1240px and up; the column follows it, or the list covers the detail panel */
   display: flex;
   flex-direction: column;
   flex: 1 1 0;
-  /* The classic outer width (content + padding + border): in wider mode with a max width, the list shrinks instead */
-  min-width: 492px;
+  /* The classic width (Bootstrap border-box, so padding and border included): in wider mode with a max width, the list shrinks instead */
+  min-width: 480px;
   background: #eee;
   border: 1px solid #ccc;
   border-radius: 0 8px 8px 0;
@@ -515,7 +513,7 @@ of 1240px and up; the column follows it, or the list covers the detail panel */
   margin-left: 55px;
 }
 
-.tab_mstship .shipInfo .more .at_level .level_slider {
+.tab_mstship .shipInfo .more .at_level .slider {
   width: 400px;
   margin: 5px 0 0 10px;
 }

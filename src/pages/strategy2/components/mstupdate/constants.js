@@ -1,8 +1,9 @@
-(() => {
-  "use strict";
-  /* global KC3Strategy2 */
+var KC3Strategy2 = KC3Strategy2 || {};
 
-  KC3Strategy2.mstupdateConstants = {
+KC3Strategy2.mstupdateConstants = (() => {
+  "use strict";
+
+  return {
     /** Player ships added by one click on "More". */
     SHIPS_PER_PAGE: 18,
     /** Player ship cards rendered per frame by "ALL", so the UI is not blocked. */

@@ -5,6 +5,11 @@
   const Constants = KC3Strategy2.sortieLogConstants;
   const Utils = KC3Strategy2.sortieLogUtils;
 
+  /** Map box width 90px + right margin 7px: one arrow click */
+  const BOX_STEP = 97;
+  /** Arrow zone width in sortie-log-maps.css: keep the selected box out from under it */
+  const ARROW_ZONE = 40;
+
   const DIFF_LABELS = [
     "EventRankCasualAbbr",
     "EventRankEasyAbbr",
@@ -24,9 +29,6 @@
       emits: [
         "select",
       ],
-      data: () => ({
-        offset: 0,
-      }),
       computed: {
         isEvent() {
           return this.mode === "events";
@@ -37,27 +39,31 @@
         mapCount() {
           return Math.max(0, this.entries.length - 1);
         },
-        maxOffset() {
-          return Math.max(0, this.mapCount - 7);
-        },
-        listStyle() {
-          return {
-            width: `${Math.max(7, this.mapCount) * 100}px`,
-            marginLeft: `${-this.offset * 97}px`,
-          };
-        },
       },
       watch: {
         world() {
-          this.resetOffset();
+          this.scrollToSelected();
         },
         mapCount() {
-          this.resetOffset();
+          this.scrollToSelected();
         },
       },
       mounted() {
-        this.resetOffset();
+        this.arrowFrame = 0;
+        this.onScroll = () => this.queueArrows();
+        this.onWheelEvent = (event) => this.onWheel(event);
+        this.$refs.scroller.addEventListener("scroll", this.onScroll, { passive: true });
+        this.$refs.strip.addEventListener("wheel", this.onWheelEvent, { passive: false });
+        this.resizeObserver = new window.ResizeObserver(this.onScroll);
+        this.resizeObserver.observe(this.$refs.scroller);
+        this.scrollToSelected();
         this.setupPreviews();
+      },
+      beforeUnmount() {
+        this.$refs.scroller.removeEventListener("scroll", this.onScroll);
+        this.$refs.strip.removeEventListener("wheel", this.onWheelEvent);
+        this.resizeObserver.disconnect();
+        window.cancelAnimationFrame(this.arrowFrame);
       },
       updated() {
         this.setupPreviews();
@@ -77,35 +83,37 @@
               hpTitle: "",
               barWidth: "",
               boxTitle: "",
-              preview: "",
+              preview: false,
               classes: {
                 empty: true,
                 active: this.selectedMap === 0,
               },
             },
           ];
-          Object.keys(this.maps).forEach((key) => {
-            const element = this.maps[key];
-            const world = String(element.id).slice(0, -1);
-            const map = String(element.id).slice(-1);
-            if (Number(world) !== this.world) {
-              return;
-            }
-            const entry = {
-              num: Number(map),
-              title: "",
-              hpText: "",
-              hpTitle: "",
-              barWidth: "",
-              boxTitle: "",
-              preview: "",
-              classes: {
-                active: this.selectedMap === Number(map),
-              },
-            };
-            this.applyGauge(entry, element, world, map);
-            entries.push(entry);
-          });
+          // By map id: the saved order follows when each map was first seen
+          Object.values(this.maps)
+            .sort((map1, map2) => map1.id - map2.id)
+            .forEach((element) => {
+              const world = String(element.id).slice(0, -1);
+              const map = String(element.id).slice(-1);
+              if (Number(world) !== this.world) {
+                return;
+              }
+              const entry = {
+                num: Number(map),
+                title: "",
+                hpText: "",
+                hpTitle: "",
+                barWidth: "",
+                boxTitle: "",
+                preview: false,
+                classes: {
+                  active: this.selectedMap === Number(map),
+                },
+              };
+              this.applyGauge(entry, element, world, map);
+              entries.push(entry);
+            });
           return entries;
         },
         applyGauge(entry, element, world, map) {
@@ -117,7 +125,7 @@
             + (difficultyLabel ? KC3Meta.term(difficultyLabel) : "");
           // Add mini map preview tooltip to normal world maps
           if (!isEvent && map) {
-            entry.preview = Utils.mapPreviewHtml(world, map, this.maps);
+            entry.preview = true;
           }
           // Check unselected difficulty
           if (isEvent && !element.difficulty) {
@@ -219,27 +227,101 @@
             entry.hpText = "Not cleared";
           }
         },
-        resetOffset() {
-          // Classic starts scrolled by one column when the world has 8+ maps.
-          this.offset = Math.max(0, Math.min(
-            this.maxOffset,
-            this.mapCount >= 8 ? 1 : 0
-          ));
+
+        // #region SCROLL
+
+        /**
+         * @returns {{ left: boolean, right: boolean }} whether the strip can scroll each way
+         */
+        scrollRoom() {
+          const scroller = this.$refs.scroller;
+          return {
+            left: scroller.scrollLeft > 0,
+            right: scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 1,
+          };
         },
-        shift(direction) {
-          this.offset = Math.max(0, Math.min(this.maxOffset, this.offset + direction));
+        /** Update the arrows once in the next frame (scroll fires many times per frame) */
+        queueArrows() {
+          if (this.arrowFrame) {
+            return;
+          }
+          this.arrowFrame = requestAnimationFrame(() => {
+            this.arrowFrame = 0;
+            const room = this.scrollRoom();
+            this.$refs.left.classList.toggle("disabled", !room.left);
+            this.$refs.right.classList.toggle("disabled", !room.right);
+          });
         },
-        setupPreviews() {
-          $(this.$el).find(".map_box[data-preview]").each(function () {
-            const preview = this.dataset.preview;
-            const $title = $(this).find(".map_title");
-            if ($title.attr("title") === preview) {
+        /**
+         * Scroll smoothly by one map box.
+         * @param {number} direction - -1 left, 1 right
+         */
+        scrollStep(direction) {
+          this.$refs.scroller.scrollBy({ left: direction * BOX_STEP, behavior: "smooth" });
+        },
+        /**
+         * Turn a vertical wheel over the strip into a sideways scroll.
+         * At an end the page scrolls as usual.
+         * @param {WheelEvent} event
+         */
+        onWheel(event) {
+          if (event.ctrlKey) {
+            // Ctrl+wheel is the browser zoom
+            return;
+          }
+          if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
+            // Sideways wheel or trackpad swipe: the browser scrolls the strip itself
+            return;
+          }
+          const room = this.scrollRoom();
+          if (event.deltaY < 0 ? !room.left : !room.right) {
+            return;
+          }
+          event.preventDefault();
+          this.$refs.scroller.scrollBy({ left: event.deltaY, behavior: "smooth" });
+        },
+        /** Bring the selected map into view (replaces classic's one column start for 8+ maps) */
+        scrollToSelected() {
+          this.$nextTick(() => {
+            const scroller = this.$refs.scroller;
+            const active = scroller && scroller.querySelector(".map_box.active");
+            if (scroller) {
+              this.queueArrows();
+            }
+            if (!active) {
               return;
             }
-            if ($title.tooltip("instance") !== undefined) {
-              $title.tooltip("destroy");
+            // Only the strip moves: scrollIntoView would also scroll the window and stop its scroll to the top
+            const boxLeft = active.getBoundingClientRect().left
+              - scroller.getBoundingClientRect().left
+              + scroller.scrollLeft;
+            const viewLeft = scroller.scrollLeft + ARROW_ZONE;
+            const viewRight = scroller.scrollLeft + scroller.clientWidth - ARROW_ZONE;
+            if (boxLeft < viewLeft) {
+              scroller.scrollTo({ left: boxLeft - ARROW_ZONE, behavior: "instant" });
+            } else if (boxLeft + active.offsetWidth > viewRight) {
+              scroller.scrollTo({ left: boxLeft + active.offsetWidth - scroller.clientWidth + ARROW_ZONE, behavior: "instant" });
             }
-            $title.attr("title", preview).lazyInitTooltip();
+          });
+        },
+
+        // #endregion
+
+        setupPreviews() {
+          const component = this;
+          // The preview is built on hover, from the map box under the mouse
+          const content = function (response) {
+            if (!this.hasAttribute("titlealt")) {
+              return;
+            }
+            KC3Strategy2.utils.renderHtml(KC3Strategy2.components.MapPreview, {
+              world: component.world,
+              map: Number(this.closest(".map_box").dataset.map_num),
+              maps: component.maps,
+            }).then(response);
+          };
+          $(this.$el).find(".map_title[titlealt]").each(function () {
+            $(this).lazyInitTooltip({ content });
           });
         },
       },

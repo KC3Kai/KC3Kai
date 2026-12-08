@@ -64,7 +64,7 @@
               <div class="eq_res_value devmats"><span class="val" :class="{ insufficient: line.devmats.insufficient }">{{ line.devmats.val }}</span> <span class="cnt">{{ line.devmats.cnt }}</span></div>
               <div class="eq_res_icon screws"><img src="/assets/img/client/screws.png"></div>
               <div class="eq_res_value screws"><span class="val" :class="{ insufficient: line.screws.insufficient }">{{ line.screws.val }}</span> <span class="cnt">{{ line.screws.cnt }}</span></div>
-              <template v-for="(consumed, index) in line.consumed" :key="index">
+              <div v-for="(consumed, index) in line.consumed" :key="index" class="consumed_item" :class="{ extra_consumed: index > 0 }">
                 <div class="eq_res_icon consumed_icon" :class="consumed.useitem ? 'useitem' : 'hover'">
                   <img :src="consumed.icon" @click="!consumed.useitem && openGear(consumed.id, $event)">
                 </div>
@@ -73,7 +73,7 @@
                     @click="!consumed.useitem && openGearList(consumed.type3, consumed.id)">{{ consumed.name }}</div>
                   <div class="cnt" :class="consumed.cntClass" :title="consumed.cntTitle || null">{{ consumed.cnt }}</div>
                 </div>
-              </template>
+              </div>
             </div>
             <div class="eq_next" v-if="box.next">
               <div class="eq_arrow">&#x279c;</div>

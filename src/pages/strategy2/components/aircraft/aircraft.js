@@ -192,14 +192,30 @@
           }));
         },
       },
+      created() {
+        /** Left/Right arrows switch to the previous/next type, as in gears. */
+        this.onKeydown = (event) => {
+          const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+          const target = event.target;
+          if (!step || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+            || target.isContentEditable
+            || ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName)) {
+            return;
+          }
+          event.preventDefault();
+          this.stepType(step);
+        };
+      },
       mounted() {
         const type = Number(KC3Strategy2.utils.parseRoute().params.get("type"));
         if (ITEM_TYPES.includes(type)) {
           this.typeId = type;
         }
         this.cancelLoad = KC3Strategy2.utils.afterPaint(() => this.reload());
+        document.addEventListener("keydown", this.onKeydown);
       },
       beforeUnmount() {
+        document.removeEventListener("keydown", this.onKeydown);
         this.cancelLoad();
       },
       methods: {
@@ -219,6 +235,14 @@
           url.search = "";
           url.hash = KC3Strategy2.utils.hashRoute("aircraft", { type });
           window.history.replaceState(null, "", url.href);
+        },
+        /**
+         * Switch to the previous or next type, wrapping around at both ends.
+         * @param {number} step - -1 for previous, 1 for next.
+         */
+        stepType(step) {
+          const index = ITEM_TYPES.indexOf(this.typeId);
+          this.showType(ITEM_TYPES[(index + step + ITEM_TYPES.length) % ITEM_TYPES.length]);
         },
         /** Determine if an item has a specific stat. */
         slotitemStat(slotItem, stat, term, isInterceptor) {

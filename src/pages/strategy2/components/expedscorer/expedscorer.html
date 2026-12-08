@@ -99,7 +99,7 @@
             <div class="resource_box" v-for="resourceName in sliderOrder" :key="resourceName" :class="resourceName">
               <img :src="'../../assets/img/client/' + resourceName + '.png'">
               <div class="view">{{ priority[resourceName] }}</div>
-              <input class="slider" type="range" min="-5" max="20" step="1" v-model.number="priority[resourceName]">
+              <bs-slider v-model="priority[resourceName]" :min="-5" :max="20" :step="1" />
             </div>
           </div>
           <div class="resource_buttons">

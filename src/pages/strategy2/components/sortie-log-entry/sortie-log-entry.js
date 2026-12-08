@@ -19,7 +19,8 @@
         settings: { type: Object, required: true },
         mode: { type: String, required: true },
         batch: { type: Object, required: true },
-        ledgerLimiter: { type: Object, default: null },
+        queueLedger: { type: Function, default: null },
+        ledgerTips: { type: Map, default: null },
       },
       emits: [
         "view-fleet",
@@ -142,7 +143,8 @@
             const combined = combinedFleet[index - 1];
             slots.push({
               index,
-              visible: !!main && main !== false,
+              // classic shows the slot when either fleet has a ship there, with an empty main face
+              visible: !!main || !!combined,
               mstId: main && main.mst_id,
               icon: main && main.mst_id ? KC3Meta.shipIcon(main.mst_id) : "",
               combinedMstId: combined && combined.mst_id,
@@ -162,14 +164,8 @@
           for (let index = 1; index <= 14; index++) {
             const edge = this.edges[index - 1];
             const extra = index > 10;
-            let display = "none";
-            if (!this.noBattles) {
-              if (extra) {
-                display = this.moreEdges ? "inline-flex" : "none";
-              } else if (edge) {
-                display = "inline-flex";
-              }
-            }
+            // Only slots with a node, like classic: 11 nodes show no empty slots 12-14
+            const display = !this.noBattles && edge ? "inline-flex" : "none";
             slots.push({
               index,
               visible: !!edge,
@@ -305,11 +301,23 @@
             }
             return;
           }
+          // Loaded before this remount (page or setting change): reuse the tooltip, no new load
+          if (!refreshCache && this.ledgerTips && this.ledgerTips.has(this.sortie.id)) {
+            const text = this.ledgerTips.get(this.sortie.id);
+            if (text) {
+              $(mapElm).attr("titlealt", text).lazyInitTooltip();
+            }
+            mapElm.classList.add("loaded");
+            if (fromClick && text) {
+              $(mapElm).tooltip("open");
+            }
+            return;
+          }
           mapElm.classList.add("queued");
           mapElm.classList.remove("loaded");
           const run = () => this.showLedger(mapElm, fromClick, refreshCache);
-          if (this.ledgerLimiter) {
-            this.ledgerLimiter.schedule(run);
+          if (this.queueLedger) {
+            this.queueLedger(mapElm, run);
           } else {
             run();
           }
@@ -326,6 +334,9 @@
           const lbasKey = "navaloverall:lbas:" + sortieId;
           let tooltip = "";
           const setTitle = (text) => {
+            if (this.ledgerTips) {
+              this.ledgerTips.set(sortieId, text);
+            }
             $map.attr("titlealt", text).lazyInitTooltip();
           };
           return KC3Cache.get(sortieKey)
@@ -392,6 +403,10 @@
                 });
             })
             .finally(() => {
+              if (this.ledgerTips && !this.ledgerTips.has(sortieId)) {
+                // No ledger rows: remember that too
+                this.ledgerTips.set(sortieId, "");
+              }
               $map.removeClass("queued loading").addClass("loaded");
               if (fromClick && $map.tooltip("instance")) {
                 $map.tooltip("open");
@@ -505,10 +520,8 @@
               edges[edgeIndex].classes.push(
                 airRaid.airRaidLostKind === 4 ? "nodamage" : "damaged"
               );
-              const raidTitle = Utils.airRaidTitle(airRaid);
-              edges[edgeIndex].title += edges[edgeIndex].title
-                ? `\n${raidTitle}`
-                : raidTitle;
+              // Replace, not append, like classic: buildEdges already added this air raid
+              edges[edgeIndex].title = Utils.airRaidTitle(airRaid);
             }
             let kc3Node = null;
             try {

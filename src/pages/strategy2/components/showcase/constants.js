@@ -1,8 +1,9 @@
-(() => {
-  "use strict";
-  /* global KC3Strategy2 */
+var KC3Strategy2 = KC3Strategy2 || {};
 
-  KC3Strategy2.showcaseConstants = {
+KC3Strategy2.showcaseConstants = (() => {
+  "use strict";
+
+  return {
     EXPORT_SITE_HOST: "https://export.kc3.moe",
     /** Ship type boxes in display order, top 6 leveled ships per box. */
     SHIP_BOXES: [

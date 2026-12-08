@@ -199,6 +199,9 @@
   KC3Strategy2.components.Expedtable = KC3Strategy2.loadComponent(
     "components/expedtable/expedtable.html",
     {
+      components: {
+        "bs-slider": KC3Strategy2.components.BsSlider,
+      },
       data() {
         const expedConfig = Expedition.loadExpedConfig();
         return {
@@ -220,6 +223,8 @@
           costFuel: 80,
           costAmmo: 80,
           costPreset: "title",
+          // slider ticks 0, 10, ..., 100
+          costTicks: Array.from({ length: 11 }, (_, index) => index * 10),
           resetMode: "recommended",
           resetGuess: true,
           configGenerated: false,

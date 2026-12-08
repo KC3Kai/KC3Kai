@@ -1,8 +1,9 @@
-(() => {
-  "use strict";
-  /* global KC3Strategy2 */
+var KC3Strategy2 = KC3Strategy2 || {};
 
-  KC3Strategy2.overlodgerConstants = {
+KC3Strategy2.overlodgerConstants = (() => {
+  "use strict";
+
+  return {
     /** Rating limits and resource weights. */
     RATING: {
       magnitude: 5,

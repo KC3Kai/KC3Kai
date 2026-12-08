@@ -142,6 +142,12 @@
   height: 10px;
   margin: 7px 5px 7px 0;
   transition: width 0.5s;
+  /* v-else creates new bars when leaving full view, so grow them from 0 like the classic jQuery animate */
+  animation: compare_bar_grow 0.5s;
+}
+
+@keyframes compare_bar_grow {
+  from { width: 0; }
 }
 
 .tab_compare .compare_ship_value {

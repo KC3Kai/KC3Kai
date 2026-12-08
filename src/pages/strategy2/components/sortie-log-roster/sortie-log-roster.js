@@ -49,11 +49,9 @@
           ];
           return FLEET_DEFS
             .map((definition, index) => {
+              // Each fleet keeps its slot, an unused one stays as a dimmed empty panel like classic
               const fleetNumber = fleetNumbers[index];
-              if (!fleetNumber) {
-                return null;
-              }
-              const fleet = sortie["fleet" + fleetNumber] || [];
+              const fleet = (fleetNumber && sortie["fleet" + fleetNumber]) || [];
               const ships = fleet
                 .filter((ship) => ship && ship.mst_id)
                 .map((ship, shipIndex) => ({
@@ -75,8 +73,7 @@
                 label: definition.label,
                 ships,
               };
-            })
-            .filter((fleet) => fleet && fleet.ships.length);
+            });
         },
         lbas() {
           const sortie = this.sortie;
@@ -88,7 +85,12 @@
               ? 0
               : 99);
           let lbSortie = 0;
-          const bases = [];
+          // Each land base keeps the slot of its id (#1 = slot 1), an unused slot stays as a dimmed empty panel
+          const slotCount = Math.max(3, ...(sortie.lbas || []).map((base) => base.rid || 0));
+          const bases = Array.from({ length: slotCount }, (_, index) => ({
+            rid: index + 1,
+            planes: [],
+          }));
           (sortie.lbas || []).forEach((base) => {
             // Skip those land bases not set to sortie or defend
             if (![
@@ -119,10 +121,10 @@
                     : "",
                 };
               });
-            if (!planes.length) {
+            if (!planes.length || !bases[base.rid - 1]) {
               return;
             }
-            bases.push({
+            bases[base.rid - 1] = {
               rid: base.rid,
               actionName: KC3LandBase.actionEnum(base.action),
               rangeTitle: Array.isArray(base.edges)
@@ -131,9 +133,10 @@
                 ).join(", ")}`
                 : String(base.range),
               planes,
-            });
+            };
           });
-          return bases;
+          // No planes at all: no LBAS area, like classic
+          return bases.some((base) => base.planes.length) ? bases : [];
         },
       },
     }

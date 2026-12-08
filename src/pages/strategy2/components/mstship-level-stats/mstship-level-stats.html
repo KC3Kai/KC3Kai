@@ -1,0 +1,13 @@
+<div class="at_level moreinfo_box">
+  <div class="at_level_row">
+    <div class="ship_label">{{ $t('MasterShipStatsAtLevelLabel') }}</div>
+    <div class="level-val">{{ level }}</div>
+    <div class="stat-detail">
+      <div v-for="stat in levelStats" :key="stat.key" class="rsc">
+        <div class="rsc_icon stat_icon" :title="stat.title"><img :src="stat.icon" /></div>
+        <div class="rsc_value">{{ stat.text }}</div>
+      </div>
+    </div>
+  </div>
+  <bs-slider v-model="level" :min="levelRange.min" :max="levelRange.max" :ticks="levelRange.ticks" />
+</div>

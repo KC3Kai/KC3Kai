@@ -200,6 +200,8 @@
 .tab_akashi .eq_res .eq_res_line {
   display: flex;
   flex-wrap: wrap;
+  /* classic width: the first consumed item fills the row, extra items wrap below it */
+  width: 345px;
   min-height: 24px;
   border-radius: 7px;
   margin: 0 0 1px 0;
@@ -247,6 +249,15 @@
   width: 18px;
   height: 18px;
   vertical-align: text-top;
+}
+
+.tab_akashi .eq_res .consumed_item {
+  display: flex;
+}
+
+/* classic floats extra items right; push the first one so the row ends at the right edge */
+.tab_akashi .eq_res .consumed_item:not(.extra_consumed) + .extra_consumed {
+  margin-left: auto;
 }
 
 .tab_akashi .eq_res .eq_res_value.consumed_name {

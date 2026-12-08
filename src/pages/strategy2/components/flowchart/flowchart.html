@@ -36,6 +36,8 @@
       <div class="questLabel">{{ $t('QuestFlowchartFilterLabel') }}</div>
       <div v-for="[reward, term] in rewardFilters" :key="term" class="questControl hover questFilter" @click="setFilter({ reward })">{{ $t(term) }}</div>
       <div class="questControl hover showEverything" @click="setFilter(null)">{{ $t('QuestFlowchartResetFilter') }}</div>
+    </div>
+    <div class="questControlLine">
       <div class="questLabel">{{ $t('QuestFlowchartPeriodFilterLabel') }}</div>
       <div v-for="[period, term] in periods" :key="period" class="questControl hover questFilter" @click="setFilter({ period })">{{ $t(term) }}</div>
     </div>

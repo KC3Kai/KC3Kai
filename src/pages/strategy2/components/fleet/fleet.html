@@ -125,7 +125,7 @@
               <div v-for="cell in gearCells(ship)" :key="cell.index" :class="['ship_gear_' + (cell.index + 1), { ex_slot: cell.exSlot }]" v-show="cell.visible">
                 <div class="slot_capacity" :class="cell.capacityClass">{{ cell.capacity }}</div>
                 <div class="gear_icon hover"><img :src="cell.icon" :alt="cell.alt" @click="openGear(ship, cell.gear, $event)" @error="gearIconError" /></div>
-                <div class="gear_name">{{ cell.name }}</div>
+                <div class="gear_name" :class="{ no_ace: !cell.ace }">{{ cell.name }}</div>
                 <div class="gear_ace" v-show="cell.ace"><img :src="cell.ace" /></div>
                 <div class="gear_stars" v-show="cell.stars">{{ cell.stars }}</div>
               </div>

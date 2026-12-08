@@ -557,7 +557,12 @@
             }
           }
 
-          pushCost("Land Base", null, stats.lbConsumption, "summary_row summary_start", 4);
+          rows.push({
+            kind: "group",
+            title: "",
+            rowClass: "summary_start",
+          });
+          pushCost("Land Base", null, stats.lbConsumption, "summary_row", 4);
           pushCost("Total Event", null, totalCost, "summary_row total_row");
           this.costRows = rows;
         },

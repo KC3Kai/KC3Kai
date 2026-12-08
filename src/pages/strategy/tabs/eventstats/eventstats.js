@@ -469,9 +469,9 @@
 
 			const costTableBody = $(".cost_table tbody");
 
-			const appendMapGroup = title => {
-				const row = $(".factory .map_group").clone();
-				$("th", row).text(title);
+			const appendMapGroup = (title, rowClass) => {
+				const row = $(".factory .map_group").clone().addClass(rowClass);
+				$(".map_title", row).text(title);
 				row.appendTo(costTableBody);
 			};
 
@@ -547,7 +547,8 @@
 				}
 			}
 
-			appendCostRow("Land Base", null, this.stats.lbConsumption, "summary_row summary_start", 4);
+			appendMapGroup("", "summary_start");
+			appendCostRow("Land Base", null, this.stats.lbConsumption, "summary_row", 4);
 			appendCostRow("Total Event", null, totalCost, "summary_row total_row");
 
 			Object.keys(this.stats.kuso).forEach(sortieId => {

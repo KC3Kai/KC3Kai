@@ -11,6 +11,6 @@
   </div>
 
   <div class="sortie_list">
-    <sortie-log-entry v-for="sortie in sorties" :key="sortie.id + '-' + listKey" :sortie="sortie" :maps="maps" :settings="settings" :mode="mode" :batch="batch" :ledger-limiter="ledgerLimiter" @view-fleet="onViewFleet" @open-ship="onOpenShip" @open-gear="onOpenGear" @replay="onReplay" @export="onExport"></sortie-log-entry>
+    <sortie-log-entry v-for="sortie in sorties" :key="sortie.id + '-' + listKey" :sortie="sortie" :maps="maps" :settings="settings" :mode="mode" :batch="batch" :queue-ledger="queueLedger" :ledger-tips="ledgerTips" @view-fleet="onViewFleet" @open-ship="onOpenShip" @open-gear="onOpenGear" @replay="onReplay" @export="onExport"></sortie-log-entry>
   </div>
 </div>

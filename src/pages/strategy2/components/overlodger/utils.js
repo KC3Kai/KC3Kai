@@ -1,6 +1,8 @@
-(() => {
+var KC3Strategy2 = KC3Strategy2 || {};
+
+KC3Strategy2.overlodgerUtils = (() => {
   "use strict";
-  /* global KC3Strategy2, KC3Meta, KC3Translation */
+  /* global KC3Meta, KC3Translation */
 
   const Constants = KC3Strategy2.overlodgerConstants;
   const { DATA_TYPES, DATA_SCALE, RATING } = Constants;
@@ -1139,7 +1141,7 @@
     };
   });
 
-  KC3Strategy2.overlodgerUtils = {
+  return {
     formatNumber,
     properCase,
     createState,

@@ -1,6 +1,7 @@
-(() => {
+var KC3Strategy2 = KC3Strategy2 || {};
+
+KC3Strategy2.arsenalHistoryConstants = (() => {
   "use strict";
-  /* global KC3Strategy2 */
 
   /** Resource inputs: filter key, record field, and icon. */
   const RESOURCES = [
@@ -10,7 +11,7 @@
     { key: "bauxite", field: "rsc4", icon: "bauxite" },
   ];
 
-  KC3Strategy2.arsenalHistoryConstants = {
+  return {
     RESOURCES,
     PAGE_SIZES: [
       50,

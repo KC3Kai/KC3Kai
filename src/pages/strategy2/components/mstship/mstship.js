@@ -56,6 +56,9 @@
   KC3Strategy2.components.Mstship = KC3Strategy2.loadComponent(
     "components/mstship/mstship.html",
     {
+      components: {
+        "mstship-level-stats": KC3Strategy2.components.MstshipLevelStats,
+      },
       data() {
         // Read the route here, so the detail panel renders once with the right ship
         const params = KC3Strategy2.utils.parseRoute().params;
@@ -76,7 +79,6 @@
           extras: null,
           abyssal: null,
           subtitles: "",
-          level: 0,
           saltVersion: 0,
         };
       },
@@ -307,26 +309,6 @@
           }
           return this.abyssal && this.abyssal.known ? this.abyssal.stats : [];
         },
-        /** Level slider bounds, from the lowest remodel level to the max level. */
-        levelRange() {
-          const min = RemodelDb.lowestLevel(this.shipId);
-          const married = KC3Ship.getMarriedLevel() - 1;
-          const max = KC3Ship.getMaxLevel();
-          return { min, max, ticks: [min, married, max] };
-        },
-        levelStats() {
-          return Constants.LEVEL_STATS.map((stat) => {
-            const value = WhoCallsTheFleetDb.estimateStat(
-              WhoCallsTheFleetDb.getStatBound(this.shipId, stat.key), this.level
-            );
-            return {
-              key: stat.key,
-              icon: KC3Meta.statIcon(stat.icon),
-              title: KC3Meta.term(stat.term),
-              text: value === false ? "???" : String(value),
-            };
-          });
-        },
         saltedShips() {
           // `saltVersion` changes when the list is edited in place
           return this.saltVersion >= 0 ? new Set(ConfigManager.salt_list) : null;
@@ -467,7 +449,6 @@
         /** Reload the parts that do not come from computed values. */
         refreshShip() {
           const request = ++this.request;
-          this.level = KC3Ship.getMarriedLevel() - 1;
           this.extras = null;
           this.abyssal = null;
           this.slotTips = [];
@@ -475,7 +456,7 @@
           console.debug("Viewing shipData", this.shipData);
           if (this.kind === "regular") {
             this.slotTips = this.regular.slots.map((slot) => slot.tip || null);
-            this.remodelTip = this.regular.more.remodel && this.regular.more.remodel.tip;
+            this.remodelTip = this.regular.more.remodel && this.regular.more.remodel.tipProps;
             // Built with the panel (a few ms), so the section heads do not jump in later
             const shipData = this.shipData;
             this.extras = Object.freeze({
@@ -516,11 +497,13 @@
               blueprintIcon: ["blueprint", "report"].some((k) => remodelInfo[k] > 0)
                 ? KC3Meta.useitemIcon(58)
                 : "/assets/img/client/devmat.png",
-              tip: () => `<div><p>${KC3Meta.term("MasterShipRequiredLabel")}</p>`
-                + specialMatKeys.filter((key) => remodelInfo[key] > 0).map((key) => (
-                  `<img src="${matIcon(key)}" style="width:15px;height:15px;margin-right:2px;vertical-align:top" />`
-                  + `<span style="margin-right:10px">${remodelInfo[key]}</span>`
-                )).join("") + "</div>",
+              tipProps: () => ({
+                label: "MasterShipRequiredLabel",
+                items: specialMatKeys.filter((key) => remodelInfo[key] > 0).map((key) => ({
+                  icon: matIcon(key),
+                  value: remodelInfo[key],
+                })),
+              }),
             };
           }
           return {
@@ -908,8 +891,10 @@
           root.find(".equipments .equipment .slotitem").each((index, el) => {
             $(el).lazyTooltip(() => (this.slotTips[index] ? this.slotTips[index]() : ""));
           });
-          root.find(".remodel_blueprint .rsc_icon").lazyTooltip(
-            () => (this.remodelTip ? this.remodelTip() : "")
+          KC3Strategy2.utils.componentTooltip(
+            root.find(".remodel_blueprint .rsc_icon"),
+            KC3Strategy2.components.RemodelTip,
+            () => (this.remodelTip ? this.remodelTip() : null)
           );
         },
 

@@ -1,8 +1,9 @@
-(() => {
-  "use strict";
-  /* global KC3Strategy2 */
+var KC3Strategy2 = KC3Strategy2 || {};
 
-  KC3Strategy2.jukeboxConstants = {
+KC3Strategy2.jukeboxConstants = (() => {
+  "use strict";
+
+  return {
     SETTINGS_KEY: "srJukebox",
     DEFAULT_TYPE: "battle",
     TYPES: [

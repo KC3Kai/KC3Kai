@@ -42,21 +42,18 @@
         <col class="cost_runs" />
         <col span="6" />
       </colgroup>
-      <thead>
-        <tr>
-          <th></th>
-          <th>Runs</th>
-          <th><img src="/assets/img/client/fuel.png" title="Fuel" /></th>
-          <th><img src="/assets/img/client/ammo.png" title="Ammo" /></th>
-          <th><img src="/assets/img/client/steel.png" title="Steel" /></th>
-          <th><img src="/assets/img/client/bauxite.png" title="Bauxite" /></th>
-          <th><img src="/assets/img/client/ibuild.png" title="Instant Build" /></th>
-          <th><img src="/assets/img/client/bucket.png" title="Bucket" /></th>
-        </tr>
-      </thead>
       <tbody>
         <template v-for="(row, index) in costRows" :key="index">
-          <tr v-if="row.kind === 'group'" class="map_group"><th :colspan="8">{{ row.title }}</th></tr>
+          <tr v-if="row.kind === 'group'" class="map_group" :class="row.rowClass">
+            <th class="map_title">{{ row.title }}</th>
+            <th class="map_col map_runs">Runs</th>
+            <th class="map_col"><img src="/assets/img/client/fuel.png" title="Fuel" /></th>
+            <th class="map_col"><img src="/assets/img/client/ammo.png" title="Ammo" /></th>
+            <th class="map_col"><img src="/assets/img/client/steel.png" title="Steel" /></th>
+            <th class="map_col"><img src="/assets/img/client/bauxite.png" title="Bauxite" /></th>
+            <th class="map_col"><img src="/assets/img/client/ibuild.png" title="Instant Build" /></th>
+            <th class="map_col"><img src="/assets/img/client/bucket.png" title="Bucket" /></th>
+          </tr>
           <tr v-else-if="row.kind === 'cost'" :class="row.rowClass">
             <th scope="row">{{ row.label }}</th>
             <td class="runs">{{ row.runs }}</td>

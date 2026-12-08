@@ -67,12 +67,7 @@
 	width:52px;
 }
 
-.tab_eventstats .cost_table thead th {
-	padding-bottom:5px;
-	border-bottom:1px solid #555;
-}
-
-.tab_eventstats .cost_table thead th img {
+.tab_eventstats .cost_table tr.map_group th img {
 	width:14px;
 	height:14px;
 	vertical-align:-2px;
@@ -84,6 +79,10 @@
 	text-align:left;
 	font-weight:bold;
 	border-bottom:1px solid #555;
+}
+
+.tab_eventstats .cost_table tr.map_group th.map_col {
+	text-align:right;
 }
 
 .tab_eventstats .cost_table tr.map_group:first-child th {
@@ -123,6 +122,10 @@
 .tab_eventstats .cost_table tr.summary_start td {
 	border-top:1px solid #555;
 	padding-top:12px;
+}
+
+.tab_eventstats .cost_table tr.summary_start th.map_runs {
+	color:transparent;
 }
 
 .tab_eventstats .cost_table tr.summary_row th {

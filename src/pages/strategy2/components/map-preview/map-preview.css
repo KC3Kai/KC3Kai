@@ -1,0 +1,30 @@
+/* Tooltip content lives under <body>: scope with the component root class */
+.sr2_map_preview {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.sr2_map_preview .map_preview_title {
+  text-align: center;
+  font-weight: bold;
+}
+
+.sr2_map_preview .map_preview_image {
+  width: 300px;
+  height: 180px;
+}
+
+.sr2_map_preview .map_preview_elos_title {
+  font-weight: bold;
+}
+
+.sr2_map_preview .map_preview_elos {
+  margin: 5px;
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  column-gap: 16px;
+}
+
+.sr2_map_preview .map_preview_elos_note {
+  color: orangered;
+}

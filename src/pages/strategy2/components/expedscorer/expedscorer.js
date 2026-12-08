@@ -74,6 +74,9 @@
   KC3Strategy2.components.Expedscorer = KC3Strategy2.loadComponent(
     "components/expedscorer/expedscorer.html",
     {
+      components: {
+        "bs-slider": KC3Strategy2.components.BsSlider,
+      },
       data() {
         const userSelections = loadUserSelections();
         const afkHH = Math.floor(userSelections.afkTime / 60);

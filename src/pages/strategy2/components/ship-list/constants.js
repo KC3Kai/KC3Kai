@@ -1,8 +1,9 @@
-(() => {
-  "use strict";
-  /* global KC3Strategy2 */
+var KC3Strategy2 = KC3Strategy2 || {};
 
-  KC3Strategy2.shipListConstants = {
+KC3Strategy2.shipListConstants = (() => {
+  "use strict";
+
+  return {
     SETTINGS_KEYS: {
       ships: "srShiplist",
       locking: "srLocking",

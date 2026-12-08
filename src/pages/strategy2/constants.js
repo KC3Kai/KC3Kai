@@ -1,6 +1,7 @@
-(() => {
+var KC3Strategy2 = KC3Strategy2 || {};
+
+KC3Strategy2.constants = (() => {
   "use strict";
-  /* global KC3Strategy2 */
 
   window.KC3Strategy2 = window.KC3Strategy2 || {
     components: {},
@@ -9,7 +10,7 @@
     constants: {},
   };
 
-  KC3Strategy2.constants = {
+  return {
     DEFAULT_TAB: "profile",
     MENU_GROUPS: [
       {

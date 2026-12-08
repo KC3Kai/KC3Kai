@@ -41,6 +41,8 @@
 		this.exportingReplay = false;
 		this.scrollVars     = {};
 		this.ledgerMaxConcurrent = 2;
+		// Ledger tooltip per sortie id, kept across list rebuilds (page or setting change)
+		this.ledgerTips = new Map();
 		this.defaultSettings = {
 			regular: { world: 0, map: 0 },
 			event: { world: 0, map: 0 },
@@ -76,6 +78,7 @@
 		---------------------------------*/
 		this.leave = function () {
 			this.stopLimiters();
+			this.ledgerTips.clear();
 		};
 
 		/* EXECUTE
@@ -559,8 +562,8 @@
 					KC3Meta.term("EventRankNormalAbbr"),
 					KC3Meta.term("EventRankHardAbbr")
 				];
-				// Check player's map list
-				$.each(self.maps, function(index, element){
+				// Check player's map list, by map id: the saved order follows when each map was first seen
+				$.each(Object.values(self.maps).sort((map1, map2) => map1.id - map2.id), function(index, element){
 					var cWorld = (""+element.id).substr(0, (""+element.id).length-1);
 					var cMap = (""+element.id).substr((""+element.id).length-1);
 
@@ -1059,6 +1062,7 @@
 							});
 					})
 					.finally(() => {
+						self.ledgerTips.set(sortieId, mapNameElm.attr("titlealt") || "");
 						mapNameElm.toggleClass("loading loaded");
 						if (fromClick && mapNameElm.tooltip("instance")) {
 							mapNameElm.tooltip("open");
@@ -1105,7 +1109,14 @@
 					$(".sortie_map", sortieBox).text(
 						(KC3Meta.isEventWorld(sortie.world) ? "E" : sortie.world) + "-" + sortie.mapnum
 					).data("id", sortie.id).data("world", sortie.world).on("click", queueLedgerLoadingFunc);
-					if (self.settings.loadLedger && sortie.battles.length > 0) {
+					if (self.settings.loadLedger && sortie.battles.length > 0 && self.ledgerTips.has(sortie.id)) {
+						// Loaded before this rebuild: reuse the tooltip, no new load
+						const ledgerTip = self.ledgerTips.get(sortie.id);
+						if (ledgerTip) {
+							$(".sortie_map", sortieBox).attr("titlealt", ledgerTip).lazyInitTooltip();
+						}
+						$(".sortie_map", sortieBox).addClass("loaded");
+					} else if (self.settings.loadLedger && sortie.battles.length > 0) {
 						$(".sortie_map", sortieBox).toggleClass('queued');
 						// schedule `showSortieLedger` as this take tons of time
 						self.ledgerLimiter.schedule(showSortieLedger, sortie.id, sortieBox, sortie.world);
@@ -1174,7 +1185,8 @@
 
 							if(index === 10) {
 								$(".sortie_edges", sortieBox).addClass("more_edges");
-								$(".sortie_edges .extra_node", sortieBox).show();
+								// show() would set display:block (CSS hides .extra_node) and lose the inline-flex centering
+								$(".sortie_edges .extra_node", sortieBox).css("display", "inline-flex");
 							}
 						});
 					}
@@ -1273,7 +1285,8 @@
 						$.each(sortie.lbas || [], function(index, landbase){
 							// Skip those land bases not set to sortie or defend
 							if(![1, 2].includes(landbase.action)){ return true; }
-							lbi += 1;
+							// Each land base keeps the slot of its id (#1 = slot 1)
+							lbi = landbase.rid;
 							if(landbase.action === 1){
 								// Skip those land bases over max sortie amount allowed
 								if(lbSortie >= lbMaxSortie) { return true; }
@@ -1319,8 +1332,8 @@
 										$(".rfleet_ace img", planeBox).hide();
 									}
 								} else {
-									$(".rfleet_stars", planeBox).hide();
-									$(".rfleet_ace", planeBox).hide();
+									$(".rfleet_stars", planeBox).css("visibility", "hidden");
+									$(".rfleet_ace", planeBox).css("visibility", "hidden");
 								}
 								$(".rfleet_lbas"+lbi+" .rfleet_body", sortieBox).append(planeBox);
 							});
@@ -1745,9 +1758,23 @@
 						const styles = window.getComputedStyle(edgeEl);
 						const nodeSize = parseFloat(styles.getPropertyValue("--event-node-size")) || 26;
 						const nodeGap = parseFloat(styles.getPropertyValue("--event-node-gap")) || 2;
-						const avail = edgesEl.width();
-						const fits = avail > 0 ? Math.floor((avail + nodeGap) / (nodeSize + nodeGap)) : nodeMaxCols(sortieBox);
-						edgesEl.toggleClass("two_lines", edges.length > fits);
+						const nodeCount = edges.length;
+						const layoutEdges = function(avail){
+							const fits = avail > 0 ? Math.floor((avail + nodeGap) / (nodeSize + nodeGap)) : nodeMaxCols(sortieBox);
+							edgesEl.toggleClass("two_lines", nodeCount > fits);
+						};
+						layoutEdges(edgesEl.width());
+						// The tab renders while #contentHtml is still hidden (width 0), so measure again once it is shown
+						if(!edgesEl.width() && window.ResizeObserver){
+							const observer = new window.ResizeObserver(function(entries){
+								const width = entries[0].contentRect.width;
+								if(width > 0){
+									observer.disconnect();
+									layoutEdges(width);
+								}
+							});
+							observer.observe(edgeEl);
+						}
 					}
 
 					var mstat = mapInfo.stat,

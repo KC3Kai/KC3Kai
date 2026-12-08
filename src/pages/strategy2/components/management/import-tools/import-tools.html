@@ -1,5 +1,5 @@
-<strong class="fcolor1">{{ $t('ProfileManagementImport') }}</strong>
-<span v-html="$t('ProfileManagementImportTip')"></span>
+<!-- one line: Vue drops the space between elements on separate lines -->
+<strong class="fcolor1">{{ $t('ProfileManagementImport') }}</strong> <span v-html="$t('ProfileManagementImportTip')"></span>
 <ul class="fcolor2">
   <li><a class="hover import_data fscolor3" @click.prevent="pickData">{{ $t('ProfileImportLocalStorage') }}</a></li>
   <input ref="dataInput" type="file" class="import_file" accept=".kc3,.json" @change="importData" />

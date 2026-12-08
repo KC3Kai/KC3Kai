@@ -4,16 +4,6 @@
 
   const ITEMS_PER_PAGE = 10;
   const VISIBLE_PAGES = 9;
-  const LEDGER_ICONS = [
-    "fuel.png",
-    "ammo.png",
-    "steel.png",
-    "bauxite.png",
-    "ibuild.png",
-    "bucket.png",
-    "devmat.png",
-    "screws.png",
-  ];
 
   // #region RECORD MODEL
 
@@ -246,11 +236,7 @@
             const consumptions = arr.reduce((acc, o) =>
               acc.map((v, i) => acc[i] + (o.data[i] || 0)), [0, 0, 0, 0, 0, 0, 0, 0]);
             if (arr.length && !consumptions.every((v) => !v)) {
-              const tooltip = consumptions.map((v, i) => (
-                i < 4 || !!v
-                  ? `<img src="/assets/img/client/${LEDGER_ICONS[i]}" style="width:13px;height:13px;margin:-3px 2px 0 0">${v}`
-                  : ""
-              )).join(" ");
+              const tooltip = KC3Strategy2.sortieLogUtils.ledgerMessage(consumptions);
               // The record in the list is the reactive proxy of this one
               const live = this.records.find((entry) => entry.id === record.id);
               if (live) live.resultTip = "{0}<br/>{1}".format(live.resultTip, tooltip);
