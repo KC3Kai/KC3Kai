@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global KC3Strategy2, cancelAnimationFrame */
+  /* global Vue, KC3Strategy2, cancelAnimationFrame */
 
   // #region ROUTING
 
@@ -221,6 +221,63 @@
 
   // #endregion
 
+  // #region TOOLTIP
+
+  /** Fetched component templates, by URL */
+  const templates = {};
+
+  /**
+   * Mount a component outside the page and return its HTML, for tooltip content.
+   * @param {Object} component - Vue options with a `templateUrl`
+   * @param {Object} props
+   * @returns {Promise<string>}
+   */
+  const renderHtml = (component, props) => {
+    const url = component.templateUrl;
+    templates[url] = templates[url] || fetch(url).then((response) => response.text());
+    return templates[url].then((template) => {
+      const element = document.createElement("div");
+      const app = Vue.createApp(Object.assign({}, component, { template }), props);
+      app.mount(element);
+      const html = element.innerHTML;
+      app.unmount();
+      return html;
+    });
+  };
+
+  /**
+   * Tooltips built on hover from a component, through `renderHtml`.
+   * @param {jQuery} $elements
+   * @param {Object} component - Vue options with a `templateUrl`
+   * @param {Function} props - `(element) => props`, or a falsy value for no tooltip
+   */
+  const componentTooltip = ($elements, component, props) => $elements.lazyTooltip(() => "", {
+    content(response) {
+      const value = props(this);
+      if (value) {
+        renderHtml(component, value).then(response);
+      }
+    },
+  });
+
+  /**
+   * Styled tooltips for the `[title]` elements under `root`, made on the first hover.
+   * Same look as `createChildrenTooltips`, but nothing is made before a hover.
+   * @param {Element} root - one listener here covers all children, also later ones
+   */
+  const lazyTooltips = (root) => {
+    root.addEventListener("mouseover", (event) => {
+      const target = event.target.closest("[title]:not([disabled])");
+      if (!target || !root.contains(target) || $(target).tooltip("instance") !== undefined) {
+        return;
+      }
+      // The new widget did not see this mouseover: open it with this event
+      $(target).lazyInitTooltip().tooltip("open", $.event.fix(event));
+    });
+  };
+
+  // #endregion
+
   KC3Strategy2.utils = {
     parseRoute,
     hashRoute,
@@ -233,5 +290,8 @@
     pinList,
     loadSortedMaps,
     mapPickerOptions,
+    renderHtml,
+    componentTooltip,
+    lazyTooltips,
   };
 })();

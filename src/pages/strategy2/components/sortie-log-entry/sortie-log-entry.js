@@ -505,10 +505,8 @@
               edges[edgeIndex].classes.push(
                 airRaid.airRaidLostKind === 4 ? "nodamage" : "damaged"
               );
-              const raidTitle = Utils.airRaidTitle(airRaid);
-              edges[edgeIndex].title += edges[edgeIndex].title
-                ? `\n${raidTitle}`
-                : raidTitle;
+              // Replace, not append, like classic: buildEdges already added this air raid
+              edges[edgeIndex].title = Utils.airRaidTitle(airRaid);
             }
             let kc3Node = null;
             try {

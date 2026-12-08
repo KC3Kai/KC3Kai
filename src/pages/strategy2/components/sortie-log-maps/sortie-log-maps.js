@@ -77,7 +77,7 @@
               hpTitle: "",
               barWidth: "",
               boxTitle: "",
-              preview: "",
+              preview: false,
               classes: {
                 empty: true,
                 active: this.selectedMap === 0,
@@ -100,7 +100,7 @@
                 hpTitle: "",
                 barWidth: "",
                 boxTitle: "",
-                preview: "",
+                preview: false,
                 classes: {
                   active: this.selectedMap === Number(map),
                 },
@@ -119,7 +119,7 @@
             + (difficultyLabel ? KC3Meta.term(difficultyLabel) : "");
           // Add mini map preview tooltip to normal world maps
           if (!isEvent && map) {
-            entry.preview = Utils.mapPreviewHtml(world, map, this.maps);
+            entry.preview = true;
           }
           // Check unselected difficulty
           if (isEvent && !element.difficulty) {
@@ -232,16 +232,20 @@
           this.offset = Math.max(0, Math.min(this.maxOffset, this.offset + direction));
         },
         setupPreviews() {
-          $(this.$el).find(".map_box[data-preview]").each(function () {
-            const preview = this.dataset.preview;
-            const $title = $(this).find(".map_title");
-            if ($title.attr("title") === preview) {
+          const component = this;
+          // The preview is built on hover, from the map box under the mouse
+          const content = function (response) {
+            if (!this.hasAttribute("titlealt")) {
               return;
             }
-            if ($title.tooltip("instance") !== undefined) {
-              $title.tooltip("destroy");
-            }
-            $title.attr("title", preview).lazyInitTooltip();
+            KC3Strategy2.utils.renderHtml(KC3Strategy2.components.MapPreview, {
+              world: component.world,
+              map: Number(this.closest(".map_box").dataset.map_num),
+              maps: component.maps,
+            }).then(response);
+          };
+          $(this.$el).find(".map_title[titlealt]").each(function () {
+            $(this).lazyInitTooltip({ content });
           });
         },
       },

@@ -1,7 +1,7 @@
 <div class="map_scrollable">
   <div class="map_list" :style="listStyle">
-    <div v-for="map in entries" :key="map.num" class="map_box hover" :class="map.classes" :data-map_num="map.num" :title="map.boxTitle || null" :data-preview="map.preview || null" @click="$emit('select', map.num)">
-      <div class="map_title">{{ map.title }}</div>
+    <div v-for="map in entries" :key="map.num" class="map_box hover" :class="map.classes" :data-map_num="map.num" :title="map.boxTitle || null" @click="$emit('select', map.num)">
+      <div class="map_title" :titlealt="map.preview ? '' : null">{{ map.title }}</div>
       <div class="map_hp_txt" :title="map.hpTitle || null">{{ map.hpText }}</div>
       <div class="map_gauge"><div class="map_bar" :style="{ width: map.barWidth }"></div></div>
       <div class="clear"></div>

@@ -159,12 +159,15 @@
     return consumption.some((value) => !!value) ? consumption : null;
   };
 
-  /** Ledger tooltip HTML, same order and icons as the classic room. */
+  /**
+   * Ledger tooltip HTML, same order and icons as the classic room.
+   * Inline items on one line: classic takes the inner HTML of a div, not the div.
+   */
   const ledgerMessage = (consumption) => consumption.map((value, index) => {
     if (index >= 4 && !value) {
       return "";
     }
-    return `<div><img src="/assets/img/client/${Constants.LEDGER_ICONS[index]}" width="13" height="13" style="margin:-3px 2px 0 0">${value}</div>`;
+    return `<img src="/assets/img/client/${Constants.LEDGER_ICONS[index]}" class="sr2_ledger_icon">${value}`;
   }).join(" ");
 
   /**
@@ -362,54 +365,6 @@
     return title;
   };
 
-  const escapeHtml = (value) => String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-
-  /**
-   * Build the map preview tooltip HTML for normal maps: minimap, LBAS range
-   * map, and the eLoS route branches. Copied from the classic map box preview.
-   */
-  const mapPreviewHtml = (world, map, maps) => {
-    const mapId = [world, map].join("");
-    const mapInfo = KC3Master.mapInfo(world, map) || {};
-    const title = [
-      `"${mapInfo.api_name || ""}"`,
-      KC3Meta.term("BattleHistoryMinimapPreview")
-        .replace("{0}", world)
-        .replace("{1}", map),
-    ].join(" ");
-    let html = `<div style="width:100%;text-align:center;font-weight:bold;">${escapeHtml(title)}</div>`;
-    // Minimap images generated with tsunkit, eg: https://tsunkit.net/api/assets/images/maps/5-5?cleared=true&bigLetters=true&scale=0.25
-    html += `<div style="width:300px;height:180px;"><img src="/assets/img/client/minimaps/m${mapId}.png" width="300" height="180" alt="${escapeHtml(KC3Meta.term("MinimapImageFailure"))}"></div>`;
-    // Add LBAS range map if any, image generator: https://tsunkit.net/api/assets/images/maps/7-4?cleared=true&lbas=0&scale=0.25
-    const mapData = (maps || {})["m" + mapId] || {};
-    if (mapData.airBase > 0) {
-      html += `<div style="width:300px;height:180px;"><img src="/assets/img/client/minimaps/ab${mapId}.png" width="300" height="180" alt="${escapeHtml(KC3Meta.term("LbasRangeImageFailure"))}"></div>`;
-    }
-    const branches = KC3Meta.eLosNodeFactorBranches(mapId) || {};
-    const branchKeys = Object.keys(branches);
-    if (branchKeys.length > 0) {
-      html += `<div style="font-weight:bold;">${escapeHtml(KC3Meta.term("BattleHistoryElosBranchesTitle"))}</div>`;
-      html += `<div style="margin:5px;display:grid;grid-template-columns:auto auto auto auto auto;column-gap:16px;">`;
-      branchKeys.forEach((nodeKey) => {
-        const nodeInfo = branches[nodeKey];
-        const nodeName = nodeInfo.node || nodeKey;
-        const lower = nodeInfo.lower || [];
-        const upper = nodeInfo.upper || [];
-        html += `<div>${escapeHtml("◉" + nodeName)}</div>`;
-        html += `<div>${escapeHtml("×" + (nodeInfo.factor || "?"))}</div>`;
-        html += `<div>${escapeHtml(`< ${lower[0] || "??"} ➡ ${lower[1] || "?"}`)}</div>`;
-        html += `<div>${escapeHtml(`≥ ${upper[0] || "??"} ➡ ${upper[1] || "?"}`)}</div>`;
-        html += `<div style="color:orangered;">${escapeHtml(nodeInfo.note || "")}</div>`;
-      });
-      html += `</div>`;
-    }
-    return `<div style="font-size:11px;white-space:nowrap;">${html}</div>`;
-  };
-
   KC3Strategy2.sortieLogUtils = {
     normalizeSettings,
     normalizePage,
@@ -421,7 +376,6 @@
     buildConsumption,
     ledgerMessage,
     updateMapHpInfo,
-    mapPreviewHtml,
     battleType,
     airRaidInfo,
     airRaidTitle,

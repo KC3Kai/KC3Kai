@@ -71,6 +71,8 @@
         this.rememberSelection();
       },
       mounted() {
+        // Styled tooltips like the classic sortie list, made on first hover
+        KC3Strategy2.utils.lazyTooltips(this.$el);
         this.ledgerLimiter = KC3QueueManager.newTooltipLimiter(Constants.LEDGER_LIMIT);
         this.cancelLoad = KC3Strategy2.utils.afterPaint(() => this.loadList());
       },

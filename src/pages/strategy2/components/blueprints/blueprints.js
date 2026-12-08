@@ -138,26 +138,20 @@
     }
   };
 
-  /** HTML tooltip of one remodel: ships, level, ammo and steel, then the materials. */
-  const buildMaterialTooltip = (remodelInfo) => {
-    const shipImg = (id) => `<img src="${KC3Meta.shipIcon(id)}" class="shipiconimg" style="width:18px;height:18px;margin-right:2px;vertical-align:bottom">`;
-    const itemImg = (src, value) => `<img src="${src}" style="width:15px;height:15px;margin-right:2px;vertical-align:top"><span style="margin-right:10px">${value}</span>`;
-    const lines = [
-      shipImg(remodelInfo.ship_id_from)
-        + `<span>${KC3Meta.shipName(remodelInfo.ship_id_from)}</span>`
-        + `<img src="/assets/img/ui/arrow.png" style="vertical-align:text-top;margin:0 5px">`
-        + shipImg(remodelInfo.ship_id_to)
-        + `<span>${KC3Meta.shipName(remodelInfo.ship_id_to)}</span>`,
-      `<span style="margin-right:10px">${KC3Meta.term("LevelShort")} ${remodelInfo.level}</span>`
-        + itemImg("/assets/img/client/ammo.png", remodelInfo.ammo)
-        + itemImg("/assets/img/client/steel.png", remodelInfo.steel),
-      TOOLTIP_ITEMS
-        .filter(([, field]) => remodelInfo[field])
-        .map(([icon, field]) => itemImg(typeof icon === "number" ? KC3Meta.useitemIcon(icon) : icon, remodelInfo[field]))
-        .join(""),
-    ];
-    return lines.map((line) => `<div>${line}</div>`).join("");
-  };
+  /** Remodel tooltip props: ships, level, ammo and steel, then the materials. */
+  const materialTipProps = (remodelInfo) => ({
+    from: remodelInfo.ship_id_from,
+    to: remodelInfo.ship_id_to,
+    level: remodelInfo.level,
+    ammo: remodelInfo.ammo,
+    steel: remodelInfo.steel,
+    items: TOOLTIP_ITEMS
+      .filter(([, field]) => remodelInfo[field])
+      .map(([icon, field]) => ({
+        icon: typeof icon === "number" ? KC3Meta.useitemIcon(icon) : icon,
+        value: remodelInfo[field],
+      })),
+  });
 
   // #endregion
 
@@ -353,10 +347,11 @@
           KC3Strategy2.utils.gotoPage("mstship", { id: masterId });
         },
         setupTooltips() {
-          $(this.$el).find(".need_materials .icon[data-from]").each(function () {
-            const from = Number(this.dataset.from);
-            $(this).lazyTooltip(() => buildMaterialTooltip(RemodelDb.remodelInfo(from)), { content: $.lazyTooltipContentRaw });
-          });
+          KC3Strategy2.utils.componentTooltip(
+            $(this.$el).find(".need_materials .icon[data-from]"),
+            KC3Strategy2.components.RemodelTip,
+            (element) => materialTipProps(RemodelDb.remodelInfo(Number(element.dataset.from)))
+          );
         },
       },
     }

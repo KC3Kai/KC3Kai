@@ -456,7 +456,7 @@
           console.debug("Viewing shipData", this.shipData);
           if (this.kind === "regular") {
             this.slotTips = this.regular.slots.map((slot) => slot.tip || null);
-            this.remodelTip = this.regular.more.remodel && this.regular.more.remodel.tip;
+            this.remodelTip = this.regular.more.remodel && this.regular.more.remodel.tipProps;
             // Built with the panel (a few ms), so the section heads do not jump in later
             const shipData = this.shipData;
             this.extras = Object.freeze({
@@ -497,11 +497,13 @@
               blueprintIcon: ["blueprint", "report"].some((k) => remodelInfo[k] > 0)
                 ? KC3Meta.useitemIcon(58)
                 : "/assets/img/client/devmat.png",
-              tip: () => `<div><p>${KC3Meta.term("MasterShipRequiredLabel")}</p>`
-                + specialMatKeys.filter((key) => remodelInfo[key] > 0).map((key) => (
-                  `<img src="${matIcon(key)}" style="width:15px;height:15px;margin-right:2px;vertical-align:top" />`
-                  + `<span style="margin-right:10px">${remodelInfo[key]}</span>`
-                )).join("") + "</div>",
+              tipProps: () => ({
+                label: "MasterShipRequiredLabel",
+                items: specialMatKeys.filter((key) => remodelInfo[key] > 0).map((key) => ({
+                  icon: matIcon(key),
+                  value: remodelInfo[key],
+                })),
+              }),
             };
           }
           return {
@@ -889,8 +891,10 @@
           root.find(".equipments .equipment .slotitem").each((index, el) => {
             $(el).lazyTooltip(() => (this.slotTips[index] ? this.slotTips[index]() : ""));
           });
-          root.find(".remodel_blueprint .rsc_icon").lazyTooltip(
-            () => (this.remodelTip ? this.remodelTip() : "")
+          KC3Strategy2.utils.componentTooltip(
+            root.find(".remodel_blueprint .rsc_icon"),
+            KC3Strategy2.components.RemodelTip,
+            () => (this.remodelTip ? this.remodelTip() : null)
           );
         },
 

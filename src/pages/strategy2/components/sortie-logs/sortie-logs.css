@@ -1323,3 +1323,14 @@ Keep the pagination and sortie controls visible while the sortie list scrolls */
 }
 
 /* #endregion */
+
+/* #region TOOLTIPS */
+
+/* Tooltip content lives under <body>, not under .sortie_logs */
+.sr2_ledger_icon {
+  width: 13px;
+  height: 13px;
+  margin: -3px 2px 0 0;
+}
+
+/* #endregion */
