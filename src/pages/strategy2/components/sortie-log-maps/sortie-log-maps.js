@@ -84,28 +84,30 @@
               },
             },
           ];
-          Object.keys(this.maps).forEach((key) => {
-            const element = this.maps[key];
-            const world = String(element.id).slice(0, -1);
-            const map = String(element.id).slice(-1);
-            if (Number(world) !== this.world) {
-              return;
-            }
-            const entry = {
-              num: Number(map),
-              title: "",
-              hpText: "",
-              hpTitle: "",
-              barWidth: "",
-              boxTitle: "",
-              preview: "",
-              classes: {
-                active: this.selectedMap === Number(map),
-              },
-            };
-            this.applyGauge(entry, element, world, map);
-            entries.push(entry);
-          });
+          // By map id: the saved order follows when each map was first seen
+          Object.values(this.maps)
+            .sort((map1, map2) => map1.id - map2.id)
+            .forEach((element) => {
+              const world = String(element.id).slice(0, -1);
+              const map = String(element.id).slice(-1);
+              if (Number(world) !== this.world) {
+                return;
+              }
+              const entry = {
+                num: Number(map),
+                title: "",
+                hpText: "",
+                hpTitle: "",
+                barWidth: "",
+                boxTitle: "",
+                preview: "",
+                classes: {
+                  active: this.selectedMap === Number(map),
+                },
+              };
+              this.applyGauge(entry, element, world, map);
+              entries.push(entry);
+            });
           return entries;
         },
         applyGauge(entry, element, world, map) {

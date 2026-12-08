@@ -559,8 +559,8 @@
 					KC3Meta.term("EventRankNormalAbbr"),
 					KC3Meta.term("EventRankHardAbbr")
 				];
-				// Check player's map list
-				$.each(self.maps, function(index, element){
+				// Check player's map list, by map id: the saved order follows when each map was first seen
+				$.each(Object.values(self.maps).sort((map1, map2) => map1.id - map2.id), function(index, element){
 					var cWorld = (""+element.id).substr(0, (""+element.id).length-1);
 					var cMap = (""+element.id).substr((""+element.id).length-1);
 
