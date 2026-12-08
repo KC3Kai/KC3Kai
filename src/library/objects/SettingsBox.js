@@ -312,7 +312,8 @@ To be dynamically used on the settings page
 		const binding = ConfigManager[input.attr("data-config")];
 		input.val(ConfigManager.hotkeyLabel(binding))
 			.attr("placeholder", binding ? "" : KC3Meta.term("SettingsHotkeyUnassigned"));
-		input.siblings(".hotkeyClear").toggle(!!binding);
+		// Keep the space of the button, so all hotkey inputs have the same width
+		input.siblings(".hotkeyClear").css("visibility", binding ? "" : "hidden");
 	};
 
 	/**
