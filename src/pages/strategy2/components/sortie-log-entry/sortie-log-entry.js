@@ -142,7 +142,8 @@
             const combined = combinedFleet[index - 1];
             slots.push({
               index,
-              visible: !!main && main !== false,
+              // classic shows the slot when either fleet has a ship there, with an empty main face
+              visible: !!main || !!combined,
               mstId: main && main.mst_id,
               icon: main && main.mst_id ? KC3Meta.shipIcon(main.mst_id) : "",
               combinedMstId: combined && combined.mst_id,
