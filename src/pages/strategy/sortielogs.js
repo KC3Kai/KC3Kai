@@ -1746,9 +1746,23 @@
 						const styles = window.getComputedStyle(edgeEl);
 						const nodeSize = parseFloat(styles.getPropertyValue("--event-node-size")) || 26;
 						const nodeGap = parseFloat(styles.getPropertyValue("--event-node-gap")) || 2;
-						const avail = edgesEl.width();
-						const fits = avail > 0 ? Math.floor((avail + nodeGap) / (nodeSize + nodeGap)) : nodeMaxCols(sortieBox);
-						edgesEl.toggleClass("two_lines", edges.length > fits);
+						const nodeCount = edges.length;
+						const layoutEdges = function(avail){
+							const fits = avail > 0 ? Math.floor((avail + nodeGap) / (nodeSize + nodeGap)) : nodeMaxCols(sortieBox);
+							edgesEl.toggleClass("two_lines", nodeCount > fits);
+						};
+						layoutEdges(edgesEl.width());
+						// The tab renders while #contentHtml is still hidden (width 0), so measure again once it is shown
+						if(!edgesEl.width() && window.ResizeObserver){
+							const observer = new window.ResizeObserver(function(entries){
+								const width = entries[0].contentRect.width;
+								if(width > 0){
+									observer.disconnect();
+									layoutEdges(width);
+								}
+							});
+							observer.observe(edgeEl);
+						}
 					}
 
 					var mstat = mapInfo.stat,
