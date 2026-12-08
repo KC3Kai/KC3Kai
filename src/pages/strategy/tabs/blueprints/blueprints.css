@@ -11,6 +11,11 @@
 .tab_blueprints .view_type {
 	float:left;
 	margin:0 10px 0 0;
+	font-weight:bold;
+}
+.tab_blueprints span.view_type {
+	padding-left:10px;
+	border-left:1px solid #888;
 }
 .tab_blueprints .view_type span {
 	margin-left:4px;
