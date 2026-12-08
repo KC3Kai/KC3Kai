@@ -86,8 +86,9 @@
   cursor: pointer;
 }
 
-.tab_maps .settings .item:has(input[disabled]),
-.tab_maps .settings .item:has(input[disabled]) * {
+/* a class, not :has(input[disabled]): that :has made every input change anywhere restyle the whole page */
+.tab_maps .settings .item.disabled,
+.tab_maps .settings .item.disabled * {
   cursor: not-allowed;
 }
 

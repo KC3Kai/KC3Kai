@@ -12,6 +12,9 @@
   KC3Strategy2.components.MstshipLevelStats = KC3Strategy2.loadComponent(
     "components/mstship-level-stats/mstship-level-stats.html",
     {
+      components: {
+        "bs-slider": KC3Strategy2.components.BsSlider,
+      },
       props: ["shipId"],
       data: () => ({
         level: KC3Ship.getMarriedLevel() - 1,
