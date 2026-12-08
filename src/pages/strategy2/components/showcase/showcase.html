@@ -1,0 +1,117 @@
+<div class="tab_showcase">
+  <div class="page_title">
+    <span>{{ $t('ShowcasePageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <template v-for="number in 7" :key="number">
+      <div class="help_q" v-html="$t('ShowcaseHelp' + number + 'Q')"></div>
+      <div class="help_a" v-html="$t('ShowcaseHelp' + number + 'A')"></div>
+    </template>
+    <div class="help_more">
+      <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Showcase" target="_blank">{{ $t('LearnMore') }}</a>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="options">
+      <div class="option output_method">
+        <label for="exportOutputMode">{{ $t('ShowcaseExportOutputLabel') }}</label>
+        <select id="exportOutputMode" v-model.number="settings.output">
+          <option :value="2">{{ $t('ShowcaseExportOutputOption2') }}</option>
+          <option :value="1">{{ $t('ShowcaseExportOutputOption1') }}</option>
+          <option :value="0">{{ $t('ShowcaseExportOutputOption0') }}</option>
+        </select>
+      </div>
+      <div class="option export_mode">
+        <label for="exportMode">{{ $t('ShowcaseExportModeLabel') }}</label>
+        <select id="exportMode" v-model="settings.exportMode">
+          <option value="full">{{ $t('ShowcaseExportModelFull') }}</option>
+          <option value="standard">{{ $t('ShowcaseExportModelStandard') }}</option>
+          <option value="light">{{ $t('ShowcaseExportModelLight') }}</option>
+        </select>
+      </div>
+      <div class="option group_ships">
+        <input type="checkbox" id="groupShipsByClass" v-model="settings.groupShipsByClass">
+        <label for="groupShipsByClass">{{ $t('ShowcaseExportGroupLabel') }}</label>
+      </div>
+      <div class="option admiral_info">
+        <input type="checkbox" id="exportAddName" v-model="settings.exportName">
+        <label for="exportAddName">{{ $t('ShowcaseExportShowNameLevelLabel') }}</label>
+      </div>
+      <div class="option event_locks">
+        <input type="checkbox" id="exportEventLocking" v-model="settings.eventLocking">
+        <label for="exportEventLocking" v-html="$t('ShowcaseExportEventTagsLabel')"></label>
+      </div>
+    </div>
+    <div class="buttons">
+      <div class="control hover" id="exportShips" :class="{ disabled: busy.ships }"
+        @click="runExporter('ships', 'ShowcaseExporter', 'exportShips')">{{ $t('ShowcaseExportShipsButton') }}</div>
+      <div class="control hover" id="exportEquipment" :class="{ disabled: busy.gears }"
+        @click="runExporter('gears', 'ShowcaseExporter', 'exportEquip')">{{ $t('ShowcaseExportEquipmentButton') }}</div>
+      <div class="control hover" id="eventShipList" :class="{ disabled: busy.event }"
+        @click="runExporter('event', 'ShowcaseEventList', 'exportList')">{{ $t('ShowcaseExportEventListButton') }}</div>
+    </div>
+    <div class="exportResults">
+      <div v-for="(result, index) in results" :key="index">
+        <template v-if="result.url">Uploaded to <a target="_blank" :href="result.url">Imgur</a></template>
+        <template v-else>Saved to <a title="Show in folder" @click.prevent="showDownload(result)">{{ result.filename }}</a></template>
+      </div>
+    </div>
+    <hr>
+    <div class="buttons">
+      <div class="control hover" id="exportToExternalSite" :class="{ disabled: busy.site }"
+        @click="exportToExternalSite">{{ $t('ShowcaseExportToSiteKc3moe') }}</div>
+      <div class="control hover" id="exportToKcwebSite" @click="exportToKcwebSite">{{ $t('ShowcaseExportToSiteKcweb') }}</div>
+      <div class="option">
+        <input type="checkbox" id="exportIncludesUnlocked" v-model="settings.exportIncludesUnlocked">
+        <label for="exportIncludesUnlocked" :title="$t('ShowcaseExportOptionIncludeNonLockTip')">{{ $t('ShowcaseExportOptionIncludeNonLockLabel') }}</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="page_padding">
+    <div class="page_section">{{ $t('ShowcaseSectionShips') }}</div>
+    <div class="section_body stype_boxes">
+      <div class="stype_box bscolor2" v-for="box in shipBoxes" :key="box.key">
+        <div class="stype_title">{{ $t(box.term) }}</div>
+        <div class="stype_contents" :class="'stype_' + box.key">
+          <div class="show_ship" v-for="ship in box.ships" :key="ship.id">
+            <div class="ship_head">
+              <div class="ship_pic shipiconbox"><img :src="ship.icon"></div>
+              <div>
+                <div class="ship_name">{{ ship.name }}</div>
+                <div class="ship_level">{{ $t('LevelShort') }} {{ ship.level }}</div>
+              </div>
+            </div>
+            <div class="ship_mods">
+              <div v-for="[stat, mod] in ship.mods" :key="stat" class="ship_mod" :class="['ship_mod_' + stat, { max: mod.max }]">{{ mod.text }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page_section">{{ $t('ShowcaseSectionEquipment') }}</div>
+    <div class="section_body gtype_boxes">
+      <div class="gtype_box bscolor3" v-for="box in gearBoxes" :key="box.key">
+        <div class="gtype_title bscolor1 fscolor1">{{ box.title }}</div>
+        <div class="gtype_contents">
+          <div class="show_gear" v-for="gear in box.gears" :key="gear.id">
+            <div class="gear_icon"><img :src="gear.icon"></div>
+            <div class="gear_name" :title="gear.name">{{ gear.name }}</div>
+            <template v-if="box.statIcon">
+              <div class="gear_stat_icon"><img :src="box.statIcon"></div>
+              <div class="gear_stat_val">{{ gear.stat }}</div>
+            </template>
+            <div class="gear_count bscolor1">{{ gear.count }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

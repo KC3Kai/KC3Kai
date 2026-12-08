@@ -1,0 +1,173 @@
+:is(.tab_ships, .tab_locking) .factory {
+  display: none;
+}
+
+:is(.tab_ships, .tab_locking) .ship_list .ship_item {
+  display: flex;
+  width: 100%;
+  height: 20px;
+  line-height: 20px;
+  font-size: 12px;
+  margin: 0 0 2px 0;
+  overflow: hidden;
+  position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 20px;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_field {
+  height: 20px;
+  float: left;
+  margin: 0 2px 0 0;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_id {
+  width: 44px;
+  min-width: 44px;
+  text-align: right;
+  padding-right: 1px;
+  overflow: hidden;
+  direction: rtl;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_img {
+  position: relative;
+  width: 20px;
+  min-width: 20px;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_img img.ship_icon {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_name {
+  width: auto;
+  flex-grow: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_type {
+  width: 30px;
+  min-width: 30px;
+  text-align: center;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_lv {
+  text-align: center;
+  position: relative;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_stat {
+  width: 25px;
+  min-width: 25px;
+  text-align: center;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_stat_mod {
+  width: 35px;
+  min-width: 35px;
+  text-align: center;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_stat span.stat_left {
+  font-size: 8px;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_equip {
+  width: 85px;
+  min-width: 85px;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_equip_icon {
+  width: 17px;
+  height: 20px;
+  float: left;
+  overflow: hidden;
+  position: relative;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .slot5 .ship_equip_icon {
+  width: 14px;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_equip img {
+  width: 17px;
+  height: 18px;
+  vertical-align: top;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_equip.slot5 img {
+  width: 14px;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_equip span {
+  position: absolute;
+  display: flex;
+  left: 0;
+  top: 0;
+  font-size: 10px;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_equip span.sub {
+  pointer-events: none;
+  font-size: 9px;
+  width: 70%;
+  height: 50%;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_equip .ship_equip_ex img {
+  display: none;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_ribbon {
+  display: none;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_ribbon img {
+  width: 12px;
+  height: 20px;
+  margin: -4px 0 0 -10px;
+  position: relative;
+  display: inline;
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_ribbon.r-1 img {
+  content: url("/assets/img/client/ribbons/1.png");
+  filter: drop-shadow(0 0 1px rgba(255, 243, 140, 1));
+}
+
+:is(.tab_ships, .tab_locking) .ship_item .ship_ribbon.r-2 img {
+  content: url("/assets/img/client/ribbons/2.png");
+  filter: drop-shadow(0 0 1px rgba(255, 87, 112, 1));
+}
+
+:is(.tab_ships, .tab_locking) .ship_header .ship_item {
+  display: flex;
+  height: 20px;
+  line-height: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 0 0 3px 0;
+}
+
+:is(.tab_ships, .tab_locking) .ship_header .ship_item .ship_sortno {
+  width: 20px;
+  min-width: 20px;
+  text-align: center;
+}
+
+:is(.tab_ships, .tab_locking) .ship_header .ship_stat img {
+  max-width: 19px;
+  height: 16px;
+  vertical-align: text-bottom;
+}

@@ -1,0 +1,219 @@
+<div class="tab_fleet">
+  <div class="page_title">
+    <span>{{ $t('FleetManagerPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">{{ $t('FleetManagerHelp1Q') }}</div>
+    <div class="help_a">{{ $t('FleetManagerHelp1A') }}</div>
+    <div class="help_q">{{ $t('FleetManagerHelp2Q') }}</div>
+    <div class="help_a">{{ $t('FleetManagerHelp2A') }}</div>
+    <div class="help_q">{{ $t('FleetManagerHelp3Q') }}</div>
+    <div class="help_a">{{ $t('FleetManagerHelp3A') }}</div>
+    <div class="help_more">
+      <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Fleets">{{ $t('LearnMore') }}</a>
+    </div>
+  </div>
+
+  <div class="page_padding">
+    <div class="fleet_control">
+      <div class="fleet_type_field">
+        <input type="radio" name="view_type" id="current" value="current" v-model="viewChoice" />
+        <label for="current">{{ $t('FleetManagerViewTypeCurrentLabel') }}</label>
+      </div>
+      <div class="fleet_type_field">
+        <input type="radio" name="view_type" id="saved" value="saved" v-model="viewChoice" />
+        <label for="saved">{{ $t('FleetManagerViewTypeSavedLabel') }}</label>
+        <select class="control_input" v-model="selectedSaved" :disabled="viewChoice !== 'saved'">
+          <option v-for="name in savedNames" :key="name" :value="name">{{ name }}</option>
+        </select>
+        <button type="button" :disabled="viewChoice !== 'saved'" @click="renameSaved">{{ $t('FleetManagerSavedRenameButton') }}</button>
+        <button type="button" :disabled="viewChoice !== 'saved'" @click="deleteSaved">{{ $t('FleetManagerSavedDeleteButton') }}</button>
+      </div>
+      <div class="fleet_type_row">
+        <div class="fleet_type_field">
+          <input type="radio" name="view_type" id="history" value="history" v-model="viewChoice" />
+          <label for="history">{{ $t('FleetManagerViewTypeSortieLabel') }}</label>
+          <input type="text" class="control_input" :placeholder="$t('FleetManagerViewTypeSortiePlaceholder')" v-model="histQuery" :disabled="viewChoice !== 'history'" @keydown.enter.prevent="executeSelectedView" />
+        </div>
+        <div class="fleet_type_field">
+          <input type="radio" name="view_type" id="exped" value="exped" v-model="viewChoice" />
+          <label for="exped">{{ $t('FleetManagerViewTypeExpedLabel') }}</label>
+          <input type="text" class="control_input" :placeholder="$t('FleetManagerViewTypeExpedPlaceholder')" v-model="expedQuery" :disabled="viewChoice !== 'exped'" @keydown.enter.prevent="executeSelectedView" />
+        </div>
+      </div>
+      <div class="fleet_error_msg" v-if="errorMessage">{{ errorMessage }}</div>
+      <button type="button" @click="executeSelectedView">{{ $t('FleetManagerViewConfirmButton') }}</button>
+    </div>
+
+    <div class="page_section" id="fleet_description">{{ description }}</div>
+
+    <div class="fleet_control fleet_actions">
+      <button type="button" :disabled="viewChoice === 'saved'" @click="saveCurrent">{{ $t('FleetManagerFleetSaveButton') }}</button>
+      <label class="export_label">{{ $t('FleetManagerFleetExportToLabel') }}</label>
+      <button type="button" @click="exportImgBuilder">{{ $t('FleetManagerExportImgBuilderButton') }}</button>
+      <button type="button" @click="exportKcweb">{{ $t('FleetManagerExportAirCalcButton') }}</button>
+      <button type="button" @click="exportJervis">{{ $t('FleetManagerExportJervisOrButton') }}</button>
+      <button type="button" class="switch_view" @click="toggleHorizontal">{{ $t('FleetManagerFleetViewToggleButton') }}</button>
+    </div>
+
+    <div class="fleet_list">
+      <div class="fleet_box" v-for="entry in fleetEntries" :key="viewKey + '-' + entry.index" :data-fleet="entry.index">
+        <div class="fleet_info">
+          <div class="fleet_name jp_fonts">{{ entry.fleet.name }}</div>
+          <div class="fleet_details">
+            <div class="detail_field detail_level">
+              <div class="detail_icon"><img src="/assets/img/stats/lv.png" /></div>
+              <div class="detail_value" :title="fleetTitle(entry.fleet, 'total')">{{ entry.fleet.totalLevel() }}</div>
+            </div>
+            <div class="detail_field detail_los">
+              <div class="detail_icon"><img :src="fleetElosIcon()" /></div>
+              <div class="detail_value" :title="fleetTitle(entry.fleet, 'elos')">{{ fleetElos(entry.fleet) }}</div>
+            </div>
+            <div class="detail_field detail_air">
+              <div class="detail_icon"><img src="/assets/img/stats/ac.png" /></div>
+              <div class="detail_value" :title="fleetTitle(entry.fleet, 'air')">{{ entry.fleet.fighterPowerText() }}</div>
+            </div>
+            <div class="detail_field detail_antiair">
+              <div class="detail_icon"><img src="/assets/img/stats/aa.png" /></div>
+              <div class="detail_value" :title="fleetTitle(entry.fleet, 'antiair')">{{ fleetAntiAir(entry.fleet) }}</div>
+            </div>
+            <div class="detail_field detail_speed">
+              <div class="detail_icon"><img src="/assets/img/stats/sp.png" /></div>
+              <div class="detail_value" :title="fleetTitle(entry.fleet, 'speed')">{{ entry.fleet.speed() }}</div>
+            </div>
+            <div class="detail_field detail_support">
+              <div class="detail_icon"><img src="/assets/img/stats/dv.png" /></div>
+              <div class="detail_value" :title="fleetTitle(entry.fleet, 'support')">{{ entry.fleet.supportPower() }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fleet_ships" :class="[{ horizontal: horizontal }, 'max_slot' + fleetMaxSlots(entry.fleet), { max_slot6: fleetMaxSlots(entry.fleet) > 6 }]">
+          <div class="fleet_ship" :class="{ horizontal: horizontal }" v-for="(ship, shipIndex) in entry.fleet.ship()" :key="shipIndex" :data-ship-index="shipIndex">
+            <div class="ship_box">
+              <div class="ship_hover">
+                <div class="ship_type">{{ shipType(ship) }}</div>
+                <div class="ship_pic shipiconbox hover">
+                  <img :src="shipIcon(ship)" :alt="ship.masterId" @click="openShip(ship)" />
+                </div>
+                <div class="ship_ribbon" :class="ribbonClass(ship)" :style="{ display: ribbonVisible(ship) ? 'block' : 'none' }">
+                  <img src="/assets/img/client/ribbons/1.png" />
+                </div>
+                <div class="ship_tiny_stats">
+                  <div class="ship_lv">
+                    <div class="ship_lv_lbl">Lv.</div>
+                    <div class="ship_lv_val">{{ ship.level }}</div>
+                  </div>
+                  <div class="ship_luck" v-show="ship.lk[0] !== undefined">
+                    <div class="ship_lk_icon"><img src="/assets/img/stats/lk.png" /></div>
+                    <div class="ship_lk_val">{{ ship.lk[0] }}</div>
+                  </div>
+                  <div class="ship_morale" v-show="ship.morale !== undefined">
+                    <div class="ship_cond_icon"><img :src="shipMoraleIcon(ship)" /></div>
+                    <div class="ship_cond_val">{{ ship.morale }}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ship_name" :title="ship.name()">{{ ship.name() }}</div>
+            </div>
+
+            <div class="ship_gear">
+              <div v-for="cell in gearCells(ship)" :key="cell.index" :class="['ship_gear_' + (cell.index + 1), { ex_slot: cell.exSlot }]" v-show="cell.visible">
+                <div class="slot_capacity" :class="cell.capacityClass">{{ cell.capacity }}</div>
+                <div class="gear_icon hover"><img :src="cell.icon" :alt="cell.alt" @click="openGear(ship, cell.gear, $event)" @error="gearIconError" /></div>
+                <div class="gear_name" :class="{ no_ace: !cell.ace }">{{ cell.name }}</div>
+                <div class="gear_ace" v-show="cell.ace"><img :src="cell.ace" /></div>
+                <div class="gear_stars" v-show="cell.stars">{{ cell.stars }}</div>
+              </div>
+            </div>
+
+            <div class="ship_index">{{ shipIndex + 1 }}</div>
+          </div>
+        </div>
+
+        <div class="ss_button hover" @click="captureFleet(entry.index, $event)">
+          <img src="/assets/img/ui/cam1.png" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="factory">
+    <div class="ship_tooltip" ref="tooltipTemplate">
+      <div class="ship_stats_row">
+        <div class="ship_full_name"><span class="ship_masterId"></span> <span class="value"></span> <span class="ship_yomi"></span></div>
+        <div class="ship_rosterId">#<span></span></div>
+      </div>
+      <div class="ship_stats_row">
+        <div class="ship_stype"></div>
+        <div class="ship_level"><span>{{ $t('LevelShort') }}</span> <span class="value"></span></div>
+        <div class="ship_exp_next"><span>{{ $t('LevelNext') }}</span> <span class="value"></span></div>
+        <div class="ship_morale"><img src="/assets/img/client/morale/3.png" /><span class="value"></span></div>
+        <div class="ship_hp"><span class="hp"></span> /<span class="mhp"></span></div>
+      </div>
+      <div class="ship_stats_col">
+        <div class="stat_icon" data-stat="hp"><img :src="statIcon('hp')" /><span class="stat_name">{{ $t('ShipHp') }}</span></div>
+        <div class="stat_value stat_hp"><span class="current"></span><span class="mod"></span></div>
+        <div class="stat_icon" data-stat="ar"><img :src="statIcon('ar')" /><span class="stat_name">{{ $t('ShipArmor') }}</span></div>
+        <div class="stat_value stat_ar"><span class="equip"></span><span class="current"></span><span class="sp"></span><span class="mod"></span></div>
+        <div class="stat_icon" data-stat="ev"><img :src="statIcon('ev')" /><span class="stat_name">{{ $t('ShipEvasion') }}</span></div>
+        <div class="stat_value stat_ev"><span class="equip"></span><span class="current"></span><span class="sp"></span><span class="level"></span></div>
+        <div class="stat_icon" data-stat="ac"><img :src="statIcon('ac')" /><span class="stat_name">{{ $t('ShipCarry') }}</span></div>
+        <div class="stat_value stat_ac"><span class="current"></span></div>
+        <div class="stat_icon" data-stat="sp"><img :src="statIcon('sp')" /><span class="stat_name">{{ $t('ShipSpeed') }}</span></div>
+        <div class="stat_value stat_sp text_center"></div>
+        <div class="stat_icon" data-stat="rn"><img :src="statIcon('rn')" /><span class="stat_name">{{ $t('ShipLength') }}</span></div>
+        <div class="stat_value stat_rn text_center"></div>
+      </div>
+      <div class="ship_stats_col">
+        <div class="stat_icon" data-stat="fp"><img :src="statIcon('fp')" /><span class="stat_name">{{ $t('ShipFire') }}</span></div>
+        <div class="stat_value stat_fp"><span class="equip"></span><span class="current"></span><span class="sp"></span><span class="mod"></span></div>
+        <div class="stat_icon" data-stat="tp"><img :src="statIcon('tp')" /><span class="stat_name">{{ $t('ShipTorpedo') }}</span></div>
+        <div class="stat_value stat_tp"><span class="equip"></span><span class="current"></span><span class="sp"></span><span class="mod"></span></div>
+        <div class="stat_icon" data-stat="aa"><img :src="statIcon('aa')" /><span class="stat_name">{{ $t('ShipAntiAir') }}</span></div>
+        <div class="stat_value stat_aa"><span class="equip"></span><span class="current"></span><span class="mod"></span></div>
+        <div class="stat_icon" data-stat="as"><img :src="statIcon('as')" /><span class="stat_name">{{ $t('ShipAsw') }}</span></div>
+        <div class="stat_value stat_as"><span class="equip"></span><span class="current"></span><span class="level"></span><span class="mod"></span></div>
+        <div class="stat_icon" data-stat="ls"><img :src="statIcon('ls')" /><span class="stat_name">{{ $t('ShipLos') }}</span></div>
+        <div class="stat_value stat_ls"><span class="equip"></span><span class="current"></span><span class="level"></span></div>
+        <div class="stat_icon" data-stat="lk"><img :src="statIcon('lk')" /><span class="stat_name">{{ $t('ShipLuck') }}</span></div>
+        <div class="stat_value stat_lk"><span class="equip"></span><span class="current"></span><span class="luck"></span></div>
+      </div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div class="dayAttack"></div>
+      </div></div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div class="dayAswPower"></div>
+      </div></div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div class="nightAttack"></div>
+      </div></div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div class="shellingAccuracy"></div>
+      </div></div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div class="shellingEvasion"></div>
+      </div></div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div><span class="adjustedAntiAir"></span>; <span class="aaciMaxBonus"></span></div>
+      </div></div>
+      <div class="ship_stats_row"><div class="stat_value stat_wide text_left">
+        <div><span class="propShotdownRate"></span>; <span class="fixedShotdown"></span></div>
+      </div></div>
+      <div class="ship_stats_row sd_title">
+        <div class="aa_col text_left">AA if</div>
+        <div class="aa_col">Both</div><div class="aa_col">Prop.</div>
+        <div class="aa_col">Fixed</div><div class="aa_col">Fail</div>
+      </div>
+      <div class="ship_stats_row">
+        <div class="aa_col text_left bomberSlot"><img src="/assets/img/items/7.png" /><span></span></div>
+        <div class="aa_col sd_both">-<span></span></div><div class="aa_col sd_prop">-<span></span></div>
+        <div class="aa_col sd_fixed">-<span></span></div><div class="aa_col sd_fail">-<span></span></div>
+      </div>
+    </div>
+  </div>
+</div>

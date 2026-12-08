@@ -225,6 +225,12 @@
       }
     };
 
+    // Set display without reading computed style, unlike show()/hide().
+    // `visible` false hides, true sets `display`, default restores the CSS value.
+    $.fn.toggleDisplay = function (visible, display = "") {
+      return this.css("display", visible ? display : "none");
+    };
+
     // A jquery-ui tooltip options like native one
     const nativeTooltipOptions = {
       position: { my: "left top", at: "left+25 bottom", collision: "flipfit" },
@@ -235,6 +241,59 @@
           .replace(/\n/g, "<br/>")
           .replace(/\t/g, "&emsp;&emsp;");
       }
+    };
+
+    // Async content delays the tooltip open, so the element highlight paints first.
+    // A registered `tooltipBuild` function makes the heavy content on first hover only.
+    const tooltipHoverDelay = 150;
+    // Skip the open when the element was removed during the delay (a page change)
+    const respondLater = (el, response, html) => setTimeout(() => {
+      if (el[0] && el[0].isConnected) {
+        response(html);
+      }
+    }, tooltipHoverDelay);
+    $.lazyTooltipContent = function (response) {
+      const el = $(this);
+      // The builder lives on the element, jQuery data is removed when
+      // a cached list row is cleared and then used again.
+      const build = (el[0] && el[0].tooltipBuild) || el.data("tooltipBuild");
+      const source = build ? build() : (el.attr("titlealt") || el.attr("title") || "");
+      const html = source
+        .replace(/\n/g, "<br/>")
+        .replace(/\t/g, "&emsp;&emsp;");
+      if (typeof response !== "function") {
+        return html;
+      }
+      respondLater(el, response, html);
+    };
+
+    // Register a heavy content builder that runs on first show only.
+    // The builder is stored on the element, where `$.lazyTooltipContent` reads it.
+    $.fn.lazyTooltip = function (build, opts) {
+      const options = $.extend({ content: $.lazyTooltipContent }, opts);
+      return this
+        .attr("titlealt", "")
+        .data("tooltipBuild", build)
+        .each(function () {
+          const instance = $(this).tooltip("instance");
+          if (instance) {
+            // Keep an instance created by the panel setup, but swap its content.
+            instance.option("content", options.content);
+          } else {
+            $(this).tooltip($.extend(true, {}, nativeTooltipOptions, options));
+          }
+        });
+    };
+
+    // Same as `$.lazyTooltipContent`, but keeps the builder output as HTML.
+    $.lazyTooltipContentRaw = function (response) {
+      const el = $(this);
+      const build = (el[0] && el[0].tooltipBuild) || el.data("tooltipBuild");
+      const html = build ? build() : "";
+      if (typeof response !== "function") {
+        return html;
+      }
+      respondLater(el, response, html);
     };
 
     // A lazy initializing method, prevent duplicate tooltip instance

@@ -1,0 +1,7 @@
+.tab_profile .import_file {
+  display: none;
+}
+
+.tab_profile .management .used.warning {
+  color: orangered;
+}

@@ -1,0 +1,61 @@
+/* #region PAGE */
+
+.tab_screenshots .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+.tab_screenshots .page_list {
+  padding: 5px 5px 0;
+}
+
+.tab_screenshots .page_list .pagination {
+  margin: 0;
+}
+
+/* #endregion */
+
+/* #region SCREENSHOT THUMBS */
+
+.tab_screenshots .screenshot_list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tab_screenshots .ss_thumb {
+  position: relative;
+  width: 166px;
+  height: 116px;
+  margin: 7px 0 0 7px;
+  padding: 2px;
+}
+
+.tab_screenshots .ss_img,
+.tab_screenshots .ss_img img {
+  width: 160px;
+  height: 96px;
+}
+
+.tab_screenshots .ss_date {
+  width: 160px;
+  height: 14px;
+  line-height: 14px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.tab_screenshots .ss_delete {
+  position: absolute;
+  top: 4px;
+  left: 142px;
+  width: 18px;
+  height: 18px;
+  border-radius: 10px;
+  color: #fff;
+  background-color: #f00;
+  font-size: 14px;
+  line-height: 17px;
+  text-align: center;
+}
+
+/* #endregion */

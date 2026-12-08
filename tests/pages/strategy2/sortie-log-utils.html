@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css" media="screen">
+  </head>
+  <body>
+    <div id="qunit"></div>
+    <div id="qunit-fixture"></div>
+
+    <!-- TEST TOOLS -->
+    <script src="../../../node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
+    <!-- SCRIPTS -->
+    <script src="../../../src/assets/js/global.js"></script>
+    <script type="text/javascript">
+      window.KC3Strategy2 = { constants: { DEFAULT_TAB: "profile" }, utils: {}, components: {} };
+      window.KC3Meta = {
+        eventWorldTerm: () => [
+          { id: 62, label: "EventHistoryWorldTab62" },
+          { id: 61, label: "EventHistoryWorldTab61", tooltip: "EventHistoryWorldTab61Tip" },
+        ],
+        isEventWorld: (id) => Number(id) > 20,
+        worldToDesc: (id) => "Event " + id,
+        gauge: () => [],
+        eLosNodeFactorBranches: () => ({}),
+        term: (key) => key,
+      };
+      window.KC3Master = {
+        mapInfo: () => ({ api_name: "Test Map" }),
+      };
+    </script>
+    <script src="../../../src/pages/strategy2/components/sortie-logs/constants.js"></script>
+    <script src="../../../src/pages/strategy2/components/sortie-logs/utils.js"></script>
+    <script src="../../../src/pages/strategy2/components/map-preview/map-preview.js"></script>
+    <script src="sortie-log-utils.js"></script>
+  </body>
+</html>

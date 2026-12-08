@@ -1,0 +1,16 @@
+<div class="sortie_logs">
+  <div class="sortie_header">
+    <world-selector-maps v-if="!isEvent" :world="selectedWorld" @update:world="onWorld"></world-selector-maps>
+    <world-selector-event v-else :worlds="worlds" :world="selectedWorld" :clear-mode="settings.clearMode" @update:world="onWorld" @update:clear-mode="onClearMode"></world-selector-event>
+    <sortie-log-settings :settings="settings" :mode="mode" :world="selectedWorld" @toggle="onToggle"></sortie-log-settings>
+    <sortie-log-maps :maps="maps" :world="selectedWorld" :selected-map="selectedMap" :mode="mode" @select="onMap"></sortie-log-maps>
+  </div>
+
+  <div class="sortie_sticky sticky_top">
+    <sortie-log-controls :page="page" :total-pages="totalPages" :total-count="totalCount" :items-per-page="itemsPerPage" :page-sizes="pageSizes" :loading="loading" :batch="batch" :mode="mode" @page="setPage" @page-size="setItemsPerPage" @batch-toggle="onBatchToggle"></sortie-log-controls>
+  </div>
+
+  <div class="sortie_list">
+    <sortie-log-entry v-for="sortie in sorties" :key="sortie.id + '-' + listKey" :sortie="sortie" :maps="maps" :settings="settings" :mode="mode" :batch="batch" :queue-ledger="queueLedger" :ledger-tips="ledgerTips" @view-fleet="onViewFleet" @open-ship="onOpenShip" @open-gear="onOpenGear" @replay="onReplay" @export="onExport"></sortie-log-entry>
+  </div>
+</div>

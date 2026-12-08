@@ -21,14 +21,30 @@
 <div class="page_padding">
 	<div class="loading"><img /></div>
 	<table class="table5">
+		<tbody></tbody>
 	</table>
 	<br>
 	<div class="map_list"></div>
-	<br>
-	<div class="lbcons"></div>
-	<div class="totalcons"></div>
-	<div class="overalldam"></div>
-	<div class="damecons"></div>
+	<table class="cost_table">
+		<colgroup>
+			<col class="cost_name" />
+			<col class="cost_runs" />
+			<col span="6" />
+		</colgroup>
+		<tbody></tbody>
+	</table>
+	<table class="metrics_table">
+		<tbody>
+			<tr class="metrics_row">
+				<th scope="row">Overall Damage Dealt</th>
+				<td class="overalldam"></td>
+			</tr>
+			<tr class="metrics_row">
+				<th scope="row">Damage Control Consumed in Battles</th>
+				<td class="damecons"></td>
+			</tr>
+		</tbody>
+	</table>
 </div>
 
 <div class="memorial">
@@ -38,19 +54,45 @@
 </div>
 
 <div class="factory">
-	<!-- MAP BOX -->
-	<div class="map_box">
-		<div class="map_title"></div>
-		<div class="clear_runs"></div>
-		<!-- <div class="clear_cost"></div> -->
-		<div class="ld_runs"></div>
-		<!-- <div class="ld_cost"></div> -->
-		<div class="clear_attack"></div>
-		<!-- <div class="boss_runs"></div> -->
-		<div class="total_runs"></div>
-		<div class="total_cost"></div>
-		<br>
-	</div>
+	<!-- TABLE ROW TEMPLATES -->
+	<table class="row_templates">
+		<tbody>
+			<tr class="stat_row">
+				<td class="stat_label"></td>
+				<td class="stat_ship"><img class="shipiconimg" /><span></span></td>
+				<td class="stat_ship"><img class="shipiconimg" /><span></span></td>
+				<td class="stat_ship"><img class="shipiconimg" /><span></span></td>
+				<td class="stat_ship"><img class="shipiconimg" /><span></span></td>
+				<td class="stat_ship"><img class="shipiconimg" /><span></span></td>
+			</tr>
+			<tr class="map_group">
+				<th class="map_title"></th>
+				<th class="map_col map_runs">Runs</th>
+				<th class="map_col"><img src="/assets/img/client/fuel.png" title="Fuel" /></th>
+				<th class="map_col"><img src="/assets/img/client/ammo.png" title="Ammo" /></th>
+				<th class="map_col"><img src="/assets/img/client/steel.png" title="Steel" /></th>
+				<th class="map_col"><img src="/assets/img/client/bauxite.png" title="Bauxite" /></th>
+				<th class="map_col"><img src="/assets/img/client/ibuild.png" title="Instant Build" /></th>
+				<th class="map_col"><img src="/assets/img/client/bucket.png" title="Bucket" /></th>
+			</tr>
+			<tr class="cost_row_template">
+				<th scope="row"></th>
+				<td class="runs"></td>
+				<td class="cost_value"></td>
+				<td class="cost_value"></td>
+				<td class="cost_value"></td>
+				<td class="cost_value"></td>
+				<td class="cost_value"></td>
+				<td class="cost_value"></td>
+			</tr>
+			<tr class="note finisher_note">
+				<td colspan="8"><img class="shipiconimg note_ship_icon" /><span class="hl note_ship"></span> finished off the boss with <span class="hl note_damage"></span> damage <span class="note_overkill"></span></td>
+			</tr>
+			<tr class="note boss_note">
+				<td colspan="8">Boss Reaches / Total Runs: <span class="boss_count"></span> / <span class="boss_total"></span> (<span class="boss_ratio"></span>%)</td>
+			</tr>
+		</tbody>
+	</table>
 	<!-- SHIP IN MEMORY -->
 	<div class="memorial_shipicon">
 		<div class="icon shipiconbox"><img /></div>

@@ -1,0 +1,19 @@
+<div class="sr2_map_preview">
+  <div class="map_preview_title">{{ title }}</div>
+  <!-- Minimap images generated with tsunkit, eg: https://tsunkit.net/api/assets/images/maps/5-5?cleared=true&bigLetters=true&scale=0.25 -->
+  <div class="map_preview_image"><img :src="`/assets/img/client/minimaps/m${mapId}.png`" width="300" height="180" :alt="term('MinimapImageFailure')"></div>
+  <!-- LBAS range map, image generator: https://tsunkit.net/api/assets/images/maps/7-4?cleared=true&lbas=0&scale=0.25 -->
+  <div v-if="hasAirBase" class="map_preview_image"><img :src="`/assets/img/client/minimaps/ab${mapId}.png`" width="300" height="180" :alt="term('LbasRangeImageFailure')"></div>
+  <template v-if="branches.length">
+    <div class="map_preview_elos_title">{{ term("BattleHistoryElosBranchesTitle") }}</div>
+    <div class="map_preview_elos">
+      <template v-for="branch in branches" :key="branch.key">
+        <div>◉{{ branch.node }}</div>
+        <div>×{{ branch.factor }}</div>
+        <div>&lt; {{ branch.lower[0] }} ➡ {{ branch.lower[1] }}</div>
+        <div>≥ {{ branch.upper[0] }} ➡ {{ branch.upper[1] }}</div>
+        <div class="map_preview_elos_note">{{ branch.note }}</div>
+      </template>
+    </div>
+  </template>
+</div>

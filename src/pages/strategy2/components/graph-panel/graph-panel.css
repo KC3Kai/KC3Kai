@@ -1,0 +1,169 @@
+.graph_panel .legend_list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.graph_panel .legend_item {
+  display: flex;
+  align-items: center;
+  min-width: 150px;
+  max-width: 170px;
+  height: 20px;
+}
+
+.graph_panel .legend_item label {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+}
+
+/* Bootstrap adds a top margin to checks and a bottom margin to labels, which
+   break vertical centering inside the flex rows. */
+.graph_panel .graph_input[type="checkbox"],
+.graph_panel .graph_input[type="radio"] {
+  margin: 0;
+}
+
+.graph_panel .legend_toggle {
+  display: flex;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+}
+
+.graph_panel .legend_color {
+  width: 14px;
+  height: 14px;
+  margin: 0 5px 0 3px;
+}
+
+.graph_panel .legend_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0 5px 0 0;
+}
+
+.graph_panel .legend_icon img {
+  width: 16px;
+  height: 16px;
+  margin: 2px;
+}
+
+.graph_panel .legend_label {
+  white-space: nowrap;
+}
+
+.graph_panel .graph_options,
+.graph_panel .graph_checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.graph_panel .graph_option {
+  display: flex;
+  align-items: center;
+  margin: 0 5px 0 0;
+}
+
+.graph_panel .graph_option label {
+  margin: 0;
+  font-weight: normal;
+  font-size: 12px;
+}
+
+.graph_panel .graph_date {
+  width: 160px;
+  margin: 0 15px 0 0;
+}
+
+.graph_panel .date_label {
+  flex: 0 0 40px;
+}
+
+.graph_panel .date_input {
+  flex: 0 0 120px;
+}
+
+.graph_panel .date_input input {
+  width: 120px;
+  height: 18px;
+  margin: 1px 0 0 0;
+  font-size: 12px;
+}
+
+.graph_panel .graph_dropdown {
+  width: 120px;
+}
+
+.graph_panel .dropdown_label {
+  flex: 0 0 45px;
+}
+
+.graph_panel .dropdown_input {
+  flex: 0 0 75px;
+}
+
+.graph_panel .dropdown_input select {
+  width: 75px;
+  height: 18px;
+  margin: 1px 0 0 0;
+  font-size: 12px;
+}
+
+.graph_panel .graph_check {
+  display: flex;
+  align-items: center;
+  margin: 0 20px 0 0;
+}
+
+.graph_panel .checkbox_input {
+  display: flex;
+  align-items: center;
+  margin: 0 3px 0 0;
+}
+
+.graph_panel .checkbox_label {
+  display: flex;
+  align-items: center;
+}
+
+.graph_panel .option_preset {
+  height: 22px;
+  line-height: 22px;
+  font-size: 12px;
+  margin: 0 0 0 20px;
+}
+
+.graph_panel .main_graph {
+  margin: 15px 0 0 0;
+}
+
+.graph_panel .graph_header {
+  display: flex;
+  align-items: center;
+}
+
+.graph_panel .graph_header .graph_title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.graph_panel .loading {
+  display: flex;
+  align-items: center;
+  margin: 2px 3px 0 0;
+}
+
+.graph_panel .loading img {
+  content: url(../../../../assets/img/ui/indicator.svg);
+  width: 20px;
+  height: 20px;
+  display: block;
+}

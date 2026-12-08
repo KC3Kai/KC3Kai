@@ -1,7 +1,7 @@
 {
-	"version" : "35.8.2",
-	"pr" : "https://github.com/KC3Kai/KC3Kai/pulls?q=label%3Atype%3Arelease%20",
-	"time" : "",
-	"maintenance_start": "Wed, 14 October 2026 11:00:00 +0900",
-	"maintenance_end": "Wed, 14 October 2026 20:30:00 +0900"
+  "version": "35.9.0",
+  "pr": "https://github.com/KC3Kai/KC3Kai/pulls?q=label%3Atype%3Arelease%20",
+  "time": "",
+  "maintenance_start": "2026-11-24T11:00:00+09:00",
+  "maintenance_end": "2026-11-24T20:30:00+09:00"
 }

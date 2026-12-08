@@ -89,7 +89,12 @@
 			// To allow multi Strategy Room tabs
 			window.open("../strategy/strategy.html", "kc3kai_strategy");
 		});
-		
+
+		// Strategy Room 2
+		$("#strategy2").on('click', function(){
+			window.open("../strategy2/strategy2.html", "kc3kai_strategy2");
+		});
+
 		// Settings
 		$("#settings").on('click', function(){
 			window.open("../settings/settings.html", "kc3kai_settings");

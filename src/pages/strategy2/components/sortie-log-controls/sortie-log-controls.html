@@ -1,0 +1,28 @@
+<div class="page_list page_panel" v-if="totalPages > 0">
+  <ul class="pagination pagination-sm">
+    <li :class="{ disabled: page <= 1 }"><a href="#" @click.prevent="go(1)">{{ $t('TwbsPaginationFirstLabel') }}</a></li>
+    <li :class="{ disabled: page <= 1 }"><a href="#" @click.prevent="go(page - 1)">{{ $t('TwbsPaginationPrevLabel') }}</a></li>
+    <li v-for="number in visiblePages" :key="number" :class="{ active: number === page }"><a href="#" @click.prevent="go(number)">{{ number }}</a></li>
+    <li :class="{ disabled: page >= totalPages }"><a href="#" @click.prevent="go(page + 1)">{{ $t('TwbsPaginationNextLabel') }}</a></li>
+    <li :class="{ disabled: page >= totalPages }"><a href="#" @click.prevent="go(totalPages)">{{ $t('TwbsPaginationLastLabel') }}</a></li>
+  </ul>
+</div>
+
+<div class="sortie_controls" v-if="totalPages > 0">
+  <div class="sortie_controls_main">
+    <div class="sortie_per_page">
+      <select class="item_count_select" :value="itemsPerPage" @change="onPageSize">
+        <option v-for="size in pageSizes" :key="size" :value="size" v-html="$t('BattleHistoryPagingOption' + optionIndex(size))"></option>
+      </select>
+      <span>{{ $t('BattleHistoryPagingSettingLabel') }}</span>
+    </div>
+    <div class="sortie_count">{{ countText }}</div>
+  </div>
+  <div class="sortie_controls_side">
+    <div class="sortie_batch_toggles">
+      <div class="sortie_toggles">
+        <div v-for="toggle in batchToggles" :key="toggle.target" class="sortie_toggle hover" :class="{ sortie_toggle_in: !toggle.section, active: batch[toggle.target] }" :data-target="toggle.target" :title="$t(toggle.tip)" @click="$emit('batch-toggle', { target: toggle.target, active: !batch[toggle.target] })">{{ toggle.label }}</div>
+      </div>
+    </div>
+  </div>
+</div>

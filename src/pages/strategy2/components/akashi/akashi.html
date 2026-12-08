@@ -1,0 +1,91 @@
+<div class="tab_akashi">
+  <div class="page_title">
+    <span>{{ $t('AkashiPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <template v-for="number in 6" :key="number">
+      <div class="help_q" v-html="$t('AkashiHelp' + number + 'Q')"></div>
+      <div class="help_a" v-html="$t('AkashiHelp' + number + 'A')"></div>
+    </template>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="control hover" id="disabled_toggle" @click="hideNotImprovable = !hideNotImprovable">{{ $t('AkashiToggleButton') }}</div>
+    <div class="option">
+      <input type="checkbox" id="equipped_checkbox" :checked="showEquippedLocked" @change="toggleEquippedLocked">
+      <label for="equipped_checkbox">{{ $t('AkashiEquipLockLabel') }}</label>
+    </div>
+    <div class="loading" v-if="!loaded"><img></div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="page_padding">
+    <div class="weekdays">
+      <div v-for="(day, index) in days" :key="day" class="weekday hover bscolor4" :class="{ active: day === dayName }"
+        :id="'weekday-' + index" @click="showDay(day)">{{ dayLabels[index] }}</div>
+    </div>
+    <div class="equipment_list">
+      <div v-for="item in items" :key="item.id" v-show="!isHidden(item)" class="equipment" :id="item.domId"
+        :class="{ disabled: item.disabled, equipped: item.equipped, insufficient: item.insufficient }">
+        <div class="eq_priority">
+          <div class="eq_priority--up" :class="{ off: !item.favorite }" @click="item.favorite && movePriority(item.id, -1)">&#9650;</div>
+          <div class="eq_priority--toggle" :class="{ on: item.favorite }" @click="togglePriority(item.id)">&#9733;</div>
+          <div class="eq_priority--down" :class="{ off: !item.favorite }" @click="item.favorite && movePriority(item.id, 1)">&#9660;</div>
+        </div>
+        <div class="eq_icon hover"><img :src="item.icon" :alt="item.id" @click="openGear(item.id, $event)"></div>
+        <div class="eq_name hover" :title="item.title" @click="openGearList(item.type3, item.id)">{{ item.name }}</div>
+        <div class="eq_ships" :title="item.shipsTitle || null">
+          <div class="eq_ship" v-for="ship in item.ships" :key="ship.id">
+            <div class="eq_ship_icon shipiconbox hover"><img :src="ship.icon" :alt="ship.id" @click="openShip(ship.id)"></div>
+            <div class="eq_ship_name" :title="ship.title">{{ ship.name }}</div>
+          </div>
+        </div>
+        <div class="eq_resources" v-if="item.resources">
+          <div class="eq_res" v-for="(box, boxIndex) in item.resources" :key="boxIndex">
+            <div class="eq_res_line material" :class="{ insufficient: box.material.insufficient }">
+              <div class="eq_res_label material shipiconbox">
+                <img v-for="ship in box.reqShips" :key="ship.id" :src="ship.icon" :title="'[' + ship.id + ']'" class="req_ship">
+                <template v-if="!box.reqShips.length">&nbsp;</template>
+              </div>
+              <template v-for="(name, index) in ['fuel', 'ammo', 'steel', 'bauxite']" :key="name">
+                <div class="eq_res_icon" :class="name"><img :src="'/assets/img/client/' + name + '.png'"></div>
+                <div class="eq_res_value" :class="name">{{ box.material.values[index] }}</div>
+              </template>
+            </div>
+            <div v-for="line in box.lines" :key="line.stars" class="eq_res_line" :class="['plus' + line.stars, { insufficient: line.insufficient, locked: line.locked && !line.insufficient }]">
+              <div class="eq_res_label" :class="['plus' + line.stars, { insufficient: line.labelInsufficient }]" :title="line.labelTitle">{{ line.label }}</div>
+              <div class="eq_res_icon devmats"><img src="/assets/img/client/devmat.png"></div>
+              <div class="eq_res_value devmats"><span class="val" :class="{ insufficient: line.devmats.insufficient }">{{ line.devmats.val }}</span> <span class="cnt">{{ line.devmats.cnt }}</span></div>
+              <div class="eq_res_icon screws"><img src="/assets/img/client/screws.png"></div>
+              <div class="eq_res_value screws"><span class="val" :class="{ insufficient: line.screws.insufficient }">{{ line.screws.val }}</span> <span class="cnt">{{ line.screws.cnt }}</span></div>
+              <div v-for="(consumed, index) in line.consumed" :key="index" class="consumed_item" :class="{ extra_consumed: index > 0 }">
+                <div class="eq_res_icon consumed_icon" :class="consumed.useitem ? 'useitem' : 'hover'">
+                  <img :src="consumed.icon" @click="!consumed.useitem && openGear(consumed.id, $event)">
+                </div>
+                <div class="eq_res_value consumed_name">
+                  <div class="val" :class="{ hover: !consumed.useitem }" :title="consumed.title"
+                    @click="!consumed.useitem && openGearList(consumed.type3, consumed.id)">{{ consumed.name }}</div>
+                  <div class="cnt" :class="consumed.cntClass" :title="consumed.cntTitle || null">{{ consumed.cnt }}</div>
+                </div>
+              </div>
+            </div>
+            <div class="eq_next" v-if="box.next">
+              <div class="eq_arrow">&#x279c;</div>
+              <div class="eq_res_icon hover"><img :src="box.next.icon" @click="openGear(box.next.id, $event)"></div>
+              <div class="eq_res_name" :title="box.next.title">
+                <span class="name_val hover" @click="openGearList(box.next.type3, box.next.id)">{{ box.next.name }}</span>
+                <span class="stars" v-if="box.next.stars">&nbsp;&#x2605;<span class="stars_val">{{ box.next.stars }}</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

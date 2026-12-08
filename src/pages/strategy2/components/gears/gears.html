@@ -1,0 +1,80 @@
+<div class="tab_gears">
+  <div class="page_title">
+    <span>{{ $t('EquipmentListPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">{{ $t('EquipmentListHelp1Q') }}</div>
+    <div class="help_a">{{ $t('EquipmentListHelp1A') }}</div>
+    <div class="help_q">{{ $t('EquipmentListHelp2Q') }}</div>
+    <div class="help_a">{{ $t('EquipmentListHelp2A') }}</div>
+    <div class="help_more">
+      <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Equipment">{{ $t('LearnMore') }}</a>
+    </div>
+  </div>
+
+  <!-- SLOTITEM TYPES -->
+  <div class="page_panel bscolor4">
+    <div class="item_types">
+      <div v-for="icon in typeIcons" :key="icon.type" class="item_type hover" :class="{ active: typeId === icon.type }" :title="icon.title" @click="selectType(icon.type)">
+        <img :src="icon.icon" @error="iconFallback" />
+      </div>
+      <div class="item_type hover text" :class="{ active: typeId === 'all' }" @click="selectType('all')">{{ $t('EquipmentListTypeAllLabel') }}</div>
+      <div class="type_options">
+        <label class="group_bytype_label">
+          <span>{{ $t('EquipmentListGroupByTypeLabel') }}</span> <input type="checkbox" :checked="settings.groupIconsByType" @change="toggleGroupByType" />
+        </label>
+        <div class="btn btn-primary reset_settings" @click="resetSettings">{{ $t('EquipmentListResetButton') }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page_panel itemSorters bscolor4">
+    <div class="sorterLabel">{{ $t('EquipmentListSortByLabel') }}</div>
+    <div v-for="sorter in sorters" :key="sorter.key" class="sortControl hover" :class="[sorter.key, { active: compareMethod === sorter.key }]" :title="sorter.title" @click="selectSort(sorter.key)">
+      <img v-if="sorter.icon" :src="sorter.icon" />{{ sorter.label }}
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="page_padding">
+    <div class="item_list">
+      <div v-for="card in cards" :key="card.id" :id="card.elementId" class="slotitem">
+        <div class="info">
+          <div class="name_row">
+            <div class="icon hover"><img :src="card.icon" :title="card.iconTitle" @error="iconFallback" @click="openGear(card, $event)" /></div>
+            <div class="english">{{ card.english }}</div>
+          </div>
+          <div class="japanese jp_fonts" v-if="showJapanese">{{ card.japanese }}</div>
+          <div class="stats">
+            <div v-for="stat in card.stats" :key="stat.key" class="item_stat" :class="['item_' + stat.key, { noval: stat.noval, wide: stat.wide }]" :title="stat.title">
+              <img :src="stat.icon" /><span>{{ stat.text }}</span>
+            </div>
+          </div>
+          <div class="upgradeDays">
+            <a v-for="day in card.days" :key="day.href" :href="day.href" :title="day.title" :class="{ sel: day.selected }">{{ day.label }}</a>
+          </div>
+        </div>
+        <div class="holders">
+          <dl v-for="level in card.levels" :key="level.star">
+            <dt><img src="/assets/img/client/eqstar.png"><span>+{{ level.star }}</span><small v-html="level.countHtml"></small></dt>
+            <dd>
+              <div v-for="holder in level.holders" :key="holder.key" class="holder">
+                <img v-if="holder.ship" class="shipiconimg hover" :class="{ exslot: holder.exslot }" :src="holder.icon" :title="holder.iconTitle" @click="openShip(holder.masterId)" />
+                <img v-else :src="holder.icon" :title="holder.iconTitle" />
+                <font :title="holder.nameTitle">{{ holder.name }}</font>
+                <span>{{ holder.info }}</span>
+                <span>{{ holder.count }}</span>
+              </div>
+            </dd>
+          </dl>
+          <dl class="total"><dd v-html="card.totalHtml"></dd></dl>
+        </div>
+      </div>
+      <div class="summary footer" v-if="footerHtml" v-html="footerHtml"></div>
+    </div>
+  </div>
+</div>

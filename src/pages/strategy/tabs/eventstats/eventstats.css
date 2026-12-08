@@ -45,6 +45,120 @@
 	margin:0 5px 0 5px;
 }
 
+.tab_eventstats .cost_table {
+	width:100%;
+	table-layout:fixed;
+	border-collapse:collapse;
+}
+
+.tab_eventstats .cost_table th,
+.tab_eventstats .cost_table td {
+	padding:2px 5px;
+	font-weight:normal;
+	white-space:nowrap;
+	text-align:right;
+}
+
+.tab_eventstats .cost_table col.cost_name {
+	width:110px;
+}
+
+.tab_eventstats .cost_table col.cost_runs {
+	width:52px;
+}
+
+.tab_eventstats .cost_table tr.map_group th img {
+	width:14px;
+	height:14px;
+	vertical-align:-2px;
+}
+
+.tab_eventstats .cost_table tr.map_group th {
+	padding-top:8px;
+	padding-bottom:2px;
+	text-align:left;
+	font-weight:bold;
+	border-bottom:1px solid #555;
+}
+
+.tab_eventstats .cost_table tr.map_group th.map_col {
+	text-align:right;
+}
+
+.tab_eventstats .cost_table tr.map_group:first-child th {
+	padding-top:4px;
+}
+
+.tab_eventstats .cost_table tr.cost_row th {
+	padding-left:16px;
+	text-align:left;
+}
+
+.tab_eventstats .cost_table tr.cost_row.total_row th,
+.tab_eventstats .cost_table tr.cost_row.total_row td {
+	font-weight:bold;
+}
+
+.tab_eventstats .cost_table tr.note td {
+	padding:1px 5px 1px 20px;
+	text-align:left;
+	white-space:normal;
+	opacity:0.75;
+}
+
+.tab_eventstats .cost_table tr.note .hl {
+	font-weight:bold;
+	text-decoration:underline;
+}
+
+.tab_eventstats .cost_table tr.note .note_ship_icon {
+	width:18px;
+	height:18px;
+	margin-right:4px;
+	vertical-align:middle;
+}
+
+.tab_eventstats .cost_table tr.summary_start th,
+.tab_eventstats .cost_table tr.summary_start td {
+	border-top:1px solid #555;
+	padding-top:12px;
+}
+
+.tab_eventstats .cost_table tr.summary_start th.map_runs {
+	color:transparent;
+}
+
+.tab_eventstats .cost_table tr.summary_row th {
+	text-align:left;
+}
+
+.tab_eventstats .cost_table tr.summary_row.total_row th,
+.tab_eventstats .cost_table tr.summary_row.total_row td {
+	font-weight:bold;
+}
+
+.tab_eventstats .metrics_table {
+	width:auto;
+	margin-top:12px;
+	border-collapse:collapse;
+}
+
+.tab_eventstats .metrics_table th,
+.tab_eventstats .metrics_table td {
+	padding:2px 5px;
+	font-weight:normal;
+	white-space:nowrap;
+}
+
+.tab_eventstats .metrics_table th {
+	text-align:left;
+}
+
+.tab_eventstats .metrics_table td {
+	padding-left:20px;
+	text-align:right;
+}
+
 .tab_eventstats .memorial {
 	display:none;
 	text-align:center;

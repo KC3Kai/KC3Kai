@@ -1,0 +1,83 @@
+/* Map box styles come from the copied page CSS: `.tab_events .map_list`, `.tab_maps .map_list`. */
+
+/* #region SCROLL STRIP */
+
+.sortie_logs .map_strip {
+  position: relative;
+}
+
+/* Native sideways scroll; the arrows and wheel scroll it smoothly */
+.sortie_logs .map_strip .map_scrollable {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  /* the selected map does not stop under an arrow zone */
+  scroll-padding-inline: 40px;
+}
+
+.sortie_logs .map_strip .map_scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+/* One row; overrides the page CSS offset (events: margin-left -97px, min-width 800px) */
+.sortie_logs .map_strip .map_scrollable .map_list {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  min-width: 0;
+  margin: 0;
+}
+
+.sortie_logs .map_strip .map_scrollable .map_box {
+  float: none;
+  flex: none;
+}
+
+.sortie_logs .map_strip .map_scrollable .map_list > .clear {
+  display: none;
+}
+
+/* Arrow zones over the strip edges; one class more than `.tab_events .map_shift.left`, which loads later */
+.sortie_logs .map_strip .map_shift.left,
+.sortie_logs .map_strip .map_shift.right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 40px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 18px;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.sortie_logs .map_strip .map_shift.left {
+  left: 0;
+  background: linear-gradient(to right, var(--content-bg, #222) 40%, transparent);
+}
+
+.sortie_logs .map_strip .map_shift.right {
+  right: 0;
+  background: linear-gradient(to left, var(--content-bg, #222) 40%, transparent);
+}
+
+/* A solid mid-grey panel on hover: visible on the light and the dark theme */
+.sortie_logs .map_strip .map_shift.left:hover,
+.sortie_logs .map_strip .map_shift.right:hover {
+  color: #fff;
+  text-shadow: 0 0 4px #000;
+  background: rgba(128, 128, 128, 0.85);
+}
+
+.sortie_logs .map_strip .map_shift.left.disabled,
+.sortie_logs .map_strip .map_shift.right.disabled {
+  display: none;
+}
+
+/* #endregion */

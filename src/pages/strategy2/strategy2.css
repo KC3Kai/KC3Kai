@@ -1,0 +1,149 @@
+/* strategy2.css
+Shell layout overrides: flex replaces the old theme float layout. */
+
+/* #region SHELL */
+
+html {
+  overflow-y: scroll;
+}
+
+/* Fit narrow windows instead of forcing the theme's 800px wrapper. */
+@media (max-width: 849px) {
+  body #wrapper {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+body #body {
+  display: flex;
+  align-items: flex-start;
+}
+
+body #menu {
+  width: 100px;
+  float: none;
+  flex: 0 0 100px;
+}
+
+body #content {
+  width: auto;
+  float: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+body #contentHtml {
+  min-height: calc(100vh - 20px);
+  /* #content has no bottom margin here (classic: 60px), so keep pages off the bottom edge */
+  padding-bottom: 20px;
+}
+
+/* #endregion */
+
+/* #region MENU TOP */
+
+/* The top menu is 32px tall (strategy.css `body.menu_top #menu`). */
+body.menu_top #contentHtml {
+  min-height: calc(100vh - 52px);
+}
+
+body.menu_top #body {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+body.menu_top #menu {
+  width: 100%;
+  float: none;
+  flex: 0 0 auto;
+}
+
+body.menu_top #content {
+  width: 100%;
+  float: none;
+  flex: 1 1 auto;
+}
+
+/* #endregion */
+
+/* #region STICKY */
+
+/* Shared sticky header: below the top menu when it is on top.
+`:where` keeps the specificity at zero, so a page rule can override any value (locking stacks its own tops). */
+:where(.sticky_top) {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: var(--content-bg, #222222);
+}
+
+:where(body.menu_top .sticky_top) {
+  top: 32px;
+}
+
+/* #endregion */
+
+/* #region PAGE HELP */
+
+/* Page help button: center the "?" icon with its label in every theme. */
+.page_title .page_help_btn {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.page_title .page_help_btn > span:nth-child(1) {
+  flex: 0 0 14px;
+  float: none;
+  margin: 0;
+}
+
+/* #endregion */
+
+/* #region SHIP LIST */
+
+/* Keep filtered-out ship rows mounted; hiding them avoids a remount on every filter change. */
+:is(.tab_ships, .tab_locking) .ship_list .ship_item.ship_hidden {
+  display: none;
+}
+
+/* Cells keep the row's flex layout, the wrapper only memoizes their render. */
+.ship_cells {
+  display: contents;
+}
+
+/* #endregion */
+
+/* #region SCROLL TOOLBAR */
+
+.scroll_toolbar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scroll_toolbar > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  user-select: none;
+}
+
+.scroll_toolbar > div:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+/* #endregion */

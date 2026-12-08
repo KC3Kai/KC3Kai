@@ -528,8 +528,8 @@
 						'supply_character', 'supply_character_dmg',
 						'album_status'
 					];
-				// No `album_status` assets found for Kai Ni Ho
-				if([743, 744, 745].includes(ship_id)) availableTypes.pop();
+				// No `album_status` assets found for Kai Ni Ho and ~Tei
+				if([743, 744, 745, 750, 751, 752, 753].includes(ship_id)) availableTypes.pop();
 				// Hard-coded [951] Amatsukaze K2 removed in main.js,
 				// but `port` and `powerup` assets not removed from server yet
 				/*
@@ -779,7 +779,10 @@
 								"armmat": KC3Meta.useitemIcon(94),
 								"techmat": KC3Meta.useitemIcon(100),
 								"arsenalmat": KC3Meta.useitemIcon(104),
-								"boiler": KC3Meta.useitemIcon(899),
+								"boiler": KC3Meta.useitemIcon(701),
+								"slosmax": KC3Meta.useitemIcon(702),
+								"t21radars4": KC3Meta.useitemIcon(703),
+								"t22radars4": KC3Meta.useitemIcon(704),
 								"bucket": "/assets/img/client/bucket.png",
 								"devmat": "/assets/img/client/devmat.png",
 								"screw": "/assets/img/client/screws.png",

@@ -125,6 +125,7 @@
                     return 82;
                 case 1034: // Suzunami K2
                 case 578: // Asashimo K2
+                case 649: // Takanami K2
                     return 36;
                 case 543: // Naganami K2
                 case 411: // Fusou K2
@@ -200,6 +201,8 @@
                 case 215: // Kuma
                 case 119: // Kitakami Kai Ni
                 case 579: // Gotland Kai
+                case 488: // Yura Kai Ni
+                case 158: // Sendai Kai Ni
                     return 55;
                 case 306: // Noshiro Kai
                     return 80;
@@ -209,6 +212,8 @@
                     return 45;
                 case 668: // Yahagi K2B
                     return 15;
+                case 264: // Aoba Kai
+                    return 120;
                 case 73: // Mogami Kai
                     return 60;
                 case 501: // Mogami Kai Ni
@@ -295,12 +300,15 @@
                 case 323: // Harusame
                 case 900: // Yamashiomaru
                     return 15;
+                case 488: // Yura Kai Ni
+                case 158: // Sendai Kai Ni
                 case 1003: // Shimanemaru
                     return 22;
                 case 994: // Kaya
                 case 992: // Sugi
                 case 993: // Kashi
                     return 17;
+                case 649: // Takanami K2
                 case 943: // Kumanomaru
                 case 1001: // Kirov
                     return 18;
@@ -392,6 +400,8 @@
                 case 502: // Mikuma Kai Ni
                 case 507: // Mikuma Kai Ni Toku
                     return 40;
+                case 264: // Aoba Kai
+                    return 36;
                 case 699: // Souya (AGS)
                 case 650: // Souya (AGB)
                     return 5;
@@ -442,6 +452,7 @@
                 default: return 0;
             }
         },
+        // revkit
         calcScrew: function(ship_id_from) {
             switch(ship_id_from) {
                 case 323: // to Harusame K2
@@ -449,21 +460,57 @@
                 default: return 0;
             }
         },
+        // arsenalmaterial
         calcArsenalMat: function(ship_id_from) {
             switch(ship_id_from) {
                 case 1035: // to Fubuki K3Go (T6)
                 case 119:  // to Kitakami K3
                     return 5;
+                case 264:  // to Aoba Kai Tei
+                    return 4;
                 case 543:  // to Naganami K2Ho
                 case 411:  // to Fusou K2Ho
                 case 412:  // to Yamashiro K2Ho
+                case 488:  // to Yura K2Tei
+                case 158:  // to Sendai K2Tei
                     return 3;
                 case 578:  // to Asashimo K2Ho
                 case 1034: // to Suzunami K2Ho
                 case 1028: // to Independence Flight2
                 case 391:  // to Sagiri K2
+                case 649:  // to Takanami K2Tei
                     return 2;
                 case 1060: // to Bearn Amelioration
+                    return 1;
+                default: return 0;
+            }
+        },
+        // watchmanLvMax
+        calcSkilledLookoutsMax: function(ship_id_from) {
+            switch(ship_id_from) {
+                case 488: // to Yura K2Tei 750
+                case 158: // to Sendai K2Tei 751
+                case 649: // to Takanami K2Tei 752
+                    return 1;
+                case 264: // to Aoba Kai Tei 753
+                    return 2;
+                default: return 0;
+            }
+        },
+        // taikuDentanLv4
+        calcType21RadarStar4: function(ship_id_from) {
+            switch(ship_id_from) {
+                case 488: // to Yura K2Tei
+                case 264: // to Aoba Kai Tei
+                    return 1;
+                default: return 0;
+            }
+        },
+        // taisuijoDentanLv4
+        calcType22RadarStar4: function(ship_id_from) {
+            switch(ship_id_from) {
+                case 158: // to Sendai K2Tei
+                case 649: // to Takanami K2Tei
                     return 1;
                 default: return 0;
             }
@@ -485,6 +532,9 @@
                  , airmat: Int
                  , armmat: Int
                  , boiler: Int
+                 , slosmax: Int
+                 , t21radars4: Int
+                 , t22radars4: Int
                  , techmat: Int
                  , arsenalmat: Int
                  , devmat: Int
@@ -524,6 +574,9 @@
                       airmat: 0,
                       armmat: 0,
                       boiler: 0,
+                      slosmax: 0,
+                      t21radars4: 0,
+                      t22radars4: 0,
                       techmat: 0,
                       arsenalmat: 0,
                       devmat: 0,
@@ -536,6 +589,9 @@
                 remodel.torch = self.calcTorch(remodel.ship_id_from);
                 remodel.gunmat = self.calcGunMat(remodel.ship_id_from);
                 remodel.arsenalmat = self.calcArsenalMat(remodel.ship_id_from);
+                remodel.slosmax = self.calcSkilledLookoutsMax(remodel.ship_id_from);
+                remodel.t21radars4 = self.calcType21RadarStar4(remodel.ship_id_from);
+                remodel.t22radars4 = self.calcType22RadarStar4(remodel.ship_id_from);
                 remodelInfo[x.api_id] = remodel;
 
             });

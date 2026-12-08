@@ -256,7 +256,7 @@ Stores and manages states and functions during sortie of fleets (including PvP b
 		},
 		
 		isOnSavedSortie: function() {
-			return !this.isOnUnsavedSortie() && this.isOnSortie();
+			return !this.isPvP() && !this.isOnUnsavedSortie() && this.isOnSortie();
 		},
 		
 		isSortieAt: function(world, map) {
@@ -817,10 +817,13 @@ Stores and manages states and functions during sortie of fleets (including PvP b
 		},
 		
 		sortieName :function(diff){
-			const pvpData = JSON.parse(localStorage.statistics || '{"pvp":{"win":0,"lose":0}}').pvp;
-			return this.isPvP() ? (
-				"pvp" + (this.onSortie = (Number(pvpData.win) + Number(pvpData.lose) + (diff||1)))
-			) : ("sortie" + (this.isOnUnsavedSortie() ? 0 : this.onSortie || 0));
+			if(this.isPvP()) {
+				const pvpData = JSON.parse(localStorage.statistics || '{"pvp":{"win":0,"lose":0}}').pvp;
+				const nextPvpId = Number(pvpData.win) + Number(pvpData.lose) + (diff||1);
+				return "pvp" + nextPvpId;
+			} else {
+				return "sortie" + (this.isOnUnsavedSortie() ? 0 : this.onSortie || 0);
+			}
 		},
 		
 		endSortie :function(portApiData){
@@ -909,15 +912,15 @@ Stores and manages states and functions during sortie of fleets (including PvP b
 			});
 			// Still save as a record with sortie id unknown 'sortie0',
 			// for saving resupply / repair costs later
-			if(this.isOnSortie()){
+			if(this.isPvP() || this.isOnSortie()){
 				KC3Database.Naverall({
 					hour: Math.hrdInt('floor', this.sortieTime / 3.6, 3, 1),
 					type: cons.name,
 					data: this.materialGain.slice(0)
 				}, null, true);
-				// Save node data to sortie table even end at 1st node
-				this.updateNodeCompassResults();
 			}
+			// Save node data to sortie table even end at 1st node
+			this.updateNodeCompassResults();
 			// Remove sortie comparison buffer
 			PlayerManager.hq.lastSortie = null;
 			// Record event debuff flags
@@ -947,7 +950,9 @@ Stores and manages states and functions during sortie of fleets (including PvP b
 				*/
 				if(updated){
 					this.setCurrentMapData(thisMap, this.map_world, this.map_num);
-					KC3Database.updateSortie(this.onSortie, { "eventobj": eventObject });
+					if(this.isOnSavedSortie()){
+						KC3Database.updateSortie(this.onSortie, { "eventobj": eventObject });
+					}
 				}
 			}
 			

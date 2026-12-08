@@ -20,9 +20,8 @@
 			this.layout();
 			this.backgrounds();
 			this.subtitleSpace();
-			this.clearOverlayHotKey();
+			this.hotkeys();
 			this.exitConfirmation();
-			this.screenshotHotkey();
 			this.injectDMM();
 
 			chrome.runtime.onMessage.addListener(this.subtitlesOverlay());
@@ -37,7 +36,7 @@
 		},
 
 		/* WINDOW KEEP FOCUS, NOT FLASH
-		So we can detect keydown for hotkeys
+		So keydown events reach this document for hotkeys
 		--------------------------------------*/
 		nonFocusSeconds: 0,
 		windowFocus: function(){
@@ -46,27 +45,17 @@
 			// Timer to keep auto-focusing on window every second
 			setInterval(function(){
 				if(self.nonFocusSeconds === 0){
+					// Do not steal focus from the game iframe, so its keys
+					// can be forwarded to the devtools panel
+					if (document.activeElement && document.activeElement.tagName === "IFRAME") {
+						return;
+					}
 					window.focus();
 				}else{
 					self.nonFocusSeconds--;
 					console.debug("No focus countdown", self.nonFocusSeconds);
 				}
 			}, 1000);
-
-			// Press F7 to stop focusing on window to get time to focus on flash
-			$(document).on("keydown", function(event){
-				if (event.which === 118) {
-					self.nonFocusSeconds = 20;
-					event.stopPropagation();
-					event.preventDefault();
-				}
-				// Press Tab to show special HUD
-				if (event.which === 9) {
-					// reserved for implementation
-					event.stopPropagation();
-					event.preventDefault();
-				}
-			});
 		},
 
 		/* CUSTOM HTML TAGS
@@ -96,8 +85,13 @@
 			var overlay_nextBlock = $("<div>").addClass("overlay_next notranslate")
 				.append($("<div>").addClass("nextButtonBlock"))
 				.append(
-					$("<span>").html(KC3Meta.term("NextButtonBlockOverlay")).click(function() {
-						// Equivalent to F10 key, no confirm dialogue for now
+					$("<span>").html(
+						ConfigManager.hotkey_clear_overlays
+							? KC3Meta.term("NextButtonBlockOverlay").format(
+								ConfigManager.hotkeyLabel(ConfigManager.hotkey_clear_overlays))
+							: KC3Meta.term("NextButtonBlockOverlayNoKey")
+					).on("click", () => {
+						// Same action as the clear-overlays hotkey, no confirm dialogue for now
 						//if (confirm(KC3Meta.term("NextButtonBlockOverlayConfirmRemove"))) {
 							self.clearOverlays()({action: "clearOverlays"}, {}, function() {});
 						//}
@@ -580,16 +574,28 @@
 			};
 		},
 
-		/* CLEAR OVERLAYS
-		Empties or hides current shown or filled overlays
+		/* HOTKEYS
+		Swallow bound keys, forward all key events to the devtools panel,
+		and run the actions handled by this page.
 		--------------------------------------*/
-		clearOverlayHotKey: function(){
+		hotkeys: function(){
 			var self = this;
-			$(document).on("keydown", function(event){
-				// F10: Clear overlays
-				if (event.which === 121) {
-					self.clearOverlays()({action:'clearOverlays'}, {}, function(){});
+			KC3Hotkeys.init(function(event){
+				// Press Tab to show special HUD
+				if (event.which === 9) {
+					// reserved for implementation
+					return true;
 				}
+				if (ConfigManager.hotkeyMatches(ConfigManager.hotkey_screenshot, event)) {
+					(new RMsg("service", "screenshot", {})).execute();
+					return true;
+				}
+				// Clear overlays: empties or hides current shown or filled overlays
+				if (ConfigManager.hotkeyMatches(ConfigManager.hotkey_clear_overlays, event)) {
+					self.clearOverlays()({action:'clearOverlays'}, {}, function(){});
+					return true;
+				}
+				return false;
 			});
 		},
 		clearOverlays: function(){
@@ -632,19 +638,6 @@
 					margin_top: parseInt($("#root > div > main").css("margin-top"))
 				});
 			};
-		},
-
-		/* SCREENSHOT HOTKEY
-		Ask background service to take my selfie
-		--------------------------------------*/
-		screenshotHotkey: function(){
-			var self = this;
-			$(document).on("keydown", function(event){
-				// F9: Screenshot
-				if (event.which === 120) {
-					(new RMsg("service", "screenshot", {})).execute();
-				}
-			});
 		},
 
 		/* GET GAMESCREEN OFFSET

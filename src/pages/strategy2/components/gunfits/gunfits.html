@@ -1,0 +1,70 @@
+<div class="tab_gunfits">
+  <div class="page_title">
+    Investigation for Fit Bonus &amp; Overweight Penalty of Guns
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">What is this page?</div>
+    <div class="help_a">
+      To collect data regarding gun fits, we require players to run fit tests. This page is meant to organize the testing effort and allow testers
+      to check which tests are currently avaliable.</div>
+    <div class="help_q">How do I help out?</div>
+    <div class="help_a">
+      If you have the required ships and equipment specified below, sortie to 1-1 or 1-2 with the ship and equips specified, then retreat after the first node.
+      Do take note of the morale range, this is morale before battle started, so at port screen or map selection.
+      <br/>Thank you for contributing!</div>
+    <div class="help_q">Why is my player ID and username being submitted?</div>
+    <div class="help_a">This is so that we can filter out data tampering.</div>
+    <div class="help_q">What other data is being submitted?</div>
+    <div class="help_a">Current battle conditions.</div>
+    <div class="help_q">What about improved gear?</div>
+    <div class="help_a">If possible, please use base equipment for testing.</div>
+    <div class="help_q">What is <code>Total Radar Accuracy</code> / <code>203mm Total Accuracy Penalty</code> requirement?</div>
+    <div class="help_a">
+      For <code>Total Radar Accuracy</code>, that is the required amount of accuracy stat from equipped radars you must use for this test.
+      For <code>203mm Total Accuracy Penalty</code>, that is the required amount of accuracy penalty from equipped <code>203mm/53 Twin Gun Mount</code> you must use for this test.
+      You do not have to factor in the equip accuracy of the gun(s) being tested.</div>
+  </div>
+
+  <div class="setting_disabled" v-if="settingDisabled">
+    You do not have both TsunDB submission and extra submission enabled! Please enable this in the settings to submit your name, player id (to prevent abuse) and gunfit data.
+    <div class="settings_link">
+      <a href="/pages/settings/settings.html#tsundbsubmission" target="_blank">Click here to open settings in a new tab</a>
+    </div>
+  </div>
+  <div class="page_padding section_currenttests">
+    <div class="page_section">Current Active Tests</div>
+    <div class="section_body box_tests">
+      <div class="testitem" v-for="item in items" :key="item.key" :class="{ testingImpossible: item.impossible, testingWrongMorale: item.wrongMorale, testingActive: item.active }">
+        <div class="shipinfo">
+          <div class="generalship">
+            <div class="ship_icon hover"><img :src="item.ship.icon" :alt="item.ship.id" :title="item.ship.tip" @click="openShip(item.ship.id)"></div>
+            <div class="name">{{ item.ship.name }}</div>
+          </div>
+          <div class="lvl">
+            Req. Lv: <span class="requested">{{ item.requestedLevel }}</span><br>
+            Owned Lv: <span class="lvl_status">{{ item.ownedLevel }}</span>
+          </div>
+          <div class="ship_status">{{ item.shipStatus }}</div>
+        </div>
+        <div class="ship_gears">
+          <div class="gearsbox">
+            <div class="ship_gear" v-for="(gear, index) in item.gears" :key="index">
+              <div class="gear_icon hover"><img :src="gear.icon" :alt="gear.id" :title="gear.tip" @click="openGear(gear.id)"></div>
+              <div class="gear_name">{{ gear.name }}</div>
+              <div class="owned">{{ gear.owned }}</div>
+            </div>
+          </div>
+          <div class="gear_status">{{ item.gearStatus }}</div>
+        </div>
+        <div class="morale_range" title="Required value on started of either sortie &amp; battle">{{ item.morale }}</div>
+        <div class="radar_offset">{{ item.accuracy }}</div>
+        <div class="curr_fleet_status">{{ item.fleetStatus }}</div>
+      </div>
+    </div>
+  </div>
+</div>

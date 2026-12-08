@@ -1,0 +1,6 @@
+<div class="sr2_remodel_tip">
+  <div v-if="from"><img :src="shipIcon(from)" class="shipiconimg remodel_tip_ship"><span>{{ shipName(from) }}</span><img src="/assets/img/ui/arrow.png" class="remodel_tip_arrow"><img :src="shipIcon(to)" class="shipiconimg remodel_tip_ship"><span>{{ shipName(to) }}</span></div>
+  <div v-if="from"><span class="remodel_tip_value">{{ term("LevelShort") }} {{ level }}</span><img src="/assets/img/client/ammo.png" class="remodel_tip_icon"><span class="remodel_tip_value">{{ ammo }}</span><img src="/assets/img/client/steel.png" class="remodel_tip_icon"><span class="remodel_tip_value">{{ steel }}</span></div>
+  <p v-if="label">{{ term(label) }}</p>
+  <div><template v-for="item in items" :key="item.icon"><img :src="item.icon" class="remodel_tip_icon"><span class="remodel_tip_value">{{ item.value }}</span></template></div>
+</div>

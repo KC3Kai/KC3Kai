@@ -1,0 +1,94 @@
+<div class="tab_eventstats">
+  <div class="page_title">
+    Event Statistics
+    <div class="page_help_btn hover" @click="toggleHelp">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_q">Some of my sorties are not counted?</div>
+    <div class="help_a">If you play on multiple devices, the data is not carried over to this KC3. Alternatively, some data may be affected by server transfers or other factors.</div>
+    <div class="help_q">Why is some data missing on older events?</div>
+    <div class="help_a">Due to game API updates and changes, there is missing data or API no longer supported by parsing functions of current KC3 version.</div>
+  </div>
+
+  <!-- WORLD LIST -->
+  <div class="map_switcher">
+    <select class="world_list" :value="selectedWorld" @change="onWorldChange">
+      <option value="0">Select a world...</option>
+      <option v-for="world in worlds" :key="world.id" :value="world.id" :title="world.title">{{ world.label }}</option>
+    </select>
+  </div>
+
+  <div class="page_padding">
+    <div class="loading" :style="{ display: loading ? 'block' : 'none' }"><img /></div>
+    <table class="table5" :style="{ display: showTables && statRows.length ? 'table' : 'none' }">
+      <tbody>
+        <tr v-for="row in statRows" :key="row.label" class="stat_row">
+          <td class="stat_label">{{ row.label }}</td>
+          <td v-for="ship in row.ships" :key="ship.id" class="stat_ship">
+            <img class="shipiconimg" :src="ship.icon" :title="ship.name" /><span>{{ ship.value }}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <br />
+    <div class="map_list" :style="{ display: message ? 'block' : 'none' }">{{ message }}</div>
+    <table class="cost_table" :style="{ display: showTables ? 'table' : 'none' }">
+      <colgroup>
+        <col class="cost_name" />
+        <col class="cost_runs" />
+        <col span="6" />
+      </colgroup>
+      <tbody>
+        <template v-for="(row, index) in costRows" :key="index">
+          <tr v-if="row.kind === 'group'" class="map_group" :class="row.rowClass">
+            <th class="map_title">{{ row.title }}</th>
+            <th class="map_col map_runs">Runs</th>
+            <th class="map_col"><img src="/assets/img/client/fuel.png" title="Fuel" /></th>
+            <th class="map_col"><img src="/assets/img/client/ammo.png" title="Ammo" /></th>
+            <th class="map_col"><img src="/assets/img/client/steel.png" title="Steel" /></th>
+            <th class="map_col"><img src="/assets/img/client/bauxite.png" title="Bauxite" /></th>
+            <th class="map_col"><img src="/assets/img/client/ibuild.png" title="Instant Build" /></th>
+            <th class="map_col"><img src="/assets/img/client/bucket.png" title="Bucket" /></th>
+          </tr>
+          <tr v-else-if="row.kind === 'cost'" :class="row.rowClass">
+            <th scope="row">{{ row.label }}</th>
+            <td class="runs">{{ row.runs }}</td>
+            <td v-for="(value, valueIndex) in row.values" :key="valueIndex" class="cost_value">{{ value }}</td>
+          </tr>
+          <tr v-else-if="row.kind === 'finisher'" class="note finisher_note">
+            <td colspan="8"><img class="shipiconimg note_ship_icon" :src="row.icon" :title="row.name" /><span class="hl note_ship">{{ row.name }}</span> finished off the boss with <span class="hl note_damage">{{ row.damage }}</span> damage <span class="note_overkill">{{ row.overkill }}</span></td>
+          </tr>
+          <tr v-else-if="row.kind === 'boss'" class="note boss_note">
+            <td colspan="8">Boss Reaches / Total Runs: <span class="boss_count">{{ row.count }}</span> / <span class="boss_total">{{ row.total }}</span> (<span class="boss_ratio">{{ row.ratio }}</span>%)</td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+    <table class="metrics_table" :style="{ display: showTables ? 'table' : 'none' }">
+      <tbody>
+        <tr class="metrics_row">
+          <th scope="row">Overall Damage Dealt</th>
+          <td class="overalldam">{{ overallDamageDealt }}</td>
+        </tr>
+        <tr class="metrics_row">
+          <th scope="row">Damage Control Consumed in Battles</th>
+          <td class="damecons">{{ dameconCount }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="memorial" :style="{ display: memorial.length ? 'block' : 'none' }">
+    <hr />
+    <h4>In Memory of:</h4>
+    <div class="shiplist">
+      <div v-for="(ship, index) in memorial" :key="index" class="memorial_shipicon">
+        <div class="icon shipiconbox"><img :src="ship.icon" :title="ship.name" /></div>
+      </div>
+    </div>
+  </div>
+</div>

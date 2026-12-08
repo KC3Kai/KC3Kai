@@ -2467,6 +2467,12 @@ Used by SortieManager
 	 */
 	KC3Node.prototype.unexpectedDamagePrediction = function(predictedFleet, fleetnum, formation, engagement,
 		isRealBattle = true) {
+		// This heavy payload is consumed only by debug UI (`buildUnexpectedDamageMessage`)
+		// and TsunDB live battle submission. Sortie history rendering discards it,
+		// and `ship.nakedStats()` below rebuilds the whole gear bonus table per hit.
+		if (!isRealBattle && !KC3Node.debugPrediction()) {
+			return [];
+		}
 		const unexpectedList = [];
 		let sunkenShips = 0;
 		let shipCount = PlayerManager.fleets[fleetnum].ships.filter(id => id > 0).length;

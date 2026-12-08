@@ -1,0 +1,45 @@
+.ship_filter_panel .ship_filter_inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  margin: 0 0 2px 0;
+}
+
+.ship_filter_panel .ship_filter_inputs .input_filter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  float: none;
+  height: 18px;
+  margin: 0;
+}
+
+.ship_filter_panel .ship_filter_inputs .name_label,
+.ship_filter_panel .ship_filter_inputs .level_start_label,
+.ship_filter_panel .ship_filter_inputs .level_end_label {
+  float: none;
+  padding-right: 0;
+  line-height: 18px;
+}
+
+.ship_filter_panel .ship_filter_inputs .level_end_label {
+  margin-left: 4px;
+}
+
+.ship_filter_panel .ship_filter_inputs .name_criteria,
+.ship_filter_panel .ship_filter_inputs .level_start_input,
+.ship_filter_panel .ship_filter_inputs .level_end_input {
+  float: none;
+}
+
+.ship_filter_panel .ship_filter_inputs .control_buttons {
+  margin-left: auto;
+}
+
+.ship_filter_panel .ship_filter_inputs .show_hidden_columns {
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 18px;
+  padding: 0 4px;
+}

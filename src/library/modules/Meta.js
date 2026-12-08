@@ -109,6 +109,7 @@ Provides access to data on built-in JSON files
 			515,           // Ark Royal (Poke dupe)
 			522, 884,      // Yawatamaru (K2 Equip3 dupe), Unyou
 			528,           // Hayanami
+			536,           // Shinyou Kai Ni (K2 Poke3 dupe)
 			549,           // Intrepid (Poke dupe)
 			568,           // Kuroshio Kai Ni (Poke dupe)
 			573,           // Mutsu Kai Ni (Poke dupe)
@@ -135,6 +136,7 @@ Provides access to data on built-in JSON files
 			1035, 1040,    // Fubuki K3(Go)
 			1041,          // Hanazuki
 			1044,          // Kiri
+			1053,          // Vautour
 			1055,          // Bearn
 		],
 		specialAbyssalIdVoicePrefixes: {
@@ -698,9 +700,21 @@ Provides access to data on built-in JSON files
 		},
 		
 		useItemName :function(id){
-			// Yamato remodel consumes [87] New Model Boiler mapped to 899 (former 902),
-			// directly return slotitem name here to avoid 800+ empty string elements in json
-			if(id == 899) return this.gearNameById(87);
+			// Yamato remodel consumes [87] New Model Boiler mapped to 701 (previously 902 -> 899 -> 701),
+			// directly return slotitem name here to avoid 800+ empty string elements in json,
+			// 3 more gears added as useitem for 'Tei Remodel' since 2026-11-24
+			// see main.js#getItemName in KaizoRequireItemMessage
+			const useitemIdToGear = ({
+				"701": { mstId: 87 },
+				"702": { mstId: 129, stars: 10 },
+				"703": { mstId: 30, stars: 4 },
+				"704": { mstId: 28, stars: 4 },
+			})[id];
+			if(useitemIdToGear) {
+				const gearName = this.gearNameById(useitemIdToGear.mstId);
+				const gearStars = useitemIdToGear.stars > 0 ? "\u2605{0}".format(useitemIdToGear.stars) : "";
+				return [gearName, gearStars].join(" ").trim();
+			}
 			return this._useitems[id] || (KC3Master.useitem(id) || {}).api_name || "";
 		},
 		
@@ -804,8 +818,21 @@ Provides access to data on built-in JSON files
 				return $.extend(true, {}, this._stype);
 			}
 		},
-		
-		sortedStypes :function(){
+
+		buildStypeList: function (presetOrder) {
+			const stypeList = [], stypes = this.allStypes();
+			for (let i in stypes) {
+				stypeList.push({
+					id: parseInt(i, 10),
+					name: stypes[i],
+					// unused ship type (12:XBB, 15:AP) will be 999
+					order: presetOrder[i] || 999
+				});
+			}
+			return stypeList.sort((a, b) => a.order - b.order || a.id - b.id);
+		},
+
+		sortedStypes: function () {
 			const presetOrder = {
 				0: -1, // n/a
 				1: 10, // DE
@@ -817,18 +844,28 @@ Provides access to data on built-in JSON files
 				7: 72, 11: 70, 18: 71, // CVL, CV, CVB
 				16: 80, 20: 81, 22: 82, 17: 83, 19: 84, 21: 85, // AV, AS, AO, LHA, AR, CT
 			};
-			const stypeList = [], stypes = this.allStypes();
-			for(let i in stypes){
-				stypeList.push({
-					id: parseInt(i, 10),
-					name: stypes[i],
-					// unused ship type (12:XBB, 15:AP) will be 999
-					order: presetOrder[i] || 999
-				});
-			}
-			return stypeList.sort((a, b) => a.order - b.order || a.id - b.id);
+			return this.buildStypeList(presetOrder);
 		},
-		
+
+		gameSortedStypes: function () {
+			const presetOrder = {
+				8: 10, 9: 11, 10: 12, // FBB, BB, BBV
+				7: 22, 11: 20, 18: 21, // CVL, CV, CVB
+				5: 30, 6: 31, // CA, CAV
+				3: 40, 4: 41, 21: 42, // CL, CLT, CT
+				2: 50, // DD
+				1: 60, // DE
+				13: 71, 14: 70, // SS, SSV
+				22: 80, // AO
+				16: 81, // AV
+				20: 82, // AS
+				19: 83, // AR 
+				17: 84, // LHA,
+				0: -1, // n/a
+			};
+			return this.buildStypeList(presetOrder);
+		},
+
 		predefinedStypeGroup :function(){
 			return {
 				"DD": [2],

@@ -1,0 +1,38 @@
+<div class="sortie_roster_inner">
+  <div class="sortie_fleets">
+    <div v-for="fleet in fleets" :key="fleet.key" class="sortie_rfleet" :class="['rfleet_' + fleet.key, { disabled: !fleet.ships.length }]">
+      <div class="rfleet_title">{{ $t(fleet.label) }}</div>
+      <div class="rfleet_body">
+        <div v-for="ship in fleet.ships" :key="ship.index" class="rfleet_ship">
+          <div class="rfleet_pic shipiconbox hover"><img :src="ship.icon" :alt="ship.mstId" /></div>
+          <div class="rfleet_detail">
+            <div class="rfleet_name" :title="ship.name">{{ ship.name }}</div>
+            <div class="rfleet_level">{{ $t('LevelText') }} {{ ship.level }}</div>
+          </div>
+          <div class="rfleet_equips">
+            <div v-for="slot in ship.equips" :key="slot.slot" class="rfleet_equip" :class="'rfleet_equip_' + slot.slot">
+              <img :src="slot.icon" :title="slot.name" :alt="slot.gearId" @click="$emit('open-gear', slot.gearId)" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sortie_lbas_panels" v-if="lbas.length">
+    <div v-for="base in lbas" :key="base.rid" class="sortie_rfleet rfleet_lbas" :class="['rfleet_lbas' + base.rid, { disabled: !base.planes.length }]">
+      <!-- one line: Vue drops a whitespace with a newline between tags, so "LBAS #1 Sortie" lost its spaces -->
+      <div class="rfleet_title" :title="base.rangeTitle"><span>{{ $t('BattleHistoryFleetLabelLbas') }}</span> <span class="num">#{{ base.rid }}</span> <span class="action" v-if="base.actionName">{{ $t('LandBaseAction' + base.actionName) }}</span></div>
+      <div class="rfleet_body">
+        <div v-for="plane in base.planes" :key="plane.index" class="rfleet_lbas_plane">
+          <div class="rfleet_pic"><img :src="plane.icon" :alt="plane.mstId" @click="$emit('open-gear', plane.mstId)" /></div>
+          <div class="rfleet_detail">
+            <div class="rfleet_name" :title="plane.name">{{ plane.name }}</div>
+            <div class="rfleet_stars"><template v-if="plane.stars !== null"><img src="/assets/img/client/eqstar.png" /><span>{{ plane.stars }}</span></template></div>
+            <div class="rfleet_ace"><img v-if="plane.ace" :src="plane.ace" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

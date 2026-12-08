@@ -1,0 +1,81 @@
+<div class="sortie_nodeinfo">
+  <div class="node_id" :class="nodeIdClasses" :title="airRaid.airRaidLostKind > 0 ? airRaidTitle : null">{{ letter }}</div>
+  <div class="node_result">
+    <div class="node_result_box node_formation" :title="formationText"><img :src="formationIcon" /></div>
+    <div class="node_result_box node_rating"><img :src="ratingIcon" /></div>
+    <div class="node_result_box node_drop shipiconbox hover">
+      <img :src="drop.icon" :title="drop.title" :alt="drop.alt" @click="drop.shipId && $emit('open-ship', drop.shipId)" />
+    </div>
+    <div class="node_result_box node_support" v-if="support">
+      <div class="exped" v-if="support.fleetId" style="display: block">{{ support.fleetId }}</div>
+      <div class="lbas" :style="{ display: support.lbas ? 'block' : 'none' }">AB</div>
+      <img :src="support.icon" />
+    </div>
+    <div class="node_result_box node_support" v-else><img src="/assets/img/ui/support-x.png" /></div>
+    <div class="node_result_box node_friend" v-if="friendly" style="display: block"><img src="/assets/img/ui/friendly.png" /></div>
+    <div class="node_result_box node_smoke" v-if="smoke" :title="smoke.title" style="display: block">{{ smoke.type }}</div>
+    <div class="node_result_box node_balloon" v-if="balloon" :title="balloon.title" :class="{ deployed: balloon.deployed }" style="display: block"></div>
+  </div>
+  <div class="node_enemy" v-show="inner.node_enemy">
+    <div class="node_eformation" :title="enemyFormationText"><img :src="enemyFormationIcon" /></div>
+    <div v-for="eship in eships" :key="eship.index" class="node_eship" :class="[eship.main ? 'main' : 'escort', 'node_eship_' + (eship.index + 1), eship.border, { hover: true, debuffed: eship.debuffed }]" style="display: block">
+      <img :src="eship.icon" :alt="eship.id" @click="$emit('open-ship', eship.id)" />
+    </div>
+  </div>
+  <div class="node_details">
+    <div class="node_conds" v-show="inner.node_conds">
+      <div class="node_cond">
+        <div class="node_cond_label">{{ $t('BattleDetection') }}</div>
+        <div class="node_cond_value node_detect" :class="detection.class" :title="detection.title">{{ detection.text }}</div>
+      </div>
+      <div class="node_cond">
+        <div class="node_cond_label">{{ $t('BattleEngangement') }}</div>
+        <div class="node_cond_value node_engage" :class="engage.class">{{ engage.text }}</div>
+      </div>
+      <div class="node_cond">
+        <div class="node_cond_label">{{ $t('BattleContact') }}</div>
+        <div class="node_cond_value node_contact">{{ contact }}</div>
+      </div>
+      <div class="node_cond">
+        <div class="node_cond_label">{{ $t('BattleAirBattle') }}</div>
+        <div class="node_cond_value node_airbattle" :class="airbattle.class">{{ airbattle.text }}</div>
+      </div>
+    </div>
+    <div class="node_planes" v-show="inner.node_planes">
+      <div class="node_airsides">
+        <div class="node_airside">{{ $t('BattleTipFriendly') }}</div>
+        <div class="node_airside">{{ $t('BattleTipAbyssal') }}</div>
+        <div class="clear"></div>
+      </div>
+      <div class="node_airtype">
+        <div class="node_planeside">
+          <div class="node_airicon"><img src="/assets/img/items/6.png" /></div>
+          <div class="node_airtext"><span class="node_FFT">{{ planes.FFT }}</span><span class="node_FFL node_loss">{{ planes.FFL }}</span></div>
+          <div class="clear"></div>
+        </div>
+        <div class="node_planeside">
+          <div class="node_airicon"><img src="/assets/img/items/6.png" /></div>
+          <div class="node_airtext"><span class="node_FAT">{{ planes.FAT }}</span><span class="node_FAL node_loss">{{ planes.FAL }}</span></div>
+          <div class="clear"></div>
+        </div>
+        <div class="clear"></div>
+      </div>
+      <div class="node_airtype">
+        <div class="node_planeside">
+          <div class="node_airicon"><img src="/assets/img/items/7.png" /></div>
+          <div class="node_airtext"><span class="node_BFT">{{ planes.BFT }}</span><span class="node_BFL node_loss">{{ planes.BFL }}</span></div>
+          <div class="clear"></div>
+        </div>
+        <div class="node_planeside">
+          <div class="node_airicon"><img src="/assets/img/items/7.png" /></div>
+          <div class="node_airtext"><span class="node_BAT">{{ planes.BAT }}</span><span class="node_BAL" :class="{ aaci_loss: planes.aaci }">{{ planes.BAL }}</span></div>
+          <div class="clear"></div>
+        </div>
+        <div class="clear"></div>
+      </div>
+    </div>
+    <div class="node_exp hq" v-show="hqExp !== null"><span class="type">{{ $t('BattleHistoryHqExpLabel') }}</span><span class="value">{{ hqExp }}</span> <span class="unit">{{ $t('BattleHistoryExpUnitLabel') }}</span></div>
+    <div class="node_exp nodal" v-show="nodalExp !== null"><span class="type">{{ $t('BattleHistoryNodeExpLabel') }}</span><span class="value">{{ nodalExp }}</span> <span class="unit">{{ $t('BattleHistoryExpUnitLabel') }}</span></div>
+    <div class="clear"></div>
+  </div>
+</div>

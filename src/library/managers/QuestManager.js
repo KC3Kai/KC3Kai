@@ -950,7 +950,7 @@ Uses KC3Quest objects to play around with
 						return PlayerManager.hq.lastMaterial[4] >= 950
 							&& PlayerManager.consumables.newArmamentMaterial >= 2
 							&& PlayerManager.consumables.skilledCrew >= 2
-							&& firstFleet.hasShip([188, 488], 0)
+							&& firstFleet.hasShip([188, 488, 750], 0)
 							&& isMaxType0ReconSeaplaneEquipped;
 					},
 				"1138": // Fy11 Have 1300 bauxite, 480 steel, 4 buckets and 16 Development Materials. Akizuki-class as secretary (scrapping only checks secretary, unsed)
@@ -988,8 +988,8 @@ Uses KC3Quest objects to play around with
 						const fleet = PlayerManager.fleets[fleetSent - 1];
 						return fleet.hasShip([543, 743]) // Naganami K2/K2Ho
 							&& fleet.hasShip([
-								345, 649, // Takanami Kai/K2
-								359, 569, // Okinami Kai/K2
+								345, 649, 752, // Takanami Kai/K2/K2Tei
+								359, 569,      // Okinami Kai/K2
 								344, 578, 744, // Asashimo Kai/K2/K2Ho
 							]);
 					},
@@ -1022,7 +1022,7 @@ Uses KC3Quest objects to play around with
 							fleet.countShip(164) + // Yayoi any remodel
 							fleet.countShip(165)   // Uzuki any remodel
 						) >= 2 || (
-							fleet.hasShip([488])   // Yura K2
+							fleet.hasShip([488, 750]) // Yura K2/K2Tei
 						));
 					},
 				"904": // By1 Sortie Ayanami K2, Shikinami K2

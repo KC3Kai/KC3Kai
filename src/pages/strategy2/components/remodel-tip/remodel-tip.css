@@ -1,0 +1,23 @@
+/* Tooltip content lives under <body>: scope with the component root class */
+.sr2_remodel_tip .remodel_tip_ship {
+  width: 18px;
+  height: 18px;
+  margin-right: 2px;
+  vertical-align: bottom;
+}
+
+.sr2_remodel_tip .remodel_tip_arrow {
+  vertical-align: text-top;
+  margin: 0 5px;
+}
+
+.sr2_remodel_tip .remodel_tip_icon {
+  width: 15px;
+  height: 15px;
+  margin-right: 2px;
+  vertical-align: top;
+}
+
+.sr2_remodel_tip .remodel_tip_value {
+  margin-right: 10px;
+}

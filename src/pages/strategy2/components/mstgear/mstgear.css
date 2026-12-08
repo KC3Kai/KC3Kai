@@ -1,0 +1,329 @@
+.tab_mstgear .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+/* LAYOUT
+The page fills the window height (the same as `#contentHtml` min-height in
+strategy2.css). A taller detail panel makes it grow and the page scrolls, as in
+the classic tab; the list then stays in view and scrolls on its own. */
+.tab_mstgear {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 20px);
+}
+
+body.menu_top .tab_mstgear {
+  min-height: calc(100vh - 52px);
+}
+
+.tab_mstgear .mstgear_body {
+  display: flex;
+  flex: 1 0 auto;
+  padding-bottom: 10px;
+}
+
+/* Stretches with the detail panel; `contain: size` keeps the list from adding height to the page */
+.tab_mstgear .list_column {
+  contain: size;
+  padding-top: 10px;
+  flex: 0 1 300px;
+  min-width: 300px;
+}
+
+/* The classic wider.css (with sr_auto_width) makes .gearRecords 580px wide on screens
+of 1240px and up; the column follows it, or the list covers the detail panel */
+@media screen and (min-width: 1240px) {
+  html:has(#widerCSS) .tab_mstgear .list_column {
+    flex-basis: 580px;
+  }
+}
+
+/* #region EQUIPMENT RECORDS */
+
+/* Fills the column: the column width wins over the fixed width in the theme and wider.css */
+.tab_mstgear .list_column .gearRecords {
+  width: auto;
+}
+
+.tab_mstgear .gearRecords {
+  /* The list never moves: pinList sets its top and height at page load.
+  Also the offset parent of the rows, for the scroll to the selected one. */
+  position: sticky;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding: 5px;
+  border: 1px solid #ccc;
+  background: #ffc;
+  border-radius: 8px 0 0 8px;
+}
+
+.tab_mstgear .gearRecord {
+  display: flex;
+  height: 20px;
+  line-height: 20px;
+  margin: 0 0 2px 0;
+  border-radius: 5px;
+  /* skip layout and paint of rows out of view */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 20px;
+}
+
+.tab_mstgear .gearRecord:hover {
+  background: #cfc;
+}
+
+.tab_mstgear .gearRecord.active {
+  box-shadow: inset 0 0 0 100px rgba(128, 128, 128, 0.35);
+}
+
+.tab_mstgear .gearRecord .gearIcon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.tab_mstgear .gearRecord .gearIcon img {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+}
+
+.tab_mstgear .gearRecord .gearName {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 0 0 5px;
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* #endregion */
+
+/* #region GEAR INFO */
+
+.tab_mstgear .gearInfo {
+  flex: 1 1 0;
+  /* The classic width (Bootstrap border-box, so padding and border included): in wider mode with a max width, the list shrinks instead */
+  min-width: 380px;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 0 8px 8px 0;
+  padding: 5px 5px 0 5px;
+  margin: 10px 0 0 0;
+}
+
+/* ASSETS */
+.tab_mstgear .gearInfo .gearAssets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0 10px 5px;
+}
+
+.tab_mstgear .gearInfo .gearAsset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 180px;
+}
+
+.tab_mstgear .gearInfo .gearAsset img {
+  max-width: 180px;
+  max-height: 180px;
+}
+
+/* NAME and RARITY */
+.tab_mstgear .gearInfo .name {
+  line-height: 26px;
+  margin: 0 0 5px 0;
+  font-size: 20px;
+}
+
+.tab_mstgear .gearInfo .name_jp,
+.tab_mstgear .gearInfo .types {
+  min-height: 20px;
+  line-height: 20px;
+  margin: 0 0 2px 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_mstgear .gearInfo .name_jp:hover {
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.tab_mstgear .gearInfo .rarity {
+  height: 20px;
+  line-height: 20px;
+  margin: -2px 0 4px 0;
+}
+
+.tab_mstgear .gearInfo .stars {
+  font-size: 20px;
+  color: #ec6;
+}
+
+/* STATS */
+.tab_mstgear .gearInfo .stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 5px;
+  line-height: 20px;
+  font-size: 16px;
+  margin: 0 0 10px 0;
+}
+
+.tab_mstgear .gearInfo .stat {
+  display: flex;
+  width: 56px;
+  height: 20px;
+}
+
+.tab_mstgear .gearInfo .stat.medium {
+  width: 100px;
+}
+
+.tab_mstgear .gearInfo .stat.wide {
+  width: 130px;
+}
+
+.tab_mstgear .gearInfo .stat_icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  line-height: 18px;
+  text-align: right;
+}
+
+.tab_mstgear .gearInfo .stat_icon img {
+  max-width: 20px;
+  height: 18px;
+  margin: 1px 0;
+}
+
+.tab_mstgear .gearInfo .stat_value {
+  padding: 0 0 0 5px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.tab_mstgear .gearInfo .scrap {
+  display: flex;
+  height: 20px;
+  margin: 0 0 10px 0;
+}
+
+.tab_mstgear .gearInfo .scrap div {
+  width: 60px;
+  padding: 0 5px 0 0;
+}
+
+.tab_mstgear .gearInfo .scrap div span {
+  font-weight: bold;
+  padding: 0 0 0 5px;
+}
+
+/* EQUIPPABLE */
+.tab_mstgear .gearInfo .equippable {
+  margin: 0 0 10px 0;
+}
+
+.tab_mstgear .gearInfo .equippable > div,
+.tab_mstgear .gearInfo .stockequipment .ships {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+}
+
+.tab_mstgear .gearInfo .equippable .stype {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 2px;
+}
+
+.tab_mstgear .gearInfo .equippable .stype > div {
+  width: 70px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 3px;
+  font-size: 12px;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #777;
+}
+
+.tab_mstgear .gearInfo .equippable .stype > div.capable {
+  color: #fff;
+  background: #aaa;
+}
+
+.tab_mstgear .gearInfo .equippable .ships > div,
+.tab_mstgear .gearInfo .equippable .exslot > div.reicon,
+.tab_mstgear .gearInfo .equippable .exslot > div.shipiconbox,
+.tab_mstgear .gearInfo .stockequipment .ships > div.shipiconbox {
+  position: relative;
+  width: 36px;
+  margin: 0 0 1px 0;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tab_mstgear .gearInfo .equippable .exslot > div.reicon {
+  overflow: visible;
+}
+
+.tab_mstgear .gearInfo .equippable .exslot > div.stype {
+  width: 100%;
+  margin-top: 3px;
+}
+
+.tab_mstgear .gearInfo .equippable .ships > div.incapable,
+.tab_mstgear .gearInfo .equippable .exslot > div.incapable {
+  opacity: 0.7;
+}
+
+.tab_mstgear .gearInfo .equippable .ships > div img,
+.tab_mstgear .gearInfo .equippable .exslot > div img,
+.tab_mstgear .gearInfo .stockequipment .ships > div img {
+  width: 30px;
+  height: 30px;
+  vertical-align: top;
+  border-radius: 50%;
+}
+
+.tab_mstgear .gearInfo .equippable .exslot > div.reicon .star {
+  position: absolute;
+  top: 15px;
+  left: 21px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #45a9a5;
+  background: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* INTRO */
+.tab_mstgear .gearInfo .intro {
+  line-height: 20px;
+  margin: 0 0 10px 0;
+  font-size: 13px;
+}
+
+.tab_mstgear .gearInfo .stockequipment {
+  margin: 0 0 10px 0;
+}
+
+.tab_mstgear .gearInfo .stockequipment .label,
+.tab_mstgear .gearInfo .equippable .label {
+  color: inherit;
+}
+
+/* #endregion */

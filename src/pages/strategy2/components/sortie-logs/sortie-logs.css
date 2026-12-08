@@ -1,0 +1,1336 @@
+/* Sortie log list, shared by the event and maps tabs */
+.sortie_logs {
+  --event-node-cols-max: 7;
+  --event-node-size: 26px;
+  --event-node-size-two-lines: 22px;
+  --event-node-font: 11px;
+  --event-node-gap: 2px;
+  --event-ship-size: 26px;
+  --event-ship-size-tight: 22px;
+  --event-ship-size-full: 20px;
+  --event-fleet-width: 180px;
+  --event-fleet-cols: 4;
+  --event-fleet-zig-offset: 13px;
+  --event-fleet-zig-overlap: 6px;
+  --event-battle-width: 130px;
+  --event-helper-size: 20px;
+  --event-rep-width: 28px;
+  --event-rep-height: 26px;
+  --event-badge-height: 26px;
+  --event-badge-font: 15px;
+  --event-id-width: 54px;
+  --event-id-font: 16px;
+  --event-date-font: 12px;
+  --event-diff-hard: #e05252;
+  --event-diff-normal: #c9a63c;
+  --event-diff-easy: #4f7fe0;
+  --event-diff-casual: #4fbf62;
+  --event-watermark-size: 20px;
+  --event-watermark-offset: 10px;
+  --event-watermark-opacity: 0.3;
+  --event-lbas-cols: 3;
+  --event-equip-cols: 6;
+  --event-equip-size: 12px;
+  --event-footer-item-width-min: 110px;
+  --event-item-bg: #303030;
+  --event-item-width-min: 650px;
+  --event-pico-size: 15px;
+}
+
+/* STICKY CONTROLS
+Keep the pagination and sortie controls visible while the sortie list scrolls */
+.sortie_logs .sortie_header {
+  display: flow-root;
+}
+
+.sortie_logs .sortie_sticky {
+  margin-top: 5px;
+}
+
+/* Sortie Roster */
+.sortie_logs .sortie_list .sortie_roster {
+  width: 670px;
+  margin: 5px 0 2px 0;
+  display: none;
+}
+
+.sortie_logs .sortie_list .sortie_rfleet {
+  width: 163px;
+  height: 92px;
+  margin: 0 2px 2px 2px;
+  float: left;
+  overflow: hidden;
+}
+
+.sortie_logs .sortie_list .sortie_rfleet.disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+.sortie_logs .sortie_list .rfleet_title {
+  width: 163px;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  overflow: hidden;
+}
+
+.sortie_logs .sortie_list .rfleet_body {
+  width: 163px;
+  height: 72px;
+}
+
+.sortie_logs .sortie_list .rfleet_ship {
+  width: 80px;
+  height: 20px;
+  margin: 3px 1px 0 0;
+  float: left;
+  overflow: hidden;
+}
+
+.sortie_logs .sortie_list .rfleet_pic {
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  float: left;
+  margin: 0 3px 0 0;
+}
+
+.sortie_logs .sortie_list .rfleet_pic img {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+  border-radius: 50%;
+}
+
+.sortie_logs .sortie_list .rfleet_name {
+  width: 55px;
+  height: 10px;
+  line-height: 10px;
+  float: left;
+  font-size: 10px;
+  transform: scale(0.85);
+  transform-origin: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sortie_logs .sortie_list .rfleet_level {
+  width: 55px;
+  height: 10px;
+  line-height: 10px;
+  float: left;
+  font-size: 10px;
+  transform: scale(0.75);
+  transform-origin: left;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sortie_logs .sortie_list .rfleet_equips {
+  width: 55px;
+  height: 20px;
+  float: left;
+}
+
+.sortie_logs .sortie_list .rfleet_equip img {
+  float: left;
+  width: 12px;
+  margin-top: -1px;
+  vertical-align: top;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane {
+  width: 80px;
+  height: 32px;
+  margin: 3px 1px 0 0;
+  float: left;
+  overflow: hidden;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_detail div {
+  height: 15px;
+  line-height: 15px;
+  font-size: 10px;
+  float: left;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_name {
+  width: 55px;
+  font-size: 11px !important;
+  text-overflow: ellipsis;
+  transform: initial;
+}
+
+.sortie_logs .sortie_list .rfleet_stars {
+  width: 22px;
+  margin-left: -2px;
+}
+
+.sortie_logs .sortie_list .rfleet_stars img {
+  width: 10px;
+  height: 10px;
+  margin-top: -2px;
+}
+
+.sortie_logs .sortie_list .rfleet_stars span {
+  color: #45a9a5;
+}
+
+.sortie_logs .sortie_list .rfleet_ace {
+  width: 10px;
+}
+
+.sortie_logs .sortie_list .rfleet_ace img {
+  width: 20px;
+  height: 12px;
+  margin-top: -2px;
+  margin-left: -5px;
+}
+
+/* Sortie Nodes */
+.sortie_logs .sortie_list .sortie_nodes {
+  width: 675px;
+  margin: 5px 0 2px 0;
+  display: none;
+}
+
+.sortie_logs .sortie_list .sortie_nodeinfo {
+  width: 130px;
+  line-height: 20px;
+  margin: 0 2px 1px 2px;
+  float: left;
+  overflow: hidden;
+  padding: 5px;
+}
+
+.sortie_logs .sortie_list .node_id {
+  width: 24px;
+  height: 24px;
+  float: left;
+  line-height: 24px;
+  text-align: center;
+  margin: 0 6px 0 0;
+  background: #B50000;
+  color: #fff;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.sortie_logs .sortie_list .day_to_night {
+  -webkit-filter: brightness(0.75);
+  filter: brightness(0.75);
+}
+
+.sortie_logs .sortie_list .special_cutin {
+  box-shadow: 0 0 2px 2px #a08;
+}
+
+.sortie_logs .sortie_list .nodamage {
+  box-shadow: 0 0 2px 2px #8c4;
+}
+
+.sortie_logs .sortie_list .damaged {
+  box-shadow: 0 0 2px 2px #f90;
+}
+
+.sortie_logs .sortie_list .node_formation img {
+  -webkit-transform: rotate(-90deg);
+  transform: rotate(-90deg);
+}
+
+.sortie_logs .sortie_list .node_result_box {
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  float: left;
+  margin: 2px 1px;
+  /*background:#ccc;*/
+}
+
+.sortie_logs .sortie_list .node_result_box img {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+}
+
+.sortie_logs .sortie_list .node_result_box.node_drop img {
+  border-radius: 50%;
+}
+
+.sortie_logs .sortie_list .node_result_box .exped {
+  width: 10px;
+  height: 11px;
+  line-height: 11px;
+  border-radius: 6px;
+  margin: 9px 0 0 -1px;
+  position: absolute;
+  font-size: 8px;
+  text-align: center;
+  color: #fff;
+  background: #a69de6;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+}
+
+.sortie_logs .sortie_list .node_result_box .lbas {
+  width: 12px;
+  height: 12px;
+  line-height: 12px;
+  border-radius: 6px;
+  margin: 8px 0 0 7px;
+  position: absolute;
+  font-size: 8px;
+  text-align: center;
+  color: #ff0;
+  background: #5b5;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+}
+
+.sortie_logs .sortie_list .node_result_box.node_smoke {
+  width: 15px;
+  height: 15px;
+  position: absolute;
+  margin: 76px 0 0 78px;
+  border-radius: 50%;
+  font-size: 10px;
+  line-height: 15px;
+  text-align: right;
+  background-size: contain;
+  background-position: -1px;
+  background-image: url(/assets/img/items/54.png);
+  display: none;
+}
+
+.sortie_logs .sortie_list .node_result_box.node_balloon {
+  width: 15px;
+  height: 15px;
+  position: absolute;
+  margin: 76px 0 0 60px;
+  border-radius: 50%;
+  background-size: contain;
+  background-image: url(/assets/img/items/55.png);
+  display: none;
+}
+
+.sortie_logs .sortie_list .node_enemy {
+  width: 120px;
+  height: 40px;
+  margin: 5px 0 0 0;
+  float: left;
+}
+
+.sortie_logs .sortie_list .node_eformation {
+  width: 20px;
+  height: 40px;
+  margin: 0 0 0 5px;
+  float: left;
+}
+
+.sortie_logs .sortie_list .node_eformation img {
+  width: 20px;
+  height: 20px;
+  margin: 10px 0 0 0;
+  -webkit-transform: rotate(-90deg);
+  transform: rotate(-90deg);
+}
+
+.sortie_logs .sortie_list .node_eship {
+  width: 20px;
+  height: 20px;
+  float: left;
+  margin: 0 0 0 5px;
+  line-height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: none;
+}
+
+.sortie_logs .sortie_list .node_eship img {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+}
+
+.sortie_logs .sortie_list .node_eship.escort {
+  display: none;
+  position: relative;
+  width: 15px;
+  height: 15px;
+  left: 28px;
+  top: -30px;
+  margin: 0 0 5px 11px;
+  box-shadow: 0 0 1px 1px #fff;
+}
+
+.sortie_logs .sortie_list .node_eship.escort img {
+  width: 15px;
+  height: 15px;
+  vertical-align: top;
+}
+
+.sortie_logs .sortie_list .main.node_eship_4 {
+  margin: 0 0 0 20px;
+}
+
+.sortie_logs .sortie_list .escort.node_eship_10 {
+  margin: 0 0 5px 28px;
+}
+
+.sortie_logs .sortie_list .node_details {
+  width: 120px;
+  margin: 5px 0 0 0;
+  float: left;
+  white-space: nowrap;
+}
+
+.sortie_logs .sortie_list .node_conds {
+  width: 120px;
+  height: 64px;
+}
+
+.sortie_logs .sortie_list .node_cond {
+  width: 120px;
+  height: 15px;
+  line-height: 15px;
+  font-size: 11px;
+  margin: 0 0 1px 0;
+}
+
+.sortie_logs .sortie_list .node_cond_label {
+  width: 50px;
+  height: 15px;
+
+  float: left;
+}
+
+.sortie_logs .sortie_list .node_cond_value {
+  width: 70px;
+  height: 15px;
+  float: left;
+  font-weight: bold;
+}
+
+.sortie_logs .sortie_list .node_cond_value.best {
+  color: #009900;
+}
+
+.sortie_logs .sortie_list .node_cond_value.better {
+  color: #009900;
+}
+
+.sortie_logs .sortie_list .node_cond_value.good {
+  color: #009900;
+}
+
+.sortie_logs .sortie_list .node_cond_value.bad {
+  color: #f33;
+}
+
+.sortie_logs .sortie_list .node_cond_value.worse {
+  color: #f33;
+}
+
+.sortie_logs .sortie_list .node_cond_value.worst {
+  color: #f33;
+}
+
+.sortie_logs .sortie_list .node_airsides {
+  width: 120px;
+  height: 15px;
+  line-height: 15px;
+  text-align: center;
+}
+
+.sortie_logs .sortie_list .node_airside {
+  width: 60px;
+  height: 15px;
+  font-size: 11px;
+  font-weight: bold;
+  float: left;
+}
+
+.sortie_logs .sortie_list .node_airtype {
+  width: 120px;
+  height: 20px;
+  line-height: 20px;
+}
+
+.sortie_logs .sortie_list .node_planeside {
+  width: 60px;
+  height: 20px;
+  float: left;
+}
+
+.sortie_logs .sortie_list .node_airicon img {
+  width: 18px;
+  height: 18px;
+  vertical-align: top;
+  margin: 1px;
+}
+
+.sortie_logs .sortie_list .node_airtext .node_FFT,
+.sortie_logs .sortie_list .node_airtext .node_FAT,
+.sortie_logs .sortie_list .node_airtext .node_BFT,
+.sortie_logs .sortie_list .node_airtext .node_BAT {
+  float: left;
+}
+
+.sortie_logs .sortie_list .node_airtext .node_loss {
+  color: #f00;
+}
+
+.sortie_logs .sortie_list .node_airtext .aaci_loss {
+  text-shadow: 0 0 4px #fe0;
+}
+
+.sortie_logs .sortie_list .node_exp {
+  display: inline-block;
+  text-align: right;
+  width: 48%;
+  font-size: 0.8em;
+  padding-top: 12px;
+  position: relative;
+}
+
+.sortie_logs .sortie_list .node_exp .type {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: block;
+  font-size: 0.8em;
+  text-align: center;
+}
+
+.sortie_logs .sortie_list .node_exp .value {
+  font-weight: bolder;
+  font-size: 1.25em;
+}
+
+/* #region COMPACT ROW */
+
+.sortie_logs .sortie_list {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+.sortie_logs .sortie_box {
+  width: 100%;
+  min-width: var(--event-item-width-min);
+  line-height: normal;
+  padding: 0;
+  margin: 0 0 3px 0;
+  position: relative;
+  background: var(--event-item-bg);
+  border: 1px solid #444;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+.sortie_logs .sortie_list .sortie_box.sortie_rank_1C {
+  border-color: var(--event-diff-casual);
+}
+
+.sortie_logs .sortie_list .sortie_box.sortie_rank_1 {
+  border-color: var(--event-diff-easy);
+}
+
+.sortie_logs .sortie_list .sortie_box.sortie_rank_2 {
+  border-color: var(--event-diff-normal);
+}
+
+.sortie_logs .sortie_list .sortie_box.sortie_rank_3 {
+  border-color: var(--event-diff-hard);
+}
+
+.sortie_logs .sortie_box[data-diff]:after {
+  content: attr(data-diff);
+  position: absolute;
+  right: var(--event-watermark-offset);
+  bottom: var(--event-watermark-offset);
+  font-weight: 900;
+  font-size: var(--event-watermark-size);
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.sortie_logs .sortie_box.expanded[data-diff]:after {
+  opacity: var(--event-watermark-opacity);
+}
+
+.sortie_logs .sortie_box.sortie_rank_1C[data-diff]:after {
+  color: #3a3;
+}
+
+.sortie_logs .sortie_box.sortie_rank_1[data-diff]:after {
+  color: #36c;
+}
+
+.sortie_logs .sortie_box.sortie_rank_2[data-diff]:after {
+  color: #a83;
+}
+
+.sortie_logs .sortie_box.sortie_rank_3[data-diff]:after {
+  color: #a33;
+}
+
+.sortie_logs .sortie_info {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  height: auto;
+  line-height: normal;
+  min-width: 0;
+  position: relative;
+  cursor: pointer;
+  padding: 5px 6px;
+  box-sizing: border-box;
+}
+
+.sortie_logs .sortie_box > .sortie_actions,
+.sortie_logs .sortie_box > .sortie_roster,
+.sortie_logs .sortie_box > .sortie_nodes,
+.sortie_logs .sortie_box > .sortie_stat {
+  margin-left: 6px;
+  margin-right: 6px;
+}
+
+.sortie_logs .sortie_info:hover {
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.sortie_logs .sortie_info:focus {
+  outline: none;
+}
+
+.sortie_logs .sortie_info:focus-visible {
+  outline: 1px solid #8cf;
+  outline-offset: -1px;
+}
+
+.sortie_logs .sortie_info .sortie_column {
+  float: none;
+  height: auto;
+}
+
+.sortie_logs .sortie_info .sortie_column .clear,
+.sortie_logs .sortie_info > .clear {
+  display: none;
+}
+
+.sortie_logs .sortie_record {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr 1fr;
+  column-gap: 6px;
+  align-items: center;
+  flex: none;
+  width: calc(var(--event-rep-width) + var(--event-id-width) + 6px);
+  margin: 0;
+}
+
+.sortie_logs .sortie_dl {
+  grid-row: 1 / span 2;
+  align-self: stretch;
+  width: var(--event-rep-width);
+  height: auto;
+  min-height: var(--event-rep-height);
+  line-height: normal;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  float: none;
+  border-radius: 5px;
+  font-size: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sortie_logs .sortie_id {
+  grid-column: 2;
+  grid-row: 1;
+  width: auto;
+  height: auto;
+  line-height: 1.1;
+  margin: 0;
+  float: none;
+  text-align: center;
+  font-size: var(--event-id-font);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.sortie_logs .sortie_date {
+  grid-column: 2;
+  grid-row: 2;
+  width: auto;
+  height: auto;
+  line-height: 1.1;
+  margin: 0;
+  float: none;
+  text-align: center;
+  font-size: var(--event-date-font);
+  white-space: nowrap;
+}
+
+.sortie_logs .sortie_info .sortie_map {
+  width: auto;
+  min-width: 44px;
+  height: auto;
+  min-height: var(--event-badge-height);
+  line-height: normal;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  margin: 0;
+  float: none;
+  font-size: var(--event-badge-font);
+  font-weight: bold;
+  white-space: nowrap;
+  border-radius: 3px;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.sortie_logs .sortie_info .sortie_fleet {
+  width: var(--event-fleet-width);
+  height: var(--event-ship-size);
+  flex: none;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.sortie_logs .sortie_box.combined .sortie_fleet {
+  height: calc(var(--event-ship-size) * 2 - var(--event-fleet-zig-overlap));
+}
+
+.sortie_logs .sortie_fleet .sortie_ship {
+  width: var(--event-ship-size);
+  height: var(--event-ship-size);
+  line-height: normal;
+  margin: 0 1px 0 0;
+  border-radius: 50%;
+  float: left;
+  overflow: visible;
+  position: relative;
+}
+
+.sortie_logs .sortie_fleet .sortie_ship > img {
+  width: var(--event-ship-size);
+  height: var(--event-ship-size);
+  display: block;
+  border-radius: 50%;
+  vertical-align: top;
+  visibility: hidden;
+}
+
+.sortie_logs .sortie_fleet .sortie_ship.seven_ships {
+  width: var(--event-ship-size-tight);
+  height: var(--event-ship-size-tight);
+}
+
+.sortie_logs .sortie_fleet .sortie_ship.seven_ships > img {
+  width: var(--event-ship-size-tight);
+  height: var(--event-ship-size-tight);
+}
+
+.sortie_logs .sortie_fleet .sortie_combined_ship {
+  position: absolute;
+  left: var(--event-fleet-zig-offset);
+  top: calc(var(--event-ship-size) - var(--event-fleet-zig-overlap));
+  width: var(--event-ship-size);
+  height: var(--event-ship-size);
+  margin: 0;
+  float: none;
+  line-height: normal;
+  border-radius: 50%;
+  overflow: visible;
+  display: none;
+}
+
+.sortie_logs .sortie_fleet .sortie_combined_ship img {
+  width: var(--event-ship-size);
+  height: var(--event-ship-size);
+  display: block;
+  border-radius: 50%;
+  vertical-align: top;
+  visibility: hidden;
+}
+
+.sortie_logs .sortie_edges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: var(--event-node-gap);
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  float: none;
+  box-sizing: border-box;
+}
+
+.sortie_logs .sortie_edges .clear {
+  display: none;
+}
+
+.sortie_logs .sortie_edges .nonodes {
+  flex: 1 0 100%;
+  width: auto;
+  height: auto;
+  line-height: var(--event-node-size);
+  float: none;
+  font-size: 12px;
+}
+
+.sortie_logs .sortie_edges .sortie_edge {
+  position: relative;
+  width: auto;
+  min-width: var(--event-node-size);
+  height: var(--event-node-size);
+  line-height: normal;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  margin: 0;
+  float: none;
+  border-radius: calc(var(--event-node-size) / 2);
+  color: #fff;
+  font-size: var(--event-node-font);
+  font-weight: bold;
+  box-sizing: border-box;
+}
+
+.sortie_logs .sortie_edges .extra_node {
+  display: none;
+}
+
+.sortie_logs .sortie_edges.two_lines .sortie_edge {
+  min-width: var(--event-node-size-two-lines);
+  height: var(--event-node-size-two-lines);
+  border-radius: calc(var(--event-node-size-two-lines) / 2);
+}
+
+.sortie_logs .sortie_edges .sortie_edge.long_name {
+  font-size: 10px;
+  letter-spacing: -1px;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.edge_battle {
+  background: #755555;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.active {
+  background: #B50000;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.edge_ {
+  background: #00B3B1;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.edge_select {
+  background: #AAAAAA;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.edge_resource {
+  background: #70D800;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.edge_transport {
+  background: #40C4FF;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.edge_maelstrom {
+  background: #AE87E9;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.edge_bounty {
+  background: #40C4FF;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.night_battle {
+  background: #14325A;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.night_to_day {
+  background: #A23C7F;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.air_raid {
+  background: #FFA500;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.long_range_raid {
+  background: #EE7400;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.air_support_sub {
+  background: #2E15CA;
+}
+
+.sortie_logs .sortie_edges .sortie_edge.active.boss {
+  background-image: url(../../../../assets/img/client/boss.png);
+  background-repeat: no-repeat;
+  background-position: 4px 50%;
+  background-size: 22px;
+  background-blend-mode: multiply;
+}
+
+.sortie_logs .sortie_edges.two_lines .sortie_edge.active.boss {
+  background-size: 12px;
+}
+
+.sortie_logs .sortie_edges .shipstate {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  float: none;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.sortie_logs .sortie_edges .shipstate img {
+  width: 14px;
+  height: 14px;
+  vertical-align: top;
+}
+
+.sortie_logs .sortie_edges.two_lines .shipstate {
+  width: 12px;
+  height: 12px;
+}
+
+.sortie_logs .sortie_edges.two_lines .shipstate img {
+  width: 12px;
+  height: 12px;
+}
+
+.sortie_logs .sortie_toggles {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: auto;
+  flex: none;
+  float: none;
+}
+
+.sortie_logs .sortie_toggles .clear {
+  display: none;
+}
+
+.sortie_logs .sortie_toggles .sortie_toggle {
+  width: var(--event-helper-size);
+  height: var(--event-helper-size);
+  line-height: calc(var(--event-helper-size) - 2px);
+  margin: 0;
+  float: none;
+  text-align: center;
+  font-size: 10px;
+  box-sizing: border-box;
+}
+
+.sortie_logs .sortie_actions {
+  display: none;
+  padding: 4px 0 2px 0;
+  justify-content: flex-end;
+}
+
+.sortie_logs .sortie_box.expanded .sortie_actions {
+  display: flex;
+}
+
+.sortie_logs .sortie_actions .rfleet_control {
+  width: 100%;
+}
+
+.sortie_logs .sortie_actions .rfleet_body {
+  width: 100%;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.sortie_logs .sortie_actions .sortie_toggle {
+  width: auto;
+  height: auto;
+  padding: 4px;
+  margin: 0;
+  float: none;
+  line-height: normal;
+  text-align: center;
+}
+
+/* #endregion */
+
+/* #region FLEET PANELS */
+
+.sortie_logs .sortie_list .sortie_rfleet {
+  width: 220px;
+  height: auto;
+}
+
+.sortie_logs .sortie_list .rfleet_main .rfleet_body,
+.sortie_logs .sortie_list .rfleet_escort .rfleet_body,
+.sortie_logs .sortie_list .rfleet_preboss .rfleet_body,
+.sortie_logs .sortie_list .rfleet_boss .rfleet_body {
+  width: 100%;
+  height: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 6px;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+.sortie_logs .sortie_list .rfleet_title {
+  width: 100%;
+}
+
+.sortie_logs .sortie_list .rfleet_ship {
+  width: auto;
+  height: auto;
+  margin: 0;
+  float: none;
+  display: grid;
+  grid-template-columns: var(--event-ship-size-full) 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 4px;
+  align-items: center;
+  min-width: 0;
+  overflow: visible;
+}
+
+.sortie_logs .sortie_list .rfleet_ship > .clear,
+.sortie_logs .sortie_list .rfleet_body > .clear {
+  display: none;
+}
+
+.sortie_logs .sortie_list .rfleet_pic {
+  grid-column: 1;
+  grid-row: 1;
+  width: var(--event-ship-size-full);
+  height: var(--event-ship-size-full);
+  margin: 0;
+}
+
+.sortie_logs .sortie_list .rfleet_pic img {
+  width: var(--event-ship-size-full);
+  height: var(--event-ship-size-full);
+}
+
+.sortie_logs .sortie_list .rfleet_detail {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.sortie_logs .sortie_list .rfleet_name {
+  width: auto;
+  height: auto;
+  line-height: 1.1;
+  float: none;
+  font-size: 9px;
+  transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sortie_logs .sortie_list .rfleet_level {
+  width: auto;
+  height: auto;
+  line-height: 1.1;
+  float: none;
+  font-size: 8px;
+  transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sortie_logs .sortie_list .rfleet_equips {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: auto;
+  height: auto;
+  float: none;
+  display: grid;
+  grid-template-columns: repeat(var(--event-equip-cols), var(--event-equip-size));
+  gap: 1px;
+  margin-top: 1px;
+}
+
+.sortie_logs .sortie_list .rfleet_equip img {
+  width: var(--event-equip-size);
+  height: var(--event-equip-size);
+  float: none;
+  margin: 0;
+}
+
+.sortie_logs .sortie_list .rfleet_equip img:not([src]) {
+  visibility: hidden;
+}
+
+/* #endregion */
+
+/* #region ROSTER AND LBAS LAYOUT */
+
+.sortie_logs .sortie_list .sortie_roster {
+  width: auto;
+  margin: 5px 0 2px 0;
+}
+
+.sortie_logs .sortie_list .sortie_roster_inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sortie_logs .sortie_list .sortie_fleets {
+  display: grid;
+  grid-template-columns: repeat(var(--event-fleet-cols), 1fr);
+  gap: 2px;
+}
+
+.sortie_logs .sortie_list .sortie_lbas_panels {
+  display: grid;
+  grid-template-columns: repeat(var(--event-lbas-cols), 1fr);
+  gap: 2px;
+}
+
+.sortie_logs .sortie_list .sortie_roster .sortie_rfleet {
+  width: auto;
+  height: auto;
+  float: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.sortie_logs .sortie_list .sortie_roster > .clear,
+.sortie_logs .sortie_list .sortie_nodes > .clear {
+  display: none;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas .rfleet_body {
+  width: auto;
+  height: auto;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane {
+  width: auto;
+  height: auto;
+  float: none;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  padding: 1px 0;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_pic {
+  width: var(--event-pico-size);
+  height: var(--event-pico-size);
+  margin: 0;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_pic img {
+  width: var(--event-pico-size);
+  height: var(--event-pico-size);
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_detail {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  flex: 1;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_detail > div {
+  width: auto;
+  height: auto;
+  line-height: 1.2;
+  float: none;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_name {
+  flex: 1;
+  font-size: 9px !important;
+  transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_detail > .rfleet_stars {
+  flex: 0 0 24px;
+  width: 24px;
+  margin-left: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_detail > .rfleet_ace {
+  flex: 0 0 20px;
+  width: 20px;
+  margin-left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_detail > .rfleet_ace img {
+  width: 20px;
+  height: 12px;
+  margin: 0;
+}
+
+.sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_stars span {
+  color: #45a9a5;
+}
+
+/* #endregion */
+
+/* #region BATTLE CARDS */
+
+.sortie_logs .sortie_list .sortie_nodes {
+  width: 100%;
+}
+
+.sortie_logs .sortie_list .sortie_nodes_inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.sortie_logs .sortie_list .sortie_nodeinfo {
+  width: var(--event-battle-width);
+  padding: 3px;
+  margin: 0;
+  float: none;
+  box-sizing: border-box;
+}
+
+.sortie_logs .debuff_indicator {
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  margin-top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #57F287;
+}
+
+/* #endregion */
+
+/* #region BATCH TOGGLES ALIGNED WITH ROW HELPERS */
+
+.sortie_logs .sortie_controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  padding-right: 16px;
+}
+
+.sortie_logs .sortie_controls_main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sortie_logs .sortie_controls .sortie_controls_main .sortie_count {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  float: none;
+  white-space: nowrap;
+}
+
+.sortie_logs .sortie_controls_side {
+  display: flex;
+  align-items: center;
+  flex: none;
+  margin-left: auto;
+}
+
+.sortie_logs .sortie_controls .sortie_batch_toggles {
+  display: flex;
+  align-items: center;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.sortie_logs .sortie_controls .sortie_batch_toggles .sortie_toggles {
+  width: auto;
+  margin: 0;
+  float: none;
+  display: flex;
+  gap: 3px;
+}
+
+.sortie_logs .sortie_controls .sortie_batch_toggles .sortie_toggle {
+  width: var(--event-helper-size);
+  height: var(--event-helper-size);
+  line-height: calc(var(--event-helper-size) - 2px);
+  font-size: 12px;
+  margin: 0;
+  float: none;
+}
+
+/* #endregion */
+
+/* #region TOOLTIPS */
+
+/* Tooltip content lives under <body>, not under .sortie_logs */
+.sr2_ledger_icon {
+  width: 13px;
+  height: 13px;
+  margin: -3px 2px 0 0;
+}
+
+/* #endregion */

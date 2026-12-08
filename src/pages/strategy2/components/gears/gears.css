@@ -1,0 +1,287 @@
+.tab_gears .page_help {
+  /* The theme hides `.page_help`; the template only renders it when open. */
+  display: block;
+}
+
+.tab_gears .item_types {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.tab_gears .item_types .item_type {
+  width: 24px;
+  height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  margin: 0 2px 5px 2px;
+}
+
+.tab_gears .item_types .item_type.text {
+  text-align: center;
+  line-height: 24px;
+}
+
+.tab_gears .item_types .item_type img {
+  width: 24px;
+  height: 24px;
+}
+
+/* Sits at the right end of the last icon row, like the classic floats. */
+.tab_gears .type_options {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  margin: 0 0 5px auto;
+}
+
+.tab_gears .group_bytype_label {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.tab_gears .group_bytype_label span {
+  vertical-align: text-bottom;
+}
+
+.tab_gears .reset_settings.btn {
+  height: 22px;
+  line-height: 20px;
+  padding: 1px 5px;
+  margin-left: 10px;
+}
+
+.tab_gears .slotitem {
+  display: flex;
+  position: relative;
+}
+
+.tab_gears .slotitem .info {
+  flex: none;
+  width: 230px;
+  margin: 0 30px 0 0;
+}
+
+.tab_gears .slotitem .info .name_row {
+  display: flex;
+}
+
+.tab_gears .slotitem .info .icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  line-height: 18px;
+  margin: 6px 5px 3px 0;
+  background: #2C3A3B;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tab_gears .slotitem .info .icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.tab_gears .slotitem .info .english {
+  width: 200px;
+  line-height: 20px;
+  min-height: 30px;
+  margin: 0 0 3px 0;
+  font-weight: bold;
+}
+
+.tab_gears .slotitem .info .japanese {
+  width: 230px;
+  height: 20px;
+  line-height: 20px;
+  margin: 0 0 10px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tab_gears .slotitem .info .japanese:hover {
+  height: auto;
+  overflow: visible;
+  white-space: initial;
+}
+
+.tab_gears .slotitem .info .stats {
+  display: flex;
+  flex-wrap: wrap;
+  width: 230px;
+  line-height: 20px;
+  margin: 0 0 5px 0;
+}
+
+.tab_gears .slotitem .info .item_stat {
+  width: 40px;
+  height: 20px;
+  margin: 0 2px 2px 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tab_gears .slotitem .info .item_stat.noval {
+  width: 20px;
+}
+
+.tab_gears .slotitem .info .item_stat.wide {
+  width: 70px;
+}
+
+.tab_gears .slotitem .info .item_stat img {
+  max-width: 19px;
+  height: 16px;
+  margin: 0 2px 0 0;
+}
+
+.tab_gears .slotitem .info .upgradeDays {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tab_gears .slotitem .info .upgradeDays a {
+  width: 28px;
+  padding: 1px 1px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  margin: 2px 2px;
+}
+
+.tab_gears .slotitem .info .upgradeDays a:hover {
+  text-decoration: none;
+  color: #fff;
+}
+
+.tab_gears .slotitem .info .upgradeDays .sel {
+  color: #000;
+}
+
+.tab_gears .slotitem .holders {
+  flex: 1;
+  min-width: 0;
+  min-height: 85px;
+  position: relative;
+  padding-bottom: 40px;
+}
+
+.tab_gears .slotitem .holders dl {
+  margin: 0;
+  width: 100%;
+}
+
+.tab_gears .slotitem .holders dl ~ dl {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.tab_gears .slotitem .holders dl.total {
+  position: absolute;
+  bottom: 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.tab_gears .slotitem .holders dl dt span {
+  color: #45A9A5;
+}
+
+.tab_gears .slotitem .holders dl dt small {
+  font-weight: bold;
+  padding-left: 1em;
+}
+
+.tab_gears .slotitem .holders dl dd {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -10px;
+}
+
+.tab_gears .slotitem .holders dl dd .holder {
+  display: flex;
+  width: calc(50% - 10px);
+  height: 24px;
+  line-height: 20px;
+  margin: 5px 10px 0 0;
+  padding: 2px 5px 2px 0;
+  overflow: hidden;
+  font-size: 12px;
+  position: relative;
+}
+
+.tab_gears .slotitem .holders dl dd .holder img {
+  flex: none;
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin-top: -2px;
+  border-radius: 50%;
+}
+
+.tab_gears .slotitem .holders dl dd .holder font {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab_gears .slotitem .holders dl dd .holder span {
+  flex: none;
+  width: 40px;
+  padding: 0 0 0 2px;
+  white-space: nowrap;
+}
+
+.tab_gears .slotitem .holders dl dd .holder span + span {
+  width: 16px;
+}
+
+.tab_gears .item_list .footer {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 16px;
+  margin: 10px 0px;
+  padding: 0 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tab_gears .itemSorters {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tab_gears .itemSorters .sorterLabel {
+  width: 60px;
+  height: 20px;
+  line-height: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.tab_gears .itemSorters .sortControl {
+  min-width: 40px;
+  height: 20px;
+  line-height: 20px;
+  padding: 0 4px 0 4px;
+  margin: 0 2px 0 1px;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tab_gears .itemSorters .sortControl img {
+  margin-top: -3px;
+  max-width: 22px;
+  height: 18px;
+}

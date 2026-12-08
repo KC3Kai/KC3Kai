@@ -18,14 +18,27 @@
 	const relayedConfigs = [
 		'rv_enabled',
 		'apiretry_enhancer',
+		'game_fps',
 	];
 
-	function loadScript(src) {
+	function loadScript(src, attrs) {
 		const script = document.createElement("script");
 		script.setAttribute("type", "text/javascript");
 		script.setAttribute("src", src);
+		if (attrs) {
+			Object.keys(attrs).forEach((key) => script.setAttribute(key, attrs[key]));
+		}
 		document.body.appendChild(script);
 	}
+
+	function doReloadIframe(text, ask) {
+		if (!ask || confirm(text || "Reload the subframe of game page?")) {
+			window.location.reload();
+		}
+	}
+
+	// Swallow bound keys, and forward all key events to the devtools panel
+	KC3Hotkeys.init();
 
 	var intervalChecker;
 	function checkAgain() {
@@ -41,7 +54,7 @@
 	intervalChecker = setInterval(checkAgain, 500);
 
 	(new RMsg("service", "getConfig", {
-		id: ["api_gameScale", "dmm_customize", "fix_game_code"],
+		id: ["api_gameScale", "dmm_customize", "fix_game_code", "game_fps"],
 		attr: ["dmmplay", "extract_api"]
 	}, function (response) {
 		if (Array.isArray(response.value) && Array.isArray(response.storage)) {
@@ -57,9 +70,9 @@
 				// Scale edit box to right position too, no longer needed for chrome 128~
 				if (!Promise.try) editArea.css("zoom", scale);
 				$("body").css("overflow", "hidden");
-				// Prevent Tab key scrolling, and F7 mode
+				// Prevent Tab key scrolling
 				$(document).on("keydown", function (e) {
-					if (e.which === 9 || e.which === 118) {
+					if (e.which === 9) {
 						$(document).scrollTop(0);
 						e.stopPropagation();
 						e.preventDefault();
@@ -68,9 +81,13 @@
 			}
 		}
 
-		// Experimental function: improve 3rd-party components used by the game
-		if (Array.isArray(response.value) && !!response.value[2]) {
-			loadScript(chrome.runtime.getURL("library/injections/kcs2_injectable.js"));
+		// Experimental function: improve 3rd-party components used by the game,
+		// always loaded to apply live frame rate changes
+		if (Array.isArray(response.value)) {
+			loadScript(
+				chrome.runtime.getURL("library/injections/kcs2_injectable.js"),
+				{ "data-fps": response.value[3] || 60 }
+			);
 		}
 
 		// For blocking unexpected game request by verifications on fleets and states against configured conditions
@@ -98,9 +115,7 @@
 					}
 					break;
 				case "reloadIframe":
-					if (confirm(request.text || "Reload the subframe of game page?")) {
-						window.location.reload();
-					}
+					doReloadIframe(request.text, request.ask);
 					break;
 			}
 			return true;

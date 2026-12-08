@@ -319,7 +319,23 @@ See Manifest File [manifest.json] under "background" > "scripts"
 			}
 			response(resultObj);
 		},
-		
+
+		/* TOGGLE HOTKEYS
+		Flip the master hotkey switch, save it, and notify the game tab.
+		------------------------------------------*/
+		"toggleHotkeys" :function(request, sender, response){
+			const tabId = request.tabId || (sender.tab && sender.tab.id);
+			ConfigManager.load();
+			ConfigManager.hotkeys_enabled = !ConfigManager.hotkeys_enabled;
+			ConfigManager.save();
+			if (tabId) {
+				(new TMsg(tabId, "gamescreen", "configManagerChanged", {
+					config: ConfigManager
+				})).execute();
+			}
+			response({ enabled: ConfigManager.hotkeys_enabled });
+		},
+
 		/* FIT SCREEN
 		Auto-resize browser window to fit the game screen
 		------------------------------------------*/
@@ -356,7 +372,10 @@ See Manifest File [manifest.json] under "background" > "scripts"
 		Ask the game frame to reload itself, without reloading the whole tab
 		------------------------------------------*/
 		"reloadIframe" :function(request, sender, response){
-			(new TMsg(request.tabId, "gamescreen", "reloadIframe", { text: request.text })).execute();
+			(new TMsg(request.tabId, "gamescreen", "reloadIframe", {
+				text: request.text,
+				ask: request.ask
+			})).execute();
 		},
 		
 		/* GET TAB INFO

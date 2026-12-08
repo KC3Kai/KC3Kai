@@ -1,0 +1,106 @@
+/* #region PAGE */
+
+.tab_badge .export_box {
+  border-radius: 8px;
+  padding: 10px;
+  margin: 10px 0 0 0;
+}
+
+.tab_badge label {
+  margin-bottom: 0;
+}
+
+.tab_badge .submit_form {
+  display: none;
+}
+
+/* #endregion */
+
+/* #region DATA TO INCLUDE */
+
+.tab_badge .export_parts .export_field {
+  display: flex;
+  height: 20px;
+  margin: 0 0 3px 0;
+}
+
+.tab_badge .export_parts .export_col {
+  flex: none;
+  height: 20px;
+  margin: 0 4px 0 0;
+}
+
+.tab_badge .export_parts .export_check {
+  width: 20px;
+  text-align: center;
+}
+
+.tab_badge .export_parts .export_name {
+  width: 120px;
+}
+
+.tab_badge .export_parts .export_value {
+  flex: 1;
+  min-width: 0;
+  background: #f0f5fa;
+  line-height: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 0 0 0 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* #endregion */
+
+/* #region DATA SOURCE */
+
+.tab_badge .export_method .method_choices,
+.tab_badge .export_lang {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tab_badge .export_method .method_choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0f5fa;
+  padding: 2px 5px;
+  height: 24px;
+  width: 240px;
+  margin: 0 20px 10px 0;
+  border-radius: 7px;
+}
+
+.tab_badge .export_method .method_choice input,
+.tab_badge .export_lang .lang_choice input {
+  margin: 0;
+}
+
+.tab_badge .export_method .desc {
+  font-size: 12px;
+}
+
+.tab_badge .export_method .desc div {
+  margin: 0 0 10px 0;
+}
+
+/* #endregion */
+
+/* #region LANGUAGE */
+
+.tab_badge .export_lang .lang_choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0f5fa;
+  padding: 2px 5px;
+  height: 24px;
+  width: 140px;
+  margin: 0 20px 5px 0;
+  border-radius: 7px;
+}
+
+/* #endregion */

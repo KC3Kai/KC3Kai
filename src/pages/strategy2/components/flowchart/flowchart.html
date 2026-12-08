@@ -1,0 +1,73 @@
+<div class="tab_flowchart">
+  <div class="page_title">
+    <span>{{ $t('QuestFlowchartPageTitle') }}</span>
+    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
+      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+    </div>
+  </div>
+
+  <!-- HELP TOPICS -->
+  <div class="page_help" v-if="helpVisible">
+    <div class="help_more">
+      <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Quests" target="_blank">{{ $t('LearnMore') }}</a>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="questControls">
+    <div class="questControlLine">
+      <div class="questLabel">{{ $t('QuestFlowchartResetLabel') }}</div>
+      <div class="questControl hover resetDailies" @click="resetQuests('resetDailies')">{{ $t('QuestFlowchartResetDailies') }}</div>
+      <div class="questControl hover resetWeeklies" @click="resetQuests('resetWeeklies')">{{ $t('QuestFlowchartResetWeeklies') }}</div>
+      <div class="questControl hover resetMonthlies" @click="resetQuests('resetMonthlies')">{{ $t('QuestFlowchartResetMonthlies') }}</div>
+      <div class="questControl hover resetQuarterlies" @click="resetQuests('resetQuarterlies')">{{ $t('QuestFlowchartResetQuarterlies') }}</div>
+      <div class="questControl hover resetYearlies" @click="resetYearlies">{{ $t('QuestFlowchartResetYearlies') }}</div>
+      <div class="questControl hover resetAllQuests" @click="resetAll">{{ $t('QuestFlowchartResetAll') }}</div>
+    </div>
+    <div class="questControlLine">
+      <div class="questLabel">{{ $t('QuestFlowchartShowCompletedLabel') }}</div>
+      <div class="questControl hover showAll" @click="showingAll = true">{{ $t('QuestFlowchartShowCompleted') }}</div>
+      <div class="questControl hover hideAll" @click="showingAll = false">{{ $t('QuestFlowchartHideCompleted') }}</div>
+      <div class="questLabel">{{ $t('QuestFlowchartShowTitleLabel') }}</div>
+      <div class="questControl hover showName" @click="showQuestName = true">{{ $t('QuestFlowchartShowName') }}</div>
+      <div class="questControl hover showDesc" @click="showQuestName = false">{{ $t('QuestFlowchartShowDesc') }}</div>
+    </div>
+    <div class="questControlLine">
+      <div class="questLabel">{{ $t('QuestFlowchartFilterLabel') }}</div>
+      <div v-for="[reward, term] in rewardFilters" :key="term" class="questControl hover questFilter" @click="setFilter({ reward })">{{ $t(term) }}</div>
+      <div class="questControl hover showEverything" @click="setFilter(null)">{{ $t('QuestFlowchartResetFilter') }}</div>
+    </div>
+    <div class="questControlLine">
+      <div class="questLabel">{{ $t('QuestFlowchartPeriodFilterLabel') }}</div>
+      <div v-for="[period, term] in periods" :key="period" class="questControl hover questFilter" @click="setFilter({ period })">{{ $t(term) }}</div>
+    </div>
+    <div class="questControlLine">
+      <div class="questLabel">{{ $t('QuestFlowchartHideComplete') }}</div>
+      <div class="questControl hover hideCompleted" @click="hideCompleted = true">{{ $t('QuestFlowchartHideCompleteEnable') }}</div>
+      <div class="questControl hover showCompleted" @click="hideCompleted = false">{{ $t('QuestFlowchartHideCompleteDisable') }}</div>
+    </div>
+  </div>
+
+  <!-- RECURRING -->
+  <div class="page_padding">
+    <div class="flowchart">
+      <ul class="questTree" id="questBox_rootFlow">
+        <quest-branch v-for="node in tree.roots" :key="node.id" :node="node" :hide-completed="hideCompleted"
+          @track="trackQuest" @toggle="toggleQuest" @remove="removeQuest"></quest-branch>
+      </ul>
+    </div>
+  </div>
+
+  <!-- OTHER QUESTS -->
+  <div class="page_padding">
+    <div class="extraQuest">{{ $t('QuestFlowchartExtraLabel') }}</div>
+    <div class="extralist">
+      <div v-for="quest in tree.extras" :key="quest.id" class="questExtraItem" :class="quest.itemClass"
+        v-show="showingAll || quest.statusClass !== 'complete'">
+        <div class="questIcon" :class="quest.iconClass" @mouseover="openTip" @mouseleave="closeTip">{{ quest.code }}</div>
+        <div class="questDesc" :data-qid="quest.id">{{ quest.desc }}</div>
+        <div class="questRemove hover" @click="removeQuest(quest.id)"><img src="../../assets/img/ui/sunk.png" alt="Quest removal"></div>
+      </div>
+    </div>
+  </div>
+</div>

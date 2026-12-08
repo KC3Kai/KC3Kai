@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <!-- @nonbuildstart -->
+    <link href="../../assets/css/bootstrap.css" rel="stylesheet" type="text/css">
+    <!-- @nonbuildend -->
+
+    <link href="../../assets/css/global.css" rel="stylesheet" type="text/css">
+    <link href="../../assets/css/jquery-ui.min.css" rel="stylesheet" type="text/css">
+    <link href="../../assets/css/bootstrap-slider.min.css" rel="stylesheet" type="text/css">
+    <link href="../../assets/css/croppie.min.css" rel="stylesheet" type="text/css">
+    <link href="../strategy/strategy.css" rel="stylesheet" type="text/css">
+    <link href="../strategy/ship-list.css" rel="stylesheet" type="text/css">
+
+    <link href="strategy2.css" rel="stylesheet" type="text/css">
+
+    <!-- Player pages -->
+    <link href="components/admiral-info/admiral-info.css" rel="stylesheet" type="text/css">
+    <link href="components/player-stats/player-stats.css" rel="stylesheet" type="text/css">
+    <link href="components/newsfeed/newsfeed.css" rel="stylesheet" type="text/css">
+    <link href="components/management/management.css" rel="stylesheet" type="text/css">
+    <link href="components/graph-panel/graph-panel.css" rel="stylesheet" type="text/css">
+    <link href="components/profile/profile.css" rel="stylesheet" type="text/css">
+    <link href="components/resources/resources.css" rel="stylesheet" type="text/css">
+    <link href="components/consumables/consumables.css" rel="stylesheet" type="text/css">
+    <link href="components/experience/experience.css" rel="stylesheet" type="text/css">
+    <link href="components/databackup/databackup.css" rel="stylesheet" type="text/css">
+    <link href="components/overlodger/overlodger.css" rel="stylesheet" type="text/css">
+
+    <!-- Ships and fleet pages -->
+    <link href="components/ship-filter/ship-filter.css" rel="stylesheet" type="text/css">
+    <link href="components/ships/ships.css" rel="stylesheet" type="text/css">
+    <link href="components/locking/locking.css" rel="stylesheet" type="text/css">
+    <link href="components/fleet/fleet.css" rel="stylesheet" type="text/css">
+    <link href="components/arsenal-history/arsenal-history.css" rel="stylesheet" type="text/css">
+    <link href="components/docking/docking.css" rel="stylesheet" type="text/css">
+    <link href="components/shipquests/shipquests.css" rel="stylesheet" type="text/css">
+
+    <!-- Equipment pages -->
+    <link href="components/gears/gears.css" rel="stylesheet" type="text/css">
+
+    <!-- Events and maps pages -->
+    <link href="components/sortie-logs/sortie-logs.css" rel="stylesheet" type="text/css">
+    <link href="components/world-selector-event/world-selector-event.css" rel="stylesheet" type="text/css">
+    <link href="components/world-selector-maps/world-selector-maps.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-settings/sortie-log-settings.css" rel="stylesheet" type="text/css">
+    <link href="components/map-preview/map-preview.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-maps/sortie-log-maps.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-controls/sortie-log-controls.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-roster/sortie-log-roster.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-node/sortie-log-node.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-nodes/sortie-log-nodes.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-stat/sortie-log-stat.css" rel="stylesheet" type="text/css">
+    <link href="components/sortie-log-entry/sortie-log-entry.css" rel="stylesheet" type="text/css">
+    <link href="components/events/events.css" rel="stylesheet" type="text/css">
+    <link href="components/maps/maps.css" rel="stylesheet" type="text/css">
+    <link href="components/eventstats/eventstats.css" rel="stylesheet" type="text/css">
+    <link href="components/expedpast/expedpast.css" rel="stylesheet" type="text/css">
+    <link href="components/mstupdate/mstupdate.css" rel="stylesheet" type="text/css">
+    <link href="components/remodel-tip/remodel-tip.css" rel="stylesheet" type="text/css">
+    <link href="components/mstship/mstship.css" rel="stylesheet" type="text/css">
+    <link href="components/mstgear/mstgear.css" rel="stylesheet" type="text/css">
+    <link href="components/jukebox/jukebox.css" rel="stylesheet" type="text/css">
+    <link href="components/screenshots/screenshots.css" rel="stylesheet" type="text/css">
+    <link href="components/showcase/showcase.css" rel="stylesheet" type="text/css">
+    <link href="components/expcalc/expcalc.css" rel="stylesheet" type="text/css">
+    <link href="components/badge/badge.css" rel="stylesheet" type="text/css">
+    <link href="components/blueprints/blueprints.css" rel="stylesheet" type="text/css">
+    <link href="components/aircraft/aircraft.css" rel="stylesheet" type="text/css">
+    <link href="components/akashi/akashi.css" rel="stylesheet" type="text/css">
+    <link href="components/flowchart/flowchart.css" rel="stylesheet" type="text/css">
+    <link href="components/encounters/encounters.css" rel="stylesheet" type="text/css">
+    <link href="components/pvp/pvp.css" rel="stylesheet" type="text/css">
+    <link href="components/shipdrop/shipdrop.css" rel="stylesheet" type="text/css">
+    <link href="components/expedscorer/expedscorer.css" rel="stylesheet" type="text/css">
+    <link href="components/expedtable/expedtable.css" rel="stylesheet" type="text/css">
+    <link href="components/compare/compare.css" rel="stylesheet" type="text/css">
+    <link href="components/gunfits/gunfits.css" rel="stylesheet" type="text/css">
+    <link href="components/logger/logger.css" rel="stylesheet" type="text/css">
+    <link href="components/translations/translations.css" rel="stylesheet" type="text/css">
+    <link href="components/quotes/quotes.css" rel="stylesheet" type="text/css">
+    <link href="components/iconmaker/iconmaker.css" rel="stylesheet" type="text/css">
+    <link href="components/mapmarkers/mapmarkers.css" rel="stylesheet" type="text/css">
+    <link href="components/playground/playground.css" rel="stylesheet" type="text/css">
+
+    <title>KC3改 Strategy Room</title>
+    <link rel="shortcut icon" href="../../assets/img/logo/48.png" type="image/x-icon" />
+  </head>
+
+  <body class="xhidden">
+    <div id="wrapper">
+      <div id="error" class="alert alert-danger" v-if="!masterAvailable" style="display:block">{{ $t('FirstRunMessage') }}</div>
+      <div id="body">
+        <div id="menu">
+          <div class="logo hover" :title="$t('LogoTooltip')" @click="reloadTab">
+            <img src="../../assets/img/logo/128.png" alt="KC3改" />
+          </div>
+          <div class="submenu" v-for="group in menuGroups" :key="group.title">
+            <div class="title">{{ $t(group.title) }}</div>
+            <ul class="menulist">
+              <li v-for="page in group.pages" :key="page.id" :data-id="page.id" :class="{ active: currentTab === page.id }" :title="menuTop ? $t(page.term) : null" @click="selectTab(page.id)">{{ $t(page.term) }}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="content">
+          <div id="contentHtml">
+            <component :is="currentComponent" :key="tabKey" v-bind="currentPage.props"></component>
+          </div>
+        </div>
+      </div>
+      <div class="scroll_toolbar">
+        <div class="hover" :title="$t('FloatToolbarBackToTop')" @click="scrollToEdge(false)">&#9650;</div>
+        <div class="hover" :title="$t('FloatToolbarRefresh')" @click="reloadTab">&#10227;</div>
+        <div class="hover" @click="scrollToEdge(true)">&#9660;</div>
+      </div>
+    </div>
+
+    <script type="text/javascript" src="../../assets/js/global.js"></script>
+    <script type="text/javascript" src="../../assets/js/steganography.js"></script>
+    <!-- @nonbuildstart -->
+    <script type="text/javascript" src="../../assets/js/jquery.min.js"></script>
+    <!-- @nonbuildend -->
+    <script type="text/javascript" src="../../assets/js/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="../../assets/js/bottleneck.min.js"></script>
+    <script type="text/javascript" src="../../assets/js/twbsPagination.min.js"></script>
+    <script type="text/javascript" src="../../assets/js/dexie.min.js"></script>
+    <script type="text/javascript" src="../../assets/js/Chart.min.js"></script>
+    <script type="text/javascript" src="../../assets/js/FileSaver.min.js"></script>
+    <script type="text/javascript" src="../../assets/js/bootstrap-slider.min.js"></script>
+    <script type="text/javascript" src="../../assets/js/jszip.min.js"></script>
+    <script type="text/javascript" src="../../assets/js/wanakana.min.js"></script>
+    <script type="text/javascript" src="../../assets/js/croppie.min.js"></script>
+    <script type="text/javascript" src="../../assets/js/vue.global.prod.js"></script>
+    <script type="text/javascript" src="../../library/helpers/jquery-utils.js"></script>
+
+    <!-- @buildimportjs ../../library/objects.js -->
+    <!-- @buildimportjs ../../library/managers.js -->
+    <!-- @nonbuildstart -->
+    <script type="text/javascript" src="../../library/objects/StrategyTab.js"></script>
+    <script type="text/javascript" src="../../library/objects/Node.js"></script>
+    <script type="text/javascript" src="../../library/objects/Fleet.js"></script>
+    <script type="text/javascript" src="../../library/objects/AkashiRepair.js"></script>
+    <script type="text/javascript" src="../../library/objects/NosakiSparkle.js"></script>
+    <script type="text/javascript" src="../../library/objects/Gear.js"></script>
+    <script type="text/javascript" src="../../library/objects/GearBonus.js"></script>
+    <script type="text/javascript" src="../../library/objects/Messengers.js"></script>
+    <script type="text/javascript" src="../../library/objects/Player.js"></script>
+    <script type="text/javascript" src="../../library/objects/Quest.js"></script>
+    <script type="text/javascript" src="../../library/objects/Server.js"></script>
+    <script type="text/javascript" src="../../library/objects/Ship.js"></script>
+    <script type="text/javascript" src="../../library/objects/Sortie.js"></script>
+    <script type="text/javascript" src="../../library/objects/LandBase.js"></script>
+    <script type="text/javascript" src="../../library/objects/ShowcaseExporter.js"></script>
+    <script type="text/javascript" src="../../library/objects/ShowcaseEventList.js"></script>
+    <script type="text/javascript" src="../../library/managers/ConfigManager.js"></script>
+    <script type="text/javascript" src="../../library/managers/GearManager.js"></script>
+    <script type="text/javascript" src="../../library/managers/PlayerManager.js"></script>
+    <script type="text/javascript" src="../../library/managers/TimerManager.js"></script>
+    <script type="text/javascript" src="../../library/managers/SortieManager.js"></script>
+    <script type="text/javascript" src="../../library/managers/QuestManager.js"></script>
+    <script type="text/javascript" src="../../library/managers/ShipManager.js"></script>
+    <script type="text/javascript" src="../../library/managers/CalculatorManager.js"></script>
+    <script type="text/javascript" src="../../library/managers/GoalTemplateManager.js"></script>
+    <script type="text/javascript" src="../../library/managers/QueueManager.js"></script>
+    <!-- @nonbuildend -->
+
+    <script type="text/javascript" src="../../library/helpers/KanColleHelpers.js"></script>
+    <script type="text/javascript" src="../../library/modules/BattlePrediction.js"></script>
+    <script type="text/javascript" src="../../library/modules/ChromeSync.js"></script>
+    <script type="text/javascript" src="../../library/modules/QuestSync/Sync.js"></script>
+    <script type="text/javascript" src="../../library/modules/QuestSync/ContentScript.js"></script>
+    <script type="text/javascript" src="../../library/modules/RemodelDb.js"></script>
+    <script type="text/javascript" src="../../library/modules/Database.js"></script>
+    <script type="text/javascript" src="../../library/modules/Cache.js"></script>
+    <script type="text/javascript" src="../../library/modules/Log/Log.js"></script>
+    <script type="text/javascript" src="../../library/modules/Log/Messaging.js"></script>
+    <script type="text/javascript" src="../../library/modules/Log/Strategy.js"></script>
+    <script type="text/javascript" src="../../library/modules/ImageExport.js"></script>
+    <script type="text/javascript" src="../../library/modules/Master.js"></script>
+    <script type="text/javascript" src="../../library/modules/Translation.js"></script>
+    <script type="text/javascript" src="../../library/modules/Meta.js"></script>
+    <script type="text/javascript" src="../../library/modules/DataBackup.js"></script>
+    <script type="text/javascript" src="../../library/modules/WhoCallsTheFleetDb.js"></script>
+    <script type="text/javascript" src="../../library/modules/PictureBook.js"></script>
+    <script type="text/javascript" src="../../library/modules/AntiAir.js"></script>
+    <script type="text/javascript" src="../../library/modules/Expedition.js"></script>
+    <script type="text/javascript" src="../../library/modules/TsunDBSubmission.js"></script>
+    <script type="text/javascript" src="../../library/modules/KCRDBSubmission.js"></script>
+    <script type="text/javascript" src="../../library/modules/ImageBuilder.js"></script>
+
+    <script type="text/javascript" src="components.js"></script>
+    <script type="text/javascript" src="constants.js"></script>
+    <script type="text/javascript" src="utils.js"></script>
+    <script type="text/javascript" src="components/bs-slider/bs-slider.js"></script>
+
+    <!-- Player pages -->
+    <script type="text/javascript" src="components/graph-panel/constants.js"></script>
+    <script type="text/javascript" src="components/graph-panel/graph-panel.js"></script>
+    <script type="text/javascript" src="components/admiral-info/admiral-info.js"></script>
+    <script type="text/javascript" src="components/player-stats/player-stats.js"></script>
+    <script type="text/javascript" src="components/newsfeed/newsfeed.js"></script>
+    <script type="text/javascript" src="components/management/utils.js"></script>
+    <script type="text/javascript" src="components/management/export-tools/export-tools.js"></script>
+    <script type="text/javascript" src="components/management/import-tools/import-tools.js"></script>
+    <script type="text/javascript" src="components/management/cleanup-tools/cleanup-tools.js"></script>
+    <script type="text/javascript" src="components/management/management.js"></script>
+    <script type="text/javascript" src="components/profile/profile.js"></script>
+    <script type="text/javascript" src="components/resources/resources.js"></script>
+    <script type="text/javascript" src="components/consumables/consumables.js"></script>
+    <script type="text/javascript" src="components/experience/experience.js"></script>
+    <script type="text/javascript" src="components/databackup/databackup.js"></script>
+
+    <!-- Resources ledger page -->
+    <script type="text/javascript" src="components/overlodger/constants.js"></script>
+    <script type="text/javascript" src="components/overlodger/utils.js"></script>
+    <script type="text/javascript" src="components/overlodger/overlodger.js"></script>
+
+    <!-- Ships and fleet pages -->
+    <script type="text/javascript" src="components/ship-filter/constants.js"></script>
+    <script type="text/javascript" src="components/ship-list/constants.js"></script>
+    <script type="text/javascript" src="components/ship-list/utils.js"></script>
+    <script type="text/javascript" src="components/ship-filter/ship-filter.js"></script>
+    <script type="text/javascript" src="components/ship-row/ship-row.js"></script>
+    <script type="text/javascript" src="components/ship-grid/ship-grid.js"></script>
+    <script type="text/javascript" src="components/ship-list/ship-list.js"></script>
+    <script type="text/javascript" src="components/ships/ships.js"></script>
+    <script type="text/javascript" src="components/locking/locking.js"></script>
+    <script type="text/javascript" src="components/fleet/fleet.js"></script>
+    <script type="text/javascript" src="components/arsenal-history/constants.js"></script>
+    <script type="text/javascript" src="components/arsenal-history/arsenal-history.js"></script>
+    <script type="text/javascript" src="components/docking/docking.js"></script>
+    <script type="text/javascript" src="components/shipquests/shipquests.js"></script>
+
+    <!-- Equipment pages -->
+    <script type="text/javascript" src="components/gears/constants.js"></script>
+    <script type="text/javascript" src="components/gears/gears.js"></script>
+
+    <!-- Events and maps pages -->
+    <script type="text/javascript" src="components/sortie-logs/constants.js"></script>
+    <script type="text/javascript" src="components/sortie-logs/utils.js"></script>
+    <script type="text/javascript" src="components/sortie-logs/replay.js"></script>
+    <script type="text/javascript" src="components/world-selector-event/world-selector-event.js"></script>
+    <script type="text/javascript" src="components/world-selector-maps/world-selector-maps.js"></script>
+    <script type="text/javascript" src="components/sortie-log-settings/sortie-log-settings.js"></script>
+    <script type="text/javascript" src="components/map-preview/map-preview.js"></script>
+    <script type="text/javascript" src="components/sortie-log-maps/sortie-log-maps.js"></script>
+    <script type="text/javascript" src="components/sortie-log-controls/sortie-log-controls.js"></script>
+    <script type="text/javascript" src="components/sortie-log-roster/sortie-log-roster.js"></script>
+    <script type="text/javascript" src="components/sortie-log-node/sortie-log-node.js"></script>
+    <script type="text/javascript" src="components/sortie-log-nodes/sortie-log-nodes.js"></script>
+    <script type="text/javascript" src="components/sortie-log-stat/sortie-log-stat.js"></script>
+    <script type="text/javascript" src="components/sortie-log-entry/sortie-log-entry.js"></script>
+    <script type="text/javascript" src="components/sortie-logs/sortie-logs.js"></script>
+    <script type="text/javascript" src="components/events/events.js"></script>
+    <script type="text/javascript" src="components/maps/maps.js"></script>
+
+    <!-- Event statistics page -->
+    <script type="text/javascript" src="components/eventstats/utils.js"></script>
+    <script type="text/javascript" src="components/eventstats/eventstats.js"></script>
+    <script type="text/javascript" src="components/expedpast/expedpast.js"></script>
+
+    <!-- Library pages -->
+    <script type="text/javascript" src="components/mstupdate/constants.js"></script>
+    <script type="text/javascript" src="components/mstupdate/mstupdate.js"></script>
+    <script type="text/javascript" src="components/remodel-tip/remodel-tip.js"></script>
+    <script type="text/javascript" src="components/mstship/constants.js"></script>
+    <script type="text/javascript" src="components/mstship/utils.js"></script>
+    <script type="text/javascript" src="components/mstship-level-stats/mstship-level-stats.js"></script>
+    <script type="text/javascript" src="components/mstship/mstship.js"></script>
+    <script type="text/javascript" src="components/mstgear/constants.js"></script>
+    <script type="text/javascript" src="components/mstgear/mstgear.js"></script>
+    <script type="text/javascript" src="components/jukebox/constants.js"></script>
+    <script type="text/javascript" src="components/jukebox/jukebox.js"></script>
+    <script type="text/javascript" src="components/screenshots/screenshots.js"></script>
+    <script type="text/javascript" src="components/showcase/constants.js"></script>
+    <script type="text/javascript" src="components/showcase/showcase.js"></script>
+    <script type="text/javascript" src="components/expcalc/expcalc.js"></script>
+    <script type="text/javascript" src="components/badge/badge.js"></script>
+    <script type="text/javascript" src="components/blueprints/blueprints.js"></script>
+    <script type="text/javascript" src="components/aircraft/aircraft.js"></script>
+    <script type="text/javascript" src="components/akashi/akashi.js"></script>
+    <script type="text/javascript" src="components/flowchart/flowchart.js"></script>
+    <script type="text/javascript" src="components/encounters/encounters.js"></script>
+    <script type="text/javascript" src="components/pvp/pvp.js"></script>
+    <script type="text/javascript" src="components/shipdrop/shipdrop.js"></script>
+    <script type="text/javascript" src="components/expedscorer/expedscorer.js"></script>
+    <script type="text/javascript" src="components/expedtable/expedtable.js"></script>
+    <script type="text/javascript" src="components/compare/compare.js"></script>
+    <script type="text/javascript" src="components/gunfits/gunfits.js"></script>
+    <script type="text/javascript" src="components/logger/logger.js"></script>
+    <script type="text/javascript" src="components/translations/translations.js"></script>
+    <script type="text/javascript" src="components/quotes/quotes.js"></script>
+    <script type="text/javascript" src="components/iconmaker/iconmaker.js"></script>
+    <script type="text/javascript" src="components/mapmarkers/mapmarkers.js"></script>
+    <script type="text/javascript" src="components/playground/playground.js"></script>
+
+    <!-- Page definitions -->
+    <script type="text/javascript" src="pages/profile.js"></script>
+    <script type="text/javascript" src="pages/resources.js"></script>
+    <script type="text/javascript" src="pages/consumables.js"></script>
+    <script type="text/javascript" src="pages/experience.js"></script>
+    <script type="text/javascript" src="pages/databackup.js"></script>
+    <script type="text/javascript" src="pages/overlodger.js"></script>
+    <script type="text/javascript" src="pages/ships.js"></script>
+    <script type="text/javascript" src="pages/builds.js"></script>
+    <script type="text/javascript" src="pages/lscs.js"></script>
+    <script type="text/javascript" src="pages/docking.js"></script>
+    <script type="text/javascript" src="pages/shipquests.js"></script>
+    <script type="text/javascript" src="pages/gears.js"></script>
+    <script type="text/javascript" src="pages/crafts.js"></script>
+    <script type="text/javascript" src="pages/locking.js"></script>
+    <script type="text/javascript" src="pages/fleet.js"></script>
+    <script type="text/javascript" src="pages/events.js"></script>
+    <script type="text/javascript" src="pages/maps.js"></script>
+    <script type="text/javascript" src="pages/eventstats.js"></script>
+    <script type="text/javascript" src="pages/expedpast.js"></script>
+    <script type="text/javascript" src="pages/mstupdate.js"></script>
+    <script type="text/javascript" src="pages/mstship.js"></script>
+    <script type="text/javascript" src="pages/mstgear.js"></script>
+    <script type="text/javascript" src="pages/jukebox.js"></script>
+    <script type="text/javascript" src="pages/screenshots.js"></script>
+    <script type="text/javascript" src="pages/showcase.js"></script>
+    <script type="text/javascript" src="pages/expcalc.js"></script>
+    <script type="text/javascript" src="pages/badge.js"></script>
+    <script type="text/javascript" src="pages/blueprints.js"></script>
+    <script type="text/javascript" src="pages/aircraft.js"></script>
+    <script type="text/javascript" src="pages/akashi.js"></script>
+    <script type="text/javascript" src="pages/flowchart.js"></script>
+    <script type="text/javascript" src="pages/encounters.js"></script>
+    <script type="text/javascript" src="pages/pvp.js"></script>
+    <script type="text/javascript" src="pages/shipdrop.js"></script>
+    <script type="text/javascript" src="pages/expedscorer.js"></script>
+    <script type="text/javascript" src="pages/expedtable.js"></script>
+    <script type="text/javascript" src="pages/compare.js"></script>
+    <script type="text/javascript" src="pages/gunfits.js"></script>
+    <script type="text/javascript" src="pages/logger.js"></script>
+    <script type="text/javascript" src="pages/translations.js"></script>
+    <script type="text/javascript" src="pages/quotes.js"></script>
+    <script type="text/javascript" src="pages/iconmaker.js"></script>
+    <script type="text/javascript" src="pages/mapmarkers.js"></script>
+    <script type="text/javascript" src="pages/playground.js"></script>
+
+    <script type="text/javascript" src="strategy2.js"></script>
+  </body>
+</html>
