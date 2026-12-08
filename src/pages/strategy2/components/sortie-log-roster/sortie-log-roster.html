@@ -1,6 +1,6 @@
 <div class="sortie_roster_inner">
   <div class="sortie_fleets">
-    <div v-for="fleet in fleets" :key="fleet.key" class="sortie_rfleet" :class="'rfleet_' + fleet.key">
+    <div v-for="fleet in fleets" :key="fleet.key" class="sortie_rfleet" :class="['rfleet_' + fleet.key, { disabled: !fleet.ships.length }]">
       <div class="rfleet_title">{{ $t(fleet.label) }}</div>
       <div class="rfleet_body">
         <div v-for="ship in fleet.ships" :key="ship.index" class="rfleet_ship">
@@ -20,12 +20,9 @@
   </div>
 
   <div class="sortie_lbas_panels" v-if="lbas.length">
-    <div v-for="(base, index) in lbas" :key="index" class="sortie_rfleet rfleet_lbas" :class="'rfleet_lbas' + (index + 1)">
-      <div class="rfleet_title" :title="base.rangeTitle">
-        <span>{{ $t('BattleHistoryFleetLabelLbas') }}</span>
-        <span class="num">#{{ base.rid }}</span>
-        <span class="action">{{ $t('LandBaseAction' + base.actionName) }}</span>
-      </div>
+    <div v-for="base in lbas" :key="base.rid" class="sortie_rfleet rfleet_lbas" :class="['rfleet_lbas' + base.rid, { disabled: !base.planes.length }]">
+      <!-- one line: Vue drops a whitespace with a newline between tags, so "LBAS #1 Sortie" lost its spaces -->
+      <div class="rfleet_title" :title="base.rangeTitle"><span>{{ $t('BattleHistoryFleetLabelLbas') }}</span> <span class="num">#{{ base.rid }}</span> <span class="action" v-if="base.actionName">{{ $t('LandBaseAction' + base.actionName) }}</span></div>
       <div class="rfleet_body">
         <div v-for="plane in base.planes" :key="plane.index" class="rfleet_lbas_plane">
           <div class="rfleet_pic"><img :src="plane.icon" :alt="plane.mstId" @click="$emit('open-gear', plane.mstId)" /></div>

@@ -1273,7 +1273,8 @@
 						$.each(sortie.lbas || [], function(index, landbase){
 							// Skip those land bases not set to sortie or defend
 							if(![1, 2].includes(landbase.action)){ return true; }
-							lbi += 1;
+							// Each land base keeps the slot of its id (#1 = slot 1)
+							lbi = landbase.rid;
 							if(landbase.action === 1){
 								// Skip those land bases over max sortie amount allowed
 								if(lbSortie >= lbMaxSortie) { return true; }
