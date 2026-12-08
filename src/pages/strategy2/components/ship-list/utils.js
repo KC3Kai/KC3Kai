@@ -1,6 +1,7 @@
-(() => {
+var KC3Strategy2 = KC3Strategy2 || {};
+
+KC3Strategy2.shipListUtils = (() => {
   "use strict";
-  /* global KC3Strategy2 */
 
   /** Ship types usable by filters; drop invalid "0" and unselectable 12/15. */
   const filterStypes = () => Object.keys(KC3Meta.allStypes())
@@ -481,7 +482,7 @@
     return view;
   };
 
-  KC3Strategy2.shipListUtils = {
+  return {
     filterStypes,
     defaultFilters,
     buildExslotGears,

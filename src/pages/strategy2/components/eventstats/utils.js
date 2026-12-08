@@ -1,6 +1,8 @@
-(() => {
+var KC3Strategy2 = KC3Strategy2 || {};
+
+KC3Strategy2.eventStatsUtils = (() => {
   "use strict";
-  /* global KC3Strategy2, KC3Meta */
+  /* global KC3Meta */
 
   // Modern battle API from Fall 2017 (World 40) onwards.
   const HANDLABLE_WORLD = 40;
@@ -68,7 +70,7 @@
     .sort((first, second) => second.value - first.value)
     .slice(0, 5);
 
-  KC3Strategy2.eventStatsUtils = {
+  return {
     HANDLABLE_WORLD,
     formatNumber,
     buildWorldOptions,

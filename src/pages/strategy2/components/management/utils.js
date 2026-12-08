@@ -1,6 +1,7 @@
-(() => {
+var KC3Strategy2 = KC3Strategy2 || {};
+
+KC3Strategy2.managementUtils = (() => {
   "use strict";
-  /* global KC3Strategy2 */
 
   // MIME text/csv uses CRLF as line breaks according RFC-4180
   const CSV_LINE_BREAKS = String.fromCharCode(13) + String.fromCharCode(10);
@@ -28,7 +29,7 @@
     saveAs(blob, filename);
   };
 
-  KC3Strategy2.managementUtils = {
+  return {
     CSV_LINE_BREAKS,
     csvQuoteIfNecessary,
     makeFilename,

@@ -1,6 +1,8 @@
-(() => {
+var KC3Strategy2 = KC3Strategy2 || {};
+
+KC3Strategy2.sortieLogUtils = (() => {
   "use strict";
-  /* global KC3Strategy2, KC3Meta, KC3Master, KC3Calc, KC3GearManager */
+  /* global KC3Meta, KC3Master, KC3Calc, KC3GearManager */
 
   const Constants = KC3Strategy2.sortieLogConstants;
 
@@ -365,7 +367,7 @@
     return title;
   };
 
-  KC3Strategy2.sortieLogUtils = {
+  return {
     normalizeSettings,
     normalizePage,
     applyRouteParams,

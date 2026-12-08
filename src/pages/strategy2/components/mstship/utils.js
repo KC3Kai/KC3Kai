@@ -1,6 +1,8 @@
-(() => {
+var KC3Strategy2 = KC3Strategy2 || {};
+
+KC3Strategy2.mstshipUtils = (() => {
   "use strict";
-  /* global KC3Strategy2, KC3Master, KC3Meta, KC3Gear, AntiAir, RemodelDb */
+  /* global KC3Master, KC3Meta, KC3Gear, AntiAir, RemodelDb */
 
   const Constants = KC3Strategy2.mstshipConstants;
 
@@ -544,7 +546,7 @@
 
   // #endregion
 
-  KC3Strategy2.mstshipUtils = {
+  return {
     mergedShip,
     cgListTypes,
     buildEquippable,

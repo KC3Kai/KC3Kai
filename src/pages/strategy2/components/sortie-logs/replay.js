@@ -1,6 +1,8 @@
-(() => {
+var KC3Strategy2 = KC3Strategy2 || {};
+
+KC3Strategy2.sortieReplay = (() => {
   "use strict";
-  /* global KC3Strategy2, KC3Meta, KC3Database, KC3ImageExport, KCRDBSubmission,
+  /* global KC3Meta, KC3Database, KC3ImageExport, KCRDBSubmission,
      PlayerManager, steg */
 
   let exportingReplay = false;
@@ -227,7 +229,7 @@
     return true;
   };
 
-  KC3Strategy2.sortieReplay = {
+  return {
     exportBattleImg,
     copyToClipboard,
     endExport,

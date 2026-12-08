@@ -1,6 +1,8 @@
-(() => {
+var KC3Strategy2 = KC3Strategy2 || {};
+
+KC3Strategy2.utils = (() => {
   "use strict";
-  /* global Vue, KC3Strategy2, cancelAnimationFrame */
+  /* global Vue, cancelAnimationFrame */
 
   // #region ROUTING
 
@@ -278,7 +280,7 @@
 
   // #endregion
 
-  KC3Strategy2.utils = {
+  return {
     parseRoute,
     hashRoute,
     gotoPage,

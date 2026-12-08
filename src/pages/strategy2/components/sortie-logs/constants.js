@@ -1,8 +1,9 @@
-(() => {
-  "use strict";
-  /* global KC3Strategy2 */
+var KC3Strategy2 = KC3Strategy2 || {};
 
-  KC3Strategy2.sortieLogConstants = {
+KC3Strategy2.sortieLogConstants = (() => {
+  "use strict";
+
+  return {
     STORAGE_KEY: "srMaps",
     DEFAULT_SETTINGS: {
       regular: {

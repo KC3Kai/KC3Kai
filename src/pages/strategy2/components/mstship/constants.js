@@ -1,8 +1,9 @@
-(() => {
-  "use strict";
-  /* global KC3Strategy2 */
+var KC3Strategy2 = KC3Strategy2 || {};
 
-  KC3Strategy2.mstshipConstants = {
+KC3Strategy2.mstshipConstants = (() => {
+  "use strict";
+
+  return {
     /** Ship shown when the route has no id. */
     DEFAULT_SHIP_ID: 405,
     /** Ship shown when the route has no id and the list is in picture book order. */

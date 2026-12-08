@@ -1,8 +1,9 @@
-(() => {
-  "use strict";
-  /* global KC3Strategy2 */
+var KC3Strategy2 = KC3Strategy2 || {};
 
-  KC3Strategy2.graphConstants = {
+KC3Strategy2.graphConstants = (() => {
+  "use strict";
+
+  return {
     WORKER_PATH: "library/workers/graph-data.js",
     DATE_MASK: "yyyy-mm-dd",
     DATE_OPTIONS: {
