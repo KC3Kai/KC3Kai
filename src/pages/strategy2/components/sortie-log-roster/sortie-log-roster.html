@@ -28,8 +28,8 @@
           <div class="rfleet_pic"><img :src="plane.icon" :alt="plane.mstId" @click="$emit('open-gear', plane.mstId)" /></div>
           <div class="rfleet_detail">
             <div class="rfleet_name" :title="plane.name">{{ plane.name }}</div>
-            <div class="rfleet_stars" v-if="plane.stars !== null"><img src="/assets/img/client/eqstar.png" /><span>{{ plane.stars }}</span></div>
-            <div class="rfleet_ace" v-if="plane.ace"><img :src="plane.ace" /></div>
+            <div class="rfleet_stars"><template v-if="plane.stars !== null"><img src="/assets/img/client/eqstar.png" /><span>{{ plane.stars }}</span></template></div>
+            <div class="rfleet_ace"><img v-if="plane.ace" :src="plane.ace" /></div>
           </div>
         </div>
       </div>

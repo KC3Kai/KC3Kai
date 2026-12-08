@@ -1320,8 +1320,8 @@
 										$(".rfleet_ace img", planeBox).hide();
 									}
 								} else {
-									$(".rfleet_stars", planeBox).hide();
-									$(".rfleet_ace", planeBox).hide();
+									$(".rfleet_stars", planeBox).css("visibility", "hidden");
+									$(".rfleet_ace", planeBox).css("visibility", "hidden");
 								}
 								$(".rfleet_lbas"+lbi+" .rfleet_body", sortieBox).append(planeBox);
 							});

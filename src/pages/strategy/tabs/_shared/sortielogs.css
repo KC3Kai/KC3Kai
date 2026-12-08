@@ -1203,8 +1203,8 @@ body.menu_top .sortie_logs .sortie_sticky {
 }
 
 .sortie_logs .sortie_list .rfleet_lbas_plane .rfleet_detail > .rfleet_stars {
-  flex: 0 0 32px;
-  width: 32px;
+  flex: 0 0 24px;
+  width: 24px;
   margin-left: 0;
   text-align: right;
   white-space: nowrap;
