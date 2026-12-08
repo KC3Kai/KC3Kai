@@ -175,14 +175,26 @@ QUnit.test("updateMapHpInfo reads the event map gauge", function(assert) {
   assert.strictEqual(sortie.max_maphp, 500);
 });
 
-QUnit.test("mapPreviewHtml includes minimap and LBAS previews", function(assert) {
-  const html = Utils.mapPreviewHtml(5, 1, { m51: { airBase: 2 } });
-  assert.ok(html.includes("/assets/img/client/minimaps/m51.png"));
-  assert.ok(html.includes("/assets/img/client/minimaps/ab51.png"));
-  assert.ok(html.includes("Test Map"));
+/** Runs the MapPreview computed values on plain props, without a Vue mount. */
+const mapPreview = (world, map, maps) => {
+  const computed = KC3Strategy2.components.MapPreview.computed;
+  const preview = { world, map, maps };
+  preview.mapId = computed.mapId.call(preview);
+  preview.title = computed.title.call(preview);
+  preview.hasAirBase = computed.hasAirBase.call(preview);
+  preview.branches = computed.branches.call(preview);
+  return preview;
+};
+
+QUnit.test("MapPreview reads the map title and LBAS state", function(assert) {
+  const preview = mapPreview(5, 1, { m51: { airBase: 2 } });
+  assert.strictEqual(preview.mapId, "51");
+  assert.ok(preview.title.includes("Test Map"));
+  assert.strictEqual(preview.hasAirBase, true);
+  assert.strictEqual(mapPreview(5, 2, {}).hasAirBase, false);
 });
 
-QUnit.test("mapPreviewHtml includes eLoS branches", function(assert) {
+QUnit.test("MapPreview lists eLoS branches", function(assert) {
   const original = KC3Meta.eLosNodeFactorBranches;
   KC3Meta.eLosNodeFactorBranches = () => ({
     A: {
@@ -192,12 +204,13 @@ QUnit.test("mapPreviewHtml includes eLoS branches", function(assert) {
       upper: [30, 40],
       note: "note",
     },
+    B: {},
   });
   try {
-    const html = Utils.mapPreviewHtml(5, 5, {});
-    assert.ok(html.includes("BattleHistoryElosBranchesTitle"));
-    assert.ok(html.includes("A"));
-    assert.ok(html.includes("note"));
+    assert.deepEqual(mapPreview(5, 5, {}).branches, [
+      { key: "A", node: "A", factor: 2, lower: [10, 20], upper: [30, 40], note: "note" },
+      { key: "B", node: "B", factor: "?", lower: ["??", "?"], upper: ["??", "?"], note: "" },
+    ]);
   } finally {
     KC3Meta.eLosNodeFactorBranches = original;
   }
