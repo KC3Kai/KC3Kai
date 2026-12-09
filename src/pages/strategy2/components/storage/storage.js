@@ -12,8 +12,9 @@
     loading: false,
     total: null,
     quota: null,
-    sortBy: "name",
-    sortDesc: false,
+    // Biggest first: rows (IndexedDB) or size (localStorage)
+    sortBy: "size",
+    sortDesc: true,
     filter: "",
   }, labels);
 
