@@ -197,6 +197,10 @@
           if (isEx && gearId === 0) {
             return cell;
           }
+          // Show the plane count of empty slots too, as classic does
+          if (maxSize[0] > 0 && slotSize !== undefined) {
+            cell.text = slotSize;
+          }
           if (gearId > 0) {
             const gear = KC3GearManager.get(gearId);
             if (gear.isDummy()) {
@@ -207,7 +211,6 @@
             cell.src = KC3Meta.itemIcon(gear.master().api_type[3]);
             cell.alt = gear.master().api_id;
             if (maxSize[0] > 0 && slotSize !== undefined) {
-              cell.text = slotSize;
               cell.spanVisible = true;
               cell.spanClass.sub = true;
             }
