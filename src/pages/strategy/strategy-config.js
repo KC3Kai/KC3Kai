@@ -55,6 +55,7 @@
         order: [
           "id", "img", "lock",
           "marry",
+          "class",
           "name", "ribbon", "sortno",
           "type", "lv",
           "morale",

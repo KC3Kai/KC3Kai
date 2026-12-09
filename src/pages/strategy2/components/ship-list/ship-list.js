@@ -85,12 +85,12 @@
   };
 
   /**
-   * Lazy tooltip setup for one ship row: name, type, sup stats, and equipment.
+   * Lazy tooltip setup for one ship row: name, class, type, sup stats, and equipment.
    * Both ship list tabs share this set.
    */
   const addRowTooltips = (listEl, rowEl) => {
     addRowTooltipBuild(listEl, rowEl, () => {
-      $(".ship_name, .ship_type, .ship_hp, .ship_as, .ship_lk, .ship_equip", rowEl)
+      $(".ship_name, .ship_class, .ship_type, .ship_hp, .ship_as, .ship_lk, .ship_equip", rowEl)
         .lazyInitTooltip({ content: $.lazyTooltipContent });
     });
   };
@@ -143,6 +143,18 @@
         };
       },
       computed: {
+        /**
+         * The page columns; the class column only when the class option is "Column".
+         * @returns {object} columns with `order` and `hidden`
+         */
+        gridColumns() {
+          if (this.view.ctype === "column") {
+            return this.columns;
+          }
+          return Object.assign({}, this.columns, {
+            order: this.columns.order.filter((name) => name !== "class"),
+          });
+        },
         activeFilterNames() {
           const names = [
             "stype",
@@ -170,7 +182,7 @@
             ][this.view.lock],
             pages: this.view.page ? "yes" : "no",
             scroll: this.view.scroll ? "fix" : "none",
-            class: this.view.ctype ? "yes" : "no",
+            class: this.view.ctype || "no",
             tooltip: this.view.tooltip ? "yes" : "no",
           };
         },
@@ -202,7 +214,7 @@
               this.decoratedShips,
               this.view,
               this.activeFilterNames
-            ) && Utils.matchesNameLevel(ship, this.filters)
+            ) && Utils.matchesNameLevel(ship, this.filters, this.view)
           );
         },
         allSortedShips() {
@@ -442,7 +454,7 @@
               view.scroll = change.value === "fix";
               break;
             case "class":
-              view.ctype = change.value === "yes";
+              view.ctype = change.value === "no" ? false : change.value;
               break;
             case "tooltip":
               view.tooltip = change.value === "yes";

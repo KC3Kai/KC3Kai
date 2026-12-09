@@ -24,6 +24,7 @@ KC3Strategy2.shipListConstants = (() => {
           "img",
           "lock",
           "marry",
+          "class",
           "name",
           "ribbon",
           "sortno",

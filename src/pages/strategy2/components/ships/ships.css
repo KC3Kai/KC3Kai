@@ -232,13 +232,23 @@
   margin: 2px;
 }
 
+/* The class column (110px + 2px margin) makes the rows wider: the list scrolls, as with C.Toggle */
+.tab_ships .class_column {
+  --classColumnWidth: 112px;
+}
+
+.tab_ships .class_column .ship_header .ship_item,
+.tab_ships .class_column .ship_list .ship_item {
+  min-width: calc(680px + var(--classColumnWidth) + 1px);
+}
+
 .tab_ships .more_columns .ship_header .hidden {
   display: block !important;
   visibility: visible !important;
 }
 
 .tab_ships .more_columns .ship_header .ship_item {
-  min-width: calc(680px + var(--hiddenColumnsWidth) + 1px);
+  min-width: calc(680px + var(--hiddenColumnsWidth) + var(--classColumnWidth, 0px) + 1px);
 }
 
 /* #endregion */
@@ -273,7 +283,7 @@
 }
 
 .tab_ships .more_columns .ship_list .ship_item {
-  min-width: calc(680px + var(--hiddenColumnsWidth) + 1px);
+  min-width: calc(680px + var(--hiddenColumnsWidth) + var(--classColumnWidth, 0px) + 1px);
 }
 
 .tab_ships .ingame_page {

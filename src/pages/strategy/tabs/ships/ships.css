@@ -172,13 +172,21 @@ body.menu_top .tab_ships .ship_header {
 .tab_ships .ship_header .ship_stat img {
 	margin:2px;
 }
+/* The class column (110px + 2px margin) makes the rows wider: the list scrolls, as with C.Toggle */
+.tab_ships.show_class_column {
+	--classColumnWidth: 112px;
+}
+.tab_ships.show_class_column .ship_header .ship_item,
+.tab_ships.show_class_column .ship_list .ship_item {
+	min-width:calc(680px + var(--classColumnWidth) + 1px);
+}
 .tab_ships .more_columns .ship_header .hidden {
 	display:block !important;
 	visibility:visible !important;
 }
 /* match the list row width, or the names' flex-grow differences misalign the columns */
 .tab_ships .more_columns .ship_header .ship_item {
-	min-width:calc(680px + var(--hiddenColumnsWidth) + 1px);
+	min-width:calc(680px + var(--hiddenColumnsWidth) + var(--classColumnWidth, 0px) + 1px);
 }
 
 /* SHIP LIST
@@ -212,7 +220,7 @@ body.menu_top .tab_ships .ship_header {
 	white-space:nowrap;
 }
 .tab_ships .more_columns .ship_list .ship_item {
-	min-width:calc(680px + var(--hiddenColumnsWidth) + 1px);
+	min-width:calc(680px + var(--hiddenColumnsWidth) + var(--classColumnWidth, 0px) + 1px);
 }
 .tab_ships .ship_list .ship_item.hidden_by_name {
 	display: none;
@@ -280,6 +288,9 @@ body.menu_top .tab_ships .ship_header {
 }
 .tab_ships .ship_item .ship_name {
 	min-width:92px;
+}
+.tab_ships:not(.show_class_column) .ship_item .ship_class {
+	display:none;
 }
 /*
 .tab_ships .ship_item .ship_name:after {

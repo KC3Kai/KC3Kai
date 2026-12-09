@@ -316,10 +316,17 @@ KC3Strategy2.shipListUtils = (() => {
       return !test || test(state[name], ship, allShips, view);
     });
 
-  const matchesNameLevel = (ship, state) => {
+  /**
+   * @param {object} ship - Ship list row
+   * @param {object} state - Filter state, with the name and level inputs
+   * @param {object} view - View settings: a shown class (inline or column) is searched too
+   * @returns {boolean} true if the ship matches the name and level inputs
+   */
+  const matchesNameLevel = (ship, state, view) => {
     const nameCriteria = state.showname || "";
     const names = [
       ship.name,
+      view.ctype ? ship.className : "",
       ship.jpName,
       ship.jpNameKana,
       ship.jpNameRomaji,
@@ -354,7 +361,7 @@ KC3Strategy2.shipListUtils = (() => {
     return {
       id: define("id", "ShipListGridTitleId", (ship) => ship.id),
       name: define("name", "ShipListGridTitleName",
-        (ship) => (view.ctype ? ship.fullName : ship.name)),
+        (ship) => (view.ctype === "inline" ? ship.fullName : ship.name)),
       type: define("type", "ShipListGridTitleSType", (ship) => ship.stype),
       lv: define("lv", "ShipListGridTitleLevel", (ship) => -ship.level),
       morale: define("morale", "ShipMorale", (ship) => -ship.morale),
@@ -479,6 +486,10 @@ KC3Strategy2.shipListUtils = (() => {
         view[key] = savedViews[key];
       }
     });
+    // The class option was Show/Hide before: a saved "Show" is "Inline" now
+    if (view.ctype === true) {
+      view.ctype = "inline";
+    }
     return view;
   };
 

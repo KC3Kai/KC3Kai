@@ -39,7 +39,7 @@
           return classes;
         },
         shipName(ship) {
-          return this.view.ctype || this.autoClassName ? ship.fullName : ship.name;
+          return this.view.ctype === "inline" || this.autoClassName ? ship.fullName : ship.name;
         },
         shipType(ship) {
           return KC3Meta.stype(ship.stype, ConfigManager.info_stype_cve && ship.isCve);

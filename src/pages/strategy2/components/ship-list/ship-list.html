@@ -14,8 +14,8 @@
 
   <slot name="toolbar" :ships="sortedShips" :all-ships="decoratedShips" :total="ships.length" :view="view" :multi-key="multiKey" :sorter-description="sorterDescription"></slot>
 
-  <div class="page_padding" :class="{ scroll_fix: view.scroll, more_columns: showHiddenColumns }">
-    <ship-grid :rows="displayRows" :columns="columns" :sorters="sorters" :view="view" @sort="onSort" @ready="onGridReady" @row-dragstart="$emit('row-dragstart', $event)" @row-dragend="$emit('row-dragend')">
+  <div class="page_padding" :class="{ scroll_fix: view.scroll, more_columns: showHiddenColumns, class_column: view.ctype === 'column' }">
+    <ship-grid :rows="displayRows" :columns="gridColumns" :sorters="sorters" :view="view" @sort="onSort" @ready="onGridReady" @row-dragstart="$emit('row-dragstart', $event)" @row-dragend="$emit('row-dragend')">
       <template #row="{ ship, cellStyle, cellClass }">
         <ship-row :ship="ship" :view="view" :mode="mode" :cell-style="cellStyle" :cell-class="cellClass" @sally-click="$emit('sally-click', $event)" @ready="onRowReady"></ship-row>
       </template>

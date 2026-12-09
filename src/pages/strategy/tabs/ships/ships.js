@@ -122,19 +122,15 @@
 				}
 				KC3StrategyTabs.reloadTab(undefined, false);
 			});
-			$(".class_yes").on("click", function(){
-				if(!self.className){
-					self.className = true;
-					self.saveSettings();
-				}
-				KC3StrategyTabs.reloadTab(undefined, false);
-			});
-			$(".class_no").on("click", function(){
-				if(self.className){
-					self.className = false;
-					self.saveSettings();
-				}
-				KC3StrategyTabs.reloadTab(undefined, false);
+			// Ship class: "inline" (before the name), "column" (own cell) or false (hidden)
+			[["inline", "inline"], ["column", "column"], ["no", false]].forEach(([option, value]) => {
+				$(".class_" + option).on("click", function(){
+					if(self.className !== value){
+						self.className = value;
+						self.saveSettings();
+					}
+					KC3StrategyTabs.reloadTab(undefined, false);
+				});
 			});
 			$(".tooltip_yes").on("click", function(){
 				if(!self.showTooltip){
@@ -651,8 +647,10 @@
 			$filters.find(".lock_none").toggleClass("on", this.heartLockMode === 0);
 			$filters.find(".lock_yes").toggleClass("on", this.heartLockMode === 1);
 			$filters.find(".lock_no").toggleClass("on", this.heartLockMode === 2);
-			$filters.find(".class_yes").toggleClass("on", !!this.className);
+			$filters.find(".class_inline").toggleClass("on", this.className === "inline");
+			$filters.find(".class_column").toggleClass("on", this.className === "column");
 			$filters.find(".class_no").toggleClass("on", !this.className);
+			$(".tab_ships").toggleClass("show_class_column", this.className === "column");
 			$filters.find(".tooltip_yes").toggleClass("on", !!this.showTooltip);
 			$filters.find(".tooltip_no").toggleClass("on", !this.showTooltip);
 		},
@@ -690,7 +688,10 @@
 				this.pageNo = this.settings.views.page || false;
 				this.scrollList = this.settings.views.scroll || false;
 				this.heartLockMode = this.settings.views.lock || 0;
-				this.className = this.settings.views.ctype || false;
+				// The class option was Show/Hide before: a saved "Show" is "Inline" now
+				this.className = this.settings.views.ctype === true
+					? "inline"
+					: this.settings.views.ctype || false;
 				this.showTooltip = this.settings.views.tooltip || false;
 			}
 		},
@@ -749,7 +750,7 @@
 			define("id", KC3Meta.term("ShipListGridTitleId"),
 				   function(x) { return x.id; });
 			define("name", KC3Meta.term("ShipListGridTitleName"),
-				   function(x) { return this.className ? x.fullName : x.name; });
+				   function(x) { return this.className === "inline" ? x.fullName : x.name; });
 			define("type", KC3Meta.term("ShipListGridTitleSType"),
 				   function(x) { return x.stype; });
 			define("lv", KC3Meta.term("ShipListGridTitleLevel"),
@@ -866,6 +867,7 @@
 					if(cShip.fleet > 0) {
 						$(".ship_name", cElm).addClass("ship_onfleet-color" + cShip.fleet);
 					}
+					$(".ship_class", cElm).text(cShip.className).attr("title", cShip.className);
 					const shipTypeAlt = ConfigManager.info_stype_cve && cShip.isCve;
 					const shipType = KC3Meta.stype(cShip.stype, shipTypeAlt);
 					const shipTypeBase = KC3Meta.stype(cShip.stype);
@@ -907,7 +909,7 @@
 						const thisShip = ship || cShip;
 						// Reset shown ship name class
 						if(self.className !== $(".ship_name", this).data("class-name")) {
-							const showName = self.className ? thisShip.fullName : thisShip.name;
+							const showName = self.className === "inline" ? thisShip.fullName : thisShip.name;
 							$(".ship_name", this).text(showName).attr("title", showName)
 								.attr("data-class-name", self.className);
 						}

@@ -9,6 +9,7 @@
   <div class="ship_field ship_stat_icon ship_marry" :style="cellStyle('marry')" :class="cellClass('marry')">
     <img v-if="mode === 'locking'" src="/assets/img/client/kekkon.png" />
   </div>
+  <div class="ship_field ship_class" :style="cellStyle('class')" :class="cellClass('class')" :title="ship.className">{{ ship.className }}</div>
   <div class="ship_field ship_name" :style="cellStyle('name')" :class="[cellClass('name'), nameClass(ship)]">{{ shipName(ship) }}</div>
   <div class="ship_field ship_stat_icon ship_ribbon" :style="[cellStyle('ribbon'), { display: ship.ribbon > 0 ? 'block' : 'none' }]" :class="[cellClass('ribbon'), ribbonClass(ship)]">
     <img v-if="ship.ribbon > 0" src="/assets/img/client/ribbons/1.png" />
