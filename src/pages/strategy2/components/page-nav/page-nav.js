@@ -40,7 +40,41 @@
           return Array.from({ length: VISIBLE_PAGES }, (unused, index) => start + index);
         },
       },
+      beforeUnmount() {
+        this.listenKeys(false);
+      },
       methods: {
+        /**
+         * Listen to the page keys only while the mouse is over the pager,
+         * so the keys still work as usual on the rest of the page.
+         * @param {boolean} on - true on mouseenter, false on mouseleave
+         */
+        listenKeys(on) {
+          // ponytail: not in data, the bound handler must stay the same object to remove it
+          this.onKey = this.onKey || this.pageKey.bind(this);
+          window[on ? "addEventListener" : "removeEventListener"]("keydown", this.onKey);
+        },
+        /** Left or A: previous page. Right or D: next page. Q: first page. E: last page. */
+        pageKey(event) {
+          if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey
+            || event.target.closest("input, select, textarea, [contenteditable]")) {
+            return;
+          }
+          const target = {
+            ArrowLeft: this.page - 1,
+            KeyA: this.page - 1,
+            ArrowRight: this.page + 1,
+            KeyD: this.page + 1,
+            KeyQ: 1,
+            KeyE: this.totalPages,
+          }[event.code];
+          if (!target) {
+            return;
+          }
+          // Arrow keys would also scroll the page sideways
+          event.preventDefault();
+          this.go(target);
+        },
         go(page) {
           if (this.disabled || page < 1 || page > this.totalPages || page === this.page) {
             return;
