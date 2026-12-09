@@ -14,7 +14,7 @@
     <img v-if="ship.ribbon > 0" src="/assets/img/client/ribbons/1.png" />
   </div>
   <div class="ship_field ship_sally" :style="cellStyle('sally')" :class="[cellClass('sally'), sallyClass(ship)]" @click="onSallyClick(ship)">{{ sallyText(ship) }}</div>
-  <div class="ship_field ship_type" :style="cellStyle('type')" :class="cellClass('type')">{{ shipType(ship) }}</div>
+  <div class="ship_field ship_type" :style="cellStyle('type')" :class="cellClass('type')" :title="shipTypeTitle(ship)">{{ shipType(ship) }}</div>
   <div class="ship_field ship_lv" :style="cellStyle('lv')" :class="cellClass('lv')"><span class="value" :class="ship.levelClass">{{ ship.level }}</span></div>
   <div class="ship_field ship_morale" :style="cellStyle('morale')" :class="[cellClass('morale'), { sparkled: ship.morale >= 50 }]">{{ ship.morale }}</div>
 

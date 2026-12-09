@@ -573,7 +573,8 @@
 			var shipBox = $(".tab_fleet .factory .fleet_ship").clone();
 			$(".fleet_ships", fleetBox).append( shipBox );
 
-			$(".ship_type", shipBox).text( kcShip.stype() );
+			$(".ship_type", shipBox).text( kcShip.stype(false, true) )
+				.attr("title", kcShip.stypeTitle());
 			$(".ship_pic img", shipBox).attr("src", kcShip.shipIcon() );
 			// TODO Link to ship list instead of ship library
 			$(".ship_pic img", shipBox).attr("alt", kcShip.masterId );

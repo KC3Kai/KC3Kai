@@ -88,9 +88,14 @@
             .attr("data-jpname", ship.jpName || "")
             .attr("data-jpname-kana", ship.jpNameKana || "")
             .attr("data-jpname-romaji", ship.jpNameRomaji || "");
-          $(".ship_type", shipRow).text(
-            KC3Meta.stype(ship.stype, ConfigManager.info_stype_cve && ship.isCve)
-          );
+          const shipTypeAlt = ConfigManager.info_stype_cve && ship.isCve;
+          const shipType = KC3Meta.stype(ship.stype, shipTypeAlt);
+          const shipTypeBase = KC3Meta.stype(ship.stype);
+          const shipTypeSp = KC3Meta.shipTypeNameSp(ship.masterId, ship.stype, shipTypeAlt);
+          $(".ship_type", shipRow).text(shipType)
+            .attr("title", shipTypeBase === shipTypeSp
+              ? shipTypeBase
+              : "{0} ({1})".format(shipTypeBase, shipTypeSp));
           $(".ship_lv .value", shipRow).text(ship.level)
             .addClass(ship.levelClass);
           $(".ship_lv", shipRow).attr("data-level", ship.level);
@@ -355,12 +360,12 @@
   };
 
   /**
-   * Lazy tooltip setup for one ship row: name, sup stats, and equipment.
+   * Lazy tooltip setup for one ship row: name, type, sup stats, and equipment.
    * Both ship list tabs share this set.
    */
   KC3ShipListGrid.addRowTooltips = function (listEl, rowEl) {
     KC3ShipListGrid.addRowTooltipBuild(listEl, rowEl, () => {
-      $(".ship_name, .ship_hp, .ship_as, .ship_lk, .ship_equip", rowEl)
+      $(".ship_name, .ship_type, .ship_hp, .ship_as, .ship_lk, .ship_equip", rowEl)
         .lazyInitTooltip({ content: $.lazyTooltipContent });
     });
   };

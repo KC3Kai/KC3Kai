@@ -44,6 +44,17 @@
         shipType(ship) {
           return KC3Meta.stype(ship.stype, ConfigManager.info_stype_cve && ship.isCve);
         },
+        /**
+         * @param {object} ship - Ship list row
+         * @returns {string} the in-game type name, and the other name if any, eg: "DD", "AO (APF)", "CVL (CVE)"
+         */
+        shipTypeTitle(ship) {
+          const base = KC3Meta.stype(ship.stype);
+          const sp = KC3Meta.shipTypeNameSp(ship.bid, ship.stype, ConfigManager.info_stype_cve && ship.isCve);
+          return base === sp
+            ? base
+            : `${base} (${sp})`;
+        },
         shipIcon(ship) {
           return KC3Meta.shipIcon(ship.bid);
         },

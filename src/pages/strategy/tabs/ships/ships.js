@@ -866,9 +866,14 @@
 					if(cShip.fleet > 0) {
 						$(".ship_name", cElm).addClass("ship_onfleet-color" + cShip.fleet);
 					}
-					$(".ship_type", cElm).text(
-						KC3Meta.stype(cShip.stype, ConfigManager.info_stype_cve && cShip.isCve)
-					);
+					const shipTypeAlt = ConfigManager.info_stype_cve && cShip.isCve;
+					const shipType = KC3Meta.stype(cShip.stype, shipTypeAlt);
+					const shipTypeBase = KC3Meta.stype(cShip.stype);
+					const shipTypeSp = KC3Meta.shipTypeNameSp(cShip.bid, cShip.stype, shipTypeAlt);
+					$(".ship_type", cElm).text(shipType)
+						.attr("title", shipTypeBase === shipTypeSp
+							? shipTypeBase
+							: "{0} ({1})".format(shipTypeBase, shipTypeSp));
 					$(".ship_lv .value", cElm).text(shipLevel)
 						.addClass(cShip.levelClass);
 					$(".ship_lv", cElm).attr("data-level", shipLevel);

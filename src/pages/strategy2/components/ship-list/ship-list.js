@@ -85,12 +85,12 @@
   };
 
   /**
-   * Lazy tooltip setup for one ship row: name, sup stats, and equipment.
+   * Lazy tooltip setup for one ship row: name, type, sup stats, and equipment.
    * Both ship list tabs share this set.
    */
   const addRowTooltips = (listEl, rowEl) => {
     addRowTooltipBuild(listEl, rowEl, () => {
-      $(".ship_name, .ship_hp, .ship_as, .ship_lk, .ship_equip", rowEl)
+      $(".ship_name, .ship_type, .ship_hp, .ship_as, .ship_lk, .ship_equip", rowEl)
         .lazyInitTooltip({ content: $.lazyTooltipContent });
     });
   };
