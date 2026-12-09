@@ -7,6 +7,8 @@ KC3Strategy2.ledgerUtils = (() => {
   const Constants = KC3Strategy2.ledgerConstants;
   const { DATA_TYPES, DATA_SCALE, RATING } = Constants;
 
+  // #region HELPERS
+
   /**
    * Format a number with locale separators.
    * @param {number} value
@@ -27,6 +29,10 @@ KC3Strategy2.ledgerUtils = (() => {
    * @returns {string}
    */
   const properCase = (value) => value.slice(0, 1).toUpperCase() + value.slice(1).toLowerCase();
+
+  // #endregion
+
+  // #region SETTINGS
 
   /** Checkbox kinds in bitmask order (no "overall" summary row). */
   const FILTER_KINDS = DATA_TYPES[0].concat(DATA_TYPES[1]);
@@ -50,6 +56,10 @@ KC3Strategy2.ledgerUtils = (() => {
     filters[kind] = !!(mask & (1 << index));
     return filters;
   }, {});
+
+  // #endregion
+
+  // #region STATE
 
   /**
    * Create the non-reactive ledger state for one page instance.
@@ -94,6 +104,10 @@ KC3Strategy2.ledgerUtils = (() => {
     });
     return state;
   };
+
+  // #endregion
+
+  // #region RATING
 
   /**
    * One ledger row: a material change at an hour.
@@ -213,6 +227,10 @@ KC3Strategy2.ledgerUtils = (() => {
     return Math.min(Math.abs(bResult), 1) * Math.sign(bResult) * 1.25 * RATING.magnitude + RATING.offset;
   };
 
+  // #endregion
+
+  // #region RANGE
+
   /**
    * Date a look-back window starts from, for the maximum date input.
    * @param {Object} timeRange - `{ duration, scope, rate }`.
@@ -259,6 +277,10 @@ KC3Strategy2.ledgerUtils = (() => {
     return isFinite(result) ? result : 1;
   };
 
+  // #endregion
+
+  // #region LOAD
+
   /**
    * Rebuild the in-memory buffers from a freshly fetched ledger window.
    * @param {Array} newBuffer - navaloverall rows.
@@ -296,6 +318,10 @@ KC3Strategy2.ledgerUtils = (() => {
       state.dataBuffer[item.kind].push(item);
     });
   };
+
+  // #endregion
+
+  // #region SORTIE
 
   function SortieCacheWorld() {}
   function SortieCacheSpec() {}
@@ -899,6 +925,51 @@ KC3Strategy2.ledgerUtils = (() => {
   };
 
   /**
+   * Build the world dropdown options from the cached map buffer.
+   * @param {Object} state
+   * @param {Object} maps - `localStorage.maps`.
+   * @returns {Array} `{ value, label, classes, length, clear, max, allClear }`.
+   */
+  const buildWorldOptions = (state, maps) => Object.keys(state.mapBuffer).map((world) => {
+    const isWildcard = !Number(world);
+    const isEventMap = isWildcard || world >= 10;
+    const isBasicMap = isWildcard || world < 10;
+    const count = Number(state.mapBuffer[world]);
+    const clearCount = Object.keys(maps)
+      .filter((mapCode) => (/m(\d+)(\d)/.exec(mapCode) || "0")[1] == world)
+      .map((mapCode) => maps[mapCode].clear)
+      .filter((mapState) => mapState).length;
+    const total = Object.keys(KC3Meta._edges).filter((mapCode) => mapCode.indexOf("World " + world + "-") + 1).length;
+    const allClear = isEventMap && clearCount >= total;
+    let noLedger = true;
+    try {
+      noLedger = !state.ledgerCache[Number(world)].first;
+    } catch (e) {
+      noLedger = true;
+    }
+    return {
+      value: world,
+      label: Number(world) ? mapWorldDesc(world) : "All worlds",
+      length: count,
+      clear: clearCount,
+      max: total,
+      allClear,
+      classes: {
+        sortieWorld: true,
+        basic: isBasicMap,
+        event: isEventMap,
+        "no-extra": !isWildcard && isBasicMap && count <= 4,
+        "no-ledger": noLedger,
+        "all-clear": allClear,
+      },
+    };
+  });
+
+  // #endregion
+
+  // #region LIST
+
+  /**
    * Empty accumulator for one ledger kind.
    * @returns {Object} `{ count, bSum, bSq, raw, weighted }`.
    */
@@ -1123,46 +1194,7 @@ KC3Strategy2.ledgerUtils = (() => {
     };
   };
 
-  /**
-   * Build the world dropdown options from the cached map buffer.
-   * @param {Object} state
-   * @param {Object} maps - `localStorage.maps`.
-   * @returns {Array} `{ value, label, classes, length, clear, max, allClear }`.
-   */
-  const buildWorldOptions = (state, maps) => Object.keys(state.mapBuffer).map((world) => {
-    const isWildcard = !Number(world);
-    const isEventMap = isWildcard || world >= 10;
-    const isBasicMap = isWildcard || world < 10;
-    const count = Number(state.mapBuffer[world]);
-    const clearCount = Object.keys(maps)
-      .filter((mapCode) => (/m(\d+)(\d)/.exec(mapCode) || "0")[1] == world)
-      .map((mapCode) => maps[mapCode].clear)
-      .filter((mapState) => mapState).length;
-    const total = Object.keys(KC3Meta._edges).filter((mapCode) => mapCode.indexOf("World " + world + "-") + 1).length;
-    const allClear = isEventMap && clearCount >= total;
-    let noLedger = true;
-    try {
-      noLedger = !state.ledgerCache[Number(world)].first;
-    } catch (e) {
-      noLedger = true;
-    }
-    return {
-      value: world,
-      label: Number(world) ? mapWorldDesc(world) : "All worlds",
-      length: count,
-      clear: clearCount,
-      max: total,
-      allClear,
-      classes: {
-        sortieWorld: true,
-        basic: isBasicMap,
-        event: isEventMap,
-        "no-extra": !isWildcard && isBasicMap && count <= 4,
-        "no-ledger": noLedger,
-        "all-clear": allClear,
-      },
-    };
-  });
+  // #endregion
 
   return {
     formatNumber,
