@@ -2,8 +2,8 @@
   "use strict";
   /* global KC3Strategy2, KC3Meta, KC3Database */
 
-  const Constants = KC3Strategy2.overlodgerConstants;
-  const Utils = KC3Strategy2.overlodgerUtils;
+  const Constants = KC3Strategy2.ledgerConstants;
+  const Utils = KC3Strategy2.ledgerUtils;
   const DATE_FORMAT = "yyyy-mm-dd'T'HH:00:00";
 
   /**
@@ -19,8 +19,8 @@
   const findSortieFilter = (filter) => Constants.SORTIE_FILTERS.find((entry) => entry.value === filter)
     || Constants.SORTIE_FILTERS[0];
 
-  KC3Strategy2.components.Overlodger = KC3Strategy2.loadComponent(
-    "components/overlodger/overlodger.html",
+  KC3Strategy2.components.Ledger = KC3Strategy2.loadComponent(
+    "components/ledger/ledger.html",
     {
       data() {
         return {

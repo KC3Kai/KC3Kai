@@ -1,6 +1,6 @@
 var KC3Strategy2 = KC3Strategy2 || {};
 
-KC3Strategy2.overlodgerConstants = (() => {
+KC3Strategy2.ledgerConstants = (() => {
   "use strict";
 
   return {

@@ -1,10 +1,10 @@
 var KC3Strategy2 = KC3Strategy2 || {};
 
-KC3Strategy2.overlodgerUtils = (() => {
+KC3Strategy2.ledgerUtils = (() => {
   "use strict";
   /* global KC3Meta, KC3Translation */
 
-  const Constants = KC3Strategy2.overlodgerConstants;
+  const Constants = KC3Strategy2.ledgerConstants;
   const { DATA_TYPES, DATA_SCALE, RATING } = Constants;
 
   /**

@@ -22,7 +22,7 @@ KC3Strategy2.constants = (() => {
           "consumables",
           "experience",
           "showcase",
-          "overlodger",
+          "ledger",
           "databackup",
         ],
       },
