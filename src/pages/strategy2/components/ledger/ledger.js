@@ -88,7 +88,6 @@
           return Constants.SORTIE_FILTERS;
         },
         dbKinds() {
-          // "overall" (DATA_TYPES[2]) is the summary row, not a filter, as in classic
           return Constants.DATA_TYPES[0];
         },
         msKinds() {

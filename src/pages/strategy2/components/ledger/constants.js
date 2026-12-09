@@ -143,7 +143,8 @@ KC3Strategy2.ledgerConstants = (() => {
     ],
     /**
      * Ledger kinds in display order, grouped by checkbox section.
-     * The order of the first two groups is the `srLedger` filter bitmask: add new kinds at the end.
+     * The order is the `srLedger` filter bitmask: add new kinds at the end.
+     * The "overall" summary row is not a kind; `createState` adds it last.
      */
     DATA_TYPES: [
       [
@@ -164,9 +165,6 @@ KC3Strategy2.ledgerConstants = (() => {
         "remodel",
         "rmditem",
         "lbas",
-      ],
-      [
-        "overall",
       ],
     ],
     /** Per-kind rating multiplier, indexed like the flattened DATA_TYPES. */

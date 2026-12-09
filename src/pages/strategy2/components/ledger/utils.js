@@ -34,7 +34,7 @@ KC3Strategy2.ledgerUtils = (() => {
 
   // #region SETTINGS
 
-  /** Checkbox kinds in bitmask order (no "overall" summary row). */
+  /** Checkbox kinds in bitmask order. */
   const FILTER_KINDS = DATA_TYPES[0].concat(DATA_TYPES[1]);
 
   /**
@@ -98,10 +98,12 @@ KC3Strategy2.ledgerUtils = (() => {
         Infinity,
       ],
     };
-    DATA_TYPES.reduce((all, group) => all.concat(group), []).forEach((kind) => {
+    FILTER_KINDS.forEach((kind) => {
       state.filters[kind] = true;
       state.dataBuffer[kind] = [];
     });
+    // The summary row: no filter, and the last key so its row comes last
+    state.dataBuffer.overall = [];
     return state;
   };
 
