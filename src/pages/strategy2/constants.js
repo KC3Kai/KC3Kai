@@ -101,6 +101,7 @@ KC3Strategy2.constants = (() => {
           "quotes",
           "iconmaker",
           "mapmarkers",
+          "storage",
           "playground",
         ],
       },
