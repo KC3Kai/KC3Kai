@@ -137,8 +137,10 @@
   KC3Strategy2.components.Mapmarkers = KC3Strategy2.loadComponent(
     "components/mapmarkers/mapmarkers.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         worldInput: memory.world,
         mapInput: memory.map,
         zoomInput: memory.zoom,

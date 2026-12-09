@@ -1,7 +1,3 @@
-.tab_consumables .page_help {
-  display: block;
-}
-
 .tab_consumables .item_list {
   display: flex;
   flex-wrap: wrap;

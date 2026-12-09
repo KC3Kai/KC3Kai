@@ -9,8 +9,10 @@
   KC3Strategy2.components.Shipdrop = KC3Strategy2.loadComponent(
     "components/shipdrop/shipdrop.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         world: 0,
         map: 0,
         maps: {},

@@ -1,13 +1,5 @@
 <div class="tab_overlodger">
-  <div class="page_title">
-    Resources Ledger
-    <div class="page_help_btn hover" @click="toggleHelp">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title title="Resources Ledger">
     <div class="help_q">Range Scoping? I don't get it..</div>
     <div class="help_a"><p>It determines on how you want to look onto the lodger itself.</p><p><strong>[Look back]</strong> attempts to collect every data up to the specified interval on the past. (3 days look back from 24th Dec yields 21st Dec, and so on)</p><p><strong>[Look around]</strong> attempts to collect every data from initial of the interval to next possible time from given interval.<br />Example given date is <strong>Wednesday 23 December 2015</strong>. Configured Interval is about <strong>2 weeks</strong>. It will yield the boundary between <strong>Sunday 13 December 2015</strong> and <strong>Sunday 27 December 2015</strong>.</p></div>
     <div class="help_q">There are two categories that have similar material number, but why they give different rating?</div>
@@ -18,7 +10,7 @@
     <div class="help_a">The data collected to show those data for certain range is not enough, which might result nothing even leaving it was enabled. It'll be available as soon as the data required fills the quota.</div>
     <div class="help_q">I kinda recall one of those quotes there...</div>
     <div class="help_a" title="did you even play that game">No, you don't. It's basically.. not....</div>
-  </div>
+  </page-title>
 
   <!-- FILTERS -->
   <div class="filterBoxes page_panel">

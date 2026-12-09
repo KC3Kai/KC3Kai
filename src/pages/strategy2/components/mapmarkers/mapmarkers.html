@@ -1,13 +1,5 @@
 <div class="tab_mapmarkers">
-  <div class="page_title">
-    <span>Map Markers</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title title="Map Markers">
     <div class="help_q">Basic Usages:</div>
     <div class="help_a"><ul>
       <li>Input the world and map ID wanna to be viewed;</li>
@@ -25,7 +17,7 @@
       <code>KC3Strategy2.mapmarkersState.digEventSpots = true</code><br>
       NOTE: Will try to fetch JSON data from official server until 404 is responded.
     </div>
-  </div>
+  </page-title>
 
   <!-- CONTENT -->
   <div class="page_padding">

@@ -17,9 +17,11 @@
   KC3Strategy2.components.Ledger = KC3Strategy2.loadComponent(
     "components/ledger/ledger.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data() {
         return {
-          helpVisible: false,
           loading: true,
           // Time range
           duration: 1,
@@ -150,9 +152,6 @@
       methods: {
         properCase(kind) {
           return Utils.properCase(kind);
-        },
-        toggleHelp() {
-          this.helpVisible = !this.helpVisible;
         },
         /** Apply the saved selection. The dates always start at the current hour. */
         restoreSettings() {

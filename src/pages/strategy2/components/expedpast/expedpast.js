@@ -157,10 +157,10 @@
     "components/expedpast/expedpast.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "page-nav": KC3Strategy2.components.PageNav,
       },
       data: () => ({
-        helpVisible: false,
         worldBoxes: [],
         expedFilters: [],
         fleetFilters: [

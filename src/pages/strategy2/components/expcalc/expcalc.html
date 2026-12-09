@@ -1,13 +1,5 @@
 <div class="tab_expcalc">
-  <div class="page_title">
-    <span>{{ $t('ExpcalcPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('ExpcalcPageTitle')">
     <div class="help_q">What do these sections do?</div>
     <div class="help_a">
       <ul>
@@ -69,7 +61,7 @@
       <p><code>*</code> is a wildcard that matches all ship type, and any ship type filter containing <code>*</code> matches all ships. (Note that despite <code>*</code> is shown as <code>Any</code> in view mode, <code>Any</code> is an invalid ship type and you should always use <code>*</code> when editing.)</p>
       <p>You can keep a template with ship type <code>*</code> at the end of the template list, to serve as a &quot;default setting&quot;.</p>
     </div>
-  </div>
+  </page-title>
 
   <div class="box_control">
     <dl class="box_control_line">

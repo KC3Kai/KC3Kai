@@ -196,8 +196,10 @@
   KC3Strategy2.components.Blueprints = KC3Strategy2.loadComponent(
     "components/blueprints/blueprints.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         viewType: "owned",
         hideUnlock: false,
         hideDupe: false,

@@ -13,9 +13,11 @@
   KC3Strategy2.components.Fleet = KC3Strategy2.loadComponent(
     "components/fleet/fleet.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data() {
         return {
-          helpVisible: false,
           viewChoice: "current",
           viewType: "current",
           horizontal: false,

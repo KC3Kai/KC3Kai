@@ -10,8 +10,10 @@
   KC3Strategy2.components.Mstupdate = KC3Strategy2.loadComponent(
     "components/mstupdate/mstupdate.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         devOnly: !!ConfigManager.devOnlyPages,
         newShips: [],
         newAbyssals: [],

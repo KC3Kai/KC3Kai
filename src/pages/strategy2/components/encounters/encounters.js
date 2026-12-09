@@ -29,6 +29,9 @@
   KC3Strategy2.components.Encounters = KC3Strategy2.loadComponent(
     "components/encounters/encounters.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
         world: 0,
         map: 0,

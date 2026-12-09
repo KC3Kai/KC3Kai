@@ -4,11 +4,6 @@
   padding: 0 0 10px 0;
 }
 
-.tab_pvp .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_pvp .page_list {
   background: #f0f5ff;
   border-bottom: 1px solid #369;

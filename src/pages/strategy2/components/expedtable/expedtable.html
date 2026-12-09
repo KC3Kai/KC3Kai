@@ -1,13 +1,5 @@
 <div class="tab_expedtable">
-  <div class="page_title">
-    Expedition Table and Configuration
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title title="Expedition Table and Configuration">
     <div class="help_q">What is this tab for?</div>
     <div class="help_a">
       <p>This table gives you a detail and accurate view of expeditions. Expedition scorer also uses the configuration you set in this tab to figure out some best set of expeditions to be run parallelly for you.</p>
@@ -106,7 +98,7 @@
       </ul>
       <p>Therefore <code>1CL5DD</code> sums up to a total cost of 80 fuel and 80 ammo.</p>
     </div>
-  </div>
+  </page-title>
 
   <!-- CONTENT -->
   <div class="page_padding">

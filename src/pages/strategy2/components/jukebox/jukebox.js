@@ -7,9 +7,11 @@
   KC3Strategy2.components.Jukebox = KC3Strategy2.loadComponent(
     "components/jukebox/jukebox.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data() {
         return {
-          helpVisible: false,
           type: Constants.DEFAULT_TYPE,
           volume: 1,
           activeIndex: -1,

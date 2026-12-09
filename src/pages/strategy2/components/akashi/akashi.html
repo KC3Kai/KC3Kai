@@ -1,18 +1,10 @@
 <div class="tab_akashi">
-  <div class="page_title">
-    <span>{{ $t('AkashiPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('AkashiPageTitle')">
     <template v-for="number in 6" :key="number">
       <div class="help_q" v-html="$t('AkashiHelp' + number + 'Q')"></div>
       <div class="help_a" v-html="$t('AkashiHelp' + number + 'A')"></div>
     </template>
-  </div>
+  </page-title>
 
   <!-- CONTROLS -->
   <div class="controls">

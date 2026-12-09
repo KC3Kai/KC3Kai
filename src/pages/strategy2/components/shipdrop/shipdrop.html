@@ -1,19 +1,11 @@
 <div class="tab_shipdrop">
-  <div class="page_title">
-    <span>{{ $t('ShipDropPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('ShipDropPageTitle')">
     <div class="help_q" v-html="$t('ShipDropHelp1Q')"></div>
     <div class="help_a" v-html="$t('ShipDropHelp1A')"></div>
     <div class="help_q" v-html="$t('ShipDropHelp2Q')"></div>
     <div class="help_a" v-html="$t('ShipDropHelp2A')"></div>
     <div class="help_more" v-html="$t('ShipDropHelpMore')"></div>
-  </div>
+  </page-title>
 
   <div class="control_panel sticky_top">
     <!-- WORLD SELECTOR -->

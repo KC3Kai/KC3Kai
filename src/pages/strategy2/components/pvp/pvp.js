@@ -155,10 +155,10 @@
     "components/pvp/pvp.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "page-nav": KC3Strategy2.components.PageNav,
       },
       data: () => ({
-        helpVisible: false,
         total: 0,
         page: 1,
         // 1: ship data, 2: battle info

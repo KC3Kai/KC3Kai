@@ -41,8 +41,10 @@
   KC3Strategy2.components.Akashi = KC3Strategy2.loadComponent(
     "components/akashi/akashi.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         days: DAYS,
         dayName: DAYS[Date.getJstDate().getDay()],
         hideNotImprovable: false,

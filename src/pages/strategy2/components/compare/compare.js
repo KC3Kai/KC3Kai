@@ -72,8 +72,10 @@
   KC3Strategy2.components.Compare = KC3Strategy2.loadComponent(
     "components/compare/compare.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         ships: [],
         // null: not typed yet, the classic tab shows all ships until the first search
         searchVal: null,

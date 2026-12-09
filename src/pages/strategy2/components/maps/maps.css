@@ -1,8 +1,3 @@
-.tab_maps .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_maps .factory {
   display:none;
 }

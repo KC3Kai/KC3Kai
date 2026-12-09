@@ -1,8 +1,3 @@
-.tab_ships .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_ships .ship_list_toolbar {
   display: flex;
   flex-direction: column;

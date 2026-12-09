@@ -153,8 +153,10 @@
   KC3Strategy2.components.Docking = KC3Strategy2.loadComponent(
     "components/docking/docking.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         sorter: {
           name: "repair_docking",
           reverse: false,

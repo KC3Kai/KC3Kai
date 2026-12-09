@@ -1,12 +1,5 @@
 <div class="tab_maps">
-  <div class="page_title">
-    <span>{{ $t('MapHistoryPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="toggleHelp">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('MapHistoryPageTitle')">
     <div class="help_q">EXP Gained on Sortie only shows the default one</div>
     <div class="help_a">It's intended, in order to know the base node EXP given.</div>
 
@@ -45,7 +38,7 @@
     <div class="help_more">
       <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Regular-Maps">{{ $t('LearnMore') }}</a>
     </div>
-  </div>
+  </page-title>
 
   <sortie-logs mode="maps"></sortie-logs>
 </div>

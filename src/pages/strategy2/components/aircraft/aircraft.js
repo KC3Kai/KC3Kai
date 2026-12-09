@@ -160,8 +160,10 @@
   KC3Strategy2.components.Aircraft = KC3Strategy2.loadComponent(
     "components/aircraft/aircraft.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         typeId: ITEM_TYPES[0],
         showJapanese: ConfigManager.language != "jp",
         loaded: false,

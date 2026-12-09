@@ -1,13 +1,5 @@
 <div class="tab_screenshots">
-  <div class="page_title">
-    <span>Imgur Screenshots &amp; Replays &amp; Showcases</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title title="Imgur Screenshots &amp; Replays &amp; Showcases">
     <div class="help_q">Why are some images not able to be deleted from imgur.com?</div>
     <div class="help_a">The 'deletehash' code for old images you uploaded to imgur.com before are not saved, so they are not able to be deleted via imgur API.
 You can only send a removal request to imgur via <a href="https://imgur.com/removalrequest" target="_blank">this page</a> for those images.
@@ -16,7 +8,7 @@ You can only send a removal request to imgur via <a href="https://imgur.com/remo
     <div class="help_more">
       <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Screenshots" target="_blank">Learn more</a>
     </div>
-  </div>
+  </page-title>
 
   <!-- PAGINATION -->
   <div class="page_list page_panel" v-if="totalPages > 0">

@@ -1,18 +1,10 @@
 <div class="tab_expedpast">
-  <div class="page_title">
-    <span>{{ $t('ExpedPastPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('ExpedPastPageTitle')">
     <div class="help_q">{{ $t('ExpedPastHelp1Q') }}</div>
     <div class="help_a">{{ $t('ExpedPastHelp1A') }}</div>
     <div class="help_q">{{ $t('ExpedPastHelp2Q') }}</div>
     <div class="help_a">{{ $t('ExpedPastHelp2A') }}</div>
-  </div>
+  </page-title>
 
   <!-- FILTERS -->
   <div class="expedNumBoxes page_panel" ref="filters">

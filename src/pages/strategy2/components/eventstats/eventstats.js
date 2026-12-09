@@ -27,8 +27,10 @@
   KC3Strategy2.components.EventStats = KC3Strategy2.loadComponent(
     "components/eventstats/eventstats.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         worlds: [],
         selectedWorld: 0,
         loading: false,
@@ -65,9 +67,6 @@
         });
       },
       methods: {
-        toggleHelp() {
-          this.helpVisible = !this.helpVisible;
-        },
         /** Keep the hash in the `#eventstats?world=NN` form. */
         syncRoute() {
           window.history.replaceState(

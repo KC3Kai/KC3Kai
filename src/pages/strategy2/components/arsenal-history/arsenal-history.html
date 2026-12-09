@@ -1,12 +1,5 @@
 <div class="arsenal_history" :class="'tab_' + mode">
-  <div class="page_title">
-    <span>{{ $t(config.title) }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t(config.title)">
     <template v-for="n in 3" :key="n">
       <div class="help_q">{{ $t(config.help + n + 'Q') }}</div>
       <div class="help_a">{{ $t(config.help + n + 'A') }}</div>
@@ -14,7 +7,7 @@
     <div class="help_more">
       <a :href="'https://github.com/KC3Kai/KC3Kai/wiki/' + config.wiki">{{ $t('LearnMore') }}</a>
     </div>
-  </div>
+  </page-title>
 
   <!-- FILTERS -->
   <div class="page_panel filters">

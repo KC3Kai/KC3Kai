@@ -91,8 +91,10 @@
   KC3Strategy2.components.ShipQuests = KC3Strategy2.loadComponent(
     "components/shipquests/shipquests.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         sorter: {
           name: "sortno",
           reverse: false,

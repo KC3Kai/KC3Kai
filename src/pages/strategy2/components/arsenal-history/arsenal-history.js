@@ -38,6 +38,7 @@
     {
       components: {
         "page-nav": KC3Strategy2.components.PageNav,
+        "page-title": KC3Strategy2.components.PageTitle,
       },
       props: {
         mode: { type: String, required: true },
@@ -45,7 +46,6 @@
       data() {
         const config = Constants.MODES[this.mode];
         return {
-          helpVisible: false,
           filters: {},
           inputs: emptyInputs(),
           itemsPerPage: config.itemsPerPage,

@@ -1,13 +1,5 @@
 <div class="tab_pvp">
-  <div class="page_title">
-    <span>{{ $t('PvpHistoryPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('PvpHistoryPageTitle')">
     <!-- REPLAY NOTICE -->
     <div class="help_q">About <strong>REPLAY FEATURE</strong></div>
     <div class="help_a"><p>
@@ -25,7 +17,7 @@
     <div class="help_more">
       <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-PvP" target="_blank">Learn more</a>
     </div>
-  </div>
+  </page-title>
 
   <!-- PAGINATION -->
   <div class="page_list page_panel" v-if="totalPages > 0">

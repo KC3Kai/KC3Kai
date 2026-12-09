@@ -1,0 +1,4 @@
+/* The theme hides `.page_help` and loads later, so this rule needs 2 classes; the template only renders it when open. */
+.page_title + .page_help {
+  display: block;
+}

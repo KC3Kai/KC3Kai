@@ -1,0 +1,10 @@
+<div class="page_title">
+  <span>{{ title }}</span>
+  <div class="page_help_btn hover" v-if="$slots.default" @click="helpVisible = !helpVisible">
+    <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
+  </div>
+</div>
+
+<div class="page_help" v-if="helpVisible">
+  <slot></slot>
+</div>

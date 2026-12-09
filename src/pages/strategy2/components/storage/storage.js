@@ -21,6 +21,9 @@
   KC3Strategy2.components.Storage = KC3Strategy2.loadComponent(
     "components/storage/storage.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
         // Key order is the order of the groups on the page and in the contents bar
         sections: {

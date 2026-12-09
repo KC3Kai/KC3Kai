@@ -1,13 +1,5 @@
 <div class="tab_expedscorer">
-  <div class="page_title">
-    Expedition Scorer
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title title="Expedition Scorer">
     <div class="help_q"> What does this page do?</div>
     <div class="help_a">
       <p>It lets you input your expedition preferences on which resource type is your priority and AFK hours, then gives you some best sets of expeditions to run during that time.</p>
@@ -65,7 +57,7 @@
     <div class="help_a">
       <p>The hours and minutes you're going to be offline, and is also considered in scoring the expeditions: if an expedition time is shorter than your AFK time, your AFK time will be used to compute that expedition's per hour income.</p>
     </div>
-  </div>
+  </page-title>
 
   <div class="controls">
     <!-- for world boxes, and presets -->

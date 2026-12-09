@@ -64,9 +64,11 @@
   KC3Strategy2.components.Gears = KC3Strategy2.loadComponent(
     "components/gears/gears.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data() {
         return {
-          helpVisible: false,
           settings: loadSettings(),
           typeId: 1,
           itemId: 0,
