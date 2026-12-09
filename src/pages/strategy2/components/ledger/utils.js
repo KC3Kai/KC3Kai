@@ -28,6 +28,29 @@ KC3Strategy2.ledgerUtils = (() => {
    */
   const properCase = (value) => value.slice(0, 1).toUpperCase() + value.slice(1).toLowerCase();
 
+  /** Checkbox kinds in bitmask order (no "overall" summary row). */
+  const FILTER_KINDS = DATA_TYPES[0].concat(DATA_TYPES[1]);
+
+  /**
+   * Pack the data checkboxes into a bitmask: bit `i` is `FILTER_KINDS[i]`.
+   * @param {Object<string, boolean>} filters
+   * @returns {number}
+   */
+  const filtersToMask = (filters) => FILTER_KINDS.reduce(
+    (mask, kind, index) => (filters[kind] ? mask | (1 << index) : mask),
+    0
+  );
+
+  /**
+   * Unpack a bitmask from `filtersToMask`.
+   * @param {number} mask
+   * @returns {Object<string, boolean>}
+   */
+  const maskToFilters = (mask) => FILTER_KINDS.reduce((filters, kind, index) => {
+    filters[kind] = !!(mask & (1 << index));
+    return filters;
+  }, {});
+
   /**
    * Create the non-reactive ledger state for one page instance.
    * @returns {Object}
@@ -1144,6 +1167,8 @@ KC3Strategy2.ledgerUtils = (() => {
   return {
     formatNumber,
     properCase,
+    filtersToMask,
+    maskToFilters,
     createState,
     LedgerBuffer,
     calculateRating,

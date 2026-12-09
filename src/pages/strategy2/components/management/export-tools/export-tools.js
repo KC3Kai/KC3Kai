@@ -32,6 +32,7 @@
             "srShowcase",
             "srAkashiPriorities",
             "srJukebox",
+            "srLedger",
             // history/cached in-game data
             "fleets",
             "gears",

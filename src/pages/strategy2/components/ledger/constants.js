@@ -4,6 +4,8 @@ KC3Strategy2.ledgerConstants = (() => {
   "use strict";
 
   return {
+    /** localStorage key of the saved selection (not the dates). */
+    SETTINGS_KEY: "srLedger",
     /** Rating limits and resource weights. */
     RATING: {
       magnitude: 5,
@@ -139,7 +141,10 @@ KC3Strategy2.ledgerConstants = (() => {
         requireAllClear: true,
       },
     ],
-    /** Ledger kinds in display order, grouped by checkbox section. */
+    /**
+     * Ledger kinds in display order, grouped by checkbox section.
+     * The order of the first two groups is the `srLedger` filter bitmask: add new kinds at the end.
+     */
     DATA_TYPES: [
       [
         "sortie",

@@ -19,6 +19,31 @@
   const findSortieFilter = (filter) => Constants.SORTIE_FILTERS.find((entry) => entry.value === filter)
     || Constants.SORTIE_FILTERS[0];
 
+  /**
+   * Read the saved selection. A bad field is `undefined`, so its default stays.
+   * @returns {?{durationIndex: (number|undefined), rate: (number|undefined), scope: (boolean|undefined), filters: (number|undefined)}}
+   */
+  const readSettings = () => {
+    let saved;
+    try {
+      saved = localStorage.getObject(Constants.SETTINGS_KEY);
+    } catch (error) {
+      return null;
+    }
+    if (!saved || typeof saved !== "object") {
+      return null;
+    }
+    const isInteger = (value) => typeof value === "number" && Number.isInteger(value);
+    return {
+      durationIndex: isInteger(saved.duration) && Constants.DURATIONS[saved.duration]
+        ? saved.duration
+        : undefined,
+      rate: typeof saved.rate === "number" && isFinite(saved.rate) ? saved.rate : undefined,
+      scope: typeof saved.scope === "boolean" ? saved.scope : undefined,
+      filters: isInteger(saved.filters) ? saved.filters : undefined,
+    };
+  };
+
   KC3Strategy2.components.Ledger = KC3Strategy2.loadComponent(
     "components/ledger/ledger.html",
     {
@@ -147,6 +172,7 @@
         Utils.buildMapCaches(maps, state);
         this.worlds = Utils.buildWorldOptions(state, maps);
         this.filters = Object.assign({}, state.filters);
+        this.restoreSettings();
         this.loadInitialData();
       },
       beforeUnmount() {
@@ -158,6 +184,39 @@
         },
         toggleHelp() {
           this.helpVisible = !this.helpVisible;
+        },
+        /** Apply the saved selection. The dates always start at the current hour. */
+        restoreSettings() {
+          const saved = readSettings();
+          if (!saved) {
+            return;
+          }
+          if (saved.filters !== undefined) {
+            this.filters = Utils.maskToFilters(saved.filters);
+          }
+          if (saved.scope !== undefined) {
+            this.scope = saved.scope;
+          }
+          if (saved.durationIndex !== undefined) {
+            this.duration = Constants.DURATIONS[saved.durationIndex].duration;
+          }
+          if (saved.rate !== undefined) {
+            this.rate = Math.floor(saved.rate);
+          }
+          this.clampRate();
+        },
+        /** Keep the length inside 1..rateMax of the current range. */
+        clampRate() {
+          this.rate = Math.min(this.rateMax, Math.max(1, this.rate));
+        },
+        /** Save the selection, without the dates and the sortie group. */
+        saveSettings() {
+          localStorage.setObject(Constants.SETTINGS_KEY, {
+            duration: Constants.DURATIONS.indexOf(findDuration(this.duration)),
+            rate: this.rate,
+            scope: this.scope,
+            filters: Utils.filtersToMask(this.filters),
+          });
         },
         /**
          * Load the sortie map ranges once, on first use. They read every full
@@ -187,6 +246,12 @@
               this.durationOptions = Constants.DURATIONS.map((option) => Object.assign({
                 visible: totalDays >= option.requiredDays,
               }, option));
+              // A saved range can be hidden when the history is too short
+              const current = this.durationOptions.find((option) => option.duration === this.duration);
+              if (!current || !current.visible) {
+                this.duration = 1;
+                this.clampRate();
+              }
 
               // Configure EO period options from the oldest ledger hour
               const dr = [
@@ -379,6 +444,7 @@
         },
         setFilter(kind, event) {
           this.filters[kind] = event.target.checked;
+          this.saveSettings();
           this.refreshLocal();
         },
         resetSortieFilter() {
@@ -394,12 +460,14 @@
           if (value) {
             this.resetSortieFilter();
           }
-          this.rate = Math.min(this.rateMax, Math.max(1, this.rate));
+          this.clampRate();
+          this.saveSettings();
           this.updateDateMaximum();
           this.refresh();
         },
         setScope(value) {
           this.scope = value;
+          this.saveSettings();
           this.updateDateMaximum();
           this.refresh();
         },
@@ -416,6 +484,7 @@
           const value = Number(event.target.value);
           this.rate = Math.min(this.rateMax, Math.max(1, isFinite(value) ? value : this.rate));
           event.target.value = this.rate;
+          this.saveSettings();
           this.updateDateMaximum();
         },
         onDateSourceChange(event) {
