@@ -106,5 +106,17 @@ KC3Strategy2.constants = (() => {
         ],
       },
     ],
+    /** First event world with the casual difficulty (Winter 2018); game `diff` values shift +1 from here. */
+    CASUAL_IMPL_WORLD: 41,
+    /**
+     * Event difficulties, lowest first. From CASUAL_IMPL_WORLD the game `diff` is index + 1
+     * (casual 1 .. hard 4); before it, casual does not exist and `diff` is index (easy 1 .. hard 3).
+     */
+    DIFFICULTIES: [
+      "casual",
+      "easy",
+      "normal",
+      "hard",
+    ],
   };
 })();

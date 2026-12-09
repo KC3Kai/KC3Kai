@@ -10,13 +10,6 @@
   /** Arrow zone width in sortie-log-maps.css: keep the selected box out from under it */
   const ARROW_ZONE = 40;
 
-  const DIFF_LABELS = [
-    "EventRankCasualAbbr",
-    "EventRankEasyAbbr",
-    "EventRankNormalAbbr",
-    "EventRankHardAbbr",
-  ];
-
   KC3Strategy2.components.SortieLogMaps = KC3Strategy2.loadComponent(
     "components/sortie-log-maps/sortie-log-maps.html",
     {
@@ -119,10 +112,8 @@
         applyGauge(entry, element, world, map) {
           const worldNumber = Number(world);
           const isEvent = this.isEvent;
-          const difficultyLabel = DIFF_LABELS[element.difficulty
-            - (worldNumber >= Constants.CASUAL_IMPL_WORLD ? 1 : 0)];
           entry.title = (isEvent ? "E" : world) + "-" + map + " "
-            + (difficultyLabel ? KC3Meta.term(difficultyLabel) : "");
+            + KC3Strategy2.utils.difficultyAbbr(worldNumber, element.difficulty);
           // Add mini map preview tooltip to normal world maps
           if (!isEvent && map) {
             entry.preview = true;
@@ -143,21 +134,7 @@
             entry.classes.cleared = true;
             if (isEvent) {
               // New difficulty 'Casual' added since Winter 2018, and ID shifted +1
-              const difficultyNames = worldNumber >= Constants.CASUAL_IMPL_WORLD
-                ? [
-                  "",
-                  "casual",
-                  "easy",
-                  "normal",
-                  "hard",
-                ]
-                : [
-                  "",
-                  "easy",
-                  "normal",
-                  "hard",
-                ];
-              const difficultyClass = difficultyNames[element.difficulty] || "";
+              const difficultyClass = KC3Strategy2.utils.difficultyName(worldNumber, element.difficulty);
               if (difficultyClass) {
                 entry.classes[difficultyClass] = true;
               }

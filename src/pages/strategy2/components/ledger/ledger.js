@@ -14,36 +14,6 @@
    */
   const inputMs = (text) => Date.parse(text + "Z");
 
-  const findDuration = (duration) => Constants.DURATIONS.find((entry) => entry.duration === duration)
-    || Constants.DURATIONS[0];
-  const findSortieFilter = (filter) => Constants.SORTIE_FILTERS.find((entry) => entry.value === filter)
-    || Constants.SORTIE_FILTERS[0];
-
-  /**
-   * Read the saved selection. A bad field is `undefined`, so its default stays.
-   * @returns {?{durationIndex: (number|undefined), rate: (number|undefined), scope: (boolean|undefined), filters: (number|undefined)}}
-   */
-  const readSettings = () => {
-    let saved;
-    try {
-      saved = localStorage.getObject(Constants.SETTINGS_KEY);
-    } catch (error) {
-      return null;
-    }
-    if (!saved || typeof saved !== "object") {
-      return null;
-    }
-    const isInteger = (value) => typeof value === "number" && Number.isInteger(value);
-    return {
-      durationIndex: isInteger(saved.duration) && Constants.DURATIONS[saved.duration]
-        ? saved.duration
-        : undefined,
-      rate: typeof saved.rate === "number" && isFinite(saved.rate) ? saved.rate : undefined,
-      scope: typeof saved.scope === "boolean" ? saved.scope : undefined,
-      filters: isInteger(saved.filters) ? saved.filters : undefined,
-    };
-  };
-
   KC3Strategy2.components.Ledger = KC3Strategy2.loadComponent(
     "components/ledger/ledger.html",
     {
@@ -94,7 +64,7 @@
           return Constants.DATA_TYPES[1];
         },
         durationInfo() {
-          return findDuration(this.duration);
+          return Utils.findDuration(this.duration);
         },
         rateMax() {
           switch (this.duration) {
@@ -118,7 +88,7 @@
         },
         sortieGroupClasses() {
           return [
-            findSortieFilter(Number(this.sortieFilter)).groupClass,
+            Utils.findSortieFilter(Number(this.sortieFilter)).groupClass,
             this.mapClearState,
             this.worldClearState,
           ];
@@ -186,7 +156,7 @@
         },
         /** Apply the saved selection. The dates always start at the current hour. */
         restoreSettings() {
-          const saved = readSettings();
+          const saved = Utils.readSettings();
           if (!saved) {
             return;
           }
@@ -210,11 +180,11 @@
         },
         /** Save the selection, without the dates and the sortie group. */
         saveSettings() {
-          localStorage.setObject(Constants.SETTINGS_KEY, {
-            duration: Constants.DURATIONS.indexOf(findDuration(this.duration)),
+          Utils.saveSettings({
+            duration: this.duration,
             rate: this.rate,
             scope: this.scope,
-            filters: Utils.filtersToMask(this.filters),
+            filters: this.filters,
           });
         },
         /**
@@ -336,7 +306,7 @@
               upper = +Infinity;
               break;
             case !this.scope: {
-              const duration = findDuration(this.duration);
+              const duration = Utils.findDuration(this.duration);
               const args = [this.rate];
               const next = new Date(lower);
               if (this.duration & 2) {
@@ -526,7 +496,7 @@
           if (this.scope) {
             nextStep = sourceMs + step * 3600 * 1000;
           } else {
-            const duration = findDuration(this.duration);
+            const duration = Utils.findDuration(this.duration);
             const current = new Date(sourceMs);
             const args = [step, false, null];
             if (duration.key === "Week") {

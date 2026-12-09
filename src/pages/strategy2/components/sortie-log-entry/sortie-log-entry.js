@@ -99,15 +99,15 @@
           if (KC3Meta.isEventWorld(this.sortie.world)) {
             diff = diff || this.mapInfo.difficulty || 0;
           }
-          if (!diff) {
+          const name = KC3Strategy2.utils.difficultyName(this.sortie.world, diff);
+          if (!name) {
             return {
               marker: 0,
               title: "",
             };
           }
-          const marker = this.sortie.world >= Constants.CASUAL_IMPL_WORLD
-            ? (diff === 1 ? "1C" : diff - 1)
-            : diff;
+          // EventHistoryRank terms: casual 1C, easy 1, normal 2, hard 3
+          const marker = name === "casual" ? "1C" : KC3Strategy2.constants.DIFFICULTIES.indexOf(name);
           return {
             marker,
             title: KC3Meta.term("EventHistoryRank" + marker),

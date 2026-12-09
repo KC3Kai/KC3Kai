@@ -57,6 +57,64 @@ KC3Strategy2.ledgerUtils = (() => {
     return filters;
   }, {});
 
+  /**
+   * The DURATIONS entry of a duration value, or the first one.
+   * @param {number} duration
+   * @returns {Object}
+   */
+  const findDuration = (duration) => Constants.DURATIONS.find((entry) => entry.duration === duration)
+    || Constants.DURATIONS[0];
+
+  /**
+   * The SORTIE_FILTERS entry of a filter value, or the first one.
+   * @param {number} filter
+   * @returns {Object}
+   */
+  const findSortieFilter = (filter) => Constants.SORTIE_FILTERS.find((entry) => entry.value === filter)
+    || Constants.SORTIE_FILTERS[0];
+
+  // #endregion
+
+  // #region SETTINGS
+
+  /**
+   * Read the saved selection. A bad field is `undefined`, so its default stays.
+   * @returns {?{durationIndex: (number|undefined), rate: (number|undefined), scope: (boolean|undefined), filters: (number|undefined)}}
+   */
+  const readSettings = () => {
+    let saved;
+    try {
+      saved = localStorage.getObject(Constants.SETTINGS_KEY);
+    } catch (error) {
+      return null;
+    }
+    if (!saved || typeof saved !== "object") {
+      return null;
+    }
+    const isInteger = (value) => typeof value === "number" && Number.isInteger(value);
+    return {
+      durationIndex: isInteger(saved.duration) && Constants.DURATIONS[saved.duration]
+        ? saved.duration
+        : undefined,
+      rate: typeof saved.rate === "number" && isFinite(saved.rate) ? saved.rate : undefined,
+      scope: typeof saved.scope === "boolean" ? saved.scope : undefined,
+      filters: isInteger(saved.filters) ? saved.filters : undefined,
+    };
+  };
+
+  /**
+   * Save the selection, without the dates and the sortie group.
+   * @param {{duration: number, rate: number, scope: boolean, filters: Object<string, boolean>}} selection
+   */
+  const saveSettings = ({ duration, rate, scope, filters }) => {
+    localStorage.setObject(Constants.SETTINGS_KEY, {
+      duration: Constants.DURATIONS.indexOf(findDuration(duration)),
+      rate,
+      scope,
+      filters: filtersToMask(filters),
+    });
+  };
+
   // #endregion
 
   // #region STATE
@@ -1203,6 +1261,10 @@ KC3Strategy2.ledgerUtils = (() => {
     properCase,
     filtersToMask,
     maskToFilters,
+    findDuration,
+    findSortieFilter,
+    readSettings,
+    saveSettings,
     createState,
     LedgerBuffer,
     calculateRating,

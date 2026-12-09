@@ -2,27 +2,9 @@
   "use strict";
   /* global KC3Strategy2 */
 
-  const RANK_NAMES = [
-    "SS",
-    "S",
-    "A",
-    "B",
-  ];
-  const RANK_OPTIONS = [
-    "SAB",
-    "SA",
-    "S",
-    "A",
-    "B",
-  ];
-  const DIFF_OPTIONS = [
-    "hard",
-    "normal",
-    "easy",
-    "casual",
-  ];
-  // Fake stype ID 100 represents useitem (mainly food)
-  const USEITEM_STYPE = 100;
+  const Constants = KC3Strategy2.shipdropConstants;
+  const Utils = KC3Strategy2.shipdropUtils;
+  const { RANK_NAMES, RANK_OPTIONS, DIFF_OPTIONS, USEITEM_STYPE } = Constants;
 
   KC3Strategy2.components.Shipdrop = KC3Strategy2.loadComponent(
     "components/shipdrop/shipdrop.html",
@@ -93,9 +75,10 @@
             // for normal maps
             0: true,
           };
-          // difficulties reversed order: casual -> easy -> normal -> hard
           this.diffValues.forEach((value, index) => {
-            diffFilter[(this.world >= 41 ? 4 : 3) - index] = value;
+            const diff = KC3Strategy2.utils.difficultyValue(this.world, DIFF_OPTIONS[index]);
+            // casual has no value before world 41: keep the normal maps entry
+            if (diff) diffFilter[diff] = value;
           });
           return diffFilter;
         },
@@ -209,6 +192,17 @@
         this.world = Number(params.get("world")) || 0;
         this.map = Number(params.get("map")) || 0;
         this.maps = KC3Strategy2.utils.loadSortedMaps();
+        const saved = Utils.readSettings(localStorage.getObject("maps") || {});
+        if (saved) {
+          // Hash world/map win over the saved ones
+          if ((!this.world || !this.map) && saved.world !== undefined) {
+            this.world = saved.world;
+            this.map = saved.map;
+            this.syncRoute();
+          }
+          if (saved.rankIndex !== undefined) this.rankValue = saved.rankIndex;
+          if (saved.diffValues !== undefined) this.diffValues = saved.diffValues;
+        }
         const shipFilter = {};
         this.stypes.forEach((stype) => {
           shipFilter[stype.id] = true;
@@ -231,17 +225,35 @@
         changeWorld(event) {
           this.world = Number(event.target.value) || 0;
           this.map = 0;
+          this.syncRoute();
+          // No map yet: clear the drops of the previous map
+          this.reloadMapShipDrop();
+          this.$nextTick(() => {
+            // The side menu keeps the page tall: without this, the short page stays above the view
+            window.scrollTo({ top: 0, behavior: "instant" });
+            // Open the map list once it has the options of the new world
+            if (this.world) KC3Strategy2.utils.openPicker(this.$el.querySelector(".map_list"));
+          });
         },
         changeMap(event) {
           this.map = Number(event.target.value) || 0;
+          this.syncRoute();
+          this.saveSettings();
+          this.reloadMapShipDrop();
+        },
+        /** Put the world and map in the hash, without a remount. */
+        syncRoute() {
           const url = new URL(window.location.href);
           url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute("shipdrop", {
-            world: this.world,
-            map: this.map,
-          });
+          const params = {};
+          if (this.world) params.world = this.world;
+          if (this.map) params.map = this.map;
+          url.hash = KC3Strategy2.utils.hashRoute("shipdrop", params);
           window.history.replaceState(null, "", url.href);
-          this.reloadMapShipDrop();
+        },
+        selectRank(index) {
+          this.rankValue = index;
+          this.saveSettings();
         },
         /** Alt-click keeps only this ship type. */
         toggleStype(stype, event) {
@@ -254,8 +266,22 @@
             this.shipFilter[stype] = !this.shipFilter[stype];
           }
         },
+        /** Whether this world has the difficulty (no casual before world 41). */
+        hasDiff(name) {
+          return !!KC3Strategy2.utils.difficultyValue(this.world, name);
+        },
         toggleDiff(index) {
           this.diffValues[index] = !this.diffValues[index];
+          this.saveSettings();
+        },
+        /** Save the selection. World and map change only when both are set. */
+        saveSettings() {
+          Utils.saveSettings({
+            world: this.world,
+            map: this.map,
+            rankIndex: this.rankValue,
+            diffValues: this.diffValues,
+          });
         },
         /** Date inputs apply on blur, like the classic room. */
         changeDate(field, event) {

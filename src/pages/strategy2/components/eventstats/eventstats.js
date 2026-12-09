@@ -487,12 +487,6 @@
             });
           };
 
-          const difficulties = [
-            "Casual",
-            "Easy",
-            "Normal",
-            "Hard",
-          ];
           let totalCost = stats.lbConsumption;
           if (totalCost.length == 0) {
             totalCost = [
@@ -513,14 +507,9 @@
               continue;
             }
             const mapdata = maps[`m${world}${mapnum}`] || {};
-            let difficulty = mapdata.difficulty;
-            // Casual offset implemented from Winter 2018 onwards
-            if (world < 41) {
-              difficulty += 1;
-            }
             rows.push({
               kind: "group",
-              title: `E${mapnum}${KC3Meta.term(`EventRank${difficulties[difficulty - 1]}Abbr`)}`,
+              title: `E${mapnum}${KC3Strategy2.utils.difficultyAbbr(world, mapdata.difficulty)}`,
             });
 
             if (stats.clearConsumption[mapnum] && world > 38) {

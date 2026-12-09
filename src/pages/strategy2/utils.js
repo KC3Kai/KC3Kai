@@ -80,6 +80,21 @@ KC3Strategy2.utils = (() => {
     $("head").append(link);
   };
 
+  /**
+   * Open the dropdown of a `<select>`, like a user click. Needs a recent user action
+   * (call it from a change or click handler). Does nothing on Chrome before 121
+   * (no `HTMLSelectElement.showPicker`) or when the browser refuses.
+   * @param {?HTMLSelectElement} element
+   */
+  const openPicker = (element) => {
+    if (!element || typeof element.showPicker !== "function") return;
+    try {
+      element.showPicker();
+    } catch (error) {
+      // NotAllowedError without user activation, NotSupportedError when hidden or disabled
+    }
+  };
+
   // #endregion
 
   // #region LIFECYCLE
@@ -223,6 +238,55 @@ KC3Strategy2.utils = (() => {
 
   // #endregion
 
+  // #region DIFFICULTY
+
+  /**
+   * Shift from a game `diff` value to its `constants.DIFFICULTIES` index:
+   * 0 for event worlds before casual (easy 1 .. hard 3), else 1 (casual 1 .. hard 4).
+   * Non-event worlds use the new set, like the classic encounters page.
+   * @param {number} world
+   * @returns {number}
+   */
+  const difficultyShift = (world) => (
+    KC3Meta.isEventWorld(world) && world < KC3Strategy2.constants.CASUAL_IMPL_WORLD ? 0 : 1
+  );
+
+  /**
+   * Game `diff` value of a difficulty name in a world.
+   * @param {number} world
+   * @param {string} name - a `constants.DIFFICULTIES` entry
+   * @returns {number} 0 when the world has no such difficulty (casual before world 41)
+   */
+  const difficultyValue = (world, name) => {
+    const index = KC3Strategy2.constants.DIFFICULTIES.indexOf(name);
+    if (index < 0) return 0;
+    return index + difficultyShift(world);
+  };
+
+  /**
+   * Difficulty name of a game `diff` value in a world.
+   * @param {number} world
+   * @param {number} diff - game `diff` / `api_rank`, 0 for none
+   * @returns {string} a `constants.DIFFICULTIES` entry, or "" for none or unknown
+   */
+  const difficultyName = (world, diff) => {
+    if (!diff) return "";
+    return KC3Strategy2.constants.DIFFICULTIES[diff - difficultyShift(world)] || "";
+  };
+
+  /**
+   * Short difficulty label (`EventRank<Name>Abbr` term) of a game `diff` value.
+   * @param {number} world
+   * @param {number} diff
+   * @returns {string} "" for none or unknown
+   */
+  const difficultyAbbr = (world, diff) => {
+    const name = difficultyName(world, diff);
+    return name ? KC3Meta.term("EventRank" + name.charAt(0).toUpperCase() + name.slice(1) + "Abbr") : "";
+  };
+
+  // #endregion
+
   // #region TOOLTIP
 
   /** Fetched component templates, by URL */
@@ -287,11 +351,15 @@ KC3Strategy2.utils = (() => {
     openPage,
     formatDate,
     appendStyle,
+    openPicker,
     afterPaint,
     afterTheme,
     pinList,
     loadSortedMaps,
     mapPickerOptions,
+    difficultyValue,
+    difficultyName,
+    difficultyAbbr,
     renderHtml,
     componentTooltip,
     lazyTooltips,
