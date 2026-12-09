@@ -3,7 +3,6 @@
   /* global KC3Strategy2 */
 
   const ITEMS_PER_PAGE = 10;
-  const VISIBLE_PAGES = 9;
 
   // #region RECORD MODEL
 
@@ -155,6 +154,9 @@
   KC3Strategy2.components.Pvp = KC3Strategy2.loadComponent(
     "components/pvp/pvp.html",
     {
+      components: {
+        "page-nav": KC3Strategy2.components.PageNav,
+      },
       data: () => ({
         helpVisible: false,
         total: 0,
@@ -166,16 +168,6 @@
       computed: {
         totalPages() {
           return Math.ceil(this.total / ITEMS_PER_PAGE);
-        },
-        visiblePages() {
-          if (this.totalPages <= VISIBLE_PAGES) {
-            return Array.from({ length: this.totalPages }, (unused, index) => index + 1);
-          }
-          const start = Math.max(
-            1,
-            Math.min(this.page - Math.floor(VISIBLE_PAGES / 2), this.totalPages - VISIBLE_PAGES + 1)
-          );
-          return Array.from({ length: VISIBLE_PAGES }, (unused, index) => start + index);
         },
         countLine() {
           return KC3Meta.term("PvpHistoryPagingInfoLine").format(this.total, this.totalPages, ITEMS_PER_PAGE);
@@ -203,12 +195,6 @@
               this.showPage(1);
             }
           });
-        },
-        go(page) {
-          if (page < 1 || page > this.totalPages || page === this.page) {
-            return;
-          }
-          this.showPage(page);
         },
         /**
          * Show specific page.

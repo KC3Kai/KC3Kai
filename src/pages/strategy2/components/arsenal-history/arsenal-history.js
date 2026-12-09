@@ -36,6 +36,9 @@
   KC3Strategy2.components.ArsenalHistory = KC3Strategy2.loadComponent(
     "components/arsenal-history/arsenal-history.html",
     {
+      components: {
+        "page-nav": KC3Strategy2.components.PageNav,
+      },
       props: {
         mode: { type: String, required: true },
       },
@@ -68,17 +71,6 @@
         },
         totalPages() {
           return Math.ceil(this.filteredItems / this.itemsPerPage);
-        },
-        visiblePages() {
-          const count = Constants.VISIBLE_PAGES;
-          if (this.totalPages <= count) {
-            return Array.from({ length: this.totalPages }, (unused, index) => index + 1);
-          }
-          const start = Math.max(
-            1,
-            Math.min(this.page - Math.floor(count / 2), this.totalPages - count + 1)
-          );
-          return Array.from({ length: count }, (unused, index) => start + index);
         },
         /** The paging term has spans named after the values they show. */
         pagingInfoHtml() {
@@ -287,12 +279,6 @@
 
         // #region PAGES
 
-        go(pageNumber) {
-          if (pageNumber < 1 || pageNumber > this.totalPages || pageNumber === this.page) {
-            return;
-          }
-          this.showPage(pageNumber);
-        },
 
         // #endregion
 

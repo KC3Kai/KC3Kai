@@ -3,7 +3,6 @@
   /* global KC3Strategy2 */
 
   const ITEMS_PER_PAGE = 20;
-  const VISIBLE_PAGES = 9;
   const ENTRY_BACKGROUNDS = {
     error: "bg-danger",
     warn: "bg-warning",
@@ -124,6 +123,9 @@
   KC3Strategy2.components.Logger = KC3Strategy2.loadComponent(
     "components/logger/logger.html",
     {
+      components: {
+        "page-nav": KC3Strategy2.components.PageNav,
+      },
       data: () => ({
         filterState,
         searchInput: filterState.logSearch,
@@ -134,16 +136,6 @@
       computed: {
         totalPages() {
           return Math.max(Math.ceil(this.total / ITEMS_PER_PAGE), 1);
-        },
-        visiblePages() {
-          if (this.totalPages <= VISIBLE_PAGES) {
-            return Array.from({ length: this.totalPages }, (unused, index) => index + 1);
-          }
-          const start = Math.max(
-            1,
-            Math.min(this.page - Math.floor(VISIBLE_PAGES / 2), this.totalPages - VISIBLE_PAGES + 1)
-          );
-          return Array.from({ length: VISIBLE_PAGES }, (unused, index) => start + index);
         },
       },
       mounted() {
@@ -163,12 +155,6 @@
               return this.renderPage(1);
             })
             .catch(this.logError);
-        },
-        go(page) {
-          if (page < 1 || page > this.totalPages || page === this.page) {
-            return;
-          }
-          this.renderPage(page);
         },
         renderPage(pageNumber) {
           this.page = pageNumber;

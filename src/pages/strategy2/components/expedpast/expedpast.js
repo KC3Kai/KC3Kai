@@ -3,7 +3,6 @@
   /* global KC3Strategy2 */
 
   const ITEMS_PER_PAGE = 20;
-  const VISIBLE_PAGES = 9;
   // The world boxes, in the classic order
   const WORLDS = [
     1,
@@ -157,6 +156,9 @@
   KC3Strategy2.components.Expedpast = KC3Strategy2.loadComponent(
     "components/expedpast/expedpast.html",
     {
+      components: {
+        "page-nav": KC3Strategy2.components.PageNav,
+      },
       data: () => ({
         helpVisible: false,
         worldBoxes: [],
@@ -215,16 +217,6 @@
         },
         totalPages() {
           return Math.ceil(this.filtered.length / ITEMS_PER_PAGE);
-        },
-        visiblePages() {
-          if (this.totalPages <= VISIBLE_PAGES) {
-            return Array.from({ length: this.totalPages }, (unused, index) => index + 1);
-          }
-          const start = Math.max(
-            1,
-            Math.min(this.page - Math.floor(VISIBLE_PAGES / 2), this.totalPages - VISIBLE_PAGES + 1)
-          );
-          return Array.from({ length: VISIBLE_PAGES }, (unused, index) => start + index);
         },
         countLine() {
           const [gs, ns] = this.filtered.reduce((tuple, exped) => {
@@ -308,12 +300,6 @@
             this.fleetFilters = this.fleetFilters.filter((value) => value !== fleet);
           }
           event.target.checked = this.fleetFilters.includes(fleet);
-        },
-        go(pageNumber) {
-          if (pageNumber < 1 || pageNumber > this.totalPages || pageNumber === this.page) {
-            return;
-          }
-          this.page = pageNumber;
         },
         /** Open the fleet of this expedition in the fleet manager; Ctrl or Cmd opens a new tab. */
         openFleet(id, event) {
