@@ -563,25 +563,19 @@
               });
               // Only available for current fleet as no ship attribute omitted
               if (this.viewType === "current" && ship.exists()) {
-                KC3QueueManager.deferTooltip(() => {
-                  if (!shipEl.isConnected) {
-                    return;
-                  }
-                  // Show a rich text tool-tip like stats in game
-                  const tooltipBox = ship.htmlTooltip($(this.$refs.tooltipTemplate).clone());
-                  const hover = $(shipEl).find(".ship_hover");
-                  if (hover.tooltip("instance") !== undefined) {
-                    hover.tooltip("destroy");
-                  }
-                  hover.tooltip({
-                    position: {
-                      my: "left top",
-                      at: "right+10 top",
-                    },
-                    items: "div",
-                    content: tooltipBox.prop("outerHTML"),
-                    open: KC3Ship.onShipTooltipOpen,
-                  });
+                const template = this.$refs.tooltipTemplate;
+                const hover = $(shipEl).find(".ship_hover");
+                hover.tooltipIfAny("destroy");
+                // Show a rich text tool-tip like stats in game, built only when it opens.
+                // A closure: with items "div" jQuery UI may call content on a child div.
+                hover.tooltip({
+                  position: {
+                    my: "left top",
+                    at: "right+10 top",
+                  },
+                  items: "div",
+                  content: () => ship.htmlTooltip($(template).clone()).prop("outerHTML"),
+                  open: KC3Ship.onShipTooltipOpen,
                 });
               }
             });

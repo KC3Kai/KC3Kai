@@ -296,8 +296,8 @@
             "loaded",
           ].some((className) => mapElm.classList.contains(className));
           if (done && !refreshCache) {
-            if (fromClick && $(mapElm).tooltip("instance")) {
-              $(mapElm).tooltip("open");
+            if (fromClick) {
+              $(mapElm).tooltipIfAny("open");
             }
             return;
           }
@@ -325,8 +325,8 @@
         showLedger(mapElm, fromClick, refreshCache) {
           const $map = $(mapElm);
           $map.addClass("loading");
-          if (fromClick && $map.tooltip("instance")) {
-            $map.tooltip("close");
+          if (fromClick) {
+            $map.tooltipIfAny("close");
           }
           const sortieId = this.sortie.id;
           const world = this.sortie.world;
@@ -408,8 +408,8 @@
                 this.ledgerTips.set(sortieId, "");
               }
               $map.removeClass("queued loading").addClass("loaded");
-              if (fromClick && $map.tooltip("instance")) {
-                $map.tooltip("open");
+              if (fromClick) {
+                $map.tooltipIfAny("open");
               }
             });
         },

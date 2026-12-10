@@ -334,7 +334,7 @@ KC3Strategy2.utils = (() => {
   const lazyTooltips = (root) => {
     root.addEventListener("mouseover", (event) => {
       const target = event.target.closest("[title]:not([disabled])");
-      if (!target || !root.contains(target) || $(target).tooltip("instance") !== undefined) {
+      if (!target || !root.contains(target) || $(target).tooltip("instance")) {
         return;
       }
       // The new widget did not see this mouseover: open it with this event

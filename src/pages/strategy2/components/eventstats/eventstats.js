@@ -60,11 +60,7 @@
         this.loadEventStatistics();
       },
       beforeUnmount() {
-        $(this.$el).find(".memorial .icon img").each(function () {
-          if ($(this).tooltip("instance") !== undefined) {
-            $(this).tooltip("destroy");
-          }
-        });
+        $(this.$el).find(".memorial .icon img").tooltipIfAny("destroy");
       },
       methods: {
         /** Keep the hash in the `#eventstats?world=NN` form. */
