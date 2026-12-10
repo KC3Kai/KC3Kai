@@ -113,6 +113,8 @@
   };
 
   $(document).ready(() => {
+    // Panel links open the SR version used last
+    localStorage.srRecentVersion = "2";
     ConfigManager.load();
     KC3Master.init();
     KC3Meta.init("../../data/", true);

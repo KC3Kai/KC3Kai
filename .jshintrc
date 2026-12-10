@@ -2,6 +2,7 @@
 	"globals": {
 		"PS": true,
 		"ExpeditionHelper": true,
+		"StrategyRoomHelper": true,
 		"ConfigManager": true,
 		"KC3QueueManager": true,
 		"KC3GearManager": true,

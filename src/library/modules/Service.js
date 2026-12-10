@@ -443,17 +443,18 @@ See Manifest File [manifest.json] under "background" > "scripts"
 			different with `request.path`, no prefix of Strategy Room path needed
 		------------------------------------------*/
 		"strategyRoomPage" :function(request, sender, response){
-			var sroomUrlPrefix = "pages/strategy/strategy.html";
+			// Open the SR version used last
+			var sroomPath = StrategyRoomHelper.resolvePath(request.tabPath, localStorage.srRecentVersion);
 			var tabId = 0;
 			// Find first existed SRoom page tab
 			chrome.tabs.query({
-				url: chrome.runtime.getURL(sroomUrlPrefix)
+				url: chrome.runtime.getURL(sroomPath.split("#")[0]) + "*"
 			}, function(tabs){
 				if(!!tabs[0]){
 					tabId = tabs[0].id;
 					// Found existed tab, update url and activate it
 					chrome.tabs.update(tabId, {
-						url: chrome.runtime.getURL(sroomUrlPrefix + "#" + request.tabPath),
+						url: chrome.runtime.getURL(sroomPath),
 						active: true
 					}, function(tab) {
 						tabId = tab.id;
@@ -461,7 +462,7 @@ See Manifest File [manifest.json] under "background" > "scripts"
 				} else {
 					// No existed tab, create new
 					chrome.tabs.create({
-						url: chrome.runtime.getURL(sroomUrlPrefix + "#" + request.tabPath)
+						url: chrome.runtime.getURL(sroomPath)
 					}, function(tab){
 						tabId = tab.id;
 					});
