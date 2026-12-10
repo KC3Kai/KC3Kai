@@ -1,0 +1,124 @@
+/* #region ID PICKER */
+
+.id_picker {
+  position: relative;
+  width: 260px;
+  font-size: 12px;
+}
+
+.id_picker_input,
+.id_picker_picked {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+.id_picker_picked,
+.id_picker_option {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/*
+Center the letters, not the line box: fonts put the glyphs at different heights
+(Japanese system fonts sit low next to the icon). Older Chrome ignores it.
+*/
+.id_picker_picked > span {
+  text-box: trim-both cap alphabetic;
+  /* Clip only sideways (for the ellipsis): the letters reach above and below the trimmed box */
+  overflow-x: clip;
+  overflow-y: visible;
+  /* clip, unlike hidden, keeps the flex item from shrinking below its text */
+  min-width: 0;
+}
+
+.id_picker_id {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+/* Right aligned to the longest shown id, so the icons line up; the picked item has no column */
+.id_picker_list .id_picker_id {
+  min-width: calc(var(--id-chars) * 1ch);
+  text-align: right;
+}
+
+.id_picker_icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  /* Always a circle, as the ship icons in the lists (global .shipiconbox img) */
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  overflow-clip-margin: unset;
+}
+
+.id_picker_name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.id_picker_text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+/* Raw names can be long: own line under the name */
+.id_picker_raw {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.id_picker_clear {
+  margin-left: auto;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.id_picker_list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 100;
+  width: max-content;
+  min-width: 100%;
+  max-width: 420px;
+  max-height: 300px;
+  margin: 2px 0 0;
+  padding: 2px 0;
+  overflow-y: auto;
+  list-style: none;
+  /* Background from the theme class bscolor3 (light or dark) */
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.id_picker_option {
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.id_picker_empty {
+  padding: 2px 6px;
+  opacity: 0.7;
+}
+
+.id_picker_option.active {
+  background: rgba(100, 150, 255, 0.3);
+}
+
+/* #endregion */

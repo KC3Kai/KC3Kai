@@ -24,6 +24,7 @@ KC3Strategy2.managementConstants = (() => {
       "srJukebox",
       "srLedger",
       "srShipdrop",
+      "srAkashi",
       // history/cached in-game data
       "fleets",
       "gears",

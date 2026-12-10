@@ -344,6 +344,66 @@ KC3Strategy2.utils = (() => {
 
   // #endregion
 
+  // #region SEARCH
+
+  /**
+   * Prepare an option for `searchIdName`: call once per option, not per search.
+   * @param {{id: number, name: string, raw: string, icon: string}} option
+   * @return {Object} the option with `idText` and a lowercased search `key`
+   */
+  const searchOption = (option) => Object.assign({}, option, {
+    idText: String(option.id),
+    key: (option.name + "\n" + option.raw).toLowerCase(),
+  });
+
+  /**
+   * Find options by id or name: exact id first, then ids that hold the text,
+   * then names or raw names that hold it (case-insensitive); id asc in a group.
+   * An empty query returns all options: the `recent` ids first, in their order, then the rest by id.
+   * @param {string} query - typed text
+   * @param {Object[]} options - results of `searchOption`
+   * @param {number[]} [recent] - ids shown first for an empty query; ids not in `options` are skipped
+   * @return {Object[]} the matched options, sorted
+   */
+  const searchIdName = (query, options, recent = []) => {
+    const text = String(query || "").trim().toLowerCase();
+    const groups = [
+      [],
+      [],
+      [],
+    ];
+    options.forEach((option) => {
+      if (!text || option.idText === text) {
+        groups[0].push(option);
+      } else if (option.idText.includes(text)) {
+        groups[1].push(option);
+      } else if (option.key.includes(text)) {
+        groups[2].push(option);
+      }
+    });
+    const sorted = [].concat(...groups.map((group) => group.sort((a, b) => a.id - b.id)));
+    if (text || !recent.length) {
+      return sorted;
+    }
+    const byId = new Map(sorted.map((option) => [option.id, option]));
+    const first = recent.map((id) => byId.get(id)).filter((option) => option);
+    return first.concat(sorted.filter((option) => !recent.includes(option.id)));
+  };
+
+  /**
+   * Put an id first in a recent list: the old copy is removed, the list is cut at `max`.
+   * @param {number[]} ids - recent ids, newest first; not an array = empty
+   * @param {number} id - picked id; 0 changes nothing
+   * @param {number} max - most ids kept
+   * @return {number[]} a new list
+   */
+  const pushRecent = (ids, id, max) => {
+    const list = Array.isArray(ids) ? ids.filter((v) => v !== id) : [];
+    return (id ? [id].concat(list) : list).slice(0, max);
+  };
+
+  // #endregion
+
   return {
     parseRoute,
     hashRoute,
@@ -363,5 +423,8 @@ KC3Strategy2.utils = (() => {
     renderHtml,
     componentTooltip,
     lazyTooltips,
+    searchOption,
+    searchIdName,
+    pushRecent,
   };
 })();

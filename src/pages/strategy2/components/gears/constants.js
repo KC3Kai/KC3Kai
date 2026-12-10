@@ -79,15 +79,6 @@ KC3Strategy2.gearsConstants = (() => {
       total: ["EquipmentListSortByTotalOption", "EquipmentListSortByTotalTip"],
       ingame: ["EquipmentListSortByGameOption", "EquipmentListSortByGameTip"],
     },
-    DAYS: [
-      "sun",
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
-    ],
     /** Icon order when icons are grouped by type. */
     GROUPED_TYPES: [
       1,

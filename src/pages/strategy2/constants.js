@@ -118,5 +118,25 @@ KC3Strategy2.constants = (() => {
       "normal",
       "hard",
     ],
+    /** Weekday keys by JS `getDay()` index, as in `akashi.json`. */
+    WEEKDAY_KEYS: [
+      "sun",
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+    ],
+    /** Weekday display order, Monday first: JS `getDay()` indexes. */
+    WEEKDAY_ORDER: [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      0,
+    ],
   };
 })();

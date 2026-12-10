@@ -6,19 +6,10 @@
 
 .tab_akashi .controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 5px 10px;
   padding: 5px 10px;
-}
-
-.tab_akashi .controls .control {
-  width: 140px;
-  height: 20px;
-  line-height: 20px;
-  margin: 0 5px 0 0;
-  font-weight: bold;
-  font-size: 12px;
-  text-align: center;
-  border-radius: 7px;
 }
 
 .tab_akashi .controls .option {
@@ -36,6 +27,33 @@
 
 .tab_akashi .controls .option label {
   margin: 0;
+}
+
+.tab_akashi .controls .filters {
+  /* Own line; helper and gear stacked: labels in one column, inputs of the same width */
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 360px);
+  justify-content: start;
+  align-items: center;
+  gap: 5px 8px;
+}
+
+.tab_akashi .controls .filters .picker {
+  /* Label and picker become the grid cells */
+  display: contents;
+  font-weight: bold;
+}
+
+.tab_akashi .controls .picker .id_picker {
+  width: 100%;
+  font-weight: normal;
+}
+
+.tab_akashi .no_items {
+  padding: 10px;
+  text-align: center;
+  opacity: 0.7;
 }
 
 .tab_akashi .loading {
@@ -134,15 +152,32 @@
   vertical-align: top;
 }
 
-.tab_akashi .equipment .eq_name {
-  flex: none;
-  width: 152px;
-  height: 24px;
-  font-size: 12px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.tab_akashi .equipment .eq_title {
+  flex: 1 1 152px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 152px;
+  max-width: 320px;
   margin: 12px 5px 0 0;
+}
+
+.tab_akashi .equipment .eq_name {
+  padding-top: 4px;
+  line-height: 16px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.tab_akashi .equipment .eq_ext {
+  font-size: 11px;
+  color: #6cf;
+  text-decoration: none;
+}
+
+.tab_akashi .equipment .eq_ext:hover {
+  color: #9df;
+  text-decoration: underline;
 }
 
 .tab_akashi .equipment .eq_ships {

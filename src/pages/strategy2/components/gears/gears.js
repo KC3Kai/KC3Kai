@@ -178,13 +178,13 @@
             stats: Constants.ALL_PROPERTIES
               .map((statName) => this.slotitemStat(slotitem, statName))
               .filter((stat) => stat),
-            days: Constants.DAYS
+            days: KC3Strategy2.constants.WEEKDAY_KEYS
               .map((day, dayIndex) => {
                 const ships = this.upgrades[day] && this.upgrades[day][slotitem.id];
                 return Array.isArray(ships) && {
                   label: Date.getDayName(dayIndex),
                   title: ships.map((shipId) => KC3Meta.shipName(shipId)).join(", "),
-                  href: KC3Strategy2.utils.hashRoute("akashi", { day, id: slotitem.id }),
+                  href: KC3Strategy2.utils.hashRoute("akashi", { day, gear_id: slotitem.id }),
                   selected: dayIndex === dayOfWeek,
                 };
               })

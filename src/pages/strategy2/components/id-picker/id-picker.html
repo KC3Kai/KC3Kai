@@ -1,0 +1,22 @@
+<div class="id_picker">
+  <div v-if="picked && !open" class="id_picker_picked hover" :title="picked.raw" @click="edit">
+    <span class="id_picker_id">[{{ picked.id }}]</span>
+    <img class="id_picker_icon" :src="picked.icon" alt="">
+    <span class="id_picker_name">{{ picked.name }}</span>
+    <span class="id_picker_clear" @click.stop="pick(0)">&times;</span>
+  </div>
+  <input v-else ref="input" type="text" class="id_picker_input" :placeholder="placeholder" v-model="text"
+    @focus="open = true" @blur="close" @keydown="onKey">
+  <ul class="id_picker_list bscolor3" :style="{ '--id-chars': idChars }" v-if="matches.length || (open && text.trim() && emptyText)">
+    <li class="id_picker_empty" v-if="!matches.length">{{ emptyText }}</li>
+    <li v-for="(option, index) in matches" :key="option.id" class="id_picker_option" :class="{ active: index === active }"
+      @mousedown.prevent="pick(option.id)" @mouseenter="active = index">
+      <span class="id_picker_id">[{{ option.id }}]</span>
+      <img class="id_picker_icon" :src="option.icon" alt="" loading="lazy">
+      <span class="id_picker_text">
+        <span class="id_picker_name">{{ option.name }}</span>
+        <span class="id_picker_raw">{{ option.raw || '\u00a0' }}</span>
+      </span>
+    </li>
+  </ul>
+</div>

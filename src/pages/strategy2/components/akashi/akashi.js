@@ -1,81 +1,98 @@
 (() => {
   "use strict";
-  /* global KC3Strategy2 */
+  /* global KC3Strategy2, Vue */
 
-  const DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-  const STAR_LINES = [
-    ["0_5", "★+0~+5", 1],
-    ["6_9", "★+6~+9", 2],
-    ["max", "★max", 3],
-  ];
-
-  // #region HELPERS
-
-  const toAmountStr = (v) => (typeof v === "undefined" || v < 0 ? "?" : String(v));
-
-  const destructConsumeResource = (res4, res5) => {
-    let [itemName, itemCount] = Array.isArray(res4) ? res4[0] : [res4, res5];
-    itemName = typeof itemName === "string" || itemName > 0 ? itemName : null;
-    return [itemName, itemCount];
-  };
-
-  /** Array represents the id and name of useitem (not slotitem). */
-  const toSlotOrUseItem = (v) => (typeof v === "string" && v.startsWith("consumable")
-    ? [Number(v.match(/_(\d+)$/)[1]), KC3Meta.useItemName(v.match(/_(\d+)$/)[1])]
-    : KC3Master.slotitem(v));
-
-  const loadPriorities = () => {
-    let priorities = [];
-    try {
-      priorities = JSON.parse(localStorage.srAkashiPriorities || "[]");
-    } catch (error) {
-      priorities = [];
-    }
-    priorities = Array.isArray(priorities) ? priorities.map((v) => Number(v)).compact() : [];
-    localStorage.srAkashiPriorities = JSON.stringify(priorities);
-    return priorities;
-  };
-
-  // #endregion
+  const Constants = KC3Strategy2.akashiConstants;
+  const WEEKDAY_KEYS = KC3Strategy2.constants.WEEKDAY_KEYS;
+  const {
+    toAmountStr,
+    destructConsumeResource,
+    toSlotOrUseItem,
+    shipOption,
+    gearOption,
+    loadPriorities,
+    loadRecent,
+    saveRecent,
+  } = KC3Strategy2.akashiUtils;
 
   KC3Strategy2.components.Akashi = KC3Strategy2.loadComponent(
     "components/akashi/akashi.html",
     {
       components: {
         "page-title": KC3Strategy2.components.PageTitle,
+        "id-picker": KC3Strategy2.components.IdPicker,
       },
       data: () => ({
-        days: DAYS,
-        dayName: DAYS[Date.getJstDate().getDay()],
+        dayName: WEEKDAY_KEYS[Date.getJstDate().getDay()],
+        /** The day came from the route or a day click; today (JST) stays out of the route. */
+        dayPicked: false,
         hideNotImprovable: false,
         showEquippedLocked: false,
         priorities: [],
         sortedIds: [],
+        pickerOptionsMax: Constants.PICKER_OPTIONS_MAX,
         loaded: false,
         version: 0,
+        /** Picked helper ship master id, 0 = any. */
+        helperId: 0,
+        /** Picked gear master id, 0 = any. */
+        gearId: 0,
+        /** The helper follows the 2nd ship of fleet 1 until the user picks one. */
+        helperFollowsFleet: true,
+        fleetHelperId: 0,
+        /** Autocomplete options, built once after akashi.json loads (non-reactive items). */
+        helperOptions: [],
+        gearOptions: [],
+        /** Recent picked ids, newest first (`srAkashi`). */
+        helperRecent: [],
+        gearRecent: [],
       }),
       computed: {
-        dayLabels() {
-          return DAYS.map((day, index) => Date.getDayName(index).toUpperCase());
+        /** Weekday tabs, Monday first. */
+        weekdays() {
+          return KC3Strategy2.constants.WEEKDAY_ORDER.map((index) => ({
+            day: WEEKDAY_KEYS[index],
+            index,
+            label: Date.getDayName(index).toUpperCase(),
+          }));
+        },
+        /** Ids of the day that pass the helper and gear filters: rows are built only for these. */
+        filteredIds() {
+          const dayList = this.upgrades[this.dayName] || {};
+          return this.sortedIds.filter((itemId) => {
+            const ships = dayList[itemId] || [];
+            return (!this.gearId || itemId === this.gearId)
+              && (!this.helperId || !ships.length || ships.includes(this.helperId));
+          });
         },
         items() {
           if (!this.loaded) {
             return [];
           }
           this.version; // jshint ignore:line
-          return this.sortedIds.map((itemId) => this.buildItem(itemId));
+          return this.filteredIds.map((itemId) => this.buildItem(itemId));
+        },
+        /** Rows left after the filters and Improvable only. */
+        visibleCount() {
+          return this.items.filter((item) => !this.isHidden(item)).length;
         },
       },
       mounted() {
         this.upgrades = {};
         ConfigManager.load();
         this.showEquippedLocked = !!ConfigManager.sr_akashi_slock;
+        const recent = loadRecent();
+        this.helperRecent = recent.helper;
+        this.gearRecent = recent.gear;
         const params = KC3Strategy2.utils.parseRoute().params;
         const day = (params.get("day") || "").toLowerCase();
-        if (DAYS.includes(day)) {
+        if (WEEKDAY_KEYS.includes(day)) {
           this.dayName = day;
+          this.dayPicked = true;
         }
-        this.viewMasterId = Number(params.get("id")) || 0;
+        const routeHelperId = Number(params.get("helper_id")) || 0;
+        const routeGearId = Number(params.get("gear_id")) || 0;
+        window.addEventListener("focus", this.onFocus);
         this.cancelLoad = KC3Strategy2.utils.afterPaint(() => {
           fetch("../../data/akashi.json")
             .then((response) => response.json())
@@ -83,9 +100,23 @@
               if (this.unmounted) return;
               this.upgrades = upgrades;
               this.reload();
+              this.buildOptions();
+              this.fleetHelperId = this.readFleetHelper();
+              this.gearId = this.gearOptions.some((option) => option.id === routeGearId) ? routeGearId : 0;
+              // A known ship in the route wins over the fleet
+              if (routeHelperId && KC3Master.ship(routeHelperId)) {
+                this.helperId = routeHelperId;
+                this.helperFollowsFleet = false;
+              } else if (this.gearId) {
+                // Opened for one gear: show all its helpers, do not fill in the fleet ship
+                this.helperFollowsFleet = false;
+              } else {
+                this.helperId = this.fleetHelperId;
+              }
+              this.addHelperOption(this.helperId);
               this.sortDay();
               this.loaded = true;
-              this.scrollToItem();
+              this.syncRoute();
             })
             .catch((error) => console.error("Failed to load akashi.json", error));
         });
@@ -93,6 +124,7 @@
       beforeUnmount() {
         this.unmounted = true;
         this.cancelLoad();
+        window.removeEventListener("focus", this.onFocus);
       },
       methods: {
         /** Prepares latest player data. */
@@ -158,24 +190,29 @@
                 || a - b;
             });
         },
-        syncRoute(params) {
+        /**
+         * Write day, helper_id and gear_id to the route; zero ids are left out.
+         * A helper that follows the fleet and a day not picked stay out: a remount would read them as picks.
+         */
+        syncRoute() {
+          const params = {};
+          if (this.dayPicked) params.day = this.dayName;
+          if (this.helperId && !this.helperFollowsFleet) params.helper_id = this.helperId;
+          if (this.gearId) params.gear_id = this.gearId;
           const url = new URL(window.location.href);
           url.search = "";
           url.hash = KC3Strategy2.utils.hashRoute("akashi", params);
           window.history.replaceState(null, "", url.href);
         },
-        showDay(day) {
+        /** Filters stay on a day change; Alt-click also clears the gear filter. */
+        showDay(day, event) {
           this.dayName = day;
-          this.viewMasterId = 0;
-          this.syncRoute({ day });
+          this.dayPicked = true;
+          if (event && event.altKey) {
+            this.gearId = 0;
+          }
+          this.syncRoute();
           this.sortDay();
-        },
-        scrollToItem() {
-          if (!this.viewMasterId) return;
-          this.$nextTick(() => {
-            const target = document.getElementById(`akashi-${this.dayName}-${this.viewMasterId}`);
-            if (target) target.scrollIntoView();
-          });
         },
         toggleEquippedLocked(event) {
           this.showEquippedLocked = event.target.checked;
@@ -189,6 +226,82 @@
           return this.hideNotImprovable && (item.disabled || item.insufficient
             || (!this.showEquippedLocked && item.equipped));
         },
+
+        // #region FILTERS
+
+        /**
+         * Options of every regular ship (any ship can be the 2nd one; a ship that is
+         * no helper finds no items) and every known gear in akashi.json, all days.
+         */
+        buildOptions() {
+          const gearIds = new Set();
+          WEEKDAY_KEYS.forEach((day) => {
+            Object.keys(this.upgrades[day] || {}).forEach((itemId) => gearIds.add(Number(itemId)));
+          });
+          this.helperOptions = Vue.markRaw(Object.keys(KC3Master.all_ships(false, false))
+            .map(Number)
+            .filter((shipId) => KC3Master.isRegularShip(shipId))
+            .map(shipOption));
+          this.gearOptions = Vue.markRaw([...gearIds]
+            .map((itemId) => KC3Master.slotitem(itemId))
+            .filter((gearMst) => gearMst)
+            .map(gearOption));
+        },
+        /** Add a ship that is no helper in akashi.json, so the picker can show it. */
+        addHelperOption(shipId) {
+          if (!shipId || !KC3Master.ship(shipId)
+            || this.helperOptions.some((option) => option.id === shipId)) {
+            return;
+          }
+          this.helperOptions = Vue.markRaw(this.helperOptions.concat(shipOption(shipId)));
+        },
+        /** Master id of the 2nd ship of fleet 1, or 0. */
+        readFleetHelper() {
+          PlayerManager.loadFleets();
+          const fleet = PlayerManager.fleets[0];
+          const rosterId = fleet && Array.isArray(fleet.ships) ? fleet.ships[1] : -1;
+          if (rosterId <= 0 || !rosterId) {
+            return 0;
+          }
+          let ship = KC3ShipManager.get(rosterId);
+          // A ship got after the page load is not in the list yet
+          if (!ship.masterId) {
+            KC3ShipManager.load();
+            ship = KC3ShipManager.get(rosterId);
+          }
+          return ship.masterId || 0;
+        },
+        /** Back on the tab: follow a new 2nd ship of fleet 1, without a full reload. */
+        onFocus() {
+          if (!this.loaded || !this.helperFollowsFleet) {
+            return;
+          }
+          const shipId = this.readFleetHelper();
+          if (shipId === this.fleetHelperId) {
+            return;
+          }
+          this.fleetHelperId = shipId;
+          this.addHelperOption(shipId);
+          this.helperId = shipId;
+          this.syncRoute();
+        },
+        /** Picker pick or clear (0); a pick also goes to the recent list. */
+        setHelper(shipId) {
+          this.helperId = shipId;
+          this.helperFollowsFleet = false;
+          this.helperRecent = KC3Strategy2.utils.pushRecent(this.helperRecent, shipId, Constants.PICKER_OPTIONS_MAX);
+          saveRecent(this.helperRecent, this.gearRecent);
+          this.syncRoute();
+        },
+        /** Picker pick, clear (0) or Alt-click on a gear icon; a pick also goes to the recent list. */
+        setGear(itemId) {
+          this.gearId = itemId;
+          this.gearRecent = KC3Strategy2.utils.pushRecent(this.gearRecent, itemId, Constants.PICKER_OPTIONS_MAX);
+          saveRecent(this.helperRecent, this.gearRecent);
+          this.syncRoute();
+        },
+
+        // #endregion
 
         // #region PRIORITIES
 
@@ -312,7 +425,7 @@
             insufficient: [0, 1, 2, 3].some((index) => lastMaterial[index] < resArr[0][index]),
           };
           const hasUpgrade = imp.upgrade && imp.upgrade[0] > 0 && !!KC3Master.slotitem(imp.upgrade[0]);
-          const lines = STAR_LINES
+          const lines = Constants.STAR_LINES
             .filter(([stars]) => stars !== "max" || hasUpgrade)
             .map(([stars, label, index]) => this.starLine(itemId, stars, label, resArr[index] || []));
           let next = null;
@@ -335,12 +448,12 @@
             material,
             lines,
             next,
-            insufficient: material.insufficient || insufficientLines >= STAR_LINES.length,
+            insufficient: material.insufficient || insufficientLines >= Constants.STAR_LINES.length,
           };
         },
         buildItem(itemId) {
           const dayName = this.dayName;
-          const dayIdx = DAYS.indexOf(dayName);
+          const dayIdx = WEEKDAY_KEYS.indexOf(dayName);
           const shipList = this.upgrades[dayName][itemId] || [];
           const itemMst = KC3Master.slotitem(itemId);
           const itemName = KC3Meta.gearNameById(itemId);
@@ -403,12 +516,10 @@
         openShip(masterId) {
           KC3Strategy2.utils.gotoPage("mstship", { id: masterId });
         },
-        /** Alt-click shows the item on this day, otherwise opens the gear library. */
+        /** Alt-click filters the list to this gear, otherwise opens the gear library. */
         openGear(masterId, event) {
-          if (event.altKey) {
-            this.viewMasterId = masterId;
-            this.syncRoute({ day: this.dayName, id: masterId });
-            this.scrollToItem();
+          if (event.altKey && this.gearOptions.some((option) => option.id === masterId)) {
+            this.setGear(masterId);
           } else {
             KC3Strategy2.utils.gotoPage("mstgear", { id: masterId });
           }
