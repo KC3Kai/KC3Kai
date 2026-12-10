@@ -22,6 +22,7 @@ known IDs see QuestManager
 		this.label = 0;
 		this.status = 0;
 		this.hash = 0;
+		this.descHash = 0;
 		this.progress = 0;
 		this.materials = [0,0,0,0];
 		this.tracking = false;
@@ -36,6 +37,7 @@ known IDs see QuestManager
 		this.type = data.type;
 		this.label = data.label;
 		this.hash = data.hash;
+		this.descHash = data.descHash || 0;
 		if (data.progress) {
 			this.progress = data.progress;
 		} else {
@@ -74,6 +76,9 @@ known IDs see QuestManager
 		// but notice: text not exactly the same will raise issue,
 		// and in-game `api_detail` is using `<br>`, always removed by wiki and us.
 		this.hash = (data.api_title || "").hashCode();
+		// desc hash catches a rerun with the same title but new requirements,
+		// `<br>` and whitespace removed to match the desc in TL data
+		this.descHash = (data.api_detail || "").replace(/<br\s*\/?>/gi, "").replace(/\s/g, "").hashCode();
 		this.progress = data.api_progress_flag;
 		this.materials = data.api_get_material;
 		this.attachMeta();
@@ -477,9 +482,11 @@ known IDs see QuestManager
 			desc : KC3Meta.term("UntranslatedQuestTip")
 		}; };
 		const checkExpectedHash = (meta) => {
-			if(meta.hash && this.hash && meta.hash !== this.hash) {
+			const badHash = !!meta.hash && !!this.hash && meta.hash !== this.hash;
+			const badDescHash = !!meta.descHash && !!this.descHash && meta.descHash !== this.descHash;
+			if(badHash || badDescHash) {
 				if(this.status !== 3) {
-					console.debug(`Quest ${this.id} hash ${this.hash}, expected:`, meta.hash);
+					console.debug(`Quest ${this.id} hash ${this.hash}, descHash ${this.descHash}, expected:`, meta.hash, meta.descHash);
 				}
 				return false;
 			}
@@ -514,7 +521,10 @@ known IDs see QuestManager
 		} else {
 			// Check if translation updated
 			var oldMeta = this.meta();
-			if(questMeta
+			// Check hash first: new TL text can be written for another quest
+			if(questMeta && !checkExpectedHash(questMeta)) {
+				this.meta = noMeta;
+			} else if(questMeta
 				&&(oldMeta.code !== questMeta.code
 				|| oldMeta.name !== questMeta.name
 				|| oldMeta.desc !== questMeta.desc
@@ -531,8 +541,6 @@ known IDs see QuestManager
 					trackingDesc : questMeta.trackingDesc,
 					rewardConsumables: questMeta.rewardConsumables,
 				}; };
-			} else if(questMeta && !checkExpectedHash(questMeta)) {
-				this.meta = noMeta;
 			}
 		}
 	};
