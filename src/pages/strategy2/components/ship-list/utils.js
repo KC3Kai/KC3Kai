@@ -91,7 +91,7 @@ KC3Strategy2.shipListUtils = (() => {
       morale: shipObj.morale,
       equip: shipObj.items,
       locked: shipObj.lock,
-      ribbon: shipObj.ribbonType(),
+      ribbon: KC3Strategy2.constants.DEBUG.ribbon || shipObj.ribbonType(),
       spEffects: shipObj.statsSp(),
       exp: shipObj.exp,
       sally: shipObj.sally,

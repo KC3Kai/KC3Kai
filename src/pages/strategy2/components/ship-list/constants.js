@@ -159,7 +159,7 @@ KC3Strategy2.shipListConstants = (() => {
           group: "equipment",
           columns: [
             [
-              "equipicons",
+              // "equipicons",
               "equip",
               "daihatsu",
               "spgear",

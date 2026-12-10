@@ -649,11 +649,11 @@
           return `/assets/img/client/morale/${ship.moraleIcon()}.png`;
         },
         ribbonClass(ship) {
-          const ribbon = ship.ribbonType();
+          const ribbon = KC3Strategy2.constants.DEBUG.ribbon || ship.ribbonType();
           return ribbon > 0 ? `r-${ribbon}` : "";
         },
         ribbonVisible(ship) {
-          return ship.ribbonType() > 0;
+          return (KC3Strategy2.constants.DEBUG.ribbon || ship.ribbonType()) > 0;
         },
         gearCell(ship, gear, index) {
           if (!gear || !gear.masterId || !ship.masterId) {

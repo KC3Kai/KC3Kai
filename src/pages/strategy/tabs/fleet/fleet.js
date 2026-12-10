@@ -581,7 +581,7 @@
 			$(".ship_pic img", shipBox).click(function(){
 				KC3StrategyTabs.gotoTab("mstship", $(this).attr("alt"));
 			});
-			const ribbon = kcShip.ribbonType && kcShip.ribbonType();
+			const ribbon = KC3StrategyConfig.debug.ribbon || (kcShip.ribbonType && kcShip.ribbonType());
 			$(".ship_ribbon", shipBox).addClass(ribbon > 0 ? "r-" + ribbon : "").toggle(ribbon > 0);
 			$(".ship_lv_val", shipBox).text( kcShip.level );
 			$(".ship_lk_val", shipBox).text( kcShip.lk[0] );

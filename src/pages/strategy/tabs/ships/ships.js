@@ -527,7 +527,7 @@
 				morale: ThisShip.morale,
 				equip: ThisShip.items,
 				locked: ThisShip.lock,
-				ribbon: ThisShip.ribbonType(),
+				ribbon: KC3StrategyConfig.debug.ribbon || ThisShip.ribbonType(),
 				spEffects: ThisShip.statsSp(),
 
 				hp: [ThisShip.hp[1], ThisShip.maxHp(true), MasterShip.api_taik[0] , ThisShip.maxHp(false) ],

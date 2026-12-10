@@ -22,7 +22,7 @@
       mvp: !!data.mvp,
       hp: data.hp,
       stats: data.opponent ? data.stats : [],
-      ribbon,
+      ribbon: KC3Strategy2.constants.DEBUG.ribbon || ribbon,
       items: (data.equip || []).filter((itemMstId) => itemMstId > 0).map((itemMstId) => {
         const thisItem = KC3Master.slotitem(itemMstId);
         return {

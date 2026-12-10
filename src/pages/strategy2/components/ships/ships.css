@@ -335,6 +335,13 @@
   display: none;
 }
 
+/* Loads after ship-list.css: undo the stat icon width and display: none; end 2px before the next cell */
+.tab_ships .ship_item .ship_ribbon img {
+  width: 12px;
+  margin-left: -14px;
+  display: inline;
+}
+
 .tab_ships .ship_item .ship_marry {
   display: none;
 }

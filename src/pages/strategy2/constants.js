@@ -11,6 +11,10 @@ KC3Strategy2.constants = (() => {
   };
 
   return {
+    DEBUG: {
+      /** Ribbon type (1 or 2) to show on every ship; 0 shows the real ribbons */
+      ribbon: 0,
+    },
     DEFAULT_TAB: "profile",
     MENU_GROUPS: [
       {

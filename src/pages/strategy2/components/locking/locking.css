@@ -1,9 +1,10 @@
 .tab_locking .planner_area {
   user-select: none;
-  padding: 0 5px 0;
 }
 
+/* Same 10px sides as the ships toolbar (theme .page_panel) */
 .tab_locking .planner_header {
+  margin: 0 10px;
   position: sticky;
   top: var(--plannerStickyTop, 0px);
   z-index: 50;
@@ -396,10 +397,6 @@
 /* #endregion */
 
 /* #region FILTERS */
-
-.tab_locking .filters {
-  margin: 5px 0 0 0;
-}
 
 .tab_locking .filters input {
   user-select: text;

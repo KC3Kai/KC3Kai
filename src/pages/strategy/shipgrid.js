@@ -192,7 +192,7 @@
         locked: shipObj.lock,
         speed: shipObj.speed,
         range: shipObj.range,
-        ribbon: shipObj.ribbonType(),
+        ribbon: KC3StrategyConfig.debug.ribbon || shipObj.ribbonType(),
         spEffects: shipObj.statsSp(),
         fleet: shipObj.onFleet()
       };

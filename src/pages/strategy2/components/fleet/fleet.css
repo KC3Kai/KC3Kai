@@ -219,6 +219,50 @@
   width: 110px;
 }
 
+/* Port of the SR1 base rule; SR1 themes (dark.css) set only left/top/height on top of it */
+.tab_fleet .fleet_ship .ship_ribbon {
+  width: 12px;
+  height: 32px;
+  position: absolute;
+  left: 6px;
+  top: 12px;
+  transform: rotate(34deg);
+  z-index: 9;
+  overflow: visible;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.tab_fleet .fleet_ship .ship_ribbon img {
+  width: 12px;
+  height: 32px;
+  vertical-align: top;
+}
+
+.tab_fleet .fleet_ship .ship_ribbon.r-1 img {
+  content: url("/assets/img/client/ribbons/1.png");
+  filter: drop-shadow(0 0 2px rgba(255, 243, 140, 1));
+}
+
+.tab_fleet .fleet_ship .ship_ribbon.r-2 img {
+  content: url("/assets/img/client/ribbons/2.png");
+  filter: drop-shadow(0 0 2px rgba(255, 87, 112, 1));
+}
+
+/* Port of the SR1 base rule: one line, long names end with an ellipsis */
+.tab_fleet .fleet_ship .ship_name {
+  width: 110px;
+  height: 20px;
+  line-height: 20px;
+  margin: 0 0 2px 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: bold;
+}
+
 .tab_fleet .fleet_ship .ship_gear {
   display: flex;
   flex-direction: column;
