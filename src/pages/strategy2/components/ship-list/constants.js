@@ -174,6 +174,8 @@ KC3Strategy2.shipListConstants = (() => {
             [
               "taglocked",
               "lock",
+              "tooltip",
+              "dupe",
             ],
           ],
         },
