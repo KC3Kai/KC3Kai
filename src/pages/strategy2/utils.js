@@ -348,17 +348,50 @@ KC3Strategy2.utils = (() => {
 
   /**
    * Prepare an option for `searchIdName`: call once per option, not per search.
-   * @param {{id: number, name: string, raw: string, icon: string}} option
+   * @param {{id: number, name: string, raw: string, icon: string, extraNames: (string[]|undefined)}} option
+   *   `extraNames`: more names to search, such as the reading of a ship name
    * @return {Object} the option with `idText` and a lowercased search `key`
    */
   const searchOption = (option) => Object.assign({}, option, {
     idText: String(option.id),
-    key: (option.name + "\n" + option.raw).toLowerCase(),
+    key: [option.name, option.raw, ...(option.extraNames || [])].join("\n").toLowerCase(),
   });
 
   /**
+   * Picker option of a ship master id; the readings (yomi and its romaji) are searched too.
+   * @param {number} shipId - master id
+   * @return {Object} result of `searchOption`
+   */
+  const shipOption = (shipId) => {
+    const shipMst = KC3Master.ship(shipId);
+    const yomi = shipMst.api_yomi || "";
+    return searchOption({
+      id: shipId,
+      name: KC3Meta.shipName(shipId),
+      raw: shipMst.api_name || "",
+      extraNames: yomi ? [yomi, wanakana.toRomaji(yomi)] : [],
+      icon: KC3Meta.shipIcon(shipId, undefined, false),
+    });
+  };
+
+  /**
+   * Picker option of a gear master id.
+   * @param {number} gearId - master id
+   * @return {Object} result of `searchOption`
+   */
+  const gearOption = (gearId) => {
+    const gearMst = KC3Master.slotitem(gearId);
+    return searchOption({
+      id: gearId,
+      name: KC3Meta.gearName(gearMst.api_name),
+      raw: gearMst.api_name || "",
+      icon: KC3Meta.itemIcon((gearMst.api_type || [])[3] || 0),
+    });
+  };
+
+  /**
    * Find options by id or name: exact id first, then ids that hold the text,
-   * then names or raw names that hold it (case-insensitive); id asc in a group.
+   * then names, raw names or extra names that hold it (case-insensitive); id asc in a group.
    * An empty query returns all options: the `recent` ids first, in their order, then the rest by id.
    * @param {string} query - typed text
    * @param {Object[]} options - results of `searchOption`
@@ -424,6 +457,8 @@ KC3Strategy2.utils = (() => {
     componentTooltip,
     lazyTooltips,
     searchOption,
+    shipOption,
+    gearOption,
     searchIdName,
     pushRecent,
   };

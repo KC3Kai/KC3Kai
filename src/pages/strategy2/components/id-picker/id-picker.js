@@ -41,6 +41,16 @@
           type: Array,
           default: () => [],
         },
+        /** Focus the input again after a pick, for "pick to add" (the parent keeps the value at 0). */
+        keepFocus: {
+          type: Boolean,
+          default: false,
+        },
+        /** With `keepFocus`: keep the typed text after a pick, to pick more items of the same search. */
+        keepText: {
+          type: Boolean,
+          default: false,
+        },
       },
       emits: ["update:modelValue"],
       data: () => ({
@@ -82,12 +92,21 @@
           this.text = "";
         },
         pick(id) {
+          const text = this.text;
           this.close();
           if (this.$refs.input) {
             this.$refs.input.blur();
           }
           if (id !== this.modelValue) {
             this.$emit("update:modelValue", id);
+          }
+          if (id && this.keepFocus) {
+            // After the parent update: the input is there only when no picked item shows
+            this.$nextTick(() => {
+              if (!this.$refs.input) return;
+              if (this.keepText) this.text = text;
+              this.$refs.input.focus();
+            });
           }
         },
         /** Up/Down move the active option, Enter picks it, Escape closes. */

@@ -8,8 +8,6 @@
     toAmountStr,
     destructConsumeResource,
     toSlotOrUseItem,
-    shipOption,
-    gearOption,
     loadPriorities,
     loadRecent,
     saveRecent,
@@ -241,11 +239,10 @@
           this.helperOptions = Vue.markRaw(Object.keys(KC3Master.all_ships(false, false))
             .map(Number)
             .filter((shipId) => KC3Master.isRegularShip(shipId))
-            .map(shipOption));
+            .map(KC3Strategy2.utils.shipOption));
           this.gearOptions = Vue.markRaw([...gearIds]
-            .map((itemId) => KC3Master.slotitem(itemId))
-            .filter((gearMst) => gearMst)
-            .map(gearOption));
+            .filter((itemId) => KC3Master.slotitem(itemId))
+            .map(KC3Strategy2.utils.gearOption));
         },
         /** Add a ship that is no helper in akashi.json, so the picker can show it. */
         addHelperOption(shipId) {
@@ -253,7 +250,7 @@
             || this.helperOptions.some((option) => option.id === shipId)) {
             return;
           }
-          this.helperOptions = Vue.markRaw(this.helperOptions.concat(shipOption(shipId)));
+          this.helperOptions = Vue.markRaw(this.helperOptions.concat(KC3Strategy2.utils.shipOption(shipId)));
         },
         /** Master id of the 2nd ship of fleet 1, or 0. */
         readFleetHelper() {

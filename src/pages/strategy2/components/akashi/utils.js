@@ -21,22 +21,6 @@ KC3Strategy2.akashiUtils = (() => {
     ? [Number(v.match(/_(\d+)$/)[1]), KC3Meta.useItemName(v.match(/_(\d+)$/)[1])]
     : KC3Master.slotitem(v));
 
-  /** Autocomplete option of a ship master id. */
-  const shipOption = (shipId) => KC3Strategy2.utils.searchOption({
-    id: shipId,
-    name: KC3Meta.shipName(shipId),
-    raw: KC3Master.ship(shipId).api_name || "",
-    icon: KC3Meta.shipIcon(shipId, undefined, false),
-  });
-
-  /** Autocomplete option of a gear master. */
-  const gearOption = (gearMst) => KC3Strategy2.utils.searchOption({
-    id: gearMst.api_id,
-    name: KC3Meta.gearName(gearMst.api_name),
-    raw: gearMst.api_name || "",
-    icon: KC3Meta.itemIcon((gearMst.api_type || [])[3] || 0),
-  });
-
   /** Starred gear ids from `srAkashiPriorities` (shared with SR1), cleaned and written back. */
   const loadPriorities = () => {
     let priorities = [];
@@ -83,8 +67,6 @@ KC3Strategy2.akashiUtils = (() => {
     toAmountStr,
     destructConsumeResource,
     toSlotOrUseItem,
-    shipOption,
-    gearOption,
     loadPriorities,
     loadRecent,
     saveRecent,

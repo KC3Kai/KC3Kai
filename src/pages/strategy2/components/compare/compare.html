@@ -6,13 +6,7 @@
     <div class="compare_add">
       <div class="compare_add_col compare_add_label">Add Ship</div>
       <div class="compare_add_col compare_input">
-        <input type="text" name="name" v-model="searchVal">
-      </div>
-      <div class="compare_add_col compare_suggest">
-        <div class="compare_suggest_item hover" v-for="ship in suggestions" :key="ship.id" @click="addShip(ship.id)">
-          <div class="compare_suggest_icon shipiconbox"><img :src="ship.icon"></div>
-          <div class="compare_suggest_name">{{ ship.name }}</div>
-        </div>
+        <id-picker :options="options" :model-value="0" @update:model-value="addShip" :max-options="pickerOptionsMax" keep-focus keep-text placeholder="Ship name or id"></id-picker>
       </div>
     </div>
 
