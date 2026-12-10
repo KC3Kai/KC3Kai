@@ -12,14 +12,18 @@ KC3Strategy2.compareUtils = (() => {
       const statFromDb = WhoCallsTheFleetDb.getShipStat(masterShip.api_id);
       const realName = stat[1].slice(3) + "_max";
       return statFromDb[realName] == -1 ? 0 : statFromDb[realName] || 0;
-    } else if (stat[0] == "ac") {
+    }
+    if (stat[0] == "ac") {
       const carry = KC3Ship.getCarrySlots(masterShip.api_id);
       return carry > 0 ? carry : 0;
-    } else if (stat[0] == "ys") {
+    }
+    if (stat[0] == "ys") {
       return masterShip.api_houg[1] + masterShip.api_raig[1];
-    } else if (stat[0] == "lk") {
+    }
+    if (stat[0] == "lk") {
       return masterShip.api_luck[0];
-    } else if (["sp", "rn", "fl", "am", "sl", "lv"].indexOf(stat[0]) > -1) {
+    }
+    if (["sp", "rn", "fl", "am", "sl", "lv"].indexOf(stat[0]) > -1) {
       return masterShip["api_" + stat[1]];
     }
     return masterShip["api_" + stat[1]][1];
@@ -35,13 +39,15 @@ KC3Strategy2.compareUtils = (() => {
         if (typeof highestStats[stat[0]] === "undefined") {
           // If stat not yet recorded in rankings
           highestStats[stat[0]] = stat[2] == "asc" ? myStat : [myStat, myStat];
-        } else if (stat[2] == "asc") {
+          return;
+        }
+        if (stat[2] == "asc") {
           // Compare with highest stat recorded
           if (myStat > highestStats[stat[0]]) highestStats[stat[0]] = myStat;
-        } else {
-          if (myStat < highestStats[stat[0]][0]) highestStats[stat[0]][0] = myStat;
-          if (myStat > highestStats[stat[0]][1]) highestStats[stat[0]][1] = myStat;
+          return;
         }
+        if (myStat < highestStats[stat[0]][0]) highestStats[stat[0]][0] = myStat;
+        if (myStat > highestStats[stat[0]][1]) highestStats[stat[0]][1] = myStat;
       });
     });
     return highestStats;
