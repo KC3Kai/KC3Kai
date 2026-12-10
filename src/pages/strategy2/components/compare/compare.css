@@ -33,6 +33,17 @@
   min-width: 680px;
   height: 24px;
   margin: 0 0 4px 0;
+  padding: 0 0 0 5px;
+  cursor: grab;
+}
+
+/* Drag to reorder: the dragged row stays as the placeholder, the others slide */
+.tab_compare .compare_ship.dragging {
+  opacity: 0.4;
+}
+
+.tab_compare .compare_ship-move {
+  transition: transform 0.2s;
 }
 
 .tab_compare .compare_ship_col {

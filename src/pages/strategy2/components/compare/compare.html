@@ -6,14 +6,14 @@
     <div class="compare_add">
       <div class="compare_add_col compare_add_label">Add Ship</div>
       <div class="compare_add_col compare_input">
-        <id-picker :options="options" :model-value="0" @update:model-value="addShip" :max-options="pickerOptionsMax" keep-focus keep-text placeholder="Ship name or id"></id-picker>
+        <id-picker :options="options" :model-value="0" @update:model-value="addShip" :max-options="pickerOptionsMax" keep-focus keep-text placeholder="Ship id or name"></id-picker>
       </div>
     </div>
 
     <!-- COMPARED SHIPS LIST -->
-    <div class="compare_list">
-      <div class="compare_ship" v-for="row in rows" :key="row.id">
-        <div class="compare_ship_col compare_ship_icon shipiconbox"><img class="hover" :src="row.icon" :alt="row.id" @click="openShip(row.id)"></div>
+    <transition-group tag="div" name="compare_ship" class="compare_list" @dragover.prevent="onDragOver" @drop.prevent="dragDropped = true">
+      <div class="compare_ship" v-for="row in rows" :key="row.id" :data-id="row.id" :class="{ dragging: row.id === dragId }" draggable="true" @dragstart="onDragStart($event, row.id)" @dragend="onDragEnd">
+        <div class="compare_ship_col compare_ship_icon shipiconbox"><img class="hover" :src="row.icon" :alt="row.id" draggable="false" @click="openShip(row.id)"></div>
         <div class="compare_ship_col compare_ship_name">{{ row.name }}</div>
         <template v-if="selectedStat === null">
           <!-- Stats -->
@@ -26,7 +26,7 @@
           <div class="compare_ship_value">{{ row.values[selectedStat] }}</div>
         </div>
       </div>
-    </div>
+    </transition-group>
 
     <!-- GRAPH SELECTION -->
     <div class="compare_selector">

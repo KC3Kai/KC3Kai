@@ -21,6 +21,10 @@
         pickerOptionsMax: Constants.PICKER_OPTIONS_MAX,
         // null: full view, else index of STAT_LIST
         selectedStat: null,
+        /** Drag to reorder: the dragged ship id, the order before the drag, and a drop in the list. */
+        dragId: 0,
+        dragOrder: [],
+        dragDropped: false,
       }),
       computed: {
         stats() {
@@ -92,6 +96,42 @@
         removeShip(shipId) {
           this.ships.splice(this.ships.indexOf(shipId), 1);
         },
+
+        // #region DRAG TO REORDER
+
+        onDragStart(event, shipId) {
+          event.dataTransfer.effectAllowed = "move";
+          event.dataTransfer.setData("text/plain", String(shipId));
+          this.dragId = shipId;
+          this.dragOrder = this.ships.slice();
+          this.dragDropped = false;
+        },
+        /** Move the dragged ship live when the pointer passes the middle of another row. */
+        onDragOver(event) {
+          const row = event.target.closest(".compare_ship");
+          const overId = row ? Number(row.dataset.id) : 0;
+          if (!this.dragId || !overId || overId === this.dragId) return;
+          const from = this.ships.indexOf(this.dragId);
+          const to = this.ships.indexOf(overId);
+          const rect = row.getBoundingClientRect();
+          const pastMiddle = from < to
+            ? event.clientY > rect.top + rect.height / 2
+            : event.clientY < rect.top + rect.height / 2;
+          if (!pastMiddle) return;
+          this.ships.splice(from, 1);
+          this.ships.splice(to, 0, this.dragId);
+        },
+        /** Escape or a drop outside the list: back to the order before the drag. */
+        onDragEnd() {
+          if (!this.dragDropped) {
+            this.ships = this.dragOrder;
+          }
+          this.dragId = 0;
+          this.dragOrder = [];
+        },
+
+        // #endregion
+
         openShip(shipId) {
           KC3Strategy2.utils.gotoPage("mstship", { id: shipId });
         },
