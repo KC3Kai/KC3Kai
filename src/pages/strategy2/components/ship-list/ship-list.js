@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global KC3Strategy2, Vue */
+  /* global Vue, KC3Strategy2 */
 
   const Constants = KC3Strategy2.shipListConstants;
   const Utils = KC3Strategy2.shipListUtils;

@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global KC3Strategy2, Vue */
+  /* global Vue, KC3Strategy2 */
 
   const Constants = KC3Strategy2.akashiConstants;
   const WEEKDAY_KEYS = KC3Strategy2.constants.WEEKDAY_KEYS;
