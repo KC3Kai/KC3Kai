@@ -5,6 +5,8 @@
   </div>
 </div>
 
-<div class="page_help" v-if="helpVisible">
-  <slot></slot>
-</div>
+<transition name="page_help">
+  <div class="page_help" v-if="helpVisible">
+    <slot></slot>
+  </div>
+</transition>

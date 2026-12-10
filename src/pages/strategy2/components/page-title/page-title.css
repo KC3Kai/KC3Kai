@@ -2,3 +2,13 @@
 .page_title + .page_help {
   display: block;
 }
+
+.page_help-enter-active,
+.page_help-leave-active {
+  transition: opacity 0.3s;
+}
+
+.page_help-enter-from,
+.page_help-leave-to {
+  opacity: 0;
+}
