@@ -2,7 +2,7 @@
   <page-title :title="$t(config.title)">
     <template v-for="n in 3" :key="n">
       <div class="help_q">{{ $t(config.help + n + 'Q') }}</div>
-      <div class="help_a">{{ $t(config.help + n + 'A') }}</div>
+      <div class="help_a" v-html="$t(config.help + n + 'A')"></div>
     </template>
     <div class="help_more">
       <a :href="'https://github.com/KC3Kai/KC3Kai/wiki/' + config.wiki">{{ $t('LearnMore') }}</a>
