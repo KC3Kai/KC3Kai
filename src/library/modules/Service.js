@@ -513,12 +513,16 @@ See Manifest File [manifest.json] under "background" > "scripts"
 					KC3QuestManager.load();
 					response({
 						mode: 'inject',
+						tabId: sender.tab.id,
 						config: ConfigManager,
 						master: KC3Master,
 						meta: KC3Meta,
 						remodel: RemodelDb,
 						quest: KC3QuestManager,
 					});
+					if(ConfigManager.pan_host === "popup") {
+						openPanelWindow(sender.tab.id);
+					}
 				});
 				return true;
 				
@@ -774,7 +778,107 @@ See Manifest File [manifest.json] under "background" > "scripts"
 			types: ["main_frame", "sub_frame", "font", "image", "script", "stylesheet"],
 		}, ["blocking"]);
 	}
-	
+
+	/**
+	 * Popup windows of the popup panel host: game tab id → window id.
+	 * @type {Map<number, number>}
+	 */
+	const panelWindows = new Map();
+	/**
+	 * Open the panel popup window of a game tab, or focus it when it is open.
+	 * @param {number} tabId - the game tab id
+	 */
+	const openPanelWindow = (tabId) => {
+		const createWindow = () => {
+			const theme = ConfigManager.pan_theme;
+			chrome.windows.create({
+				type: "popup",
+				url: chrome.runtime.getURL(
+					`pages/devtools/themes/${theme}/${theme}.html?host=popup&tabId=${tabId}`
+				),
+			}, (panelWindow) => {
+				panelWindows.set(tabId, panelWindow.id);
+			});
+		};
+		if(!panelWindows.has(tabId)) {
+			createWindow();
+			return;
+		}
+		// The game tab is reloaded: focus its open window, no second window
+		chrome.windows.update(panelWindows.get(tabId), { focused: true }, () => {
+			if(chrome.runtime.lastError) {
+				panelWindows.delete(tabId);
+				createWindow();
+			}
+		});
+	};
+	chrome.windows.onRemoved.addListener((windowId) => {
+		panelWindows.forEach((panelWindowId, tabId) => {
+			if(panelWindowId === windowId) {
+				panelWindows.delete(tabId);
+			}
+		});
+	});
+
+	/* Game resource signals for a panel without DevTools
+	Send the few non-API game requests that KC3Network.received reacts to:
+	voices for subtitles, sound effects, furniture, damage cut-in, gadget server.
+	------------------------------------------*/
+	if(chrome.webRequest) {
+		/**
+		 * URL parts of the non-API game requests that KC3Network.received reacts to.
+		 * Only these are sent: the game loads thousands of other assets, and each
+		 * runtime message goes to every open extension page.
+		 * Keep in sync with the resource checks in KC3Network.received (Network.js).
+		 * - `/kcs/sound/`, `/kcs2/resources/voice/`: ship voices, for subtitles
+		 * - `/resources/se/217.`: shutter sound effect, for the next node blocker and game tab focus
+		 * - `/resources/se/252.`: sonar ping sound effect, tells that sound effects are not muted
+		 * - `/img/interior/interior_parts`: furniture assets, to clear the overlays
+		 * - `img/battle/battle_cutin_damage.json`: heavy damage cut-in, for game tab focus
+		 * - `/w00g.kancolle-server.com/gadget_html5/js/`: gadget server, to detect a 403 block
+		 * @type {string[]}
+		 */
+		const panelResourceUrlParts = [
+			"/kcs/sound/",
+			"/kcs2/resources/voice/",
+			"/resources/se/217.",
+			"/resources/se/252.",
+			"/img/interior/interior_parts",
+			"img/battle/battle_cutin_damage.json",
+			"/w00g.kancolle-server.com/gadget_html5/js/",
+		];
+		/**
+		 * Send a game resource request to the panels, when pan_host is not devtools.
+		 * @param {Object} details - chrome.webRequest onCompleted or onErrorOccurred details
+		 */
+		const panelResourceListener = (details) => {
+			if((ConfigManager.pan_host || "devtools") === "devtools") {
+				return;
+			}
+			if(!panelResourceUrlParts.some(part => details.url.includes(part))) {
+				return;
+			}
+			// Voice file size is read by subtitles
+			const lengthHeader = (details.responseHeaders || [])
+				.find(header => header.name.toLowerCase() === "content-length");
+			(new RMsg("panel", "resource", {
+				tabId: details.tabId,
+				url: details.url,
+				status: details.statusCode || 0,
+				ip: details.ip || "",
+				size: lengthHeader ? Number(lengthHeader.value) || 0 : 0,
+			})).execute();
+		};
+		const panelResourceFilter = {
+			urls: [
+				"*://*.kancolle-server.com/*",
+				"*://203.104.209.7/*",
+			],
+		};
+		chrome.webRequest.onCompleted.addListener(panelResourceListener, panelResourceFilter, ["responseHeaders"]);
+		chrome.webRequest.onErrorOccurred.addListener(panelResourceListener, panelResourceFilter);
+	}
+
 	/* On Web Storage (localStorage here) Changed
 	Reload our ConfigManager as soon as possible on the key `config` changed,
 	Instead of explicitly invoking `load` method everywhere.

@@ -132,6 +132,7 @@
 		"assets/img/*",
 		"library/injections/dmm_injectable.js",
 		"library/injections/axios_injectable.js",
-		"library/injections/kcs2_injectable.js"
+		"library/injections/kcs2_injectable.js",
+		"pages/devtools/themes/*"
 	]
 }

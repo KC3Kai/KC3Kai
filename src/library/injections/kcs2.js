@@ -19,6 +19,7 @@
 		'rv_enabled',
 		'apiretry_enhancer',
 		'game_fps',
+		'pan_host',
 	];
 
 	function loadScript(src, attrs) {
@@ -125,6 +126,10 @@
 
 	// Adaptor between window messages and runtime messages for injected document scripts
 	window.addEventListener('message', (event) => {
+		// Only this frame's own injected scripts, not other frames
+		if (event.source !== window) {
+			return;
+		}
 		const data = event.data;
 		if (!data || !data.type) {
 			return;
@@ -152,6 +157,13 @@
 					}, windowOrigin);
 				})).execute();
 				return;
+			case 'KCSAPI:RES': {
+				// API reply for a panel without DevTools, see Network.listen
+				const payload = Object.assign({}, data);
+				delete payload.type;
+				(new RMsg('panel', 'kcsapi', payload)).execute();
+				return;
+			}
 			default:
 				// all other data types not handled will be dropped here
 				// console.debug('window message event', event);

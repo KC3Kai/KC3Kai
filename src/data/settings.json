@@ -1479,6 +1479,19 @@
 		"help" : "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-Panel",
 		"contents" : [
 			{
+				"id" : "pan_host",
+				"name" : "SettingsPanelHost",
+				"type" : "radio",
+				"options" : {
+					"tooltip" : "SettingsPanelHostTip",
+					"choices" : [
+						[ "devtools", "SettingsPanelHostDevtools" ],
+						[ "embed", "SettingsPanelHostEmbed" ],
+						[ "popup", "SettingsPanelHostPopup" ]
+					]
+				}
+			},
+			{
 				"id" : "pan_theme",
 				"name" : "Theme",
 				"type" : "radio",

@@ -94,5 +94,25 @@ Sample Usage:
 		chrome.tabs.sendMessage(this.tabId, this.params, this.callback);
 		return true; // for async callbacks
 	};
-	
+
+	/**
+	 * The game tab of this panel page, and the host of the panel.
+	 * DevTools gives the inspected tab; the embed and popup hosts get
+	 * `?host=` and `?tabId=` in the page URL.
+	 * @type {{host: string, id: number, isHost: function(): boolean}}
+	 */
+	window.KC3GameTab = (() => {
+		const query = new URLSearchParams(window.location.search);
+		const host = query.get("host") || "devtools";
+		const id = chrome.devtools
+			? chrome.devtools.inspectedWindow.tabId
+			: Number(query.get("tabId"));
+		return {
+			host,
+			id,
+			/** @returns {boolean} true if the config selects this page as the panel host */
+			isHost: () => (ConfigManager.pan_host || "devtools") === host,
+		};
+	})();
+
 })();
