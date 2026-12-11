@@ -1328,8 +1328,7 @@
 					if (quest.meta) {
 						$(".quest_text", questListItem)
 							.text(quest.meta().name)
-							.attr("titlealt", KC3QuestManager.buildHtmlTooltip(quest.id, quest.meta(), false, false))
-							.lazyInitTooltip();
+							.lazyTooltip(() => KC3QuestManager.buildHtmlTooltip(quest.id, quest.meta(), false, false));
 					} else {
 						$(".quest_text", questListItem)
 							.text(KC3Meta.term("UntranslatedQuest"))
@@ -1375,9 +1374,7 @@
 					.click(toggleQuestFunc);
 				if(quest.meta){
 					$(".quest_text", questBox).text(quest.meta().name)
-						.attr("titlealt", KC3QuestManager
-							.buildHtmlTooltip(quest.id, quest.meta(), false, false))
-						.lazyInitTooltip();
+						.lazyTooltip(() => KC3QuestManager.buildHtmlTooltip(quest.id, quest.meta(), false, false));
 				} else {
 					$(".quest_text", questBox).text(KC3Meta.term("UntranslatedQuest"))
 						.attr("titlealt", KC3Meta.term("UntranslatedQuest"))
@@ -1807,26 +1804,25 @@
 			const isCombinedAirView = selectedFleet === 5 && ConfigManager.air_combined;
 			$(".summary-airfp .summary_sub").toggle( isCombinedAirView );
 			$(".summary-airfp .summary_text").text( FleetSummary.air )
-				.attr("titlealt", KC3Calc.buildFleetsFighterPowerText(
+				.lazyTooltip(() => KC3Calc.buildFleetsFighterPowerText(
 					MainFleet, EscortFleet, selectedFleet === 5, FleetSummary.air
 				) + KC3Calc.buildFleetsAirstrikePowerText(
 					MainFleet, EscortFleet, selectedFleet === 5
 				) + KC3Calc.buildFleetsContactChanceText(
 					MainFleet, EscortFleet, selectedFleet === 5,
 					isCombinedAirView ? 6 : 4
-				)).lazyInitTooltip();
+				));
 			$(".summary-formation .summary_icon img")
 				.attr("src", KC3Meta.formationIcon(ConfigManager.aaFormation))
 				.parent().attr("title", KC3Meta.formationText(ConfigManager.aaFormation) + KC3Meta.term("PanelFormationTip"))
 				.lazyInitTooltip();
 			$(".summary-formation .summary_text").text(KC3Meta.formationText(ConfigManager.aaFormation));
 			$(".summary-antiair .summary_text").text( FleetSummary.antiAir )
-				.parent().attr("title", KC3Meta.term("PanelFleetAATip")
+				.parent().lazyTooltip(() => KC3Meta.term("PanelFleetAATip")
 					+ "\n" + KC3Calc.buildFleetsAdjustedAntiAirText(MainFleet, EscortFleet)
-				).lazyInitTooltip();
+				);
 			$(".status-speed .status_text").text(FleetSummary.speed)
-				.attr("titlealt", KC3Calc.buildFleetsSpeedText(MainFleet, EscortFleet))
-				.lazyInitTooltip();
+				.lazyTooltip(() => KC3Calc.buildFleetsSpeedText(MainFleet, EscortFleet));
 			const f33Cn = Array.numbers(1, 4)
 				.map(cn => Math.qckInt("floor", MainFleet.eLos4(cn) + (EscortFleet ? EscortFleet.eLos4(cn) : 0), 1));
 			$(".summary-eqlos .summary_textf331").text( "x1: {0}".format(f33Cn) );
@@ -2164,7 +2160,7 @@
 								else {
 									$(".base_plane_name", planeBox).text(itemObj.name());
 								}
-								$(".base_plane_name", planeBox).attr("title", itemObj.htmlTooltip(planeInfo.api_count, baseInfo)).lazyInitTooltip();
+								$(".base_plane_name", planeBox).lazyTooltip(() => itemObj.htmlTooltip(planeInfo.api_count, baseInfo));
 								planeNames += itemObj.name() + "\n";
 								
 								const paddedId = (itemObj.masterId<10?"00":itemObj.masterId<100?"0":"") + itemObj.masterId;
@@ -2183,8 +2179,7 @@
 											});
 									});
 								$(".base_plane_img", planeBox)
-									.attr("title", itemObj.htmlTooltip(planeInfo.api_count, baseInfo))
-									.lazyInitTooltip()
+									.lazyTooltip(() => itemObj.htmlTooltip(planeInfo.api_count, baseInfo))
 									.data("masterId", itemObj.masterId)
 									.on("dblclick", self.gearDoubleClickFunction);
 								
@@ -2192,8 +2187,7 @@
 								$(".base_plane_icon img", planeBox).attr("src", eqIconSrc)
 									.error(function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); });
 								$(".base_plane_icon", planeBox)
-									.attr("titlealt", itemObj.htmlTooltip(planeInfo.api_count, baseInfo))
-									.lazyInitTooltip()
+									.lazyTooltip(() => itemObj.htmlTooltip(planeInfo.api_count, baseInfo))
 									.data("masterId", itemObj.masterId)
 									.on("dblclick", self.gearDoubleClickFunction);
 								

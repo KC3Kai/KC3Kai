@@ -1219,8 +1219,7 @@
 					if (quest.meta) {
 						$(".quest_text", questListItem)
 							.text(quest.meta().name)
-							.attr("titlealt", KC3QuestManager.buildHtmlTooltip(quest.id, quest.meta(), false, false))
-							.lazyInitTooltip();
+							.lazyTooltip(() => KC3QuestManager.buildHtmlTooltip(quest.id, quest.meta(), false, false));
 					} else {
 						$(".quest_text", questListItem)
 							.text(KC3Meta.term("UntranslatedQuest"))
@@ -1266,9 +1265,7 @@
 					.click(toggleQuestFunc);
 				if(quest.meta){
 					$(".quest_text", questBox).text(quest.meta().name)
-						.attr("titlealt", KC3QuestManager
-							.buildHtmlTooltip(quest.id, quest.meta(), false, false))
-						.lazyInitTooltip();
+						.lazyTooltip(() => KC3QuestManager.buildHtmlTooltip(quest.id, quest.meta(), false, false));
 				} else {
 					$(".quest_text", questBox).text(KC3Meta.term("UntranslatedQuest"))
 						.attr("titlealt", KC3Meta.term("UntranslatedQuest"))
@@ -1662,25 +1659,24 @@
 			const isCombinedAirView = selectedFleet === 5 && ConfigManager.air_combined;
 			$(".summary-airfp .summary_sub").toggle(isCombinedAirView);
 			$(".summary-airfp .summary_text").text(FleetSummary.air)
-				.attr("titlealt", KC3Calc.buildFleetsFighterPowerText(
+				.lazyTooltip(() => KC3Calc.buildFleetsFighterPowerText(
 					MainFleet, EscortFleet, selectedFleet === 5, FleetSummary.air
 				) + KC3Calc.buildFleetsAirstrikePowerText(
 					MainFleet, EscortFleet, selectedFleet === 5
 				) + KC3Calc.buildFleetsContactChanceText(
 					MainFleet, EscortFleet, selectedFleet === 5,
 					isCombinedAirView ? 6 : 4
-				)).lazyInitTooltip();
+				));
 			$(".summary-antiair .summary_icon img")
 				.attr("src", KC3Meta.formationIcon(ConfigManager.aaFormation))
 				.parent().attr("title", KC3Meta.formationText(ConfigManager.aaFormation) + KC3Meta.term("PanelFormationTip"))
 				.lazyInitTooltip();
 			$(".summary-antiair .summary_text").text(FleetSummary.antiAir)
-				.attr("title", KC3Meta.term("PanelFleetAATip")
+				.lazyTooltip(() => KC3Meta.term("PanelFleetAATip")
 					+ "\n" + KC3Calc.buildFleetsAdjustedAntiAirText(MainFleet, EscortFleet)
-				).lazyInitTooltip();
+				);
 			$(".summary-speed .summary_text").text(FleetSummary.speed)
-				.attr("titlealt", KC3Calc.buildFleetsSpeedText(MainFleet, EscortFleet))
-				.lazyInitTooltip();
+				.lazyTooltip(() => KC3Calc.buildFleetsSpeedText(MainFleet, EscortFleet));
 
 			// Clear status reminder coloring
 			$(".module.status .status_text").removeClass("good bad slotsWarn");
@@ -2060,8 +2056,7 @@
 								$(".base_plane_icon img", planeBox).attr("src", eqIconSrc)
 									.error(function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); });
 								$(".base_plane_icon", planeBox)
-									.attr("titlealt", itemObj.htmlTooltip(planeInfo.api_count, baseInfo))
-									.lazyInitTooltip()
+									.lazyTooltip(() => itemObj.htmlTooltip(planeInfo.api_count, baseInfo))
 									.data("masterId", itemObj.masterId)
 									.on("dblclick", self.gearDoubleClickFunction);
 								
