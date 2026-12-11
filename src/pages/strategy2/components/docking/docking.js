@@ -128,25 +128,11 @@
    * The sorter, then sort no and id as tie breakers, all in the same direction.
    * @param {{name: string, reverse: boolean}} sorter
    */
-  const makeComparator = (sorter) => {
-    const names = [
-      sorter.name,
-      "sortno",
-    ];
-    if (sorter.name !== "id") {
-      names.push("id");
-    }
-    const sign = sorter.reverse ? -1 : 1;
-    return (l, r) => {
-      for (const name of names) {
-        const c = COMPARATORS[name](l, r);
-        if (c) {
-          return sign * c;
-        }
-      }
-      return 0;
-    };
-  };
+  const makeComparator = (sorter) => KC3Strategy2.utils.makeComparator(COMPARATORS, [
+    sorter.name,
+    "sortno",
+    "id",
+  ], sorter.reverse);
 
   // #endregion
 
@@ -172,9 +158,7 @@
       },
       computed: {
         rows() {
-          const isFullUsed = ConfigManager.info_ship_class_name
-            && ConfigManager.sr_auto_width
-            && $("#wrapper").width() >= 1000;
+          const isFullUsed = KC3Strategy2.utils.showsFullClassName();
           return this.ships
             .slice()
             .sort(makeComparator(this.sorter))

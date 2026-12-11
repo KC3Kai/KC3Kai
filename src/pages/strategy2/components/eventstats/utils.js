@@ -8,13 +8,6 @@ KC3Strategy2.eventStatsUtils = (() => {
   const HANDLABLE_WORLD = 40;
 
   /**
-   * Format a number with locale separators.
-   * @param {number} value
-   * @returns {string}
-   */
-  const formatNumber = (value) => value.toLocaleString();
-
-  /**
    * Build the event world dropdown options from saved map data.
    * Only worlds that have saved maps are listed, in `eventWorldTerm` order (newest first).
    * @param {Object} maps - `localStorage.maps` keyed as `m<world><mapnum>`.
@@ -72,7 +65,6 @@ KC3Strategy2.eventStatsUtils = (() => {
 
   return {
     HANDLABLE_WORLD,
-    formatNumber,
     buildWorldOptions,
     consumptionTotal,
     topFive,

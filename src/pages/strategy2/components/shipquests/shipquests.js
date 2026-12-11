@@ -67,24 +67,12 @@
    * The sorter, then sort no, level and id as tie breakers.
    * @param {{name: string, reverse: boolean}} sorter
    */
-  const makeComparator = (sorter) => {
-    const names = [
-      sorter.name,
-      "sortno",
-      "lv",
-      "id",
-    ].filter((name, index, all) => all.indexOf(name) === index);
-    const sign = sorter.reverse ? -1 : 1;
-    return (l, r) => {
-      for (const name of names) {
-        const c = COMPARATORS[name](l, r);
-        if (c) {
-          return sign * c;
-        }
-      }
-      return 0;
-    };
-  };
+  const makeComparator = (sorter) => KC3Strategy2.utils.makeComparator(COMPARATORS, [
+    sorter.name,
+    "sortno",
+    "lv",
+    "id",
+  ], sorter.reverse);
 
   // #endregion
 

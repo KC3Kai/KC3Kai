@@ -688,7 +688,7 @@
             icon: KC3Meta.itemIcon(master.api_type[3]),
             alt: master.api_id,
             name: gear.name(),
-            stars: gear.stars > 0 ? `★${gear.stars >= 10 ? "m" : gear.stars}` : "",
+            stars: KC3Strategy2.utils.starLabel(gear.stars),
             ace: gear.ace > 0 ? `/assets/img/client/achev/${Math.min(gear.ace, 7)}.png` : "",
             exSlot: isExslot,
           };

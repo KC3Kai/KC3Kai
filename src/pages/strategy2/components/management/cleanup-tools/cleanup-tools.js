@@ -118,7 +118,7 @@
             const ke = JSON.parse(d.ke || null);
             const letter = KC3Meta.nodeLetter(d.world, d.map, d.node);
             return d.world <= 0 || !Array.isArray(ke) || ke.length < 6
-              || (d.world < 10 && letter === d.node)
+              || (!KC3Meta.isEventWorld(d.world) && letter === d.node)
               || d.uniqid.indexOf(d.ke) === -1;
           }).delete().then((count) => {
             if (count) alert("Done!"); else alert("No bug found!");

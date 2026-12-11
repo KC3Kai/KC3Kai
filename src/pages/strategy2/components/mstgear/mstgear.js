@@ -257,7 +257,7 @@
               .concat(this.toShipIcons(excludes, true)),
             reicon: !!equipOn.exslot || exslotShips.length > 0 || exslotStypes.length > 0,
             reiconIncapable: !equipOn.exslot,
-            reiconStar: minStars > 0 ? "\u2605" + (minStars >= 10 ? "m" : minStars) : "",
+            reiconStar: KC3Strategy2.utils.starLabel(minStars),
             exslotShips: this.toShipIcons(exslotShips)
               .concat(this.toShipIcons(exslotIncapable, true)),
             exslotStypes: exslotStypes.map((stype) => ({ id: stype, name: KC3Meta.stype(stype) })),

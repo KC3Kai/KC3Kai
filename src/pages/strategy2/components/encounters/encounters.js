@@ -113,7 +113,7 @@
           this.loading = true;
           KC3Database.con.encounters.filter((node) =>
             node.world === world && node.map === map
-            && (world < 10 || !diff || node.diff === diff)
+            && (!KC3Meta.isEventWorld(world) || !diff || node.diff === diff)
             && (!cleared || node.clear === cleared)
           ).toArray().then((encounters) => {
             if (this.unmounted) return;

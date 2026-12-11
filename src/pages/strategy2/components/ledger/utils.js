@@ -10,13 +10,6 @@ KC3Strategy2.ledgerUtils = (() => {
   // #region HELPERS
 
   /**
-   * Format a number with locale separators.
-   * @param {number} value
-   * @returns {string}
-   */
-  const formatNumber = (value) => value.toLocaleString();
-
-  /**
    * World option label, `01 : World 1` style.
    * @param {number|string} mapId
    * @returns {string}
@@ -91,14 +84,13 @@ KC3Strategy2.ledgerUtils = (() => {
     if (!saved || typeof saved !== "object") {
       return null;
     }
-    const isInteger = (value) => typeof value === "number" && Number.isInteger(value);
     return {
-      durationIndex: isInteger(saved.duration) && Constants.DURATIONS[saved.duration]
+      durationIndex: Number.isInteger(saved.duration) && Constants.DURATIONS[saved.duration]
         ? saved.duration
         : undefined,
       rate: typeof saved.rate === "number" && isFinite(saved.rate) ? saved.rate : undefined,
       scope: typeof saved.scope === "boolean" ? saved.scope : undefined,
-      filters: isInteger(saved.filters) ? saved.filters : undefined,
+      filters: Number.isInteger(saved.filters) ? saved.filters : undefined,
     };
   };
 
@@ -992,8 +984,8 @@ KC3Strategy2.ledgerUtils = (() => {
    */
   const buildWorldOptions = (state, maps) => Object.keys(state.mapBuffer).map((world) => {
     const isWildcard = !Number(world);
-    const isEventMap = isWildcard || world >= 10;
-    const isBasicMap = isWildcard || world < 10;
+    const isEventMap = isWildcard || KC3Meta.isEventWorld(world);
+    const isBasicMap = isWildcard || !KC3Meta.isEventWorld(world);
     const count = Number(state.mapBuffer[world]);
     const clearCount = Object.keys(maps)
       .filter((mapCode) => (/m(\d+)(\d)/.exec(mapCode) || "0")[1] == world)
@@ -1072,7 +1064,7 @@ KC3Strategy2.ledgerUtils = (() => {
     const hourMax = Math.max(state.lookupBound[0], state.lookupBound[1]);
     // The sortie grouping only applies to the whole range; period 0 keeps all.
     const needsSortieFilter = !state.timeRange.duration && (Number(state.sortie.filter) || 0) !== 0;
-    const worldFilter = state.sortie.world > 10;
+    const worldFilter = KC3Meta.isEventWorld(state.sortie.world);
     const days = Math.max(1, lookupDays(state));
     const dcCoef = RATING.dayScaleCoef(days);
     const totals = {};
@@ -1173,7 +1165,7 @@ KC3Strategy2.ledgerUtils = (() => {
         0,
       ];
       materialSum.forEach((value, index) => {
-        maxLen[index] = Math.max(maxLen[index], formatNumber(value).length);
+        maxLen[index] = Math.max(maxLen[index], String(KC3Meta.formatNumber(value)).length);
       });
       shownRows.push({
         kind,
@@ -1235,7 +1227,7 @@ KC3Strategy2.ledgerUtils = (() => {
           const half = Math.abs(value * materialScale && !(over || excessive)) > (RATING.resourcePeak(index) * RATING.halfScore);
           return {
             value,
-            text: formatNumber(value),
+            text: KC3Meta.formatNumber(value),
             classes: [
               over ? "over" : "",
               excessive ? "full" : "",
@@ -1257,7 +1249,6 @@ KC3Strategy2.ledgerUtils = (() => {
   // #endregion
 
   return {
-    formatNumber,
     properCase,
     filtersToMask,
     maskToFilters,

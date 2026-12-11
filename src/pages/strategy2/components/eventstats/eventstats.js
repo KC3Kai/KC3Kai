@@ -434,8 +434,8 @@
           this.buildStatRows(stats, world);
           this.buildCostRows(stats, maps, world);
           this.buildMemorial(stats);
-          this.overallDamageDealt = Utils.formatNumber(stats.overallDamageDealt);
-          this.dameconCount = Utils.formatNumber(stats.dameconCount);
+          this.overallDamageDealt = KC3Meta.formatNumber(stats.overallDamageDealt);
+          this.dameconCount = KC3Meta.formatNumber(stats.dameconCount);
           this.loading = false;
         },
         buildStatRows(stats, world) {
@@ -454,7 +454,7 @@
                   id: entry.key,
                   icon: KC3Meta.shipIcon(entry.key),
                   name: KC3Meta.shipNameById(entry.key),
-                  value: Utils.formatNumber(entry.value),
+                  value: KC3Meta.formatNumber(entry.value),
                 })),
               });
             });
@@ -467,7 +467,7 @@
             rows.push({
               kind: "cost",
               label,
-              runs: runs == null ? "" : Utils.formatNumber(runs),
+              runs: runs == null ? "" : KC3Meta.formatNumber(runs),
               values: [
                 0,
                 1,
@@ -476,7 +476,7 @@
                 4,
                 5,
               ].map((index) => (index < columns && consumption
-                ? Utils.formatNumber(consumption[index] || 0)
+                ? KC3Meta.formatNumber(consumption[index] || 0)
                 : "")),
               rowClass,
             });
@@ -521,9 +521,9 @@
                 kind: "finisher",
                 icon: KC3Meta.shipIcon(result.ship),
                 name: KC3Meta.shipName(result.ship),
-                damage: Utils.formatNumber(result.damage),
+                damage: KC3Meta.formatNumber(result.damage),
                 overkill: result.overkill > 0
-                  ? `(${Utils.formatNumber(result.overkill)} overkill)`
+                  ? `(${KC3Meta.formatNumber(result.overkill)} overkill)`
                   : "exactly",
               });
             }
@@ -531,8 +531,8 @@
               const bossCount = stats.bossCount[mapnum] || 0;
               rows.push({
                 kind: "boss",
-                count: Utils.formatNumber(bossCount),
-                total: Utils.formatNumber(stats.sortieCount[mapnum]),
+                count: KC3Meta.formatNumber(bossCount),
+                total: KC3Meta.formatNumber(stats.sortieCount[mapnum]),
                 ratio: Math.floor(bossCount / stats.sortieCount[mapnum] * 10000) / 100,
               });
             }

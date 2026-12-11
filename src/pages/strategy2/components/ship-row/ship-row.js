@@ -21,10 +21,7 @@
       },
       computed: {
         autoClassName() {
-          return this.mode === "locking"
-            && ConfigManager.info_ship_class_name
-            && ConfigManager.sr_auto_width
-            && $("#wrapper").width() >= 1000;
+          return this.mode === "locking" && KC3Strategy2.utils.showsFullClassName();
         },
       },
       methods: {

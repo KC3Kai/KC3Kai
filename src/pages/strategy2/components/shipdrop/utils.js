@@ -15,12 +15,6 @@ KC3Strategy2.shipdropUtils = (() => {
   const diffBit = (name) => 1 << DIFFICULTIES.indexOf(name);
 
   /**
-   * @param {*} value
-   * @returns {boolean}
-   */
-  const isInteger = (value) => typeof value === "number" && Number.isInteger(value);
-
-  /**
    * The stored settings object, or `null` when missing or broken.
    * @returns {?Object}
    */
@@ -58,7 +52,7 @@ KC3Strategy2.shipdropUtils = (() => {
     if (!saved) {
       return null;
     }
-    const hasMap = isInteger(saved.world) && isInteger(saved.map)
+    const hasMap = Number.isInteger(saved.world) && Number.isInteger(saved.map)
       && saved.world > 0 && saved.map > 0
       && !!maps["m" + saved.world + saved.map];
     const rankIndex = RANK_MASKS.indexOf(saved.rank);
@@ -66,7 +60,7 @@ KC3Strategy2.shipdropUtils = (() => {
       world: hasMap ? saved.world : undefined,
       map: hasMap ? saved.map : undefined,
       rankIndex: rankIndex >= 0 ? rankIndex : undefined,
-      diffValues: isInteger(saved.diff) && saved.diff >= 0 && saved.diff <= 15
+      diffValues: Number.isInteger(saved.diff) && saved.diff >= 0 && saved.diff <= 15
         ? maskToDiff(saved.diff)
         : undefined,
     };

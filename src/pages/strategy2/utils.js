@@ -65,6 +65,18 @@ KC3Strategy2.utils = (() => {
       ? date.format(isoMask)
       : date.toLocaleString(locale, localeOptions);
 
+  /**
+   * Improvement star label: `★1` .. `★9`, `★m` for 10 and more, empty for none.
+   * @param {number} stars
+   * @returns {string}
+   */
+  const starLabel = (stars) => {
+    if (!stars || stars < 1) {
+      return "";
+    }
+    return "★" + (stars >= 10 ? "m" : stars);
+  };
+
   // #endregion
 
   // #region HELPERS
@@ -94,6 +106,35 @@ KC3Strategy2.utils = (() => {
       // NotAllowedError without user activation, NotSupportedError when hidden or disabled
     }
   };
+
+  /**
+   * Chain named comparators: the first non-zero result wins.
+   * @param {Object} comparators - `{ name: (l, r) => number }`
+   * @param {string[]} names - keys in order; a repeated name is used once
+   * @param {boolean} reverse - reverse every key
+   * @returns {Function} `(l, r) => number`
+   */
+  const makeComparator = (comparators, names, reverse) => {
+    const keys = names.filter((name, index) => names.indexOf(name) === index);
+    const sign = reverse ? -1 : 1;
+    return (l, r) => {
+      for (const name of keys) {
+        const c = comparators[name](l, r);
+        if (c) {
+          return sign * c;
+        }
+      }
+      return 0;
+    };
+  };
+
+  /**
+   * Ship names show the full class name: the option is on and the auto-width page is wide enough.
+   * @returns {boolean}
+   */
+  const showsFullClassName = () => !!ConfigManager.info_ship_class_name
+    && !!ConfigManager.sr_auto_width
+    && $("#wrapper").width() >= 1000;
 
   // #endregion
 
@@ -442,20 +483,30 @@ KC3Strategy2.utils = (() => {
     hashRoute,
     gotoPage,
     openPage,
+
     formatDate,
+    starLabel,
+
     appendStyle,
     openPicker,
+    makeComparator,
+    showsFullClassName,
+
     afterPaint,
     afterTheme,
     pinList,
+
     loadSortedMaps,
     mapPickerOptions,
+
     difficultyValue,
     difficultyName,
     difficultyAbbr,
+
     renderHtml,
     componentTooltip,
     lazyTooltips,
+
     searchOption,
     shipOption,
     gearOption,
