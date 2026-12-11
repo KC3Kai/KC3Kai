@@ -247,7 +247,7 @@
               return {
                 num,
                 icon: KC3Meta.itemIcon(gear.master().api_type[3]),
-                title: gear.htmlTooltip(slotSize, shipObj),
+                tip: () => gear.htmlTooltip(slotSize, shipObj),
                 masterId: gear.master().api_id,
               };
             }
@@ -284,6 +284,7 @@
               name.removeAttribute("title");
             }
           });
+          $(list).find("img[titlealt]").lazyInitTooltip({ content: $.lazyTooltipContent });
           $(list).createChildrenTooltips();
         },
         openShip(masterId) {

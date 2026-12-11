@@ -46,7 +46,7 @@
           <div class="ship_field ship_equip">
             <template v-for="equip in row.equips" :key="equip.num">
               <div v-if="!equip.dummy" class="ship_equip_icon hover" :class="'ship_equip_' + equip.num">
-                <img v-if="equip.icon" :src="equip.icon" :title="equip.title" :alt="equip.masterId" @click="openGear(equip.masterId)" @error="iconFallback" />
+                <img v-if="equip.icon" :src="equip.icon" titlealt :tooltipBuild.prop="equip.tip" :alt="equip.masterId" @click="openGear(equip.masterId)" @error="iconFallback" />
                 <span :style="{ visibility: equip.slotText ? 'visible' : 'hidden' }">{{ equip.slotText }}</span>
               </div>
             </template>

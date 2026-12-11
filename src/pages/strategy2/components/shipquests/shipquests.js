@@ -95,9 +95,6 @@
       beforeUnmount() {
         this.isUnmounted = true;
         this.cancelLoad();
-        if (this.tooltipLimiter) {
-          KC3QueueManager.cancelTooltips(this.tooltipLimiter);
-        }
         $(this.$el).hideChildrenTooltips();
       },
       computed: {
@@ -168,25 +165,15 @@
             };
           }
         },
-        /** Quest tooltips are heavy, so build them after the list shows. */
+        /** Quest tooltips are heavy, so build them on the first hover. */
         setupTooltips() {
           const list = this.$refs.list;
           if (!list) {
             return;
           }
-          if (this.tooltipLimiter) {
-            KC3QueueManager.cancelTooltips(this.tooltipLimiter);
-          }
-          this.tooltipLimiter = KC3QueueManager.newTooltipLimiter();
-          list.querySelectorAll(".questIcon:not([title])").forEach((questDiv) => {
-            KC3QueueManager.deferTooltip(() => {
-              if (!questDiv.isConnected) {
-                return;
-              }
-              const questId = Number(questDiv.dataset.questId);
-              $(questDiv).attr("title", KC3QuestManager.buildHtmlTooltip(questId, KC3Meta.quest(questId)))
-                .lazyInitTooltip();
-            }, 5, this.tooltipLimiter);
+          list.querySelectorAll(".questIcon:not([titlealt])").forEach((questDiv) => {
+            const questId = Number(questDiv.dataset.questId);
+            $(questDiv).lazyTooltip(() => KC3QuestManager.buildHtmlTooltip(questId, KC3Meta.quest(questId)));
           });
         },
         openShip(masterId) {

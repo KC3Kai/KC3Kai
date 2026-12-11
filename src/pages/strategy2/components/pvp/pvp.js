@@ -101,7 +101,7 @@
           ],
         },
       ],
-      planesTip: thisPvP.buildAirBattleLossMessage(),
+      planesTip: () => thisPvP.buildAirBattleLossMessage(),
     };
   };
 
@@ -207,6 +207,7 @@
             if (this.unmounted || this.page !== page) return;
             this.records = results.map((pvpBattle) => buildRecord(pvpBattle, this.locale));
             this.$nextTick(() => {
+              $(this.$el).find(".pvp_list .node_planes").lazyInitTooltip({ content: $.lazyTooltipContent });
               $(this.$el).find(".pvp_list [title], .pvp_list [titlealt]").lazyInitTooltip();
             });
             this.records.forEach((record) => {

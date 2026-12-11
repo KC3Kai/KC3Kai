@@ -79,7 +79,7 @@
               <div class="node_cond_value node_airbattle" :class="record.battle.airbattleClass">{{ record.battle.airbattle }}</div>
             </div>
           </div>
-          <div class="node_planes" :title="record.battle.planesTip">
+          <div class="node_planes" titlealt :tooltipBuild.prop="record.battle.planesTip">
             <div class="node_airtype" v-for="plane in record.battle.planes" :key="plane.icon">
               <div class="node_planeside" v-for="(side, sideIndex) in plane.sides" :key="sideIndex">
                 <div class="node_airicon"><img :src="'/assets/img/items/' + plane.icon + '.png'"></div>

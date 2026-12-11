@@ -531,9 +531,6 @@
         },
         setupTooltips() {
           const root = this.$el;
-          $(root).find(".detail_value").each(function () {
-            $(this).lazyInitTooltip();
-          });
           $(root).find(".ship_name").each(function () {
             $(this).lazyInitTooltip();
           });
@@ -543,6 +540,9 @@
             if (!entry) {
               return;
             }
+            $(boxEl).find(".detail_value").each((_, el) => {
+              $(el).lazyTooltip(() => this.fleetTitle(entry.fleet, el.dataset.tip));
+            });
             const ships = entry.fleet.ship();
             boxEl.querySelectorAll(".fleet_ship").forEach((shipEl) => {
               const shipIndex = Number(shipEl.dataset.shipIndex);
@@ -557,9 +557,7 @@
                 if (!gear || !nameEl) {
                   return;
                 }
-                $(nameEl)
-                  .attr("title", gear.htmlTooltip(ship.slotSize(index), ship))
-                  .lazyInitTooltip();
+                $(nameEl).lazyTooltip(() => gear.htmlTooltip(ship.slotSize(index), ship));
               });
               // Only available for current fleet as no ship attribute omitted
               if (this.viewType === "current" && ship.exists()) {
