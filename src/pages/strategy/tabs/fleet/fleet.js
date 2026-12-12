@@ -573,14 +573,15 @@
 			var shipBox = $(".tab_fleet .factory .fleet_ship").clone();
 			$(".fleet_ships", fleetBox).append( shipBox );
 
-			$(".ship_type", shipBox).text( kcShip.stype() );
+			$(".ship_type", shipBox).text( kcShip.stype(false, true) )
+				.attr("title", kcShip.stypeTitle());
 			$(".ship_pic img", shipBox).attr("src", kcShip.shipIcon() );
 			// TODO Link to ship list instead of ship library
 			$(".ship_pic img", shipBox).attr("alt", kcShip.masterId );
 			$(".ship_pic img", shipBox).click(function(){
 				KC3StrategyTabs.gotoTab("mstship", $(this).attr("alt"));
 			});
-			const ribbon = kcShip.ribbonType && kcShip.ribbonType();
+			const ribbon = KC3StrategyConfig.debug.ribbon || (kcShip.ribbonType && kcShip.ribbonType());
 			$(".ship_ribbon", shipBox).addClass(ribbon > 0 ? "r-" + ribbon : "").toggle(ribbon > 0);
 			$(".ship_lv_val", shipBox).text( kcShip.level );
 			$(".ship_lk_val", shipBox).text( kcShip.lk[0] );

@@ -6,6 +6,8 @@ KC3Strategy2.sortieLogUtils = (() => {
 
   const Constants = KC3Strategy2.sortieLogConstants;
 
+  // #region SETTINGS
+
   const normalizeSettings = (saved) => {
     const source = saved || {};
     const settings = Object.assign({}, Constants.DEFAULT_SETTINGS, source);
@@ -13,6 +15,10 @@ KC3Strategy2.sortieLogUtils = (() => {
     settings.event = Object.assign({}, Constants.DEFAULT_SETTINGS.event, source.event);
     return settings;
   };
+
+  // #endregion
+
+  // #region ROUTE
 
   const normalizePage = (page, totalPages) => {
     const number = Math.trunc(Number(page));
@@ -61,6 +67,10 @@ KC3Strategy2.sortieLogUtils = (() => {
       page,
     };
   };
+
+  // #endregion
+
+  // #region FILTER
 
   /**
    * Event worlds for the selector: `eventWorldTerm()` plus event worlds found
@@ -123,25 +133,9 @@ KC3Strategy2.sortieLogUtils = (() => {
     );
   };
 
-  /** Pack saved equipment ids into compact icon slots, ex slot included. */
-  const equipSlots = (equipIds) => (equipIds || []).reduce((slots, gearId) => {
-    if (gearId > 0) {
-      slots.push({
-        slot: slots.length + 1,
-        gearId,
-      });
-    }
-    return slots;
-  }, []);
+  // #endregion
 
-  /** First recorded boss state key for this sortie, in classic priority order. */
-  const bossStateKey = (mapStat, sortieId) => {
-    if (!mapStat || !mapStat.onBoss) {
-      return null;
-    }
-    return Object.keys(Constants.BOSS_STATES).find((key) =>
-      (mapStat.onBoss[key] || []).includes(sortieId)) || null;
-  };
+  // #region CONSUMPTION
 
   /** Sum ledger consumption rows; null when everything is zero. */
   const buildConsumption = (rows) => {
@@ -171,6 +165,30 @@ KC3Strategy2.sortieLogUtils = (() => {
     }
     return `<img src="/assets/img/client/${Constants.LEDGER_ICONS[index]}" class="sr2_ledger_icon">${value}`;
   }).join(" ");
+
+  // #endregion
+
+  // #region SORTIE
+
+  /** Pack saved equipment ids into compact icon slots, ex slot included. */
+  const equipSlots = (equipIds) => (equipIds || []).reduce((slots, gearId) => {
+    if (gearId > 0) {
+      slots.push({
+        slot: slots.length + 1,
+        gearId,
+      });
+    }
+    return slots;
+  }, []);
+
+  /** First recorded boss state key for this sortie, in classic priority order. */
+  const bossStateKey = (mapStat, sortieId) => {
+    if (!mapStat || !mapStat.onBoss) {
+      return null;
+    }
+    return Object.keys(Constants.BOSS_STATES).find((key) =>
+      (mapStat.onBoss[key] || []).includes(sortieId)) || null;
+  };
 
   /**
    * Add the map gauge info used by the replay data, copied from the classic
@@ -367,16 +385,22 @@ KC3Strategy2.sortieLogUtils = (() => {
     return title;
   };
 
+  // #endregion
+
   return {
     normalizeSettings,
+
     normalizePage,
     applyRouteParams,
+
     eventWorlds,
     filterSortie,
-    equipSlots,
-    bossStateKey,
+
     buildConsumption,
     ledgerMessage,
+
+    equipSlots,
+    bossStateKey,
     updateMapHpInfo,
     battleType,
     airRaidInfo,

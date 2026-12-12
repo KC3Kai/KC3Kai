@@ -6,6 +6,7 @@
     "components/ships/ships.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "ship-list": KC3Strategy2.components.ShipList,
       },
       props: {
@@ -20,15 +21,11 @@
           settings = {};
         }
         return {
-          helpVisible: false,
           statsVisible: false,
           settings,
         };
       },
       methods: {
-        toggleHelp() {
-          this.helpVisible = !this.helpVisible;
-        },
         toggleStats() {
           this.statsVisible = !this.statsVisible;
         },

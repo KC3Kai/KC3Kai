@@ -19,6 +19,8 @@
 	});
 
 	$(document).on("ready", function(){
+		// Panel links open the SR version used last
+		localStorage.srRecentVersion = "1";
 		// Initialize data managers
 		ConfigManager.load();
 		KC3Master.init();

@@ -782,6 +782,8 @@
           nameElm.data("jpname-kana") || "",
           nameElm.data("jpname-romaji") || "",
           // nameElm.data("full-name") || "",
+          // The class column is searched only when it is shown
+          this.root.hasClass("show_class_column") ? shipRow.find(".ship_class").text() : "",
         ].filter(value => typeof value === "string" && value.length);
         const shipLevel = Number(shipRow.find(".ship_lv").data("level"));
         const hiddenByName = nameCriteria.length

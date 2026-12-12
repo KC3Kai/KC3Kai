@@ -1,19 +1,11 @@
 <div class="tab_shipdrop">
-  <div class="page_title">
-    <span>{{ $t('ShipDropPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('ShipDropPageTitle')">
     <div class="help_q" v-html="$t('ShipDropHelp1Q')"></div>
     <div class="help_a" v-html="$t('ShipDropHelp1A')"></div>
     <div class="help_q" v-html="$t('ShipDropHelp2Q')"></div>
     <div class="help_a" v-html="$t('ShipDropHelp2A')"></div>
     <div class="help_more" v-html="$t('ShipDropHelpMore')"></div>
-  </div>
+  </page-title>
 
   <div class="control_panel sticky_top">
     <!-- WORLD SELECTOR -->
@@ -41,13 +33,13 @@
         <!-- BATTLE RANK -->
         <dl class="rank_selector">
           <dt class="massLabel">{{ $t('ShipDropBattleRankLabel') }}</dt>
-          <dd class="hover rank" v-for="(rank, index) in rankOptions" :key="rank" :class="[rank.toLowerCase(), { on: index === rankValue }]" @click="rankValue = index">{{ rank }}</dd>
+          <dd class="hover rank" v-for="(rank, index) in rankOptions" :key="rank" :class="[rank.toLowerCase(), { on: index === rankValue }]" @click="selectRank(index)">{{ rank }}</dd>
         </dl>
         <!-- DIFFICULTY -->
         <dl class="diff_selector" v-if="isEventWorld">
           <dt class="massLabel">{{ $t('ShipDropDifficultyLabel') }}</dt>
           <template v-for="(diff, index) in diffOptions" :key="diff">
-            <dd class="hover diff" v-if="diff !== 'casual' || world >= 41" :class="[diff, { on: diffValues[index] }]" @click="toggleDiff(index)">{{ $t('ShipDropDifficultyOption' + diff.charAt(0).toUpperCase() + diff.slice(1)) }}</dd>
+            <dd class="hover diff" v-if="hasDiff(diff)" :class="[diff, { on: diffValues[index] }]" @click="toggleDiff(index)">{{ $t('ShipDropDifficultyOption' + diff.charAt(0).toUpperCase() + diff.slice(1)) }}</dd>
           </template>
         </dl>
         <!-- DATE TIME RANGE -->

@@ -80,6 +80,7 @@
           // jQuery UI puts tooltips on body, and Vue removes the old page
           // without jQuery, so its open tooltips get no close event
           $("body > .ui-tooltip").remove();
+          KC3Strategy2.utils.expireStartupData();
           this.tabKey += 1;
         },
         /**
@@ -113,6 +114,8 @@
   };
 
   $(document).ready(() => {
+    // Panel links open the SR version used last
+    localStorage.srRecentVersion = "2";
     ConfigManager.load();
     KC3Master.init();
     KC3Meta.init("../../data/", true);

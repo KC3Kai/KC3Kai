@@ -1,48 +1,53 @@
 <div class="tab_gears">
-  <div class="page_title">
-    <span>{{ $t('EquipmentListPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('EquipmentListPageTitle')">
     <div class="help_q">{{ $t('EquipmentListHelp1Q') }}</div>
-    <div class="help_a">{{ $t('EquipmentListHelp1A') }}</div>
+    <div class="help_a" v-html="$t('EquipmentListHelp1A')"></div>
     <div class="help_q">{{ $t('EquipmentListHelp2Q') }}</div>
-    <div class="help_a">{{ $t('EquipmentListHelp2A') }}</div>
+    <div class="help_a" v-html="$t('EquipmentListHelp2A')"></div>
     <div class="help_more">
       <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Equipment">{{ $t('LearnMore') }}</a>
     </div>
-  </div>
+  </page-title>
 
-  <!-- SLOTITEM TYPES -->
-  <div class="page_panel bscolor4">
-    <div class="item_types">
-      <div v-for="icon in typeIcons" :key="icon.type" class="item_type hover" :class="{ active: typeId === icon.type }" :title="icon.title" @click="selectType(icon.type)">
-        <img :src="icon.icon" @error="iconFallback" />
-      </div>
-      <div class="item_type hover text" :class="{ active: typeId === 'all' }" @click="selectType('all')">{{ $t('EquipmentListTypeAllLabel') }}</div>
-      <div class="type_options">
-        <label class="group_bytype_label">
-          <span>{{ $t('EquipmentListGroupByTypeLabel') }}</span> <input type="checkbox" :checked="settings.groupIconsByType" @change="toggleGroupByType" />
-        </label>
-        <div class="btn btn-primary reset_settings" @click="resetSettings">{{ $t('EquipmentListResetButton') }}</div>
+  <!-- SLOTITEM TYPES AND SORTERS: stay at the top on scroll -->
+  <div class="sticky_top">
+    <div class="page_panel bscolor4">
+      <div class="item_types" :class="{ ingame: isIngame }">
+        <template v-if="!isIngame">
+          <div v-for="icon in typeIcons" :key="icon.type" class="item_type hover" :class="{ active: typeId === icon.type }" :title="icon.title" @click="selectType(icon.type)">
+            <img :src="icon.icon" @error="iconFallback" />
+          </div>
+          <div class="item_type hover text" :class="{ active: typeId === 'all' }" @click="selectType('all')">{{ $t('EquipmentListTypeAllLabel') }}</div>
+        </template>
+        <template v-else>
+          <icon-select :class="{ key_level: activeLevel === 0 }" :model-value="catIds[0] || ''" :options="mainOptions" :blank-title="$t('EquipmentListTypeAllLabel')" :blank-text="$t('EquipmentListTypeAllLabel')" :blank-icon="sortAllIcon" :child-value="catIds[1] || ''" @update:model-value="pickCategory(0, $event ? [$event] : [])" @pick-child="pickSub" />
+          <icon-select v-if="pickedMain" :class="{ key_level: activeLevel === 1 }" :model-value="catIds[1] || ''" :options="subOptions" :blank-title="pickedMain.title" :blank-text="$t('EquipmentListTypeAllLabel')" :blank-icon="sortAllIcon" @update:model-value="pickCategory(1, $event ? [pickedMain.id, $event] : [pickedMain.id])" />
+          <icon-select v-if="typeOptions.length" :class="{ key_level: activeLevel === 2 }" :model-value="catIds[2] || ''" :options="typeOptions" :blank-title="pickedSub.title" :blank-text="$t('EquipmentListTypeAllLabel')" :blank-icon="sortAllIcon" @update:model-value="pickCategory(2, $event ? [pickedMain.id, pickedSub.id, $event] : [pickedMain.id, pickedSub.id])" />
+          <span class="item_count">{{ listing.items.length }}</span>
+        </template>
+        <div class="type_options">
+          <label v-if="!isIngame" class="group_bytype_label">
+            <span>{{ $t('EquipmentListGroupByTypeLabel') }}</span>
+            <input type="checkbox" :checked="settings.groupIconsByType" @change="toggleGroupByType" />
+          </label>
+          <order-type-select :model-value="settings.filterMode" @update:model-value="setFilterMode" />
+          <div class="btn btn-primary reset_settings" @click="resetSettings">{{ $t('EquipmentListResetButton') }}</div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="page_panel itemSorters bscolor4">
-    <div class="sorterLabel">{{ $t('EquipmentListSortByLabel') }}</div>
-    <div v-for="sorter in sorters" :key="sorter.key" class="sortControl hover" :class="[sorter.key, { active: compareMethod === sorter.key }]" :title="sorter.title" @click="selectSort(sorter.key)">
-      <img v-if="sorter.icon" :src="sorter.icon" />{{ sorter.label }}
+    <div class="page_panel itemSorters bscolor4">
+      <div class="sorterLabel">{{ $t('EquipmentListSortByLabel') }}</div>
+      <div v-for="sorter in sorters" :key="sorter.key" class="sortControl hover" :class="[sorter.key, { active: compareMethod === sorter.key }]" :title="sorter.title" @click="selectSort(sorter.key)">
+        <img v-if="sorter.icon" :src="sorter.icon" />{{ sorter.label }}
+      </div>
     </div>
   </div>
 
   <!-- CONTENT -->
   <div class="page_padding">
     <div class="item_list">
-      <div v-for="card in cards" :key="card.id" :id="card.elementId" class="slotitem">
+      <div v-for="card in shownCards" :key="card.id" v-memo="[card]" :id="card.elementId" class="slotitem">
         <div class="info">
           <div class="name_row">
             <div class="icon hover"><img :src="card.icon" :title="card.iconTitle" @error="iconFallback" @click="openGear(card, $event)" /></div>
@@ -55,12 +60,12 @@
             </div>
           </div>
           <div class="upgradeDays">
-            <a v-for="day in card.days" :key="day.href" :href="day.href" :title="day.title" :class="{ sel: day.selected }">{{ day.label }}</a>
+            <a v-for="day in card.days" :key="day.href" :href="day.href" :class="{ sel: day.selected }" @mouseenter="dayTitle(day, $event)">{{ day.label }}</a>
           </div>
         </div>
         <div class="holders">
           <dl v-for="level in card.levels" :key="level.star">
-            <dt><img src="/assets/img/client/eqstar.png"><span>+{{ level.star }}</span><small v-html="level.countHtml"></small></dt>
+            <dt><img src="/assets/img/client/eqstar.png"><span>+{{ level.star }}</span><small v-if="isPlainText(level.countHtml)">{{ level.countHtml }}</small><small v-else v-html="level.countHtml"></small></dt>
             <dd>
               <div v-for="holder in level.holders" :key="holder.key" class="holder">
                 <img v-if="holder.ship" class="shipiconimg hover" :class="{ exslot: holder.exslot }" :src="holder.icon" :title="holder.iconTitle" @click="openShip(holder.masterId)" />
@@ -71,7 +76,7 @@
               </div>
             </dd>
           </dl>
-          <dl class="total"><dd v-html="card.totalHtml"></dd></dl>
+          <dl class="total"><dd v-if="isPlainText(card.totalHtml)">{{ card.totalHtml }}</dd><dd v-else v-html="card.totalHtml"></dd></dl>
         </div>
       </div>
       <div class="summary footer" v-if="footerHtml" v-html="footerHtml"></div>

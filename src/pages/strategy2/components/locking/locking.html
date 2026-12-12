@@ -1,12 +1,5 @@
 <div class="tab_locking" @dragover="onPlannerDragOver">
-  <div class="page_title">
-    <span>{{ $t('LockingPlannerPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="toggleHelp">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('LockingPlannerPageTitle')">
     <div class="help_q">How do I mark a ship for a color?</div>
     <div class="help_a">Drag her icon from the ship list at the bottom, onto designated dropping boxes for each color.</div>
 
@@ -46,7 +39,7 @@
     <div class="help_more">
       <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Locking">{{ $t('LearnMore') }}</a>
     </div>
-  </div>
+  </page-title>
 
   <div class="planner_area" :style="lockColors">
     <ship-list

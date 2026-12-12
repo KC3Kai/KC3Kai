@@ -3,11 +3,7 @@ var KC3Strategy2 = KC3Strategy2 || {};
 KC3Strategy2.shipListUtils = (() => {
   "use strict";
 
-  /** Ship types usable by filters; drop invalid "0" and unselectable 12/15. */
-  const filterStypes = () => Object.keys(KC3Meta.allStypes())
-    .map((id) => parseInt(id, 10))
-    .filter((id) => id && id !== 12 && id !== 15)
-    .sort((a, b) => a - b);
+  // #region SETTINGS
 
   const defaultFilters = () => {
     const stype = [];
@@ -42,6 +38,53 @@ KC3Strategy2.shipListUtils = (() => {
       ],
     };
   };
+
+  const normalizeFilters = (savedFilters) => {
+    const filters = defaultFilters();
+    Object.keys(savedFilters || {}).forEach((key) => {
+      if (key === "stype") {
+        Object.assign(filters.stype, savedFilters.stype || {});
+      } else if (key === "levelrange") {
+        const range = savedFilters.levelrange || [];
+        filters.levelrange = [
+          range[0] || "",
+          range[1] || "",
+        ];
+      } else if (key in filters) {
+        filters[key] = savedFilters[key];
+      }
+    });
+    return filters;
+  };
+
+  const normalizeView = (savedViews) => {
+    const defaults = KC3Strategy2.shipListConstants.DEFAULT_VIEW;
+    const view = Object.assign({}, defaults);
+    Object.keys(defaults).forEach((key) => {
+      if (savedViews && savedViews[key] !== undefined) {
+        view[key] = savedViews[key];
+      }
+    });
+    // The class option was Show/Hide before: a saved "Show" is "Inline" now
+    if (view.ctype === true) {
+      view.ctype = "inline";
+    }
+    return view;
+  };
+
+  // #endregion
+
+  // #region COMMON
+
+  /** Ship types usable by filters; drop invalid "0" and unselectable 12/15. */
+  const filterStypes = () => Object.keys(KC3Meta.allStypes())
+    .map((id) => parseInt(id, 10))
+    .filter((id) => id && id !== 12 && id !== 15)
+    .sort((a, b) => a - b);
+
+  // #endregion
+
+  // #region SHIP
 
   const buildExslotGears = () => ({
     secGun: KC3Master.equip_exslot_ship(0, "type2", [
@@ -91,7 +134,7 @@ KC3Strategy2.shipListUtils = (() => {
       morale: shipObj.morale,
       equip: shipObj.items,
       locked: shipObj.lock,
-      ribbon: shipObj.ribbonType(),
+      ribbon: KC3Strategy2.constants.DEBUG.ribbon || shipObj.ribbonType(),
       spEffects: shipObj.statsSp(),
       exp: shipObj.exp,
       sally: shipObj.sally,
@@ -215,6 +258,10 @@ KC3Strategy2.shipListUtils = (() => {
     return mapped;
   };
 
+  // #endregion
+
+  // #region FILTER
+
   const filterTests = {
     marriage: (value, ship) => value === 0
       || (value === 1 && ship.isMarried)
@@ -316,10 +363,17 @@ KC3Strategy2.shipListUtils = (() => {
       return !test || test(state[name], ship, allShips, view);
     });
 
-  const matchesNameLevel = (ship, state) => {
+  /**
+   * @param {object} ship - Ship list row
+   * @param {object} state - Filter state, with the name and level inputs
+   * @param {object} view - View settings: a shown class (inline or column) is searched too
+   * @returns {boolean} true if the ship matches the name and level inputs
+   */
+  const matchesNameLevel = (ship, state, view) => {
     const nameCriteria = state.showname || "";
     const names = [
       ship.name,
+      view.ctype ? ship.className : "",
       ship.jpName,
       ship.jpNameKana,
       ship.jpNameRomaji,
@@ -345,6 +399,10 @@ KC3Strategy2.shipListUtils = (() => {
     return nameMatch && ship.level.inside(levelrange[0], levelrange[1]);
   };
 
+  // #endregion
+
+  // #region SORT
+
   const buildSorters = (view) => {
     const define = (name, desc, get) => ({
       name,
@@ -354,7 +412,7 @@ KC3Strategy2.shipListUtils = (() => {
     return {
       id: define("id", "ShipListGridTitleId", (ship) => ship.id),
       name: define("name", "ShipListGridTitleName",
-        (ship) => (view.ctype ? ship.fullName : ship.name)),
+        (ship) => (view.ctype === "inline" ? ship.fullName : ship.name)),
       type: define("type", "ShipListGridTitleSType", (ship) => ship.stype),
       lv: define("lv", "ShipListGridTitleLevel", (ship) => -ship.level),
       morale: define("morale", "ShipMorale", (ship) => -ship.morale),
@@ -453,45 +511,22 @@ KC3Strategy2.shipListUtils = (() => {
       .reduce(compose);
   };
 
-  const normalizeFilters = (savedFilters) => {
-    const filters = defaultFilters();
-    Object.keys(savedFilters || {}).forEach((key) => {
-      if (key === "stype") {
-        Object.assign(filters.stype, savedFilters.stype || {});
-      } else if (key === "levelrange") {
-        const range = savedFilters.levelrange || [];
-        filters.levelrange = [
-          range[0] || "",
-          range[1] || "",
-        ];
-      } else if (key in filters) {
-        filters[key] = savedFilters[key];
-      }
-    });
-    return filters;
-  };
-
-  const normalizeView = (savedViews) => {
-    const defaults = KC3Strategy2.shipListConstants.DEFAULT_VIEW;
-    const view = Object.assign({}, defaults);
-    Object.keys(defaults).forEach((key) => {
-      if (savedViews && savedViews[key] !== undefined) {
-        view[key] = savedViews[key];
-      }
-    });
-    return view;
-  };
+  // #endregion
 
   return {
-    filterStypes,
     defaultFilters,
-    buildExslotGears,
-    mapShip,
-    matchesFilters,
-    matchesNameLevel,
-    buildSorters,
-    makeComparator,
     normalizeFilters,
     normalizeView,
+
+    filterStypes,
+
+    buildExslotGears,
+    mapShip,
+
+    matchesFilters,
+    matchesNameLevel,
+
+    buildSorters,
+    makeComparator,
   };
 })();

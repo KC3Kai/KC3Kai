@@ -1,13 +1,5 @@
 <div class="tab_gunfits">
-  <div class="page_title">
-    Investigation for Fit Bonus &amp; Overweight Penalty of Guns
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title title="Investigation for Fit Bonus &amp; Overweight Penalty of Guns">
     <div class="help_q">What is this page?</div>
     <div class="help_a">
       To collect data regarding gun fits, we require players to run fit tests. This page is meant to organize the testing effort and allow testers
@@ -28,7 +20,7 @@
       For <code>Total Radar Accuracy</code>, that is the required amount of accuracy stat from equipped radars you must use for this test.
       For <code>203mm Total Accuracy Penalty</code>, that is the required amount of accuracy penalty from equipped <code>203mm/53 Twin Gun Mount</code> you must use for this test.
       You do not have to factor in the equip accuracy of the gun(s) being tested.</div>
-  </div>
+  </page-title>
 
   <div class="setting_disabled" v-if="settingDisabled">
     You do not have both TsunDB submission and extra submission enabled! Please enable this in the settings to submit your name, player id (to prevent abuse) and gunfit data.

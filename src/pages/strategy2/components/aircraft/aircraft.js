@@ -160,8 +160,10 @@
   KC3Strategy2.components.Aircraft = KC3Strategy2.loadComponent(
     "components/aircraft/aircraft.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         typeId: ITEM_TYPES[0],
         showJapanese: ConfigManager.language != "jp",
         loaded: false,
@@ -241,8 +243,7 @@
          * @param {number} step - -1 for previous, 1 for next.
          */
         stepType(step) {
-          const index = ITEM_TYPES.indexOf(this.typeId);
-          this.showType(ITEM_TYPES[(index + step + ITEM_TYPES.length) % ITEM_TYPES.length]);
+          this.showType(KC3Strategy2.utils.stepIn(ITEM_TYPES, this.typeId, step));
         },
         /** Determine if an item has a specific stat. */
         slotitemStat(slotItem, stat, term, isInterceptor) {

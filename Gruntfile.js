@@ -343,7 +343,11 @@ module.exports = function(grunt) {
 				files: [{
 					expand: true,
 					cwd: 'build/tmp/',
-					src: 'pages/**/*.html',
+					src: [
+						'pages/**/*.html',
+						// Vue templates: the minifier cannot parse `@` attributes, and Vue keeps whitespace
+						'!pages/strategy2/**',
+					],
 					dest: 'build/tmp/'
 				}]
 			}

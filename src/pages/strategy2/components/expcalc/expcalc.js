@@ -80,8 +80,10 @@
   KC3Strategy2.components.Expcalc = KC3Strategy2.loadComponent(
     "components/expcalc/expcalc.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         settings: Object.assign({}, DEFAULT_SETTINGS, localStorage.getObject("srExpcalc") || {}),
         orderTypes: ORDER_TYPES,
         rankOptions: RANK_OPTIONS,

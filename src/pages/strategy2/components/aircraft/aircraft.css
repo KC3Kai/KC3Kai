@@ -1,10 +1,5 @@
 /* #region PAGE */
 
-.tab_aircraft .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_aircraft .item_types {
   display: flex;
   flex-wrap: wrap;

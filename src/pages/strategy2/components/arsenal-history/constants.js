@@ -21,7 +21,6 @@ KC3Strategy2.arsenalHistoryConstants = (() => {
       15,
       10,
     ],
-    VISIBLE_PAGES: 9,
     DATE_TIME_OPTIONS: {
       year: "numeric",
       month: "short",

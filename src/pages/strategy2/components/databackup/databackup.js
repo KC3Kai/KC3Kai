@@ -7,8 +7,10 @@
   KC3Strategy2.components.DataBackup = KC3Strategy2.loadComponent(
     "components/databackup/databackup.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         progress: false,
         finished: false,
         finishMessage: "Finished!",
@@ -22,9 +24,6 @@
         reloadNeeded: false,
       }),
       methods: {
-        toggleHelp() {
-          this.helpVisible = !this.helpVisible;
-        },
         toggleWarning(name) {
           this.warnings[name] = !this.warnings[name];
         },

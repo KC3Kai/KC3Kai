@@ -6,16 +6,11 @@
     "components/maps/maps.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "sortie-logs": KC3Strategy2.components.SortieLogs,
       },
       data: () => ({
-        helpVisible: false,
       }),
-      methods: {
-        toggleHelp() {
-          this.helpVisible = !this.helpVisible;
-        },
-      },
     }
   );
 })();

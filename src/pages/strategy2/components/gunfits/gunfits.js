@@ -85,8 +85,10 @@
   KC3Strategy2.components.Gunfits = KC3Strategy2.loadComponent(
     "components/gunfits/gunfits.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         settingDisabled: !(ConfigManager.TsunDBSubmissionExtra_enabled && ConfigManager.TsunDBSubmission_enabled),
         items: [],
       }),

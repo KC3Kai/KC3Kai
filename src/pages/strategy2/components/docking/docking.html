@@ -1,18 +1,10 @@
 <div class="tab_docking">
-  <div class="page_title">
-    <span>{{ $t('DockingTimePageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('DockingTimePageTitle')">
     <div class="help_q">{{ $t('DockingTimeHelp1Q') }}</div>
-    <div class="help_a">{{ $t('DockingTimeHelp1A') }}</div>
+    <div class="help_a" v-html="$t('DockingTimeHelp1A')"></div>
     <div class="help_q">{{ $t('DockingTimeHelp2Q') }}</div>
-    <div class="help_a">{{ $t('DockingTimeHelp2A') }}</div>
-  </div>
+    <div class="help_a" v-html="$t('DockingTimeHelp2A')"></div>
+  </page-title>
 
   <!-- SHIP LIST -->
   <div class="page_padding">
@@ -54,7 +46,7 @@
           <div class="ship_field ship_equip">
             <template v-for="equip in row.equips" :key="equip.num">
               <div v-if="!equip.dummy" class="ship_equip_icon hover" :class="'ship_equip_' + equip.num">
-                <img v-if="equip.icon" :src="equip.icon" :title="equip.title" :alt="equip.masterId" @click="openGear(equip.masterId)" @error="iconFallback" />
+                <img v-if="equip.icon" :src="equip.icon" titlealt :tooltipBuild.prop="equip.tip" :alt="equip.masterId" @click="openGear(equip.masterId)" @error="iconFallback" />
                 <span :style="{ visibility: equip.slotText ? 'visible' : 'hidden' }">{{ equip.slotText }}</span>
               </div>
             </template>

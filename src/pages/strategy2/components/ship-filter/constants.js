@@ -218,7 +218,8 @@ KC3Strategy2.shipFilterConstants = (() => {
         kind: "view",
         label: "ShipListShipClassLabel",
         options: [
-          { value: "yes", variant: "yes", term: "ShipListShow" },
+          { value: "inline", variant: "yes", term: "ShipListClassInline" },
+          { value: "column", variant: "yes", term: "ShipListClassColumn" },
           { value: "no", variant: "no", term: "ShipListHide" },
         ],
       },

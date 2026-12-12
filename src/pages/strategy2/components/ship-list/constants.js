@@ -24,6 +24,7 @@ KC3Strategy2.shipListConstants = (() => {
           "img",
           "lock",
           "marry",
+          "class",
           "name",
           "ribbon",
           "sortno",
@@ -158,7 +159,7 @@ KC3Strategy2.shipListConstants = (() => {
           group: "equipment",
           columns: [
             [
-              "equipicons",
+              // "equipicons",
               "equip",
               "daihatsu",
               "spgear",
@@ -173,6 +174,8 @@ KC3Strategy2.shipListConstants = (() => {
             [
               "taglocked",
               "lock",
+              "tooltip",
+              "dupe",
             ],
           ],
         },

@@ -262,6 +262,15 @@
 					throw e;
 				}
 			}
+			// A quest with its own text keeps only its own hashes, never the hashes of the en text
+			if (filename === "quests" && translation) {
+				$.each(translation, (id, quest) => {
+					if (translationBase[id] && quest && (quest.name || quest.desc)) {
+						delete translationBase[id].hash;
+						delete translationBase[id].descHash;
+					}
+				});
+			}
 			return $.extend(true, translationBase, translation);
 		},
 

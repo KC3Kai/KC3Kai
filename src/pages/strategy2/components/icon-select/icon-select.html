@@ -1,0 +1,20 @@
+<div class="icon_select" tabindex="0" @blur="open = false" @keydown.esc="open = false">
+  <div class="icon_select_box hover" :title="picked.title" @click="open = !open">
+    <img v-if="picked.icon" :src="picked.icon" alt="">
+    <span v-else-if="picked.text" class="icon_select_text">{{ picked.text }}</span>
+    <span class="icon_select_caret"></span>
+  </div>
+  <div class="icon_select_list bscolor3" v-if="open" @scroll="hoverId = ''">
+    <div v-for="option in allOptions" :key="option.id" class="icon_select_option hover" :class="{ active: option.id === modelValue }"
+      :data-id="option.id" :title="option.title" @mousedown.prevent="pick(option.id)" @mouseover="hover(option, $event)">
+      <img v-if="option.icon" :src="option.icon" alt="" loading="lazy">
+      <span v-else-if="option.text" class="icon_select_text">{{ option.text }}</span>
+    </div>
+  </div>
+  <div class="icon_select_row bscolor3" v-if="hoverOption" :style="{ top: rowTop + 'px', left: rowLeft + 'px' }">
+    <div v-for="child in hoverOption.children" :key="child.id" class="icon_select_child hover" :class="{ active: hoverOption.id === modelValue && child.id === childValue }"
+      :data-id="child.id" :title="child.title" @mousedown.prevent="pickChild(child.id)">
+      <img :src="child.icon" alt="" loading="lazy">
+    </div>
+  </div>
+</div>

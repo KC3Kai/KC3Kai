@@ -76,7 +76,6 @@ KC3Strategy2.sortieLogConstants = (() => {
       AERIAL: 4,
       NIGHT2DAY: 8,
     },
-    CASUAL_IMPL_WORLD: 41,
     LEDGER_LIMIT: 2,
     LEDGER_ICONS: [
       "fuel.png",

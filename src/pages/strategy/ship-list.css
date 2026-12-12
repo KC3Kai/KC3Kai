@@ -50,6 +50,20 @@
   position: relative;
 }
 
+:is(.tab_ships, .tab_locking) .ship_item .ship_class {
+  width: 110px;
+  min-width: 110px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The header has no icon cell (20px + 2px margin): start under the row class cells */
+:is(.tab_ships, .tab_locking) .ship_header .ship_item .ship_class {
+  margin-left: 22px;
+  text-align: center;
+}
+
 :is(.tab_ships, .tab_locking) .ship_item .ship_type {
   width: 30px;
   min-width: 30px;

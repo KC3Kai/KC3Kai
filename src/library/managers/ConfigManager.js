@@ -194,6 +194,7 @@ Retrieves when needed to apply on components
 				dmm_customize     : true,
 				dmm_custom_css    : "",
 
+				pan_host        : "devtools",
 				pan_theme       : "natsuiro",
 				pan_size        : "big",
 				pan_gear_holder : "black",
@@ -596,12 +597,12 @@ Retrieves when needed to apply on components
 		// On loaded into expected devtools context like info panel rather than init/recorder pages,
 		// add a storage event listener on config changed to notify content scripts
 		registerChangesNotifier :function(){
-			if (chrome.devtools && chrome.tabs && window.TMsg) {
+			if (window.KC3GameTab && KC3GameTab.id && chrome.tabs && window.TMsg) {
 				window.addEventListener("storage", (event) => {
 					if (event.key !== CONFIG_KEY_NAME) {
 						return;
 					}
-					const tabId = chrome.devtools.inspectedWindow.tabId;
+					const tabId = KC3GameTab.id;
 					(new TMsg(tabId, "gamescreen", "configManagerChanged", {
 						config: JSON.parse(event.newValue),
 					})).execute();

@@ -200,12 +200,12 @@
     "components/expedtable/expedtable.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "bs-slider": KC3Strategy2.components.BsSlider,
       },
       data() {
         const expedConfig = Expedition.loadExpedConfig();
         return {
-          helpVisible: false,
           expedConfig,
           // view strategy: total, basic income
           denomMode: "total",

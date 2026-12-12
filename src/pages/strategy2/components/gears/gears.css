@@ -1,8 +1,3 @@
-.tab_gears .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_gears .item_types {
   display: flex;
   flex-wrap: wrap;
@@ -31,29 +26,56 @@
 .tab_gears .type_options {
   display: flex;
   align-items: center;
+  gap: 8px;
   height: 24px;
   margin: 0 0 5px auto;
 }
 
-.tab_gears .group_bytype_label {
-  font-size: 12px;
+/* In-game mode: the dropdowns and the options share one middle line. */
+.tab_gears .item_types.ingame {
+  align-items: center;
+  gap: 6px;
+}
+
+.tab_gears .item_types.ingame .type_options {
   margin-bottom: 0;
 }
 
-.tab_gears .group_bytype_label span {
-  vertical-align: text-bottom;
+/* The dropdown the arrow and WASD keys change. */
+.tab_gears .icon_select.key_level .icon_select_box {
+  outline: 2px solid #4a90d9;
+}
+
+.tab_gears .type_options .order_type_select {
+  height: 22px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.tab_gears .group_bytype_label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.tab_gears .group_bytype_label input {
+  margin: 0;
 }
 
 .tab_gears .reset_settings.btn {
   height: 22px;
   line-height: 20px;
   padding: 1px 5px;
-  margin-left: 10px;
 }
 
 .tab_gears .slotitem {
   display: flex;
   position: relative;
+  /* Skip layout and paint of cards below the screen; 133px is a median card */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 133px;
 }
 
 .tab_gears .slotitem .info {

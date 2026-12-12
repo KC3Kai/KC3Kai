@@ -290,7 +290,7 @@
 			
 			// Tell service to pass a message to gamescreen on inspected window to get a screenshot
 			(new RMsg("service", "screenshot", {
-				tabId: chrome.devtools.inspectedWindow.tabId,
+				tabId: KC3GameTab.id,
 				playerName: PlayerManager.hq.name
 			}, function(response){
 				$(".module.controls .btn_ss1").show();
@@ -358,7 +358,7 @@
 		$(".module.controls .btn_mute").on("click", function(){
 			// Send toggle sound request to service to be forwarded to gameplay page
 			(new RMsg("service", "toggleSounds", {
-				tabId: chrome.devtools.inspectedWindow.tabId
+				tabId: KC3GameTab.id
 			},function(isMuted){
 				if(isMuted){
 					$(".module.controls .btn_mute img").attr("src", "img/mute-x.png");
@@ -455,7 +455,7 @@
 		
 		// Get if inspected tab is muted, and update the mute icon
 		(new RMsg("service", "isMuted", {
-			tabId: chrome.devtools.inspectedWindow.tabId
+			tabId: KC3GameTab.id
 		}, function(isMuted){
 			if(isMuted){
 				$(".module.controls .btn_mute img").attr("src", "img/mute-x.png");
@@ -464,7 +464,7 @@
 		
 		// Attempt to activate game on inspected window
 		(new RMsg("service", "activateGame", {
-			tabId: chrome.devtools.inspectedWindow.tabId
+			tabId: KC3GameTab.id
 		})).execute();
 		
 		// Waiting for actions
@@ -993,7 +993,7 @@
 					critSound.play();
 					
 					(new RMsg("service", "taihaAlertStart", {
-						tabId: chrome.devtools.inspectedWindow.tabId
+						tabId: KC3GameTab.id
 					})).execute();
 				}
 			} else {
@@ -1002,7 +1002,7 @@
 				critSound.pause();
 				
 				(new RMsg("service", "taihaAlertStop", {
-					tabId: chrome.devtools.inspectedWindow.tabId
+					tabId: KC3GameTab.id
 				})).execute();
 			}
 			

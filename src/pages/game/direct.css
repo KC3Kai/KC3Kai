@@ -56,6 +56,27 @@ body {
 	font-size:18px;
 }
 
+/* PLAY FOR THE PANEL HOSTS WITHOUT DEVTOOLS
+--------------------------*/
+#playPanelHost {
+	display:none;
+	clear:both;
+	width:780px;
+	height:60px;
+	line-height:60px;
+	border-radius:6px;
+	background:#2a9d8f;
+	color:#fff;
+	font-size:28px;
+	font-weight:bold;
+	letter-spacing:4px;
+	text-align:center;
+	user-select:none;
+}
+#playPanelHost:hover {
+	background:#21867a;
+}
+
 /* SECTIONS
 --------------------------*/
 .section {

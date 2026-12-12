@@ -81,7 +81,7 @@
           // available land bases can be used.
           const lbMaxSortie = this.mapInfo.airBase
             || (!KC3Meta.isEventWorld(sortie.world)
-              || sortie.world >= Constants.CASUAL_IMPL_WORLD
+              || sortie.world >= KC3Strategy2.constants.CASUAL_IMPL_WORLD
               ? 0
               : 99);
           let lbSortie = 0;

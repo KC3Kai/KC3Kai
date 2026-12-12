@@ -7,11 +7,6 @@
   max-height: 100%;
 }
 
-.tab_databackup .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_databackup .dataSelect {
   margin: 10px;
 }

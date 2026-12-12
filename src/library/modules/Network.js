@@ -134,8 +134,107 @@ Listens to network history and triggers callback if game events happen
 		Start listening and define callback
 		------------------------------------------*/
 		listen :function(){
-			// Call Chrome API to start listening
-			chrome.devtools.network.onRequestFinished.addListener(this.received);
+			if(KC3GameTab.host === "devtools") {
+				// Call Chrome API to start listening
+				chrome.devtools.network.onRequestFinished.addListener(this.received);
+			} else {
+				this.listenRuntimeMessages();
+			}
+			if(KC3GameTab.host === "embed") {
+				this.fitEmbedHeight();
+			}
+			if(KC3GameTab.host === "popup" && ConfigManager.api_askExit) {
+				this.askBeforeClose();
+			}
+			if(!KC3GameTab.isHost()) {
+				this.showIdleNote();
+			}
+		},
+
+		/**
+		 * Listen to the game data without DevTools.
+		 * API replies come from the game frame (kcs2.js),
+		 * resource signals come from the background (Service.js).
+		 */
+		listenRuntimeMessages :function(){
+			chrome.runtime.onMessage.addListener((message, sender) => {
+				if(!message || message.identifier !== "kc3_panel") {
+					return false;
+				}
+				const isOwnTab = message.action === "kcsapi"
+					? !!sender.tab && sender.tab.id === KC3GameTab.id
+					: message.action === "resource" && message.tabId === KC3GameTab.id;
+				if(isOwnTab) {
+					KC3Network.received(KC3Network.toHar(message));
+				}
+				return false;
+			});
+		},
+
+		/**
+		 * Tell the game page the panel height, so the iframe fits the content.
+		 */
+		fitEmbedHeight :function(){
+			// The iframe follows the content height, so the panel never needs its own scroll bar
+			document.documentElement.style.overflow = "hidden";
+			const panelElement = document.querySelector(".wrapper") || document.body;
+			new ResizeObserver(() => {
+				window.parent.postMessage({
+					type: "KC3_PANEL:HEIGHT",
+					// ponytail: fixed 150px fits the theme loading screen while the wrapper is hidden,
+					// measure the loading elements if a theme needs more
+					height: Math.ceil(panelElement.offsetHeight) || 150,
+				}, "https://play.games.dmm.com");
+			}).observe(panelElement);
+		},
+
+		/**
+		 * Ask before the panel window closes.
+		 * Same setting as the game page exit confirmation.
+		 * Chrome asks only after the page has had a click or key press.
+		 */
+		askBeforeClose :function(){
+			window.addEventListener("beforeunload", (event) => {
+				event.preventDefault();
+				event.returnValue = "";
+			});
+		},
+
+		/**
+		 * Tell the user that another panel host is set in the settings.
+		 */
+		showIdleNote :function(){
+			const hostTerm = "SettingsPanelHost" + ConfigManager.pan_host.charAt(0).toUpperCase() + ConfigManager.pan_host.slice(1);
+			$("<div>").addClass("panel_host_idle")
+				.css({ padding: "4px", background: "#fd8", color: "#000", "text-align": "center" })
+				.text(KC3Meta.term("PanelHostIdle").format(KC3Meta.term(hostTerm)))
+				.prependTo("body");
+		},
+
+		/**
+		 * Change a "panel" runtime message into the HAR-like entry
+		 * that received() and KC3Request read.
+		 * @param {Object} message - "kcsapi" or "resource" message from kcs2.js or Service.js
+		 * @returns {Object} HAR-like entry with request, response, serverIPAddress and getContent(callback)
+		 */
+		toHar :function(message){
+			const body = message.body || "";
+			return {
+				request: {
+					url: message.url,
+					method: message.method || "GET",
+					headers: [],
+					postData: { text: message.requestBody || "" },
+				},
+				response: {
+					status: message.status,
+					statusText: message.statusText || "",
+					headers: message.headers || [],
+					content: { size: message.size || body.length },
+				},
+				serverIPAddress: message.ip || "",
+				getContent: (callback) => callback(body),
+			};
 		},
 
 		/* INIT CONFIGS
@@ -216,6 +315,10 @@ Listens to network history and triggers callback if game events happen
 		Argument HAR see: https://developer.chrome.com/extensions/devtools_network#type-Request
 		------------------------------------------*/
 		received : function(har){
+			// Only the panel host chosen in the settings processes game requests
+			if(!KC3GameTab.isHost()) {
+				return;
+			}
 			const {requestUrl, urlPath} = KC3Network.parseRequestUrl(har);
 			// If request is an API Call
 			if(requestUrl.indexOf("/kcsapi/") > -1){
@@ -228,7 +331,7 @@ Listens to network history and triggers callback if game events happen
 				// console.debug(request, request.request);
 				var thisRequest = new KC3Request(har),
 					message = {
-						tabId: chrome.devtools.inspectedWindow.tabId,
+						tabId: KC3GameTab.id,
 						message_id: "goodResponses",
 						tcp_status: har.response.status,
 						api_status: undefined,
@@ -309,7 +412,7 @@ Listens to network history and triggers callback if game events happen
 				//&& KC3Network.battleEvent.time === "day"
 				&& focusPaths.some(path => urlPath.includes(path))){
 				(new RMsg("service", "focusGameTab", {
-					tabId: chrome.devtools.inspectedWindow.tabId
+					tabId: KC3GameTab.id
 				})).execute();
 				// console.debug("Battle end SE detected, focus on game tab requested");
 			}
@@ -412,7 +515,7 @@ Listens to network history and triggers callback if game events happen
 					fullurl: fullUrl,
 					filename: soundPaths[4],
 					voiceNum: soundPaths[5].split(".")[0],
-					tabId: chrome.devtools.inspectedWindow.tabId
+					tabId: KC3GameTab.id
 				})).execute();
 				break;
 			case "titlecall_1":
@@ -423,7 +526,7 @@ Listens to network history and triggers callback if game events happen
 					fullurl: fullUrl,
 					filename: voiceType.split("_")[1],
 					voiceNum: soundPaths[5].split(".")[0],
-					tabId: chrome.devtools.inspectedWindow.tabId
+					tabId: KC3GameTab.id
 				})).execute();
 				break;
 			case "tutorial":
@@ -437,7 +540,7 @@ Listens to network history and triggers callback if game events happen
 					filename: "",
 					voiceNum: soundPaths[4].split(".")[0],
 					voiceSize: har.response.content.size || 0,
-					tabId: chrome.devtools.inspectedWindow.tabId
+					tabId: KC3GameTab.id
 				})).execute();
 				break;
 			case "kc9998":
@@ -448,7 +551,7 @@ Listens to network history and triggers callback if game events happen
 					filename: "",
 					voiceNum: soundPaths[4].split(".")[0],
 					voiceSize: har.response.content.size || 0,
-					tabId: chrome.devtools.inspectedWindow.tabId
+					tabId: KC3GameTab.id
 				})).execute();
 				break;
 			case "kc9999":
@@ -458,7 +561,7 @@ Listens to network history and triggers callback if game events happen
 					fullurl: fullUrl,
 					filename: "",
 					voiceNum: soundPaths[4].split(".")[0],
-					tabId: chrome.devtools.inspectedWindow.tabId
+					tabId: KC3GameTab.id
 				})).execute();
 				break;
 			default:
@@ -472,7 +575,7 @@ Listens to network history and triggers callback if game events happen
 					shipID: shipGirl,
 					voiceNum: voiceLine,
 					voiceSize: audioFileSize,
-					tabId: chrome.devtools.inspectedWindow.tabId
+					tabId: KC3GameTab.id
 				})).execute();
 			}
 		},
@@ -480,7 +583,7 @@ Listens to network history and triggers callback if game events happen
 		/* NEXT BLOCK TRIGGER
 		signals to game tab that next button blocking overlay needs to be shown
 		triggered either by network request to results or SE network request
-		-------------------------------------------------------*/
+		------------------------------------------*/
 		triggerNextBlock: function({ effectiveTaihaFlag, isDameconDecision } = {}, bySE = false) {
 			if(typeof effectiveTaihaFlag === "boolean") {
 				/* For every time it checks HP predictions.
@@ -517,7 +620,7 @@ Listens to network history and triggers callback if game events happen
 			if (toShowNextBlock) {
 				this.hasOverlay = true;
 				(new RMsg("service", "showNextBlock", {
-					tabId: chrome.devtools.inspectedWindow.tabId,
+					tabId: KC3GameTab.id,
 					fairy: bySE,
 					large: this.isNextBlockerLarger,
 				})).execute();
@@ -540,7 +643,7 @@ Listens to network history and triggers callback if game events happen
 			if(this.hasOverlay) {
 				this.hasOverlay = false;
 				(new RMsg("service", "clearOverlays", {
-					tabId: chrome.devtools.inspectedWindow.tabId
+					tabId: KC3GameTab.id
 				})).execute();
 			}
 		}

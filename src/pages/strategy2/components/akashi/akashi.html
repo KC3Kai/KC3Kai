@@ -1,25 +1,32 @@
 <div class="tab_akashi">
-  <div class="page_title">
-    <span>{{ $t('AkashiPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('AkashiPageTitle')">
     <template v-for="number in 6" :key="number">
       <div class="help_q" v-html="$t('AkashiHelp' + number + 'Q')"></div>
       <div class="help_a" v-html="$t('AkashiHelp' + number + 'A')"></div>
     </template>
-  </div>
+  </page-title>
 
   <!-- CONTROLS -->
   <div class="controls">
-    <div class="control hover" id="disabled_toggle" @click="hideNotImprovable = !hideNotImprovable">{{ $t('AkashiToggleButton') }}</div>
+    <div class="option">
+      <input type="checkbox" id="improvable_checkbox" v-model="hideNotImprovable">
+      <label for="improvable_checkbox">{{ $t('AkashiImprovableOnly') }}</label>
+    </div>
     <div class="option">
       <input type="checkbox" id="equipped_checkbox" :checked="showEquippedLocked" @change="toggleEquippedLocked">
       <label for="equipped_checkbox">{{ $t('AkashiEquipLockLabel') }}</label>
+    </div>
+    <div class="filters">
+      <div class="option picker">
+        <span>{{ $t('AkashiHelperLabel') }}</span>
+        <id-picker :options="helperOptions" :model-value="helperId" @update:model-value="setHelper" :recent="helperRecent" :max-options="pickerOptionsMax"
+          :placeholder="$t('AkashiHelperPlaceholder')" :empty-text="$t('AkashiNoMatches')"></id-picker>
+      </div>
+      <div class="option picker">
+        <span>{{ $t('AkashiGearLabel') }}</span>
+        <id-picker :options="gearOptions" :model-value="gearId" @update:model-value="setGear" :recent="gearRecent" :max-options="pickerOptionsMax"
+          :placeholder="$t('AkashiGearPlaceholder')" :empty-text="$t('AkashiNoMatches')"></id-picker>
+      </div>
     </div>
     <div class="loading" v-if="!loaded"><img></div>
   </div>
@@ -27,8 +34,8 @@
   <!-- CONTENT -->
   <div class="page_padding">
     <div class="weekdays">
-      <div v-for="(day, index) in days" :key="day" class="weekday hover bscolor4" :class="{ active: day === dayName }"
-        :id="'weekday-' + index" @click="showDay(day)">{{ dayLabels[index] }}</div>
+      <div v-for="weekday in weekdays" :key="weekday.day" class="weekday hover bscolor4" :class="{ active: weekday.day === dayName }"
+        :id="'weekday-' + weekday.index" @click="showDay(weekday.day, $event)">{{ weekday.label }}</div>
     </div>
     <div class="equipment_list">
       <div v-for="item in items" :key="item.id" v-show="!isHidden(item)" class="equipment" :id="item.domId"
@@ -39,7 +46,11 @@
           <div class="eq_priority--down" :class="{ off: !item.favorite }" @click="item.favorite && movePriority(item.id, 1)">&#9660;</div>
         </div>
         <div class="eq_icon hover"><img :src="item.icon" :alt="item.id" @click="openGear(item.id, $event)"></div>
-        <div class="eq_name hover" :title="item.title" @click="openGearList(item.type3, item.id)">{{ item.name }}</div>
+        <div class="eq_title">
+          <div class="eq_name hover" :title="item.title" @click="openGearList(item.type3, item.id)">{{ item.name }}</div>
+          <a class="eq_ext" :href="'https://akashi-list.me/#w' + item.id" target="_blank" rel="noopener"
+            :title="$t('AkashiListLink')">akashi-list &#x2197;</a>
+        </div>
         <div class="eq_ships" :title="item.shipsTitle || null">
           <div class="eq_ship" v-for="ship in item.ships" :key="ship.id">
             <div class="eq_ship_icon shipiconbox hover"><img :src="ship.icon" :alt="ship.id" @click="openShip(ship.id)"></div>
@@ -87,5 +98,6 @@
         </div>
       </div>
     </div>
+    <div class="no_items" v-if="loaded && !visibleCount">{{ $t('AkashiNoItems') }}</div>
   </div>
 </div>

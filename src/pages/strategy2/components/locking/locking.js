@@ -36,6 +36,7 @@
     "components/locking/locking.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "ship-list": KC3Strategy2.components.ShipList,
       },
       props: {
@@ -45,7 +46,6 @@
       data() {
         const settings = parseSettings();
         return {
-          helpVisible: false,
           settings: {
             filters: settings.filters,
             views: settings.views,
@@ -110,9 +110,6 @@
         savePlans() {
           localStorage.lock_plan = JSON.stringify(this.lockPlans);
           this.$nextTick(this.adjustHeight);
-        },
-        toggleHelp() {
-          this.helpVisible = !this.helpVisible;
         },
         saveSettings(settings) {
           const views = {

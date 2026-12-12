@@ -1,0 +1,72 @@
+<div class="tab_storage">
+  <page-title title="Storage"></page-title>
+
+  <!-- CONTENT -->
+  <div class="page_padding">
+    <!-- Contents: jump to a group (buttons, not anchors: the hash holds the SR2 route) -->
+    <div class="storage_toc sticky_top">
+      <button type="button" v-for="section in sections" :key="section.id" @click="jumpTo(section.id)">{{ section.title }}</button>
+    </div>
+    <div class="storage_section" v-for="section in sections" :key="section.id" :class="'storage_' + section.id">
+      <table class="storage_table">
+        <!-- The header block of each group stays at the top while its rows scroll -->
+        <thead class="sticky_top">
+          <tr>
+            <td colspan="4">
+              <div class="storage_header">
+                <span class="storage_title">{{ section.title }}</span>
+                <span class="storage_total">{{ totalText(section) }}</span>
+                <template v-if="section.total !== null && section.quota">
+                  <div class="storage_bar storage_bar_total">
+                    <div :style="{ width: barWidth(section.total / section.quota * 100) }"></div>
+                  </div>
+                  <span class="storage_percent">{{ percentText(section.total / section.quota * 100) }}</span>
+                </template>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="4">
+              <label class="storage_filter">
+                Filter:
+                <input type="search" v-model="section.filter">
+              </label>
+            </td>
+          </tr>
+          <tr>
+            <th class="storage_num">#</th>
+            <th class="storage_name hover" @click="toggleSort(section, 'name')">{{ section.nameLabel }} {{ sortArrow(section, 'name') }}</th>
+            <th class="storage_size hover" @click="toggleSort(section, 'size')">{{ section.sizeLabel }} {{ sortArrow(section, 'size') }}</th>
+            <th class="storage_pct">{{ section.percentLabel }}</th>
+          </tr>
+        </thead>
+        <tbody v-if="section.loading">
+          <tr>
+            <td class="storage_none" colspan="4">Loading...</td>
+          </tr>
+        </tbody>
+        <tbody v-else>
+          <tr v-for="(row, index) in viewRows(section)" :key="row.name">
+            <td class="storage_num">{{ index + 1 }}</td>
+            <td class="storage_name">{{ row.name }}</td>
+            <td class="storage_size">{{ sizeText(section, row) }}</td>
+            <td class="storage_pct">
+              <div class="storage_pct_cell">
+                <div class="storage_bar">
+                  <div :style="{ width: barWidth(rowPercent(section, row)) }"></div>
+                </div>
+                <span class="storage_percent">{{ percentText(rowPercent(section, row)) }}</span>
+              </div>
+            </td>
+          </tr>
+          <tr v-if="!viewRows(section).length">
+            <td class="storage_none" colspan="4">(no match)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="storage_count">
+        <template v-if="!section.loading">{{ viewRows(section).length }} of {{ section.rows.length }} {{ section.unitLabel }}</template>
+      </div>
+    </div>
+  </div>
+</div>

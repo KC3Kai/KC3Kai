@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global KC3Strategy2, KC3Meta, KC3Node, KC3Translation, Vue */
+  /* global Vue, KC3Strategy2, KC3Meta, KC3Node, KC3Translation */
 
   const Constants = KC3Strategy2.sortieLogConstants;
   const Utils = KC3Strategy2.sortieLogUtils;
@@ -99,15 +99,15 @@
           if (KC3Meta.isEventWorld(this.sortie.world)) {
             diff = diff || this.mapInfo.difficulty || 0;
           }
-          if (!diff) {
+          const name = KC3Strategy2.utils.difficultyName(this.sortie.world, diff);
+          if (!name) {
             return {
               marker: 0,
               title: "",
             };
           }
-          const marker = this.sortie.world >= Constants.CASUAL_IMPL_WORLD
-            ? (diff === 1 ? "1C" : diff - 1)
-            : diff;
+          // EventHistoryRank terms: casual 1C, easy 1, normal 2, hard 3
+          const marker = name === "casual" ? "1C" : KC3Strategy2.constants.DIFFICULTIES.indexOf(name);
           return {
             marker,
             title: KC3Meta.term("EventHistoryRank" + marker),
@@ -296,8 +296,8 @@
             "loaded",
           ].some((className) => mapElm.classList.contains(className));
           if (done && !refreshCache) {
-            if (fromClick && $(mapElm).tooltip("instance")) {
-              $(mapElm).tooltip("open");
+            if (fromClick) {
+              $(mapElm).tooltipIfAny("open");
             }
             return;
           }
@@ -325,8 +325,8 @@
         showLedger(mapElm, fromClick, refreshCache) {
           const $map = $(mapElm);
           $map.addClass("loading");
-          if (fromClick && $map.tooltip("instance")) {
-            $map.tooltip("close");
+          if (fromClick) {
+            $map.tooltipIfAny("close");
           }
           const sortieId = this.sortie.id;
           const world = this.sortie.world;
@@ -408,8 +408,8 @@
                 this.ledgerTips.set(sortieId, "");
               }
               $map.removeClass("queued loading").addClass("loaded");
-              if (fromClick && $map.tooltip("instance")) {
-                $map.tooltip("open");
+              if (fromClick) {
+                $map.tooltipIfAny("open");
               }
             });
         },

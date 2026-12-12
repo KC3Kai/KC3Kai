@@ -9,7 +9,13 @@ KC3Strategy2.gearsConstants = (() => {
       groupIconsByType: false,
       recentType: 1,
       types: {},
+      filterMode: "default",
+      recentCategory: "",
     },
+    /** Cards shown at once when the list changes. */
+    BATCH_FIRST: 20,
+    /** Cards added per frame after the first batch. */
+    BATCH_SIZE: 50,
     ALL_PROPERTIES: [
       "sc",
       "fp",
@@ -79,14 +85,12 @@ KC3Strategy2.gearsConstants = (() => {
       total: ["EquipmentListSortByTotalOption", "EquipmentListSortByTotalTip"],
       ingame: ["EquipmentListSortByGameOption", "EquipmentListSortByGameTip"],
     },
-    DAYS: [
-      "sun",
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat",
+    /** Sorters shown first, in this order: in-game, total, sum, type. */
+    LEAD_SORTERS: [
+      "ingame",
+      "total",
+      "overall",
+      "type",
     ],
     /** Icon order when icons are grouped by type. */
     GROUPED_TYPES: [
@@ -267,5 +271,487 @@ KC3Strategy2.gearsConstants = (() => {
       // all types
       tall: "type",
     },
+    /** Sort frame of the in-game "all" option. */
+    SORT_ICON_ALL: 70,
+    /** Sort frame of the computed "other" main: [全装備]. */
+    SORT_ICON_OTHER: 85,
+    /**
+     * In-game equipment filter: main categories, each with sub categories
+     * of icon types. Kept by hand; the game hard-codes it. Types in no main
+     * go to a computed "other" main, one sub per type.
+     *
+     * - `id`: stable string used in the route (`cat`) and the
+     *   saved settings; do not reuse a removed id.
+     * - `icon`: frame of the game's sort sprite
+     *   (`assets/img/common_sort/<icon>.png`).
+     * - `types`: icon types (`api_type[3]`).
+     * - `subs` of a sub: optional gear types (`api_type[2]`); the sub keeps
+     *   only items of those types.
+     *
+     * @type {{
+     *   id: string,
+     *   icon: number,
+     *   subs: {
+     *     id: string,
+     *     icon: number,
+     *     types: number[],
+     *     subs?: number[],
+     *   }[],
+     * }[]}
+     */
+    INGAME_CATEGORIES: [
+      {
+        id: "fighter",
+        icon: 72,
+        subs: [
+          {
+            id: "day",
+            icon: 107,
+            types: [
+              6, // Fighter
+            ],
+          },
+          {
+            id: "night",
+            icon: 109,
+            types: [
+              45, // Night Fighter
+            ],
+          },
+        ],
+      },
+      {
+        id: "bomber",
+        icon: 88,
+        subs: [
+          {
+            id: "dive",
+            icon: 149,
+            types: [
+              7, // Dive Bomber
+              39, // Jet Fighter-Bomber (Keiun)
+              40, // Jet Fighter-Bomber (Kikka)
+            ],
+          },
+          {
+            id: "torpedo",
+            icon: 151,
+            types: [
+              8, // Torpedo Bomber
+            ],
+          },
+          {
+            id: "night_dive",
+            icon: 153,
+            types: [
+              58, // Night Dive Bomber
+            ],
+          },
+          {
+            id: "night_torpedo",
+            icon: 155,
+            types: [
+              46, // Night Torpedo Bomber
+            ],
+          },
+        ],
+      },
+      {
+        id: "seaplane",
+        icon: 90,
+        subs: [
+          {
+            id: "recon",
+            icon: 157,
+            types: [
+              10, // Seaplane
+              50, // Night Seaplane Recon
+            ],
+            subs: [
+              10, // Recon Seaplane
+            ],
+          },
+          {
+            // In game, but its types are not known yet
+            id: "unknown",
+            icon: 159,
+            types: [],
+          },
+          {
+            id: "bomber",
+            icon: 161,
+            types: [
+              10, // Seaplane
+              51, // Night Seaplane Bomber
+            ],
+            subs: [
+              11, // Seaplane Bomber
+            ],
+          },
+          {
+            id: "fighter",
+            icon: 163,
+            types: [
+              43, // Seaplane Fighter
+            ],
+          },
+          {
+            id: "rotorcraft",
+            icon: 165,
+            types: [
+              21, // Rotorcraft
+              22, // Anti-Sub Patrol
+            ],
+          },
+        ],
+      },
+      {
+        id: "gun",
+        icon: 92,
+        subs: [
+          {
+            id: "small",
+            icon: 167,
+            types: [
+              1, // Small Cal. Main Gun
+            ],
+          },
+          {
+            id: "medium",
+            icon: 169,
+            types: [
+              2, // Medium Cal. Main Gun
+            ],
+          },
+          {
+            id: "large",
+            icon: 171,
+            types: [
+              3, // Large Cal. Main Gun
+            ],
+          },
+        ],
+      },
+      {
+        id: "shell",
+        icon: 94,
+        subs: [
+          {
+            id: "ap",
+            icon: 173,
+            types: [
+              13, // AP Shell
+            ],
+          },
+          {
+            id: "aa",
+            icon: 175,
+            types: [
+              12, // AA Shell
+            ],
+          },
+          {
+            id: "star",
+            icon: 177,
+            types: [
+              27, // Star Shell
+            ],
+          },
+        ],
+      },
+      {
+        id: "secondary",
+        icon: 96,
+        subs: [
+          {
+            id: "gun",
+            icon: 179,
+            types: [
+              4, // Secondary Gun
+            ],
+          },
+          {
+            id: "dual_purpose",
+            icon: 181,
+            types: [
+              16, // Dual Purpose Gun
+            ],
+          },
+          {
+            id: "aa_gun",
+            icon: 183,
+            types: [
+              15, // AA Machine Gun
+            ],
+          },
+          {
+            id: "aa_director",
+            icon: 185,
+            types: [
+              30, // AA Fire Director
+            ],
+          },
+        ],
+      },
+      {
+        id: "torpedo",
+        icon: 98,
+        subs: [
+          {
+            id: "ship",
+            icon: 187,
+            types: [
+              5, // Torpedo
+            ],
+            subs: [
+              5, // Torpedo
+            ],
+          },
+          {
+            id: "midget",
+            icon: 189,
+            types: [
+              5, // Torpedo
+            ],
+            subs: [
+              22, // Midget Submarine
+            ],
+          },
+          {
+            id: "submarine",
+            icon: 191,
+            types: [
+              5, // Torpedo
+            ],
+            subs: [
+              32, // Submarine Torpedo
+            ],
+          },
+        ],
+      },
+      {
+        id: "asw",
+        icon: 100,
+        subs: [
+          {
+            id: "sonar",
+            icon: 193,
+            types: [
+              18, // Sonar
+            ],
+          },
+          {
+            id: "depth_charge",
+            icon: 195,
+            types: [
+              17, // Depth Charge
+            ],
+          },
+        ],
+      },
+      {
+        id: "radar",
+        icon: 102,
+        subs: [
+          {
+            id: "small",
+            icon: 197,
+            types: [
+              11, // Radar
+            ],
+            subs: [
+              12, // Small Radar
+            ],
+          },
+          {
+            id: "large",
+            icon: 199,
+            types: [
+              11, // Radar
+            ],
+            subs: [
+              13, // Large Radar
+              93, // Large Radar (2)
+            ],
+          },
+          {
+            id: "submarine",
+            icon: 201,
+            types: [
+              42, // Submarine Equipment
+            ],
+          },
+        ],
+      },
+      {
+        id: "transport",
+        icon: 73,
+        subs: [
+          {
+            id: "landing_craft",
+            icon: 111,
+            types: [
+              20, // Landing Craft
+            ],
+          },
+          {
+            id: "tank",
+            icon: 113,
+            types: [
+              36, // Amphibious Tank
+            ],
+          },
+          {
+            id: "cargo",
+            icon: 115,
+            types: [
+              25, // Supply Container
+              52, // Landing Force
+            ],
+          },
+        ],
+      },
+      {
+        id: "crew",
+        icon: 75,
+        subs: [
+          {
+            id: "ration",
+            icon: 117,
+            types: [
+              34, // Combat Ration
+            ],
+          },
+          {
+            id: "repair",
+            icon: 119,
+            types: [
+              14, // Emergency Repair
+            ],
+          },
+          {
+            id: "ship",
+            icon: 121,
+            types: [
+              32, // Ship Personnel
+            ],
+          },
+          {
+            id: "support",
+            icon: 123,
+            types: [
+              29, // Aviation Personnel
+              35, // Supplies
+            ],
+          },
+        ],
+      },
+      {
+        id: "landbase",
+        icon: 77,
+        subs: [
+          {
+            id: "attack",
+            icon: 125,
+            types: [
+              37, // LB Attacker
+              44, // LB Fighter
+              47, // LB Anti-Sub Patrol
+              48, // LB Assault Aircraft
+              59, // Flying Wing Jet Bomber
+            ],
+            subs: [
+              47, // LB Attacker
+              91, // Ho229 (KC3Meta.specialEquipTypeMap, api_type[2] 57)
+            ],
+          },
+          {
+            id: "fighter",
+            icon: 127,
+            types: [
+              38, // LB Interceptor
+              44, // LB Fighter
+              56, // LB Jet Fighter
+              57, // LB Canard Interceptor
+              60, // Jet Fighter
+            ],
+            subs: [
+              48, // LB Interceptor/Fighter
+              56, // Jet Fighter
+            ],
+          },
+          {
+            id: "recon",
+            icon: 129,
+            types: [
+              9, // Recon
+              33, // Large Flying Boat
+              49, // LB Heavy Bomber
+            ],
+            subs: [
+              41, // Large Flying Boat
+              49, // LB Recon Aircraft
+              53, // Large LB Aircraft
+            ],
+          },
+        ],
+      },
+      {
+        id: "hull",
+        icon: 79,
+        subs: [
+          {
+            id: "engine",
+            icon: 131,
+            types: [
+              19, // Engine
+            ],
+          },
+          {
+            id: "armor",
+            icon: 133,
+            types: [
+              23, // Armor
+            ],
+          },
+        ],
+      },
+      {
+        id: "special",
+        icon: 81,
+        subs: [
+          {
+            id: "searchlight",
+            icon: 135,
+            types: [
+              24, // Searchlight
+            ],
+          },
+          {
+            id: "anti_ground",
+            icon: 137,
+            types: [
+              31, // Anti-Ground
+            ],
+          },
+          {
+            id: "smoke",
+            icon: 139,
+            types: [
+              54, // Smoke Generator
+              55, // Barrage Balloon
+            ],
+          },
+          {
+            id: "command",
+            icon: 141,
+            types: [
+              26, // Ship Repair Facility
+              28, // Command Facility
+            ],
+          },
+        ],
+      },
+    ],
   };
 })();

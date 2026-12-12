@@ -57,6 +57,7 @@
     "components/mstship/mstship.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "mstship-level-stats": KC3Strategy2.components.MstshipLevelStats,
       },
       data() {
@@ -65,7 +66,6 @@
         const routeId = Number(params.get("id"));
         const openSections = (params.get("open") || "").split(",");
         return {
-          helpVisible: false,
           shipId: Utils.mergedShip(routeId) ? routeId : defaultShipId(),
           tryBigMode: false,
           tryDamaged: false,

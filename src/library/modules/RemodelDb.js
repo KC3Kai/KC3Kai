@@ -42,9 +42,16 @@
             if (!this._db)
                 return true;
             if (this._db.shipCount !== (isRaw ? Object.keys(masterData.ship).length : masterData.api_mst_ship.length) ||
-                this._db.upgradeCount !== (isRaw ? Object.keys(masterData.shipupgrade).length : masterData.api_mst_shipupgrade.length))
+                this._db.upgradeCount !== (isRaw ? Object.keys(masterData.shipupgrade).length : masterData.api_mst_shipupgrade.length)
+                // new KC3 version may have new remodel material rules
+                || this._db.kc3Version !== this.currentVersion())
                 return true;
             return false;
+        },
+        // extension version, empty if extension api not available
+        currentVersion: function() {
+            return window.chrome && chrome.runtime && chrome.runtime.getManifest
+                ? chrome.runtime.getManifest().version : "";
         },
         // Phase 1 according to the following doc: https://github.com/andanteyk/ElectronicObserver/blob/3d3286c15ddb587eb9d95146b855d1c0964ef064/ElectronicObserver/Other/Information/kcmemo.md#%E6%94%B9%E8%A3%85%E6%99%82%E3%81%AB%E5%BF%85%E8%A6%81%E3%81%AA%E7%89%B9%E6%AE%8A%E8%B3%87%E6%9D%90
         // Phase 2 see: main.js#ShipUpgradeModelHolder.prototype._getRequiredDevkitNum
@@ -680,7 +687,8 @@
                      // this 2 numbers are "checksum"s, if master data does not change
                      // on this 2 numbers, we don't recompute
                      shipCount: isRaw ? Object.keys(masterData.ship).length : masterData.api_mst_ship.length,
-                     upgradeCount: isRaw ? Object.keys(masterData.shipupgrade).length : masterData.api_mst_shipupgrade.length
+                     upgradeCount: isRaw ? Object.keys(masterData.shipupgrade).length : masterData.api_mst_shipupgrade.length,
+                     kc3Version: self.currentVersion()
                    };
         },
         // return root ship in this ship's remodel chain

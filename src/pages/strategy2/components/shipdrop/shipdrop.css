@@ -5,11 +5,6 @@
   padding: 0 0 10px 0;
 }
 
-.tab_shipdrop .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_shipdrop .loading {
   margin: 8px 5px;
 }

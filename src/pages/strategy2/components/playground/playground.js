@@ -5,8 +5,10 @@
   KC3Strategy2.components.Playground = KC3Strategy2.loadComponent(
     "components/playground/playground.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
       }),
       mounted() {
         // Keep route/view state here, then load data after the first paint

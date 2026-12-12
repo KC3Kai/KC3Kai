@@ -6,22 +6,19 @@
     "components/consumables/consumables.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "graph-panel": KC3Strategy2.components.GraphPanel,
       },
       props: {
         graphItems: { type: Object, required: true },
       },
       data: () => ({
-        helpVisible: false,
         items: [],
       }),
       mounted() {
         this.loadItems();
       },
       methods: {
-        toggleHelp() {
-          this.helpVisible = !this.helpVisible;
-        },
         loadItems() {
           PlayerManager.loadConsumables();
           const id2NameMap = PlayerManager.getConsumableById();

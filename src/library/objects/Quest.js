@@ -22,6 +22,7 @@ known IDs see QuestManager
 		this.label = 0;
 		this.status = 0;
 		this.hash = 0;
+		this.descHash = 0;
 		this.progress = 0;
 		this.materials = [0,0,0,0];
 		this.tracking = false;
@@ -36,6 +37,7 @@ known IDs see QuestManager
 		this.type = data.type;
 		this.label = data.label;
 		this.hash = data.hash;
+		this.descHash = data.descHash || 0;
 		if (data.progress) {
 			this.progress = data.progress;
 		} else {
@@ -74,6 +76,9 @@ known IDs see QuestManager
 		// but notice: text not exactly the same will raise issue,
 		// and in-game `api_detail` is using `<br>`, always removed by wiki and us.
 		this.hash = (data.api_title || "").hashCode();
+		// desc hash catches a rerun with the same title but new requirements,
+		// `<br>` and whitespace removed to match the desc in TL data
+		this.descHash = (data.api_detail || "").replace(/<br\s*\/?>/gi, "").replace(/\s/g, "").hashCode();
 		this.progress = data.api_progress_flag;
 		this.materials = data.api_get_material;
 		this.attachMeta();
@@ -470,70 +475,60 @@ known IDs see QuestManager
 	------------------------------------------*/
 	KC3Quest.prototype.attachMeta = function(){
 		const questMeta = KC3Meta.quest(this.id);
-		const noMeta = function() { return {
+		const noMeta = () => ({
 			available : undefined,
 			code : "N/A",
 			name : KC3Meta.term("UntranslatedQuest"),
-			desc : KC3Meta.term("UntranslatedQuestTip")
-		}; };
+			desc : KC3Meta.term("UntranslatedQuestTip"),
+		});
 		const checkExpectedHash = (meta) => {
-			if(meta.hash && this.hash && meta.hash !== this.hash) {
-				if(this.status !== 3) {
-					console.debug(`Quest ${this.id} hash ${this.hash}, expected:`, meta.hash);
-				}
-				return false;
+			const badHash = !!meta.hash && !!this.hash && meta.hash !== this.hash;
+			const badDescHash = !!meta.descHash && !!this.descHash && meta.descHash !== this.descHash;
+			if(!badHash && !badDescHash) {
+				return true;
 			}
-			return true;
+			if(this.status !== 3) {
+				console.debug(`Quest ${this.id} hash ${this.hash}, descHash ${this.descHash}, expected:`, meta.hash, meta.descHash);
+			}
+			return false;
 		};
-		// If this object doesn't have meta yet
-		if(this.meta === undefined || !this.meta().available) {
-			// If we have meta for this quest, and not an ID-reused seasonal one
-			if(questMeta && checkExpectedHash(questMeta)) {
-				// Attach meta info to this object
-				this.meta = function() { return {
-					available : true,
-					code : questMeta.code,
-					name : questMeta.name,
-					desc : KC3Quest.removeHtmlLinebreak(questMeta.desc),
-					memo : questMeta.memo,
-					trackingDesc : questMeta.trackingDesc,
-					// Elements order of possible reward consumables (including selectable optional rewards):
-					// [torches, buckets, devmats, screws]
-					rewardConsumables: questMeta.rewardConsumables,
-				}; };
-				// If tracking is empty and Meta is defined
-				if(this.tracking === false && Array.isArray(questMeta.tracking)) {
-					this.tracking = questMeta.tracking;
-				// If tracking not empty but Meta is undefined
-				} else if(questMeta.tracking === undefined && Array.isArray(this.tracking)) {
-					this.tracking = false;
-				}
-			} else if(this.meta === undefined) {
+		// No meta for this quest: keep the attached one, if any
+		if(!questMeta) {
+			if(this.meta === undefined) {
 				this.meta = noMeta;
 			}
-		} else {
-			// Check if translation updated
-			var oldMeta = this.meta();
-			if(questMeta
-				&&(oldMeta.code !== questMeta.code
-				|| oldMeta.name !== questMeta.name
-				|| oldMeta.desc !== questMeta.desc
-				|| oldMeta.memo !== questMeta.memo
-				|| oldMeta.trackingDesc !== questMeta.trackingDesc
-				)) {
-				// Only update meta text, keep tracking untouched
-				this.meta = function() { return {
-					available : true,
-					code : questMeta.code,
-					name : questMeta.name,
-					desc : KC3Quest.removeHtmlLinebreak(questMeta.desc),
-					memo : questMeta.memo,
-					trackingDesc : questMeta.trackingDesc,
-					rewardConsumables: questMeta.rewardConsumables,
-				}; };
-			} else if(questMeta && !checkExpectedHash(questMeta)) {
-				this.meta = noMeta;
-			}
+			return;
+		}
+		// ID-reused seasonal one: TL is written for another quest
+		if(!checkExpectedHash(questMeta)) {
+			this.meta = noMeta;
+			return;
+		}
+		const hadMeta = this.meta !== undefined && this.meta().available;
+		// Attach meta info to this object, or update its text if translation updated
+		this.meta = () => ({
+			available : true,
+			code : questMeta.code,
+			name : questMeta.name,
+			desc : KC3Quest.removeHtmlLinebreak(questMeta.desc),
+			memo : questMeta.memo,
+			trackingDesc : questMeta.trackingDesc,
+			// Elements order of possible reward consumables (including selectable optional rewards):
+			// [torches, buckets, devmats, screws]
+			rewardConsumables: questMeta.rewardConsumables,
+		});
+		// Meta already attached: keep tracking untouched
+		if(hadMeta) {
+			return;
+		}
+		// If tracking is empty and Meta is defined
+		if(this.tracking === false && Array.isArray(questMeta.tracking)) {
+			this.tracking = questMeta.tracking;
+			return;
+		}
+		// If tracking not empty but Meta is undefined
+		if(questMeta.tracking === undefined && Array.isArray(this.tracking)) {
+			this.tracking = false;
 		}
 	};
 

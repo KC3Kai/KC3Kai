@@ -29,10 +29,7 @@
       <div class="filter_card typecard" data-group="stype">
         <div class="filter_card_head">
           <div class="filter_group_title">{{ $t('ShipListShipTypeLabel') }}</div>
-          <select class="stype_order" :value="modelValue.stypeOrder" @change="setStypeOrder($event.target.value)">
-            <option value="default">{{ $t('ShipListSTypeOrderDefault') }}</option>
-            <option value="ingame">{{ $t('ShipListSTypeOrderIngame') }}</option>
-          </select>
+          <order-type-select class="stype_order" :model-value="modelValue.stypeOrder" @update:model-value="setStypeOrder" />
           <div class="type_controls">
             <div class="hover all" @click="setAllTypes(true)">{{ $t('ShipListSTypeAll') }}</div>
             <div class="hover none" @click="setAllTypes(false)">{{ $t('ShipListSTypeNone') }}</div>

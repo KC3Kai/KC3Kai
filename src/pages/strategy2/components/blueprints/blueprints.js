@@ -175,29 +175,15 @@
       || ls.id - rs.id,
   };
 
-  /** The sorter, then sort no and id as tie breakers, all in the same direction. */
-  const makeComparator = (sorter) => {
-    const names = [sorter.name, "sortno"];
-    if (sorter.name !== "id") {
-      names.push("id");
-    }
-    const sign = sorter.reverse ? -1 : 1;
-    return (l, r) => {
-      for (const name of names) {
-        const c = COMPARATORS[name](l, r);
-        if (c) return sign * c;
-      }
-      return 0;
-    };
-  };
-
   // #endregion
 
   KC3Strategy2.components.Blueprints = KC3Strategy2.loadComponent(
     "components/blueprints/blueprints.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         viewType: "owned",
         hideUnlock: false,
         hideDupe: false,
@@ -229,7 +215,11 @@
             }
             if (this.hideCompleted && !ship.materials.some((m) => !m.used)) return false;
             return true;
-          }).sort(makeComparator(this.sorter));
+          }).sort(KC3Strategy2.utils.makeComparator(COMPARATORS, [
+            this.sorter.name,
+            "sortno",
+            "id",
+          ], this.sorter.reverse));
         },
         rows() {
           const limited = this.viewType === "all";

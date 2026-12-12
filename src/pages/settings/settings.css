@@ -321,12 +321,18 @@ img, svg {
 .settingBox .options .dropdown option:disabled {
 	color:#f99;
 }
-.settingBox .options .hotkey {
+.settingBox .options .hotkeyRow {
+	display:inline-flex;
+	gap:4px;
 	width:430px;
+	margin:9px 5px 0px 0px;
+}
+.settingBox .options .hotkey {
+	flex:1;
+	min-width:0;
 	height:25px;
 	line-height:23px;
 	font-size:14px;
-	margin:9px 5px 0px 0px;
 	border-radius:7px;
 	background:#ffc;
 	border:1px solid #ccc;
@@ -337,6 +343,26 @@ img, svg {
 	background:#7ad;
 	border:1px solid #369;
 	color:#fff;
+}
+.settingBox .options .hotkeyClear {
+	width:25px;
+	height:25px;
+	padding:0px;
+	font-size:14px;
+	border-radius:7px;
+	background:#ffc;
+	border:1px solid #ccc;
+	color:#222;
+	cursor:pointer;
+}
+.settingBox .options .hotkeyClear:hover:not(:disabled) {
+	background:#7ad;
+	border-color:#369;
+	color:#fff;
+}
+.settingBox .options .hotkeyClear:disabled {
+	cursor:default;
+	opacity:.5;
 }
 
 .settingBox.deprecated .title {

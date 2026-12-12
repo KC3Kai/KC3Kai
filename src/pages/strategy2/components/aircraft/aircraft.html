@@ -1,13 +1,5 @@
 <div class="tab_aircraft">
-  <div class="page_title">
-    <span>{{ $t('AircraftListPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('AircraftListPageTitle')">
     <template v-for="number in 3" :key="number">
       <div class="help_q" v-html="$t('AircraftListHelp' + number + 'Q')"></div>
       <div class="help_a" v-html="$t('AircraftListHelp' + number + 'A')"></div>
@@ -15,7 +7,7 @@
     <div class="help_more">
       <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Aircraft" target="_blank">{{ $t('LearnMore') }}</a>
     </div>
-  </div>
+  </page-title>
 
   <!-- SLOTITEM TYPES -->
   <div class="page_panel item_types">
