@@ -6,20 +6,7 @@ KC3Strategy2.akashiUtils = (() => {
 
   const Constants = KC3Strategy2.akashiConstants;
 
-  // #region HELPERS
-
-  const toAmountStr = (v) => (typeof v === "undefined" || v < 0 ? "?" : String(v));
-
-  const destructConsumeResource = (res4, res5) => {
-    let [itemName, itemCount] = Array.isArray(res4) ? res4[0] : [res4, res5];
-    itemName = typeof itemName === "string" || itemName > 0 ? itemName : null;
-    return [itemName, itemCount];
-  };
-
-  /** Array represents the id and name of useitem (not slotitem). */
-  const toSlotOrUseItem = (v) => (typeof v === "string" && v.startsWith("consumable")
-    ? [Number(v.match(/_(\d+)$/)[1]), KC3Meta.useItemName(v.match(/_(\d+)$/)[1])]
-    : KC3Master.slotitem(v));
+  // #region SETTINGS
 
   /** Starred gear ids from `srAkashiPriorities` (shared with SR1), cleaned and written back. */
   const loadPriorities = () => {
@@ -63,12 +50,30 @@ KC3Strategy2.akashiUtils = (() => {
 
   // #endregion
 
+  // #region COMMON
+
+  const toAmountStr = (v) => (typeof v === "undefined" || v < 0 ? "?" : String(v));
+
+  const destructConsumeResource = (res4, res5) => {
+    let [itemName, itemCount] = Array.isArray(res4) ? res4[0] : [res4, res5];
+    itemName = typeof itemName === "string" || itemName > 0 ? itemName : null;
+    return [itemName, itemCount];
+  };
+
+  /** Array represents the id and name of useitem (not slotitem). */
+  const toSlotOrUseItem = (v) => (typeof v === "string" && v.startsWith("consumable")
+    ? [Number(v.match(/_(\d+)$/)[1]), KC3Meta.useItemName(v.match(/_(\d+)$/)[1])]
+    : KC3Master.slotitem(v));
+
+  // #endregion
+
   return {
-    toAmountStr,
-    destructConsumeResource,
-    toSlotOrUseItem,
     loadPriorities,
     loadRecent,
     saveRecent,
+
+    toAmountStr,
+    destructConsumeResource,
+    toSlotOrUseItem,
   };
 })();

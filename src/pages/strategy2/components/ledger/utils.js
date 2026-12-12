@@ -7,24 +7,6 @@ KC3Strategy2.ledgerUtils = (() => {
   const Constants = KC3Strategy2.ledgerConstants;
   const { DATA_TYPES, DATA_SCALE, RATING } = Constants;
 
-  // #region HELPERS
-
-  /**
-   * World option label, `01 : World 1` style.
-   * @param {number|string} mapId
-   * @returns {string}
-   */
-  const mapWorldDesc = (mapId) => [Number(mapId).toDigits(2), KC3Meta.worldToDesc(mapId)].join(": ");
-
-  /**
-   * Capitalize the first letter of a ledger kind for term lookup.
-   * @param {string} value
-   * @returns {string}
-   */
-  const properCase = (value) => value.slice(0, 1).toUpperCase() + value.slice(1).toLowerCase();
-
-  // #endregion
-
   // #region SETTINGS
 
   /** Checkbox kinds in bitmask order. */
@@ -66,10 +48,6 @@ KC3Strategy2.ledgerUtils = (() => {
   const findSortieFilter = (filter) => Constants.SORTIE_FILTERS.find((entry) => entry.value === filter)
     || Constants.SORTIE_FILTERS[0];
 
-  // #endregion
-
-  // #region SETTINGS
-
   /**
    * Read the saved selection. A bad field is `undefined`, so its default stays.
    * @returns {?{durationIndex: (number|undefined), rate: (number|undefined), scope: (boolean|undefined), filters: (number|undefined)}}
@@ -106,6 +84,24 @@ KC3Strategy2.ledgerUtils = (() => {
       filters: filtersToMask(filters),
     });
   };
+
+  // #endregion
+
+  // #region COMMON
+
+  /**
+   * World option label, `01 : World 1` style.
+   * @param {number|string} mapId
+   * @returns {string}
+   */
+  const mapWorldDesc = (mapId) => [Number(mapId).toDigits(2), KC3Meta.worldToDesc(mapId)].join(": ");
+
+  /**
+   * Capitalize the first letter of a ledger kind for term lookup.
+   * @param {string} value
+   * @returns {string}
+   */
+  const properCase = (value) => value.slice(0, 1).toUpperCase() + value.slice(1).toLowerCase();
 
   // #endregion
 
@@ -1249,25 +1245,32 @@ KC3Strategy2.ledgerUtils = (() => {
   // #endregion
 
   return {
-    properCase,
     filtersToMask,
     maskToFilters,
     findDuration,
     findSortieFilter,
     readSettings,
     saveSettings,
+
+    properCase,
+
     createState,
+
     LedgerBuffer,
     calculateRating,
     calculateRatingFromTotals,
+
     calculateMaximumBacklookup,
     lookupDays,
+
     loadLedgerBuffer,
+
     buildMapCaches,
     createSortieRanges,
     wholeSortieFilter,
+    buildWorldOptions,
+
     refreshCurrentBuffer,
     refreshList,
-    buildWorldOptions,
   };
 })();

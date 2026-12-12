@@ -6,6 +6,8 @@ KC3Strategy2.mstshipUtils = (() => {
 
   const Constants = KC3Strategy2.mstshipConstants;
 
+  // #region COMMON
+
   const ensureArray = (array) => Array.isArray(array) ? array : [array];
 
   const gearName = (id) => KC3Meta.gearName(KC3Master.slotitem(id).api_name);
@@ -113,6 +115,8 @@ KC3Strategy2.mstshipUtils = (() => {
     }
     return availableTypes;
   };
+
+  // #endregion
 
   // #region EQUIPPABLE
 
@@ -547,9 +551,12 @@ KC3Strategy2.mstshipUtils = (() => {
   return {
     mergedShip,
     cgListTypes,
+
     buildEquippable,
+
     buildAaciList,
     buildGunfits,
+
     buildBonusList,
   };
 })();

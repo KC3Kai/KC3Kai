@@ -7,6 +7,8 @@ KC3Strategy2.shipdropUtils = (() => {
   const { SETTINGS_KEY, RANK_MASKS, DIFF_OPTIONS } = Constants;
   const { DIFFICULTIES } = KC3Strategy2.constants;
 
+  // #region SETTINGS
+
   /**
    * Saved bit of a DIFF_OPTIONS entry: lowest difficulty first (casual 1 .. hard 8).
    * @param {string} name
@@ -80,6 +82,8 @@ KC3Strategy2.shipdropUtils = (() => {
       diff: diffToMask(diffValues),
     });
   };
+
+  // #endregion
 
   return {
     readSettings,

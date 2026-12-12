@@ -6,6 +6,8 @@ KC3Strategy2.compareUtils = (() => {
 
   const Constants = KC3Strategy2.compareConstants;
 
+  // #region COMMON
+
   /** Raw stat of master ship. */
   const getStat = (masterShip, stat) => {
     if (stat[1].startsWith("db_")) {
@@ -28,6 +30,10 @@ KC3Strategy2.compareUtils = (() => {
     }
     return masterShip["api_" + stat[1]][1];
   };
+
+  // #endregion
+
+  // #region STATS
 
   /** Highest stats of the compared ships; `desc` stats keep [lowest, highest]. */
   const calculateHighestStats = (shipIds) => {
@@ -53,8 +59,11 @@ KC3Strategy2.compareUtils = (() => {
     return highestStats;
   };
 
+  // #endregion
+
   return {
     getStat,
+
     calculateHighestStats,
   };
 })();
