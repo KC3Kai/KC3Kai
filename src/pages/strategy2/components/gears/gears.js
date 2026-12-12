@@ -820,9 +820,9 @@
             settings.filterMode = "default";
           }
           if (this.isIngame) {
-            // Query path is joined by ",", the saved one by ":"
+            // Query path is joined by "." ("," still read for old links), the saved one by ":"
             this.catIds = this.parseCategory(params.has("cat")
-              ? params.get("cat").split(",")
+              ? params.get("cat").split(/[.,]/)
               : (settings.recentCategory || "").split(":"));
             settings.recentCategory = this.catIds.join(":");
           } else {
@@ -851,7 +851,7 @@
          */
         filterParams() {
           return this.isIngame
-            ? { cat: this.catIds.join(",") }
+            ? { cat: this.catIds.join(".") }
             : { type: this.typeId };
         },
         /**
@@ -884,7 +884,7 @@
         selectCategory(ids) {
           this.settings.recentCategory = ids.join(":");
           this.select({
-            cat: ids.join(","),
+            cat: ids.join("."),
           });
         },
         /**

@@ -29,7 +29,7 @@ KC3Strategy2.utils = (() => {
 
   /** Build a hash route, with a query only when there are params. */
   const hashRoute = (pageId, params) => {
-    // Keep "," readable (gears `cat=bomber,dive,39`); it needs no escape
+    // Keep "," readable; it needs no escape
     const query = new URLSearchParams(params || {}).toString().replace(/%2C/g, ",");
     return query ? `#${pageId}?${query}` : `#${pageId}`;
   };
