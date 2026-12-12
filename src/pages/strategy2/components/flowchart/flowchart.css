@@ -1,10 +1,5 @@
 /* #region PAGE */
 
-.tab_flowchart .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_flowchart .questControls {
   margin: 0 0 10px 0;
   padding: 5px 10px;

@@ -188,11 +188,36 @@ KC3改 Ship Object
 	KC3Ship.prototype.isDummy = function(){ return ! this.exists(); };
 	KC3Ship.prototype.master = function(){ return KC3Master.ship( this.masterId ); };
 	KC3Ship.prototype.name = function(){ return KC3Meta.shipNameById( this.masterId ); };
-	KC3Ship.prototype.stype = function(ignoreAlt){
-		var stype = this.master().api_stype;
-		if(ignoreAlt) return KC3Meta.stype(stype);
-		var useAlt = ConfigManager.info_stype_cve && stype === 7 && this.isEscortLightCarrier();
+	/**
+	 * Gets the ship type name.
+	 * @param {boolean} [ignoreAlt] - true: return the in-game type name only (no CVE, no special name).
+	 * @param {boolean} [ignoreSp] - true: do not use the special type name of the ship (eg: APF for Nosaki K),
+	 *        but still use CVE for escort light carriers if `info_stype_cve` is on.
+	 * @returns {string} the type name, eg: "AO"
+	 */
+	KC3Ship.prototype.stype = function (ignoreAlt, ignoreSp) {
+		const stype = this.master().api_stype;
+		if (ignoreAlt) {
+			return KC3Meta.stype(stype);
+		}
+		const useAlt = ConfigManager.info_stype_cve
+			&& stype === 7
+			&& this.isEscortLightCarrier();
+		if (ignoreSp) {
+			return KC3Meta.stype(stype, useAlt);
+		}
 		return KC3Meta.shipTypeNameSp(this.masterId, stype, useAlt);
+	};
+	/**
+	 * Gets the tooltip text for the ship type name.
+	 * @returns {string} the in-game type name, and the other name if any, eg: "DD", "AO (APF)", "CVL (CVE)"
+	 */
+	KC3Ship.prototype.stypeTitle = function () {
+		const base = this.stype(true);
+		const sp = this.stype();
+		return base === sp
+			? base
+			: "{0} ({1})".format(base, sp);
 	};
 	KC3Ship.prototype.ctype = function(){ return KC3Meta.ctypeName(this.master().api_ctype); };
 	KC3Ship.prototype.nation = function(){ return KC3Meta.countryNameByCtype(this.master().api_ctype); };

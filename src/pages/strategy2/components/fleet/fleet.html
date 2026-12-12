@@ -1,22 +1,15 @@
 <div class="tab_fleet">
-  <div class="page_title">
-    <span>{{ $t('FleetManagerPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('FleetManagerPageTitle')">
     <div class="help_q">{{ $t('FleetManagerHelp1Q') }}</div>
-    <div class="help_a">{{ $t('FleetManagerHelp1A') }}</div>
+    <div class="help_a" v-html="$t('FleetManagerHelp1A')"></div>
     <div class="help_q">{{ $t('FleetManagerHelp2Q') }}</div>
-    <div class="help_a">{{ $t('FleetManagerHelp2A') }}</div>
+    <div class="help_a" v-html="$t('FleetManagerHelp2A')"></div>
     <div class="help_q">{{ $t('FleetManagerHelp3Q') }}</div>
-    <div class="help_a">{{ $t('FleetManagerHelp3A') }}</div>
+    <div class="help_a" v-html="$t('FleetManagerHelp3A')"></div>
     <div class="help_more">
       <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Fleets">{{ $t('LearnMore') }}</a>
     </div>
-  </div>
+  </page-title>
 
   <div class="page_padding">
     <div class="fleet_control">
@@ -67,27 +60,27 @@
           <div class="fleet_details">
             <div class="detail_field detail_level">
               <div class="detail_icon"><img src="/assets/img/stats/lv.png" /></div>
-              <div class="detail_value" :title="fleetTitle(entry.fleet, 'total')">{{ entry.fleet.totalLevel() }}</div>
+              <div class="detail_value" data-tip="total">{{ entry.fleet.totalLevel() }}</div>
             </div>
             <div class="detail_field detail_los">
               <div class="detail_icon"><img :src="fleetElosIcon()" /></div>
-              <div class="detail_value" :title="fleetTitle(entry.fleet, 'elos')">{{ fleetElos(entry.fleet) }}</div>
+              <div class="detail_value" data-tip="elos">{{ fleetElos(entry.fleet) }}</div>
             </div>
             <div class="detail_field detail_air">
               <div class="detail_icon"><img src="/assets/img/stats/ac.png" /></div>
-              <div class="detail_value" :title="fleetTitle(entry.fleet, 'air')">{{ entry.fleet.fighterPowerText() }}</div>
+              <div class="detail_value" data-tip="air">{{ entry.fleet.fighterPowerText() }}</div>
             </div>
             <div class="detail_field detail_antiair">
               <div class="detail_icon"><img src="/assets/img/stats/aa.png" /></div>
-              <div class="detail_value" :title="fleetTitle(entry.fleet, 'antiair')">{{ fleetAntiAir(entry.fleet) }}</div>
+              <div class="detail_value" data-tip="antiair">{{ fleetAntiAir(entry.fleet) }}</div>
             </div>
             <div class="detail_field detail_speed">
               <div class="detail_icon"><img src="/assets/img/stats/sp.png" /></div>
-              <div class="detail_value" :title="fleetTitle(entry.fleet, 'speed')">{{ entry.fleet.speed() }}</div>
+              <div class="detail_value" data-tip="speed">{{ entry.fleet.speed() }}</div>
             </div>
             <div class="detail_field detail_support">
               <div class="detail_icon"><img src="/assets/img/stats/dv.png" /></div>
-              <div class="detail_value" :title="fleetTitle(entry.fleet, 'support')">{{ entry.fleet.supportPower() }}</div>
+              <div class="detail_value" data-tip="support">{{ entry.fleet.supportPower() }}</div>
             </div>
           </div>
         </div>

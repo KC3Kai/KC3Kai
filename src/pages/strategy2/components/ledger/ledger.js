@@ -2,8 +2,8 @@
   "use strict";
   /* global KC3Strategy2, KC3Meta, KC3Database */
 
-  const Constants = KC3Strategy2.overlodgerConstants;
-  const Utils = KC3Strategy2.overlodgerUtils;
+  const Constants = KC3Strategy2.ledgerConstants;
+  const Utils = KC3Strategy2.ledgerUtils;
   const DATE_FORMAT = "yyyy-mm-dd'T'HH:00:00";
 
   /**
@@ -14,17 +14,14 @@
    */
   const inputMs = (text) => Date.parse(text + "Z");
 
-  const findDuration = (duration) => Constants.DURATIONS.find((entry) => entry.duration === duration)
-    || Constants.DURATIONS[0];
-  const findSortieFilter = (filter) => Constants.SORTIE_FILTERS.find((entry) => entry.value === filter)
-    || Constants.SORTIE_FILTERS[0];
-
-  KC3Strategy2.components.Overlodger = KC3Strategy2.loadComponent(
-    "components/overlodger/overlodger.html",
+  KC3Strategy2.components.Ledger = KC3Strategy2.loadComponent(
+    "components/ledger/ledger.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data() {
         return {
-          helpVisible: false,
           loading: true,
           // Time range
           duration: 1,
@@ -63,14 +60,13 @@
           return Constants.SORTIE_FILTERS;
         },
         dbKinds() {
-          // "overall" (DATA_TYPES[2]) is the summary row, not a filter, as in classic
           return Constants.DATA_TYPES[0];
         },
         msKinds() {
           return Constants.DATA_TYPES[1];
         },
         durationInfo() {
-          return findDuration(this.duration);
+          return Utils.findDuration(this.duration);
         },
         rateMax() {
           switch (this.duration) {
@@ -94,7 +90,7 @@
         },
         sortieGroupClasses() {
           return [
-            findSortieFilter(Number(this.sortieFilter)).groupClass,
+            Utils.findSortieFilter(Number(this.sortieFilter)).groupClass,
             this.mapClearState,
             this.worldClearState,
           ];
@@ -147,6 +143,7 @@
         Utils.buildMapCaches(maps, state);
         this.worlds = Utils.buildWorldOptions(state, maps);
         this.filters = Object.assign({}, state.filters);
+        this.restoreSettings();
         this.loadInitialData();
       },
       beforeUnmount() {
@@ -156,8 +153,38 @@
         properCase(kind) {
           return Utils.properCase(kind);
         },
-        toggleHelp() {
-          this.helpVisible = !this.helpVisible;
+        /** Apply the saved selection. The dates always start at the current hour. */
+        restoreSettings() {
+          const saved = Utils.readSettings();
+          if (!saved) {
+            return;
+          }
+          if (saved.filters !== undefined) {
+            this.filters = Utils.maskToFilters(saved.filters);
+          }
+          if (saved.scope !== undefined) {
+            this.scope = saved.scope;
+          }
+          if (saved.durationIndex !== undefined) {
+            this.duration = Constants.DURATIONS[saved.durationIndex].duration;
+          }
+          if (saved.rate !== undefined) {
+            this.rate = Math.floor(saved.rate);
+          }
+          this.clampRate();
+        },
+        /** Keep the length inside 1..rateMax of the current range. */
+        clampRate() {
+          this.rate = Math.min(this.rateMax, Math.max(1, this.rate));
+        },
+        /** Save the selection, without the dates and the sortie group. */
+        saveSettings() {
+          Utils.saveSettings({
+            duration: this.duration,
+            rate: this.rate,
+            scope: this.scope,
+            filters: this.filters,
+          });
         },
         /**
          * Load the sortie map ranges once, on first use. They read every full
@@ -187,6 +214,12 @@
               this.durationOptions = Constants.DURATIONS.map((option) => Object.assign({
                 visible: totalDays >= option.requiredDays,
               }, option));
+              // A saved range can be hidden when the history is too short
+              const current = this.durationOptions.find((option) => option.duration === this.duration);
+              if (!current || !current.visible) {
+                this.duration = 1;
+                this.clampRate();
+              }
 
               // Configure EO period options from the oldest ledger hour
               const dr = [
@@ -272,7 +305,7 @@
               upper = +Infinity;
               break;
             case !this.scope: {
-              const duration = findDuration(this.duration);
+              const duration = Utils.findDuration(this.duration);
               const args = [this.rate];
               const next = new Date(lower);
               if (this.duration & 2) {
@@ -379,6 +412,7 @@
         },
         setFilter(kind, event) {
           this.filters[kind] = event.target.checked;
+          this.saveSettings();
           this.refreshLocal();
         },
         resetSortieFilter() {
@@ -394,12 +428,14 @@
           if (value) {
             this.resetSortieFilter();
           }
-          this.rate = Math.min(this.rateMax, Math.max(1, this.rate));
+          this.clampRate();
+          this.saveSettings();
           this.updateDateMaximum();
           this.refresh();
         },
         setScope(value) {
           this.scope = value;
+          this.saveSettings();
           this.updateDateMaximum();
           this.refresh();
         },
@@ -416,6 +452,7 @@
           const value = Number(event.target.value);
           this.rate = Math.min(this.rateMax, Math.max(1, isFinite(value) ? value : this.rate));
           event.target.value = this.rate;
+          this.saveSettings();
           this.updateDateMaximum();
         },
         onDateSourceChange(event) {
@@ -458,7 +495,7 @@
           if (this.scope) {
             nextStep = sourceMs + step * 3600 * 1000;
           } else {
-            const duration = findDuration(this.duration);
+            const duration = Utils.findDuration(this.duration);
             const current = new Date(sourceMs);
             const args = [step, false, null];
             if (duration.key === "Week") {

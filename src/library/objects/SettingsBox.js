@@ -283,9 +283,24 @@ To be dynamically used on the settings page
 			.prop("disabled", this.disabled)
 			.addClass("hotkey")
 			.attr("data-config", this.config);
-		$(".options", this.element).append(input);
+		const clearButton = $("<button/>")
+			.attr("type", "button")
+			.attr("title", KC3Meta.term("SettingsHotkeyClear"))
+			.prop("disabled", this.disabled)
+			.addClass("hotkeyClear")
+			.text("×");
+		$(".options", this.element).append(
+			$("<span/>").addClass("hotkeyRow").append(input, clearButton)
+		);
 		refreshHotkey(input);
 		input.on("click", () => startHotkeyCapture(input));
+		clearButton.on("click", () => {
+			ConfigManager.loadIfNecessary();
+			ConfigManager[this.config] = null;
+			ConfigManager.save();
+			SettingsBox.refreshHotkeys();
+			elementControl(this.element.find(".note"), "", KC3Meta.term("SettingsErrorNG"));
+		});
 	};
 
 	/**
@@ -297,6 +312,8 @@ To be dynamically used on the settings page
 		const binding = ConfigManager[input.attr("data-config")];
 		input.val(ConfigManager.hotkeyLabel(binding))
 			.attr("placeholder", binding ? "" : KC3Meta.term("SettingsHotkeyUnassigned"));
+		// Keep the space of the button, so all hotkey inputs have the same width
+		input.siblings(".hotkeyClear").css("visibility", binding ? "" : "hidden");
 	};
 
 	/**

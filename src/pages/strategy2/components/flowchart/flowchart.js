@@ -103,9 +103,11 @@
   KC3Strategy2.components.Flowchart = KC3Strategy2.loadComponent(
     "components/flowchart/flowchart.html",
     {
-      components: { QuestBranch },
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+        QuestBranch,
+      },
       data: () => ({
-        helpVisible: false,
         showingAll: false,
         showQuestName: false,
         hideCompleted: false,

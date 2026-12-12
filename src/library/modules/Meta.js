@@ -784,7 +784,11 @@ Provides access to data on built-in JSON files
 			var tl = this._quests[id] || false;
 			if(!tl) return false;
 			var meta = this._questsMeta[id] || false;
-			return Object.assign({}, tl, meta);
+			var result = Object.assign({}, tl, meta);
+			// hashes in TL data tell which quest the text is written for, override the meta ones
+			if(tl.hash) result.hash = tl.hash;
+			if(tl.descHash) result.descHash = tl.descHash;
+			return result;
 		},
 		
 		rank :function(id){

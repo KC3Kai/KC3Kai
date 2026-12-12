@@ -2,6 +2,10 @@
   "use strict";
 
   window.KC3StrategyConfig = {
+    debug: {
+      /** Ribbon type (1 or 2) to show on every ship; 0 shows the real ribbons */
+      ribbon: 0,
+    },
     ships: {
       filterLayout: [
         {
@@ -55,6 +59,7 @@
         order: [
           "id", "img", "lock",
           "marry",
+          "class",
           "name", "ribbon", "sortno",
           "type", "lv",
           "morale",

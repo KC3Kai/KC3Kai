@@ -1,20 +1,13 @@
 <div class="arsenal_history" :class="'tab_' + mode">
-  <div class="page_title">
-    <span>{{ $t(config.title) }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t(config.title)">
     <template v-for="n in 3" :key="n">
       <div class="help_q">{{ $t(config.help + n + 'Q') }}</div>
-      <div class="help_a">{{ $t(config.help + n + 'A') }}</div>
+      <div class="help_a" v-html="$t(config.help + n + 'A')"></div>
     </template>
     <div class="help_more">
       <a :href="'https://github.com/KC3Kai/KC3Kai/wiki/' + config.wiki">{{ $t('LearnMore') }}</a>
     </div>
-  </div>
+  </page-title>
 
   <!-- FILTERS -->
   <div class="page_panel filters">
@@ -52,13 +45,7 @@
 
   <!-- PAGINATION -->
   <div class="page_panel build_pages">
-    <ul class="pagination pagination-sm" v-if="totalPages > 0">
-      <li :class="{ disabled: page <= 1 }"><a href="#" @click.prevent="go(1)">{{ $t('TwbsPaginationFirstLabel') }}</a></li>
-      <li :class="{ disabled: page <= 1 }"><a href="#" @click.prevent="go(page - 1)">{{ $t('TwbsPaginationPrevLabel') }}</a></li>
-      <li v-for="number in visiblePages" :key="number" :class="{ active: number === page }"><a href="#" @click.prevent="go(number)">{{ number }}</a></li>
-      <li :class="{ disabled: page >= totalPages }"><a href="#" @click.prevent="go(page + 1)">{{ $t('TwbsPaginationNextLabel') }}</a></li>
-      <li :class="{ disabled: page >= totalPages }"><a href="#" @click.prevent="go(totalPages)">{{ $t('TwbsPaginationLastLabel') }}</a></li>
-    </ul>
+    <page-nav v-if="totalPages > 0" :page="page" :total-pages="totalPages" @page="showPage"></page-nav>
   </div>
 
   <!-- CURRENT PAGE -->

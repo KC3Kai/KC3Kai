@@ -16,6 +16,11 @@
 
     <link href="strategy2.css" rel="stylesheet" type="text/css">
 
+    <!-- Shared components -->
+    <link href="components/id-picker/id-picker.css" rel="stylesheet" type="text/css">
+    <link href="components/page-nav/page-nav.css" rel="stylesheet" type="text/css">
+    <link href="components/page-title/page-title.css" rel="stylesheet" type="text/css">
+
     <!-- Player pages -->
     <link href="components/admiral-info/admiral-info.css" rel="stylesheet" type="text/css">
     <link href="components/player-stats/player-stats.css" rel="stylesheet" type="text/css">
@@ -23,11 +28,9 @@
     <link href="components/management/management.css" rel="stylesheet" type="text/css">
     <link href="components/graph-panel/graph-panel.css" rel="stylesheet" type="text/css">
     <link href="components/profile/profile.css" rel="stylesheet" type="text/css">
-    <link href="components/resources/resources.css" rel="stylesheet" type="text/css">
     <link href="components/consumables/consumables.css" rel="stylesheet" type="text/css">
-    <link href="components/experience/experience.css" rel="stylesheet" type="text/css">
     <link href="components/databackup/databackup.css" rel="stylesheet" type="text/css">
-    <link href="components/overlodger/overlodger.css" rel="stylesheet" type="text/css">
+    <link href="components/ledger/ledger.css" rel="stylesheet" type="text/css">
 
     <!-- Ships and fleet pages -->
     <link href="components/ship-filter/ship-filter.css" rel="stylesheet" type="text/css">
@@ -83,7 +86,7 @@
     <link href="components/quotes/quotes.css" rel="stylesheet" type="text/css">
     <link href="components/iconmaker/iconmaker.css" rel="stylesheet" type="text/css">
     <link href="components/mapmarkers/mapmarkers.css" rel="stylesheet" type="text/css">
-    <link href="components/playground/playground.css" rel="stylesheet" type="text/css">
+    <link href="components/storage/storage.css" rel="stylesheet" type="text/css">
 
     <title>KC3改 Strategy Room</title>
     <link rel="shortcut icon" href="../../assets/img/logo/48.png" type="image/x-icon" />
@@ -194,7 +197,12 @@
     <script type="text/javascript" src="components.js"></script>
     <script type="text/javascript" src="constants.js"></script>
     <script type="text/javascript" src="utils.js"></script>
+
+    <!-- Shared components -->
     <script type="text/javascript" src="components/bs-slider/bs-slider.js"></script>
+    <script type="text/javascript" src="components/id-picker/id-picker.js"></script>
+    <script type="text/javascript" src="components/page-nav/page-nav.js"></script>
+    <script type="text/javascript" src="components/page-title/page-title.js"></script>
 
     <!-- Player pages -->
     <script type="text/javascript" src="components/graph-panel/constants.js"></script>
@@ -202,6 +210,7 @@
     <script type="text/javascript" src="components/admiral-info/admiral-info.js"></script>
     <script type="text/javascript" src="components/player-stats/player-stats.js"></script>
     <script type="text/javascript" src="components/newsfeed/newsfeed.js"></script>
+    <script type="text/javascript" src="components/management/constants.js"></script>
     <script type="text/javascript" src="components/management/utils.js"></script>
     <script type="text/javascript" src="components/management/export-tools/export-tools.js"></script>
     <script type="text/javascript" src="components/management/import-tools/import-tools.js"></script>
@@ -214,9 +223,9 @@
     <script type="text/javascript" src="components/databackup/databackup.js"></script>
 
     <!-- Resources ledger page -->
-    <script type="text/javascript" src="components/overlodger/constants.js"></script>
-    <script type="text/javascript" src="components/overlodger/utils.js"></script>
-    <script type="text/javascript" src="components/overlodger/overlodger.js"></script>
+    <script type="text/javascript" src="components/ledger/constants.js"></script>
+    <script type="text/javascript" src="components/ledger/utils.js"></script>
+    <script type="text/javascript" src="components/ledger/ledger.js"></script>
 
     <!-- Ships and fleet pages -->
     <script type="text/javascript" src="components/ship-filter/constants.js"></script>
@@ -281,13 +290,19 @@
     <script type="text/javascript" src="components/badge/badge.js"></script>
     <script type="text/javascript" src="components/blueprints/blueprints.js"></script>
     <script type="text/javascript" src="components/aircraft/aircraft.js"></script>
+    <script type="text/javascript" src="components/akashi/constants.js"></script>
+    <script type="text/javascript" src="components/akashi/utils.js"></script>
     <script type="text/javascript" src="components/akashi/akashi.js"></script>
     <script type="text/javascript" src="components/flowchart/flowchart.js"></script>
     <script type="text/javascript" src="components/encounters/encounters.js"></script>
     <script type="text/javascript" src="components/pvp/pvp.js"></script>
+    <script type="text/javascript" src="components/shipdrop/constants.js"></script>
+    <script type="text/javascript" src="components/shipdrop/utils.js"></script>
     <script type="text/javascript" src="components/shipdrop/shipdrop.js"></script>
     <script type="text/javascript" src="components/expedscorer/expedscorer.js"></script>
     <script type="text/javascript" src="components/expedtable/expedtable.js"></script>
+    <script type="text/javascript" src="components/compare/constants.js"></script>
+    <script type="text/javascript" src="components/compare/utils.js"></script>
     <script type="text/javascript" src="components/compare/compare.js"></script>
     <script type="text/javascript" src="components/gunfits/gunfits.js"></script>
     <script type="text/javascript" src="components/logger/logger.js"></script>
@@ -296,6 +311,7 @@
     <script type="text/javascript" src="components/iconmaker/iconmaker.js"></script>
     <script type="text/javascript" src="components/mapmarkers/mapmarkers.js"></script>
     <script type="text/javascript" src="components/playground/playground.js"></script>
+    <script type="text/javascript" src="components/storage/storage.js"></script>
 
     <!-- Page definitions -->
     <script type="text/javascript" src="pages/profile.js"></script>
@@ -303,7 +319,7 @@
     <script type="text/javascript" src="pages/consumables.js"></script>
     <script type="text/javascript" src="pages/experience.js"></script>
     <script type="text/javascript" src="pages/databackup.js"></script>
-    <script type="text/javascript" src="pages/overlodger.js"></script>
+    <script type="text/javascript" src="pages/ledger.js"></script>
     <script type="text/javascript" src="pages/ships.js"></script>
     <script type="text/javascript" src="pages/builds.js"></script>
     <script type="text/javascript" src="pages/lscs.js"></script>
@@ -342,6 +358,7 @@
     <script type="text/javascript" src="pages/iconmaker.js"></script>
     <script type="text/javascript" src="pages/mapmarkers.js"></script>
     <script type="text/javascript" src="pages/playground.js"></script>
+    <script type="text/javascript" src="pages/storage.js"></script>
 
     <script type="text/javascript" src="strategy2.js"></script>
   </body>

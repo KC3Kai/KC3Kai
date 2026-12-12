@@ -21,7 +21,7 @@
 	KC3PlainShipbox.prototype.commonElements = function( rosterId ){
 		$(".ship_img img", this.element).attr("src", this.shipData.shipIcon() );
 		$(".ship_name", this.element).text( this.shipData.name() );
-		$(".ship_type", this.element).text( this.shipData.stype() );
+		$(".ship_type", this.element).text( this.shipData.stype(false, true) ).attr("title", this.shipData.stypeTitle());
 		
 		// Item on 5th slot
 		var myExItem = this.shipData.exItem();

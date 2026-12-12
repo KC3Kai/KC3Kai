@@ -1,8 +1,3 @@
-.tab_gears .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_gears .item_types {
   display: flex;
   flex-wrap: wrap;

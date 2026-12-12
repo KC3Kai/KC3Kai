@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global KC3Strategy2 */
+  /* global Vue, KC3Strategy2 */
 
   const Constants = KC3Strategy2.shipListConstants;
   const Utils = KC3Strategy2.shipListUtils;
@@ -85,12 +85,12 @@
   };
 
   /**
-   * Lazy tooltip setup for one ship row: name, sup stats, and equipment.
+   * Lazy tooltip setup for one ship row: name, class, type, sup stats, and equipment.
    * Both ship list tabs share this set.
    */
   const addRowTooltips = (listEl, rowEl) => {
     addRowTooltipBuild(listEl, rowEl, () => {
-      $(".ship_name, .ship_hp, .ship_as, .ship_lk, .ship_equip", rowEl)
+      $(".ship_name, .ship_class, .ship_type, .ship_hp, .ship_as, .ship_lk, .ship_equip", rowEl)
         .lazyInitTooltip({ content: $.lazyTooltipContent });
     });
   };
@@ -137,12 +137,23 @@
           multiKey: sorters.length > 1,
           showHiddenColumns: false,
           ready: false,
-          tooltipLimiter: null,
           rowReadyTimer: null,
           cancelLoad: null,
         };
       },
       computed: {
+        /**
+         * The page columns; the class column only when the class option is "Column".
+         * @returns {object} columns with `order` and `hidden`
+         */
+        gridColumns() {
+          if (this.view.ctype === "column") {
+            return this.columns;
+          }
+          return Object.assign({}, this.columns, {
+            order: this.columns.order.filter((name) => name !== "class"),
+          });
+        },
         activeFilterNames() {
           const names = [
             "stype",
@@ -170,7 +181,7 @@
             ][this.view.lock],
             pages: this.view.page ? "yes" : "no",
             scroll: this.view.scroll ? "fix" : "none",
-            class: this.view.ctype ? "yes" : "no",
+            class: this.view.ctype || "no",
             tooltip: this.view.tooltip ? "yes" : "no",
           };
         },
@@ -202,7 +213,7 @@
               this.decoratedShips,
               this.view,
               this.activeFilterNames
-            ) && Utils.matchesNameLevel(ship, this.filters)
+            ) && Utils.matchesNameLevel(ship, this.filters, this.view)
           );
         },
         allSortedShips() {
@@ -295,7 +306,6 @@
       },
       mounted() {
         this.exslotGears = Utils.buildExslotGears();
-        this.tooltipLimiter = KC3QueueManager.newTooltipLimiter(20);
         this.ready = true;
         this.cancelLoad = KC3Strategy2.utils.afterPaint(() => {
           if (this.$el && this.$el.isConnected) {
@@ -311,10 +321,6 @@
         if (this.rowReadyTimer) {
           clearTimeout(this.rowReadyTimer);
           this.rowReadyTimer = null;
-        }
-        if (this.tooltipLimiter) {
-          KC3QueueManager.cancelTooltips(this.tooltipLimiter);
-          this.tooltipLimiter = null;
         }
         const list = this.$el.querySelector(".ship_list");
         if (list) {
@@ -442,13 +448,15 @@
               view.scroll = change.value === "fix";
               break;
             case "class":
-              view.ctype = change.value === "yes";
+              view.ctype = change.value === "no" ? false : change.value;
               break;
             case "tooltip":
               view.tooltip = change.value === "yes";
               break;
           }
-          this.view = view;
+          // Change the keys in place: a new object is a new prop for every ship-row,
+          // so all rows would render again for one view option.
+          Object.assign(this.view, view);
         },
         resetViewRows(names) {
           const view = Object.assign({}, this.view);
@@ -458,7 +466,7 @@
               view[field] = Constants.DEFAULT_VIEW[field];
             }
           });
-          this.view = view;
+          Object.assign(this.view, view);
         },
         toggleHiddenColumns() {
           this.showHiddenColumns = !this.showHiddenColumns;
@@ -495,8 +503,10 @@
             return;
           }
           resetRowTooltips(list);
+          // One lookup map per pass: find() per row reads the reactive array rows x ships times.
+          const shipsById = new Map(Vue.toRaw(this.ships).map((ship) => [ship.id, ship]));
           list.querySelectorAll(".ship_item:not(.ship_hidden)")
-            .forEach((row) => this.setupRow(row, list));
+            .forEach((row) => this.setupRow(row, list, shipsById));
           this.applyNameTitles(list);
         },
         applyNameTitles(list) {
@@ -525,34 +535,33 @@
             }
           });
         },
-        setupRow(row, list) {
-          const ship = this.ships.find((item) => item.id === Number(row.dataset.shipId));
+        setupRow(row, list, shipsById) {
+          const ship = shipsById.get(Number(row.dataset.shipId));
           if (!ship) {
             return;
           }
           const icon = row.querySelector(".ship_img .ship_icon");
           const $icon = $(icon);
-          if ($icon.tooltip("instance") !== undefined) {
-            $icon.tooltip("destroy");
-          }
+          $icon.tooltipIfAny("destroy");
           if (this.view.tooltip) {
             const shipObj = KC3ShipManager.get(ship.id);
             if (shipObj.exists()) {
-              KC3QueueManager.deferTooltip(() => {
-                if (!row.isConnected) {
-                  return;
-                }
-                const tooltipBox = shipObj.htmlTooltip($(this.$refs.tooltipTemplate).clone());
+              const template = this.$refs.tooltipTemplate;
+              // Like the other row tooltips: the widget is set up when the row comes
+              // near the view, and the heavy HTML is built only when the tooltip opens.
+              // A closure, not $.lazyTooltipContentRaw: with items "div" jQuery UI calls
+              // content on the parent div of the icon img, not on the img.
+              addRowTooltipBuild(list, row, () => {
                 $icon.tooltip({
                   position: {
                     my: "left top",
                     at: "left+25 bottom",
                   },
                   items: "div",
-                  content: tooltipBox.prop("outerHTML"),
+                  content: () => shipObj.htmlTooltip($(template).clone()).prop("outerHTML"),
                   open: KC3Ship.onShipTooltipOpen,
                 });
-              }, 9, this.tooltipLimiter);
+              });
             }
           }
           row.querySelectorAll(".ship_equip_icon[data-gear-id]").forEach((cell) => {

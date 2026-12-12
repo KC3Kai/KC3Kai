@@ -18,6 +18,9 @@
   KC3Strategy2.components.Quotes = KC3Strategy2.loadComponent(
     "components/quotes/quotes.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
         shipId: DEFAULT_SHIP_ID,
         showFriendLines: false,

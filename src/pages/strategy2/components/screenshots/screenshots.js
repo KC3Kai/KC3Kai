@@ -3,13 +3,15 @@
   /* global KC3Strategy2 */
 
   const ITEMS_PER_PAGE = 20;
-  const VISIBLE_PAGES = 9;
 
   KC3Strategy2.components.Screenshots = KC3Strategy2.loadComponent(
     "components/screenshots/screenshots.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+        "page-nav": KC3Strategy2.components.PageNav,
+      },
       data: () => ({
-        helpVisible: false,
         total: 0,
         page: 1,
         images: [],
@@ -23,16 +25,6 @@
       computed: {
         totalPages() {
           return Math.ceil(this.total / ITEMS_PER_PAGE);
-        },
-        visiblePages() {
-          if (this.totalPages <= VISIBLE_PAGES) {
-            return Array.from({ length: this.totalPages }, (unused, index) => index + 1);
-          }
-          const start = Math.max(
-            1,
-            Math.min(this.page - Math.floor(VISIBLE_PAGES / 2), this.totalPages - VISIBLE_PAGES + 1)
-          );
-          return Array.from({ length: VISIBLE_PAGES }, (unused, index) => start + index);
         },
       },
       methods: {
@@ -49,6 +41,7 @@
          * @param {number} page - 1-based page number
          */
         showPage(page) {
+          this.page = page;
           KC3Database.get_screenshots(page, (screenshots) => {
             this.images = screenshots.map((image) => ({
               id: image.id,
@@ -60,13 +53,6 @@
         },
         openImage(src) {
           window.open(src);
-        },
-        go(page) {
-          if (page < 1 || page > this.totalPages || page === this.page) {
-            return;
-          }
-          this.page = page;
-          this.showPage(page);
         },
         /**
          * Delete image from both local database and remote imgur.com.

@@ -269,3 +269,16 @@
 	pointer-events: all;
 	display:none;
 }
+
+/* EMBEDDED PANEL
+-----------------------------*/
+/* The page must scroll down to the panel below the game */
+.kc3.kc3_panel_embed {
+	overflow-y: auto !important;
+}
+.kc3 #kc3-panel {
+	display: block;
+	width: 100%;
+	margin: 0 auto;
+	border: 0;
+}

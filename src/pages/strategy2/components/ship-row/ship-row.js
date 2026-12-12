@@ -21,10 +21,7 @@
       },
       computed: {
         autoClassName() {
-          return this.mode === "locking"
-            && ConfigManager.info_ship_class_name
-            && ConfigManager.sr_auto_width
-            && $("#wrapper").width() >= 1000;
+          return this.mode === "locking" && KC3Strategy2.utils.showsFullClassName();
         },
       },
       methods: {
@@ -39,10 +36,21 @@
           return classes;
         },
         shipName(ship) {
-          return this.view.ctype || this.autoClassName ? ship.fullName : ship.name;
+          return this.view.ctype === "inline" || this.autoClassName ? ship.fullName : ship.name;
         },
         shipType(ship) {
           return KC3Meta.stype(ship.stype, ConfigManager.info_stype_cve && ship.isCve);
+        },
+        /**
+         * @param {object} ship - Ship list row
+         * @returns {string} the in-game type name, and the other name if any, eg: "DD", "AO (APF)", "CVL (CVE)"
+         */
+        shipTypeTitle(ship) {
+          const base = KC3Meta.stype(ship.stype);
+          const sp = KC3Meta.shipTypeNameSp(ship.bid, ship.stype, ConfigManager.info_stype_cve && ship.isCve);
+          return base === sp
+            ? base
+            : `${base} (${sp})`;
         },
         shipIcon(ship) {
           return KC3Meta.shipIcon(ship.bid);
@@ -186,6 +194,10 @@
           if (isEx && gearId === 0) {
             return cell;
           }
+          // Show the plane count of empty slots too, as classic does
+          if (maxSize[0] > 0 && slotSize !== undefined) {
+            cell.text = slotSize;
+          }
           if (gearId > 0) {
             const gear = KC3GearManager.get(gearId);
             if (gear.isDummy()) {
@@ -196,7 +208,6 @@
             cell.src = KC3Meta.itemIcon(gear.master().api_type[3]);
             cell.alt = gear.master().api_id;
             if (maxSize[0] > 0 && slotSize !== undefined) {
-              cell.text = slotSize;
               cell.spanVisible = true;
               cell.spanClass.sub = true;
             }

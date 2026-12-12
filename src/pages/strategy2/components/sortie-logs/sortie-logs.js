@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global KC3Strategy2, Vue, ConfigManager, KC3Database, KC3QueueManager, KC3ImageBuilder */
+  /* global Vue, KC3Strategy2, ConfigManager, KC3Database, KC3QueueManager, KC3ImageBuilder */
 
   const Constants = KC3Strategy2.sortieLogConstants;
   const Utils = KC3Strategy2.sortieLogUtils;

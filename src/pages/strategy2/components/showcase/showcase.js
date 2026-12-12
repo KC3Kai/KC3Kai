@@ -122,8 +122,10 @@
   KC3Strategy2.components.Showcase = KC3Strategy2.loadComponent(
     "components/showcase/showcase.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         settings: Object.assign({}, Constants.DEFAULT_SETTINGS, localStorage.getObject("srShowcase") || {}),
         busy: {},
         results: [],

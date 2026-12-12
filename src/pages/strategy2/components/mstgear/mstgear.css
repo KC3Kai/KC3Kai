@@ -1,8 +1,3 @@
-.tab_mstgear .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 /* LAYOUT
 The page fills the window height (the same as `#contentHtml` min-height in
 strategy2.css). A taller detail panel makes it grow and the page scrolls, as in
@@ -105,8 +100,9 @@ of 1240px and up; the column follows it, or the list covers the detail panel */
 
 .tab_mstgear .gearInfo {
   flex: 1 1 0;
-  /* The classic width (Bootstrap border-box, so padding and border included): in wider mode with a max width, the list shrinks instead */
-  min-width: 380px;
+  /* The classic width (Bootstrap border-box, so padding and border included): in wider mode with a max width, the list shrinks instead.
+  382px fits two 180px assets on one row (180 + 5 gap + 180 + 5 margin + 12 padding and border). */
+  min-width: 382px;
   background: #eee;
   border: 1px solid #ccc;
   border-radius: 0 8px 8px 0;

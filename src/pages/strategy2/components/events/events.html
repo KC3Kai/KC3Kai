@@ -1,13 +1,6 @@
 <!-- `tab_event` is the classic page class the shared theme CSS targets; `tab_events` scopes the copied page CSS. -->
 <div class="tab_events tab_event">
-  <div class="page_title">
-    <span>{{ $t('EventHistoryPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="toggleHelp">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('EventHistoryPageTitle')">
     <div class="help_q">About <strong>REPLAY FEATURE</strong></div>
     <div class="help_a">
       <p>
@@ -43,7 +36,7 @@
     <div class="help_more">
       <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Events">{{ $t('LearnMore') }}</a>
     </div>
-  </div>
+  </page-title>
 
   <sortie-logs mode="events"></sortie-logs>
 </div>

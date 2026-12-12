@@ -65,6 +65,18 @@ KC3Strategy2.utils = (() => {
       ? date.format(isoMask)
       : date.toLocaleString(locale, localeOptions);
 
+  /**
+   * Improvement star label: `★1` .. `★9`, `★m` for 10 and more, empty for none.
+   * @param {number} stars
+   * @returns {string}
+   */
+  const starLabel = (stars) => {
+    if (!stars || stars < 1) {
+      return "";
+    }
+    return "★" + (stars >= 10 ? "m" : stars);
+  };
+
   // #endregion
 
   // #region HELPERS
@@ -79,6 +91,50 @@ KC3Strategy2.utils = (() => {
     link.href = href;
     $("head").append(link);
   };
+
+  /**
+   * Open the dropdown of a `<select>`, like a user click. Needs a recent user action
+   * (call it from a change or click handler). Does nothing on Chrome before 121
+   * (no `HTMLSelectElement.showPicker`) or when the browser refuses.
+   * @param {?HTMLSelectElement} element
+   */
+  const openPicker = (element) => {
+    if (!element || typeof element.showPicker !== "function") return;
+    try {
+      element.showPicker();
+    } catch (error) {
+      // NotAllowedError without user activation, NotSupportedError when hidden or disabled
+    }
+  };
+
+  /**
+   * Chain named comparators: the first non-zero result wins.
+   * @param {Object} comparators - `{ name: (l, r) => number }`
+   * @param {string[]} names - keys in order; a repeated name is used once
+   * @param {boolean} reverse - reverse every key
+   * @returns {Function} `(l, r) => number`
+   */
+  const makeComparator = (comparators, names, reverse) => {
+    const keys = names.filter((name, index) => names.indexOf(name) === index);
+    const sign = reverse ? -1 : 1;
+    return (l, r) => {
+      for (const name of keys) {
+        const c = comparators[name](l, r);
+        if (c) {
+          return sign * c;
+        }
+      }
+      return 0;
+    };
+  };
+
+  /**
+   * Ship names show the full class name: the option is on and the auto-width page is wide enough.
+   * @returns {boolean}
+   */
+  const showsFullClassName = () => !!ConfigManager.info_ship_class_name
+    && !!ConfigManager.sr_auto_width
+    && $("#wrapper").width() >= 1000;
 
   // #endregion
 
@@ -223,6 +279,55 @@ KC3Strategy2.utils = (() => {
 
   // #endregion
 
+  // #region DIFFICULTY
+
+  /**
+   * Shift from a game `diff` value to its `constants.DIFFICULTIES` index:
+   * 0 for event worlds before casual (easy 1 .. hard 3), else 1 (casual 1 .. hard 4).
+   * Non-event worlds use the new set, like the classic encounters page.
+   * @param {number} world
+   * @returns {number}
+   */
+  const difficultyShift = (world) => (
+    KC3Meta.isEventWorld(world) && world < KC3Strategy2.constants.CASUAL_IMPL_WORLD ? 0 : 1
+  );
+
+  /**
+   * Game `diff` value of a difficulty name in a world.
+   * @param {number} world
+   * @param {string} name - a `constants.DIFFICULTIES` entry
+   * @returns {number} 0 when the world has no such difficulty (casual before world 41)
+   */
+  const difficultyValue = (world, name) => {
+    const index = KC3Strategy2.constants.DIFFICULTIES.indexOf(name);
+    if (index < 0) return 0;
+    return index + difficultyShift(world);
+  };
+
+  /**
+   * Difficulty name of a game `diff` value in a world.
+   * @param {number} world
+   * @param {number} diff - game `diff` / `api_rank`, 0 for none
+   * @returns {string} a `constants.DIFFICULTIES` entry, or "" for none or unknown
+   */
+  const difficultyName = (world, diff) => {
+    if (!diff) return "";
+    return KC3Strategy2.constants.DIFFICULTIES[diff - difficultyShift(world)] || "";
+  };
+
+  /**
+   * Short difficulty label (`EventRank<Name>Abbr` term) of a game `diff` value.
+   * @param {number} world
+   * @param {number} diff
+   * @returns {string} "" for none or unknown
+   */
+  const difficultyAbbr = (world, diff) => {
+    const name = difficultyName(world, diff);
+    return name ? KC3Meta.term("EventRank" + name.charAt(0).toUpperCase() + name.slice(1) + "Abbr") : "";
+  };
+
+  // #endregion
+
   // #region TOOLTIP
 
   /** Fetched component templates, by URL */
@@ -270,7 +375,7 @@ KC3Strategy2.utils = (() => {
   const lazyTooltips = (root) => {
     root.addEventListener("mouseover", (event) => {
       const target = event.target.closest("[title]:not([disabled])");
-      if (!target || !root.contains(target) || $(target).tooltip("instance") !== undefined) {
+      if (!target || !root.contains(target) || $(target).tooltip("instance")) {
         return;
       }
       // The new widget did not see this mouseover: open it with this event
@@ -280,20 +385,132 @@ KC3Strategy2.utils = (() => {
 
   // #endregion
 
+  // #region SEARCH
+
+  /**
+   * Prepare an option for `searchIdName`: call once per option, not per search.
+   * @param {{id: number, name: string, raw: string, icon: string, extraNames: (string[]|undefined)}} option
+   *   `extraNames`: more names to search, such as the reading of a ship name
+   * @return {Object} the option with `idText` and a lowercased search `key`
+   */
+  const searchOption = (option) => Object.assign({}, option, {
+    idText: String(option.id),
+    key: [option.name, option.raw, ...(option.extraNames || [])].join("\n").toLowerCase(),
+  });
+
+  /**
+   * Picker option of a ship master id; the readings (yomi and its romaji) are searched too.
+   * @param {number} shipId - master id
+   * @return {Object} result of `searchOption`
+   */
+  const shipOption = (shipId) => {
+    const shipMst = KC3Master.ship(shipId);
+    const yomi = shipMst.api_yomi || "";
+    return searchOption({
+      id: shipId,
+      name: KC3Meta.shipName(shipId),
+      raw: shipMst.api_name || "",
+      extraNames: yomi ? [yomi, wanakana.toRomaji(yomi)] : [],
+      icon: KC3Meta.shipIcon(shipId, undefined, false),
+    });
+  };
+
+  /**
+   * Picker option of a gear master id.
+   * @param {number} gearId - master id
+   * @return {Object} result of `searchOption`
+   */
+  const gearOption = (gearId) => {
+    const gearMst = KC3Master.slotitem(gearId);
+    return searchOption({
+      id: gearId,
+      name: KC3Meta.gearName(gearMst.api_name),
+      raw: gearMst.api_name || "",
+      icon: KC3Meta.itemIcon((gearMst.api_type || [])[3] || 0),
+    });
+  };
+
+  /**
+   * Find options by id or name: exact id first, then ids that hold the text,
+   * then names, raw names or extra names that hold it (case-insensitive); id asc in a group.
+   * An empty query returns all options: the `recent` ids first, in their order, then the rest by id.
+   * @param {string} query - typed text
+   * @param {Object[]} options - results of `searchOption`
+   * @param {number[]} [recent] - ids shown first for an empty query; ids not in `options` are skipped
+   * @return {Object[]} the matched options, sorted
+   */
+  const searchIdName = (query, options, recent = []) => {
+    const text = String(query || "").trim().toLowerCase();
+    const groups = [
+      [],
+      [],
+      [],
+    ];
+    options.forEach((option) => {
+      if (!text || option.idText === text) {
+        groups[0].push(option);
+      } else if (option.idText.includes(text)) {
+        groups[1].push(option);
+      } else if (option.key.includes(text)) {
+        groups[2].push(option);
+      }
+    });
+    const sorted = [].concat(...groups.map((group) => group.sort((a, b) => a.id - b.id)));
+    if (text || !recent.length) {
+      return sorted;
+    }
+    const byId = new Map(sorted.map((option) => [option.id, option]));
+    const first = recent.map((id) => byId.get(id)).filter((option) => option);
+    return first.concat(sorted.filter((option) => !recent.includes(option.id)));
+  };
+
+  /**
+   * Put an id first in a recent list: the old copy is removed, the list is cut at `max`.
+   * @param {number[]} ids - recent ids, newest first; not an array = empty
+   * @param {number} id - picked id; 0 changes nothing
+   * @param {number} max - most ids kept
+   * @return {number[]} a new list
+   */
+  const pushRecent = (ids, id, max) => {
+    const list = Array.isArray(ids) ? ids.filter((v) => v !== id) : [];
+    return (id ? [id].concat(list) : list).slice(0, max);
+  };
+
+  // #endregion
+
   return {
     parseRoute,
     hashRoute,
     gotoPage,
     openPage,
+
     formatDate,
+    starLabel,
+
     appendStyle,
+    openPicker,
+    makeComparator,
+    showsFullClassName,
+
     afterPaint,
     afterTheme,
     pinList,
+
     loadSortedMaps,
     mapPickerOptions,
+
+    difficultyValue,
+    difficultyName,
+    difficultyAbbr,
+
     renderHtml,
     componentTooltip,
     lazyTooltips,
+
+    searchOption,
+    shipOption,
+    gearOption,
+    searchIdName,
+    pushRecent,
   };
 })();

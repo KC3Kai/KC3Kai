@@ -1,15 +1,8 @@
 <div class="tab_mstupdate">
-  <div class="page_title">
-    <span>{{ $t('MasterUpdatePageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('MasterUpdatePageTitle')">
     <div class="help_q">{{ $t('MasterUpdateHelp1Q') }}</div>
-    <div class="help_a">{{ $t('MasterUpdateHelp1A') }}</div>
-  </div>
+    <div class="help_a" v-html="$t('MasterUpdateHelp1A')"></div>
+  </page-title>
 
   <div class="page_padding">
     <!-- NEW PLAYER SHIPS -->

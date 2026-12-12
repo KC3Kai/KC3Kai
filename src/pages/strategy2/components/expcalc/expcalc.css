@@ -1,10 +1,5 @@
 /* #region PAGE */
 
-.tab_expcalc .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_expcalc .box_control {
   margin: 0 0 3px 0;
   line-height: 34px;

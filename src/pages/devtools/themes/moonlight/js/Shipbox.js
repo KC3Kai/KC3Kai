@@ -85,8 +85,8 @@
 			$(".module.Partner .partner img").attr("src", KC3Ship.shipIcon(partnerID, 2, 2));
 		}*/
 		$(".ship_name", this.element).text( this.shipData.name() );
-		$(".ship_type", this.element).text( this.shipData.stype() )
-			.attr("title", this.shipData.stype(true)).lazyInitTooltip();
+		$(".ship_type", this.element).text( this.shipData.stype(false, true) )
+			.attr("title", this.shipData.stypeTitle()).lazyInitTooltip();
 		
 		$(this.element)
 			.addClass((this.shipData.level >= 100) && 'sWife')

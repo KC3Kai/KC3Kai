@@ -1,18 +1,13 @@
 var KC3Strategy2 = KC3Strategy2 || {};
 
-KC3Strategy2.overlodgerUtils = (() => {
+KC3Strategy2.ledgerUtils = (() => {
   "use strict";
   /* global KC3Meta, KC3Translation */
 
-  const Constants = KC3Strategy2.overlodgerConstants;
+  const Constants = KC3Strategy2.ledgerConstants;
   const { DATA_TYPES, DATA_SCALE, RATING } = Constants;
 
-  /**
-   * Format a number with locale separators.
-   * @param {number} value
-   * @returns {string}
-   */
-  const formatNumber = (value) => value.toLocaleString();
+  // #region HELPERS
 
   /**
    * World option label, `01 : World 1` style.
@@ -27,6 +22,94 @@ KC3Strategy2.overlodgerUtils = (() => {
    * @returns {string}
    */
   const properCase = (value) => value.slice(0, 1).toUpperCase() + value.slice(1).toLowerCase();
+
+  // #endregion
+
+  // #region SETTINGS
+
+  /** Checkbox kinds in bitmask order. */
+  const FILTER_KINDS = DATA_TYPES[0].concat(DATA_TYPES[1]);
+
+  /**
+   * Pack the data checkboxes into a bitmask: bit `i` is `FILTER_KINDS[i]`.
+   * @param {Object<string, boolean>} filters
+   * @returns {number}
+   */
+  const filtersToMask = (filters) => FILTER_KINDS.reduce(
+    (mask, kind, index) => (filters[kind] ? mask | (1 << index) : mask),
+    0
+  );
+
+  /**
+   * Unpack a bitmask from `filtersToMask`.
+   * @param {number} mask
+   * @returns {Object<string, boolean>}
+   */
+  const maskToFilters = (mask) => FILTER_KINDS.reduce((filters, kind, index) => {
+    filters[kind] = !!(mask & (1 << index));
+    return filters;
+  }, {});
+
+  /**
+   * The DURATIONS entry of a duration value, or the first one.
+   * @param {number} duration
+   * @returns {Object}
+   */
+  const findDuration = (duration) => Constants.DURATIONS.find((entry) => entry.duration === duration)
+    || Constants.DURATIONS[0];
+
+  /**
+   * The SORTIE_FILTERS entry of a filter value, or the first one.
+   * @param {number} filter
+   * @returns {Object}
+   */
+  const findSortieFilter = (filter) => Constants.SORTIE_FILTERS.find((entry) => entry.value === filter)
+    || Constants.SORTIE_FILTERS[0];
+
+  // #endregion
+
+  // #region SETTINGS
+
+  /**
+   * Read the saved selection. A bad field is `undefined`, so its default stays.
+   * @returns {?{durationIndex: (number|undefined), rate: (number|undefined), scope: (boolean|undefined), filters: (number|undefined)}}
+   */
+  const readSettings = () => {
+    let saved;
+    try {
+      saved = localStorage.getObject(Constants.SETTINGS_KEY);
+    } catch (error) {
+      return null;
+    }
+    if (!saved || typeof saved !== "object") {
+      return null;
+    }
+    return {
+      durationIndex: Number.isInteger(saved.duration) && Constants.DURATIONS[saved.duration]
+        ? saved.duration
+        : undefined,
+      rate: typeof saved.rate === "number" && isFinite(saved.rate) ? saved.rate : undefined,
+      scope: typeof saved.scope === "boolean" ? saved.scope : undefined,
+      filters: Number.isInteger(saved.filters) ? saved.filters : undefined,
+    };
+  };
+
+  /**
+   * Save the selection, without the dates and the sortie group.
+   * @param {{duration: number, rate: number, scope: boolean, filters: Object<string, boolean>}} selection
+   */
+  const saveSettings = ({ duration, rate, scope, filters }) => {
+    localStorage.setObject(Constants.SETTINGS_KEY, {
+      duration: Constants.DURATIONS.indexOf(findDuration(duration)),
+      rate,
+      scope,
+      filters: filtersToMask(filters),
+    });
+  };
+
+  // #endregion
+
+  // #region STATE
 
   /**
    * Create the non-reactive ledger state for one page instance.
@@ -65,12 +148,18 @@ KC3Strategy2.overlodgerUtils = (() => {
         Infinity,
       ],
     };
-    DATA_TYPES.reduce((all, group) => all.concat(group), []).forEach((kind) => {
+    FILTER_KINDS.forEach((kind) => {
       state.filters[kind] = true;
       state.dataBuffer[kind] = [];
     });
+    // The summary row: no filter, and the last key so its row comes last
+    state.dataBuffer.overall = [];
     return state;
   };
+
+  // #endregion
+
+  // #region RATING
 
   /**
    * One ledger row: a material change at an hour.
@@ -190,6 +279,10 @@ KC3Strategy2.overlodgerUtils = (() => {
     return Math.min(Math.abs(bResult), 1) * Math.sign(bResult) * 1.25 * RATING.magnitude + RATING.offset;
   };
 
+  // #endregion
+
+  // #region RANGE
+
   /**
    * Date a look-back window starts from, for the maximum date input.
    * @param {Object} timeRange - `{ duration, scope, rate }`.
@@ -236,6 +329,10 @@ KC3Strategy2.overlodgerUtils = (() => {
     return isFinite(result) ? result : 1;
   };
 
+  // #endregion
+
+  // #region LOAD
+
   /**
    * Rebuild the in-memory buffers from a freshly fetched ledger window.
    * @param {Array} newBuffer - navaloverall rows.
@@ -273,6 +370,10 @@ KC3Strategy2.overlodgerUtils = (() => {
       state.dataBuffer[item.kind].push(item);
     });
   };
+
+  // #endregion
+
+  // #region SORTIE
 
   function SortieCacheWorld() {}
   function SortieCacheSpec() {}
@@ -876,6 +977,51 @@ KC3Strategy2.overlodgerUtils = (() => {
   };
 
   /**
+   * Build the world dropdown options from the cached map buffer.
+   * @param {Object} state
+   * @param {Object} maps - `localStorage.maps`.
+   * @returns {Array} `{ value, label, classes, length, clear, max, allClear }`.
+   */
+  const buildWorldOptions = (state, maps) => Object.keys(state.mapBuffer).map((world) => {
+    const isWildcard = !Number(world);
+    const isEventMap = isWildcard || KC3Meta.isEventWorld(world);
+    const isBasicMap = isWildcard || !KC3Meta.isEventWorld(world);
+    const count = Number(state.mapBuffer[world]);
+    const clearCount = Object.keys(maps)
+      .filter((mapCode) => (/m(\d+)(\d)/.exec(mapCode) || "0")[1] == world)
+      .map((mapCode) => maps[mapCode].clear)
+      .filter((mapState) => mapState).length;
+    const total = Object.keys(KC3Meta._edges).filter((mapCode) => mapCode.indexOf("World " + world + "-") + 1).length;
+    const allClear = isEventMap && clearCount >= total;
+    let noLedger = true;
+    try {
+      noLedger = !state.ledgerCache[Number(world)].first;
+    } catch (e) {
+      noLedger = true;
+    }
+    return {
+      value: world,
+      label: Number(world) ? mapWorldDesc(world) : "All worlds",
+      length: count,
+      clear: clearCount,
+      max: total,
+      allClear,
+      classes: {
+        sortieWorld: true,
+        basic: isBasicMap,
+        event: isEventMap,
+        "no-extra": !isWildcard && isBasicMap && count <= 4,
+        "no-ledger": noLedger,
+        "all-clear": allClear,
+      },
+    };
+  });
+
+  // #endregion
+
+  // #region LIST
+
+  /**
    * Empty accumulator for one ledger kind.
    * @returns {Object} `{ count, bSum, bSq, raw, weighted }`.
    */
@@ -918,7 +1064,7 @@ KC3Strategy2.overlodgerUtils = (() => {
     const hourMax = Math.max(state.lookupBound[0], state.lookupBound[1]);
     // The sortie grouping only applies to the whole range; period 0 keeps all.
     const needsSortieFilter = !state.timeRange.duration && (Number(state.sortie.filter) || 0) !== 0;
-    const worldFilter = state.sortie.world > 10;
+    const worldFilter = KC3Meta.isEventWorld(state.sortie.world);
     const days = Math.max(1, lookupDays(state));
     const dcCoef = RATING.dayScaleCoef(days);
     const totals = {};
@@ -1019,7 +1165,7 @@ KC3Strategy2.overlodgerUtils = (() => {
         0,
       ];
       materialSum.forEach((value, index) => {
-        maxLen[index] = Math.max(maxLen[index], formatNumber(value).length);
+        maxLen[index] = Math.max(maxLen[index], String(KC3Meta.formatNumber(value)).length);
       });
       shownRows.push({
         kind,
@@ -1081,7 +1227,7 @@ KC3Strategy2.overlodgerUtils = (() => {
           const half = Math.abs(value * materialScale && !(over || excessive)) > (RATING.resourcePeak(index) * RATING.halfScore);
           return {
             value,
-            text: formatNumber(value),
+            text: KC3Meta.formatNumber(value),
             classes: [
               over ? "over" : "",
               excessive ? "full" : "",
@@ -1100,50 +1246,16 @@ KC3Strategy2.overlodgerUtils = (() => {
     };
   };
 
-  /**
-   * Build the world dropdown options from the cached map buffer.
-   * @param {Object} state
-   * @param {Object} maps - `localStorage.maps`.
-   * @returns {Array} `{ value, label, classes, length, clear, max, allClear }`.
-   */
-  const buildWorldOptions = (state, maps) => Object.keys(state.mapBuffer).map((world) => {
-    const isWildcard = !Number(world);
-    const isEventMap = isWildcard || world >= 10;
-    const isBasicMap = isWildcard || world < 10;
-    const count = Number(state.mapBuffer[world]);
-    const clearCount = Object.keys(maps)
-      .filter((mapCode) => (/m(\d+)(\d)/.exec(mapCode) || "0")[1] == world)
-      .map((mapCode) => maps[mapCode].clear)
-      .filter((mapState) => mapState).length;
-    const total = Object.keys(KC3Meta._edges).filter((mapCode) => mapCode.indexOf("World " + world + "-") + 1).length;
-    const allClear = isEventMap && clearCount >= total;
-    let noLedger = true;
-    try {
-      noLedger = !state.ledgerCache[Number(world)].first;
-    } catch (e) {
-      noLedger = true;
-    }
-    return {
-      value: world,
-      label: Number(world) ? mapWorldDesc(world) : "All worlds",
-      length: count,
-      clear: clearCount,
-      max: total,
-      allClear,
-      classes: {
-        sortieWorld: true,
-        basic: isBasicMap,
-        event: isEventMap,
-        "no-extra": !isWildcard && isBasicMap && count <= 4,
-        "no-ledger": noLedger,
-        "all-clear": allClear,
-      },
-    };
-  });
+  // #endregion
 
   return {
-    formatNumber,
     properCase,
+    filtersToMask,
+    maskToFilters,
+    findDuration,
+    findSortieFilter,
+    readSettings,
+    saveSettings,
     createState,
     LedgerBuffer,
     calculateRating,

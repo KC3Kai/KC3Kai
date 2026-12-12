@@ -1,84 +1,30 @@
 (() => {
   "use strict";
-  /* global KC3Strategy2 */
+  /* global Vue, KC3Strategy2 */
 
-  // [code, master key, rank order, title term, fixed icon (else KC3Meta.statIcon), mono icon]
-  const STAT_LIST = [
-    ["hp", "taik", "asc", "ShipHp", null, true],
-    ["fp", "houg", "asc", "ShipFire", null, true],
-    ["tp", "raig", "asc", "ShipTorpedo", null, true],
-    ["aa", "tyku", "asc", "ShipAntiAir", null, true],
-    ["ar", "souk", "asc", "ShipArmor", null, true],
-    ["as", "db_asw", "asc", "ShipAsw", null, true],
-    ["ev", "db_evasion", "asc", "ShipEvasion", null, true],
-    ["ls", "db_los", "asc", "ShipLos", null, true],
-    ["lk", "luck", "asc", "ShipLuck", null, true],
-    ["ys", "yasen", "asc", "ShipYasenFp", "../../assets/img/stats/yasen.png", true],
-    ["ac", "carry", "asc", "ShipCarry", null, true],
-    ["sp", "soku", "asc", "ShipSpeed", null, true],
-    ["rn", "leng", "asc", "ShipLength", null, true],
-    ["am", "bull_max", "desc", "ShipAmmo", "../../assets/img/client/ammo.png", false],
-    ["fl", "fuel_max", "desc", "ShipFuel", "../../assets/img/client/fuel.png", false],
-    ["sl", "slot_num", "asc", "ShipBaseSlot", "../../assets/img/client/gear.png", true],
-    ["lv", "afterlv", "desc", "ShipRemodelLevel", "../../assets/img/stats/lv.png", true],
-  ];
-  const BAR_MAX_WIDTH = 450;
-
-  // #region STATS
-
-  /** Raw stat of master ship. */
-  const getStat = (masterShip, stat) => {
-    if (stat[1].startsWith("db_")) {
-      const statFromDb = WhoCallsTheFleetDb.getShipStat(masterShip.api_id);
-      const realName = stat[1].slice(3) + "_max";
-      return statFromDb[realName] == -1 ? 0 : statFromDb[realName] || 0;
-    } else if (stat[0] == "ac") {
-      const carry = KC3Ship.getCarrySlots(masterShip.api_id);
-      return carry > 0 ? carry : 0;
-    } else if (stat[0] == "ys") {
-      return masterShip.api_houg[1] + masterShip.api_raig[1];
-    } else if (stat[0] == "lk") {
-      return masterShip.api_luck[0];
-    } else if (["sp", "rn", "fl", "am", "sl", "lv"].indexOf(stat[0]) > -1) {
-      return masterShip["api_" + stat[1]];
-    }
-    return masterShip["api_" + stat[1]][1];
-  };
-
-  /** Highest stats of the compared ships; `desc` stats keep [lowest, highest]. */
-  const calculateHighestStats = (shipIds) => {
-    const highestStats = {};
-    shipIds.forEach((mstId) => {
-      const masterShip = KC3Master.ship(mstId);
-      STAT_LIST.forEach((stat) => {
-        const myStat = getStat(masterShip, stat);
-        if (typeof highestStats[stat[0]] === "undefined") {
-          // If stat not yet recorded in rankings
-          highestStats[stat[0]] = stat[2] == "asc" ? myStat : [myStat, myStat];
-        } else if (stat[2] == "asc") {
-          // Compare with highest stat recorded
-          if (myStat > highestStats[stat[0]]) highestStats[stat[0]] = myStat;
-        } else {
-          if (myStat < highestStats[stat[0]][0]) highestStats[stat[0]][0] = myStat;
-          if (myStat > highestStats[stat[0]][1]) highestStats[stat[0]][1] = myStat;
-        }
-      });
-    });
-    return highestStats;
-  };
-
-  // #endregion
+  const Constants = KC3Strategy2.compareConstants;
+  const STAT_LIST = Constants.STAT_LIST;
+  const {
+    getStat,
+    calculateHighestStats,
+  } = KC3Strategy2.compareUtils;
 
   KC3Strategy2.components.Compare = KC3Strategy2.loadComponent(
     "components/compare/compare.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+        "id-picker": KC3Strategy2.components.IdPicker,
+      },
       data: () => ({
-        helpVisible: false,
         ships: [],
-        // null: not typed yet, the classic tab shows all ships until the first search
-        searchVal: null,
+        pickerOptionsMax: Constants.PICKER_OPTIONS_MAX,
         // null: full view, else index of STAT_LIST
         selectedStat: null,
+        /** Drag to reorder: the dragged ship id, the order before the drag, and a drop in the list. */
+        dragId: 0,
+        dragOrder: [],
+        dragDropped: false,
       }),
       computed: {
         stats() {
@@ -90,29 +36,16 @@
             mono: stat[5],
           }));
         },
-        /** Regular ships for the suggest list, built once. */
+        /** Picker options of the regular ships, built once (non-reactive items). */
         allShips() {
-          const result = [];
-          for (const shipData of Object.values(KC3Master.all_ships())) {
-            if (KC3Master.isNotRegularShip(shipData.api_id)) break;
-            result.push({
-              id: shipData.api_id,
-              icon: KC3Meta.shipIcon(shipData.api_id),
-              name: KC3Meta.shipNameById(shipData.api_id),
-              jpName: shipData.api_name || "",
-              yomi: shipData.api_yomi || "",
-              romaji: wanakana.toRomaji(shipData.api_yomi),
-            });
-          }
-          return result;
+          return Vue.markRaw(Object.keys(KC3Master.all_ships(false, false))
+            .map(Number)
+            .filter((shipId) => KC3Master.isRegularShip(shipId))
+            .map(KC3Strategy2.utils.shipOption));
         },
-        suggestions() {
-          if (this.searchVal === "") return [];
-          const searchVal = this.searchVal || "";
-          return this.allShips.filter((ship) => !this.ships.includes(ship.id)
-            && [ship.name, ship.romaji, ship.jpName, ship.yomi].some((v, i) => (
-              i > 1 ? v.includes(searchVal) : v.toLowerCase().includes(searchVal.toLowerCase())
-            )));
+        /** Ships not compared yet. */
+        options() {
+          return this.allShips.filter((option) => !this.ships.includes(option.id));
         },
         rows() {
           const highestStats = calculateHighestStats(this.ships);
@@ -137,7 +70,7 @@
               const percent = stat[2] == "asc"
                 ? (values[this.selectedStat] / highestStats[stat[0]]) || 0
                 : (values[this.selectedStat] / highestStats[stat[0]][1]) || 0;
-              barWidth = BAR_MAX_WIDTH * percent;
+              barWidth = Constants.BAR_MAX_WIDTH * percent;
             }
             return {
               id: mstId,
@@ -156,12 +89,49 @@
         },
       },
       methods: {
+        /** Picker pick; the picker stays empty for the next ship. */
         addShip(shipId) {
-          this.ships.push(shipId);
+          if (shipId) this.ships.push(shipId);
         },
         removeShip(shipId) {
           this.ships.splice(this.ships.indexOf(shipId), 1);
         },
+
+        // #region DRAG TO REORDER
+
+        onDragStart(event, shipId) {
+          event.dataTransfer.effectAllowed = "move";
+          event.dataTransfer.setData("text/plain", String(shipId));
+          this.dragId = shipId;
+          this.dragOrder = this.ships.slice();
+          this.dragDropped = false;
+        },
+        /** Move the dragged ship live when the pointer passes the middle of another row. */
+        onDragOver(event) {
+          const row = event.target.closest(".compare_ship");
+          const overId = row ? Number(row.dataset.id) : 0;
+          if (!this.dragId || !overId || overId === this.dragId) return;
+          const from = this.ships.indexOf(this.dragId);
+          const to = this.ships.indexOf(overId);
+          const rect = row.getBoundingClientRect();
+          const pastMiddle = from < to
+            ? event.clientY > rect.top + rect.height / 2
+            : event.clientY < rect.top + rect.height / 2;
+          if (!pastMiddle) return;
+          this.ships.splice(from, 1);
+          this.ships.splice(to, 0, this.dragId);
+        },
+        /** Escape or a drop outside the list: back to the order before the drag. */
+        onDragEnd() {
+          if (!this.dragDropped) {
+            this.ships = this.dragOrder;
+          }
+          this.dragId = 0;
+          this.dragOrder = [];
+        },
+
+        // #endregion
+
         openShip(shipId) {
           KC3Strategy2.utils.gotoPage("mstship", { id: shipId });
         },

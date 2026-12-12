@@ -1,12 +1,5 @@
 <div class="tab_profile">
-  <div class="page_title">
-    <span>{{ $t('ProfilePageTitle') }}</span>
-    <div class="page_help_btn hover" @click="toggleHelp">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('ProfilePageTitle')">
     <div class="help_q" v-html="$t('ProfileHelp1Q')"></div>
     <div class="help_a" v-html="$t('ProfileHelp1A')"></div>
     <div class="help_q" v-html="$t('ProfileHelp2Q')"></div>
@@ -25,7 +18,7 @@
     <div class="help_a" v-html="$t('ProfileHelp8A')"></div>
     <div class="help_q" v-html="$t('ProfileHelp9Q')"></div>
     <div class="help_a" v-html="$t('ProfileHelp9A')"></div>
-  </div>
+  </page-title>
 
   <div class="page_padding">
     <div class="homepage_hints" v-if="hintsVisible" title="Click to dismiss." @click="dismissHints" v-html="$t('ProfileFirstTimeHints')"></div>

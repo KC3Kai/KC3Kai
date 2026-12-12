@@ -75,13 +75,13 @@
     "components/expedscorer/expedscorer.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "bs-slider": KC3Strategy2.components.BsSlider,
       },
       data() {
         const userSelections = loadUserSelections();
         const afkHH = Math.floor(userSelections.afkTime / 60);
         return {
-          helpVisible: false,
           candidates: userSelections.candidates.slice(),
           priority: {
             fuel: userSelections.priority[0],

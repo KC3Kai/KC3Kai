@@ -148,9 +148,7 @@ KC3Strategy2.mstshipUtils = (() => {
       icon: KC3Meta.itemIcon(gearMst.api_type[3]),
       iconTitle: `[${gearId}]`,
       name: KC3Meta.gearName(gearMst.api_name),
-      star: exslotShip && exslotShip.minStars > 0
-        ? "\u2605" + (exslotShip.minStars >= 10 ? "m" : exslotShip.minStars)
-        : "",
+      star: KC3Strategy2.utils.starLabel(exslotShip && exslotShip.minStars),
     };
   };
 

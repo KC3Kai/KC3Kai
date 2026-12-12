@@ -706,7 +706,8 @@
 				$(".ship_icon img", goalBox).click(shipClickFunc);
 				$(".ship_icon img", goalBox).attr("title", ThisShip.name() + ' (#' + ThisShip.rosterId + ')' );
 				$(".ship_name", goalBox).text( ThisShip.name() );
-				$(".ship_type", goalBox).text( ThisShip.stype() );
+				$(".ship_type", goalBox).text( ThisShip.stype(false, true) )
+					.attr("title", ThisShip.stypeTitle());
 				$(".ship_lv .ship_value", goalBox).text( ThisShip.level );
 
 				// If ship is already one of the current goals

@@ -67,32 +67,22 @@
    * The sorter, then sort no, level and id as tie breakers.
    * @param {{name: string, reverse: boolean}} sorter
    */
-  const makeComparator = (sorter) => {
-    const names = [
-      sorter.name,
-      "sortno",
-      "lv",
-      "id",
-    ].filter((name, index, all) => all.indexOf(name) === index);
-    const sign = sorter.reverse ? -1 : 1;
-    return (l, r) => {
-      for (const name of names) {
-        const c = COMPARATORS[name](l, r);
-        if (c) {
-          return sign * c;
-        }
-      }
-      return 0;
-    };
-  };
+  const makeComparator = (sorter) => KC3Strategy2.utils.makeComparator(COMPARATORS, [
+    sorter.name,
+    "sortno",
+    "lv",
+    "id",
+  ], sorter.reverse);
 
   // #endregion
 
   KC3Strategy2.components.ShipQuests = KC3Strategy2.loadComponent(
     "components/shipquests/shipquests.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         sorter: {
           name: "sortno",
           reverse: false,
@@ -105,9 +95,6 @@
       beforeUnmount() {
         this.isUnmounted = true;
         this.cancelLoad();
-        if (this.tooltipLimiter) {
-          KC3QueueManager.cancelTooltips(this.tooltipLimiter);
-        }
         $(this.$el).hideChildrenTooltips();
       },
       computed: {
@@ -178,25 +165,15 @@
             };
           }
         },
-        /** Quest tooltips are heavy, so build them after the list shows. */
+        /** Quest tooltips are heavy, so build them on the first hover. */
         setupTooltips() {
           const list = this.$refs.list;
           if (!list) {
             return;
           }
-          if (this.tooltipLimiter) {
-            KC3QueueManager.cancelTooltips(this.tooltipLimiter);
-          }
-          this.tooltipLimiter = KC3QueueManager.newTooltipLimiter();
-          list.querySelectorAll(".questIcon:not([title])").forEach((questDiv) => {
-            KC3QueueManager.deferTooltip(() => {
-              if (!questDiv.isConnected) {
-                return;
-              }
-              const questId = Number(questDiv.dataset.questId);
-              $(questDiv).attr("title", KC3QuestManager.buildHtmlTooltip(questId, KC3Meta.quest(questId)))
-                .lazyInitTooltip();
-            }, 5, this.tooltipLimiter);
+          list.querySelectorAll(".questIcon:not([titlealt])").forEach((questDiv) => {
+            const questId = Number(questDiv.dataset.questId);
+            $(questDiv).lazyTooltip(() => KC3QuestManager.buildHtmlTooltip(questId, KC3Meta.quest(questId)));
           });
         },
         openShip(masterId) {

@@ -128,33 +128,21 @@
    * The sorter, then sort no and id as tie breakers, all in the same direction.
    * @param {{name: string, reverse: boolean}} sorter
    */
-  const makeComparator = (sorter) => {
-    const names = [
-      sorter.name,
-      "sortno",
-    ];
-    if (sorter.name !== "id") {
-      names.push("id");
-    }
-    const sign = sorter.reverse ? -1 : 1;
-    return (l, r) => {
-      for (const name of names) {
-        const c = COMPARATORS[name](l, r);
-        if (c) {
-          return sign * c;
-        }
-      }
-      return 0;
-    };
-  };
+  const makeComparator = (sorter) => KC3Strategy2.utils.makeComparator(COMPARATORS, [
+    sorter.name,
+    "sortno",
+    "id",
+  ], sorter.reverse);
 
   // #endregion
 
   KC3Strategy2.components.Docking = KC3Strategy2.loadComponent(
     "components/docking/docking.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         sorter: {
           name: "repair_docking",
           reverse: false,
@@ -170,9 +158,7 @@
       },
       computed: {
         rows() {
-          const isFullUsed = ConfigManager.info_ship_class_name
-            && ConfigManager.sr_auto_width
-            && $("#wrapper").width() >= 1000;
+          const isFullUsed = KC3Strategy2.utils.showsFullClassName();
           return this.ships
             .slice()
             .sort(makeComparator(this.sorter))
@@ -261,7 +247,7 @@
               return {
                 num,
                 icon: KC3Meta.itemIcon(gear.master().api_type[3]),
-                title: gear.htmlTooltip(slotSize, shipObj),
+                tip: () => gear.htmlTooltip(slotSize, shipObj),
                 masterId: gear.master().api_id,
               };
             }
@@ -298,6 +284,7 @@
               name.removeAttribute("title");
             }
           });
+          $(list).find("img[titlealt]").lazyInitTooltip({ content: $.lazyTooltipContent });
           $(list).createChildrenTooltips();
         },
         openShip(masterId) {

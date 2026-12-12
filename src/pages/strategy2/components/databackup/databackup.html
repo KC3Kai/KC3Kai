@@ -1,13 +1,5 @@
 <div class="tab_databackup">
-  <div class="page_title">
-    Data Backup &amp; Restore
-    <div class="page_help_btn hover" @click="toggleHelp">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title title="Data Backup &amp; Restore">
     <div class="help_q">Why does my backup/import take forever, or throws an 'Out of Memory' error?</div>
     <div class="help_a">
       Unfortunately, the records in the internal database have become too large to be handled by the browser within limited memory space.<br />
@@ -15,7 +7,7 @@
       Alternatively, there is <a href="https://github.com/KC3Kai/KC3Kai/issues/2164#issuecomment-322659010" target="_blank">another method</a>
       to backup your data by manually copying the profile data from profile folders to your own folders. Please click the link for further details.
     </div>
-  </div>
+  </page-title>
 
   <div class="page_padding">
     <div class="dataSelect" v-show="!progress">

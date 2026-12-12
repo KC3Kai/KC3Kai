@@ -27,8 +27,10 @@
   KC3Strategy2.components.EventStats = KC3Strategy2.loadComponent(
     "components/eventstats/eventstats.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         worlds: [],
         selectedWorld: 0,
         loading: false,
@@ -58,16 +60,9 @@
         this.loadEventStatistics();
       },
       beforeUnmount() {
-        $(this.$el).find(".memorial .icon img").each(function () {
-          if ($(this).tooltip("instance") !== undefined) {
-            $(this).tooltip("destroy");
-          }
-        });
+        $(this.$el).find(".memorial .icon img").tooltipIfAny("destroy");
       },
       methods: {
-        toggleHelp() {
-          this.helpVisible = !this.helpVisible;
-        },
         /** Keep the hash in the `#eventstats?world=NN` form. */
         syncRoute() {
           window.history.replaceState(
@@ -439,8 +434,8 @@
           this.buildStatRows(stats, world);
           this.buildCostRows(stats, maps, world);
           this.buildMemorial(stats);
-          this.overallDamageDealt = Utils.formatNumber(stats.overallDamageDealt);
-          this.dameconCount = Utils.formatNumber(stats.dameconCount);
+          this.overallDamageDealt = KC3Meta.formatNumber(stats.overallDamageDealt);
+          this.dameconCount = KC3Meta.formatNumber(stats.dameconCount);
           this.loading = false;
         },
         buildStatRows(stats, world) {
@@ -459,7 +454,7 @@
                   id: entry.key,
                   icon: KC3Meta.shipIcon(entry.key),
                   name: KC3Meta.shipNameById(entry.key),
-                  value: Utils.formatNumber(entry.value),
+                  value: KC3Meta.formatNumber(entry.value),
                 })),
               });
             });
@@ -472,7 +467,7 @@
             rows.push({
               kind: "cost",
               label,
-              runs: runs == null ? "" : Utils.formatNumber(runs),
+              runs: runs == null ? "" : KC3Meta.formatNumber(runs),
               values: [
                 0,
                 1,
@@ -481,18 +476,12 @@
                 4,
                 5,
               ].map((index) => (index < columns && consumption
-                ? Utils.formatNumber(consumption[index] || 0)
+                ? KC3Meta.formatNumber(consumption[index] || 0)
                 : "")),
               rowClass,
             });
           };
 
-          const difficulties = [
-            "Casual",
-            "Easy",
-            "Normal",
-            "Hard",
-          ];
           let totalCost = stats.lbConsumption;
           if (totalCost.length == 0) {
             totalCost = [
@@ -513,14 +502,9 @@
               continue;
             }
             const mapdata = maps[`m${world}${mapnum}`] || {};
-            let difficulty = mapdata.difficulty;
-            // Casual offset implemented from Winter 2018 onwards
-            if (world < 41) {
-              difficulty += 1;
-            }
             rows.push({
               kind: "group",
-              title: `E${mapnum}${KC3Meta.term(`EventRank${difficulties[difficulty - 1]}Abbr`)}`,
+              title: `E${mapnum}${KC3Strategy2.utils.difficultyAbbr(world, mapdata.difficulty)}`,
             });
 
             if (stats.clearConsumption[mapnum] && world > 38) {
@@ -537,9 +521,9 @@
                 kind: "finisher",
                 icon: KC3Meta.shipIcon(result.ship),
                 name: KC3Meta.shipName(result.ship),
-                damage: Utils.formatNumber(result.damage),
+                damage: KC3Meta.formatNumber(result.damage),
                 overkill: result.overkill > 0
-                  ? `(${Utils.formatNumber(result.overkill)} overkill)`
+                  ? `(${KC3Meta.formatNumber(result.overkill)} overkill)`
                   : "exactly",
               });
             }
@@ -547,8 +531,8 @@
               const bossCount = stats.bossCount[mapnum] || 0;
               rows.push({
                 kind: "boss",
-                count: Utils.formatNumber(bossCount),
-                total: Utils.formatNumber(stats.sortieCount[mapnum]),
+                count: KC3Meta.formatNumber(bossCount),
+                total: KC3Meta.formatNumber(stats.sortieCount[mapnum]),
                 ratio: Math.floor(bossCount / stats.sortieCount[mapnum] * 10000) / 100,
               });
             }

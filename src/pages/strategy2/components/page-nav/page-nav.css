@@ -1,0 +1,61 @@
+/* #region PAGE NAV */
+
+/* Same width for every number (digits of the last page), so the links do not move from page 9 to 10 */
+.page_nav {
+  font-variant-numeric: tabular-nums;
+}
+
+.page_nav > .page_nav_num > a {
+  min-width: calc(var(--page-digits) * 1ch + 22px);
+  text-align: center;
+}
+
+/*
+Arrows instead of words: same width in every language.
+Drawn as a mask in the text color, centered in the line box:
+the « ‹ › » glyphs sit on the x-height and look lower than the digits.
+The no-break space gives the same line box as the numbers (bootstrap line-height, 17.14px);
+top 3px and the viewBox shifted 0.5 put the arrow at the middle of the digits
+(the mask position is rounded to whole pixels).
+*/
+.page_nav > .page_nav_arrow > a {
+  width: 28px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.page_nav > .page_nav_arrow > a::before {
+  content: "\00a0";
+  display: block;
+  background: currentColor;
+  -webkit-mask: var(--page-arrow) center top 3px / 10px 10px no-repeat;
+  mask: var(--page-arrow) center top 3px / 10px 10px no-repeat;
+}
+
+.page_nav > .page_nav_first,
+.page_nav > .page_nav_last {
+  --page-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0.5 10 10'%3E%3Cpath d='M5 1.5 1.5 5 5 8.5M9 1.5 5.5 5 9 8.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+.page_nav > .page_nav_prev,
+.page_nav > .page_nav_next {
+  --page-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0.5 10 10'%3E%3Cpath d='M6.5 1.5 3 5l3.5 3.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+.page_nav > .page_nav_next > a::before,
+.page_nav > .page_nav_last > a::before {
+  transform: scaleX(-1);
+}
+
+.page_nav > .disabled > a {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* The dark theme hover is the current page look: make it different */
+body.dark .page_panel ul.page_nav > li:not(.active) > a:hover {
+  background: #555555;
+  color: #ffffff;
+}
+
+/* #endregion */

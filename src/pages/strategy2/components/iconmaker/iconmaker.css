@@ -1,10 +1,5 @@
 /* #region PAGE */
 
-.tab_iconmaker .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_iconmaker label {
   font-weight: normal;
   margin-right: 10px;

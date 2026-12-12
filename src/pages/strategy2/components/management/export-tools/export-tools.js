@@ -3,6 +3,11 @@
   /* global KC3Strategy2 */
 
   const {
+    PROFILE_KEYS,
+    SETTINGS_KEYS,
+    PRIVATE_CONFIG_KEYS,
+  } = KC3Strategy2.managementConstants;
+  const {
     CSV_LINE_BREAKS,
     csvQuoteIfNecessary,
     makeFilename,
@@ -15,35 +20,8 @@
       methods: {
         /** Export all profile data */
         exportProfileData() {
-          const keysToExport = [
-            // KC3 configurations
-            "config",
-            "expedConfig",
-            "expedTab",
-            "goalTemplates",
-            "goals",
-            "planes",
-            "player",
-            "savedFleets",
-            "srExpcalc",
-            "srExpedscorer",
-            "srShiplist",
-            "srGearList",
-            "srShowcase",
-            "srAkashiPriorities",
-            "srJukebox",
-            // history/cached in-game data
-            "fleets",
-            "gears",
-            "ships",
-            "bases",
-            "maps",
-            "pictureBook",
-            "quests",
-            // other keys are cache data can be auto rebuilt on game start
-          ];
           const exportObject = {};
-          keysToExport.forEach((key) => {
+          PROFILE_KEYS.forEach((key) => {
             exportObject[key] = JSON.parse(localStorage[key] || "{}");
           });
           let exportString = JSON.stringify(exportObject);
@@ -53,28 +31,11 @@
         },
         /** Export settings data in profile only */
         exportConfig() {
-          // No settings in other keys, only `config` for now
-          const keysToExport = [
-            "config",
-          ];
           const exportObject = {};
-          keysToExport.forEach((key) => {
+          SETTINGS_KEYS.forEach((key) => {
             exportObject[key] = JSON.parse(localStorage[key] || "{}");
           });
-          // Keys related to private will be excluded
-          const keysToExclude = [
-            "PushAlerts_enabled",
-            "PushAlerts_key",
-            "DBSubmission_key",
-            "pan_pvp_friends",
-            "info_salt",
-            "info_troll",
-            "salt_list",
-            "wish_list",
-            "lock_list",
-            "lock_prep",
-          ];
-          keysToExclude.forEach((key) => {
+          PRIVATE_CONFIG_KEYS.forEach((key) => {
             delete exportObject.config[key];
           });
           let exportString = JSON.stringify(exportObject);

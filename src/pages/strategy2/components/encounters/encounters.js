@@ -29,6 +29,9 @@
   KC3Strategy2.components.Encounters = KC3Strategy2.loadComponent(
     "components/encounters/encounters.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
         world: 0,
         map: 0,
@@ -47,7 +50,7 @@
         },
         difficultySet() {
           if (!this.world || !KC3Meta.isEventWorld(this.world)) return "";
-          return this.world >= 41 ? "newSet" : "oldSet";
+          return KC3Strategy2.utils.difficultyValue(this.world, "casual") ? "newSet" : "oldSet";
         },
       },
       mounted() {
@@ -67,8 +70,15 @@
       },
       methods: {
         changeWorld(event) {
-          this.world = Number(event.target.value) || 0;
           this.map = 0;
+          // Sets the world, updates the hash and clears the boxes of the previous map
+          this.change("world", event);
+          this.$nextTick(() => {
+            // The side menu keeps the page tall: without this, the short page stays above the view
+            window.scrollTo({ top: 0, behavior: "instant" });
+            // Open the map list once it has the options of the new world
+            if (this.world) KC3Strategy2.utils.openPicker(this.$el.querySelector(".map_list"));
+          });
         },
         change(field, event) {
           this[field] = Number(event.target.value) || 0;
@@ -98,10 +108,12 @@
         showMapEncounters() {
           const { world, map, cleared, diff } = this;
           this.mapBoxes = [];
+          // No map: nothing to show, skip the full-table filter
+          if (!world || !map) return;
           this.loading = true;
           KC3Database.con.encounters.filter((node) =>
             node.world === world && node.map === map
-            && (world < 10 || !diff || node.diff === diff)
+            && (!KC3Meta.isEventWorld(world) || !diff || node.diff === diff)
             && (!cleared || node.clear === cleared)
           ).toArray().then((encounters) => {
             if (this.unmounted) return;
@@ -131,13 +143,7 @@
               console.debug("Bad encounter entry detected:", encounter);
               return;
             }
-            const diffStr = ["",
-              KC3Meta.term("EventRankCasualAbbr"),
-              KC3Meta.term("EventRankEasyAbbr"),
-              KC3Meta.term("EventRankNormalAbbr"),
-              KC3Meta.term("EventRankHardAbbr")][
-              ((d, w) => (w < 10 || w >= 41 ? d : d + 1))(encounter.diff || 0, encounter.world)
-            ] || "";
+            const diffStr = KC3Strategy2.utils.difficultyAbbr(encounter.world, encounter.diff);
             const mapName = `${encounter.world}-${encounter.map}${diffStr}`;
             const mapBox = findOrAdd(mapBoxes, mapName, () => ({
               key: mapName,

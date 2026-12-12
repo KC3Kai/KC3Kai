@@ -1,18 +1,11 @@
 <div class="tab_consumables">
-  <div class="page_title">
-    <span>{{ $t('ConsumablesPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="toggleHelp">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('ConsumablesPageTitle')">
     <div class="help_q"></div>
     <div class="help_a"></div>
     <div class="help_more">
       <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Consumables">{{ $t('LearnMore') }}</a>
     </div>
-  </div>
+  </page-title>
 
   <graph-panel table-name="useitem" :items="graphItems">
     <template #after>

@@ -6,19 +6,14 @@
     "components/resources/resources.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "graph-panel": KC3Strategy2.components.GraphPanel,
       },
       props: {
         graphItems: { type: Object, required: true },
       },
       data: () => ({
-        helpVisible: false,
       }),
-      methods: {
-        toggleHelp() {
-          this.helpVisible = !this.helpVisible;
-        },
-      },
     }
   );
 })();

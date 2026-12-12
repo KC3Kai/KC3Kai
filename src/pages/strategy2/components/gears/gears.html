@@ -1,20 +1,13 @@
 <div class="tab_gears">
-  <div class="page_title">
-    <span>{{ $t('EquipmentListPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('EquipmentListPageTitle')">
     <div class="help_q">{{ $t('EquipmentListHelp1Q') }}</div>
-    <div class="help_a">{{ $t('EquipmentListHelp1A') }}</div>
+    <div class="help_a" v-html="$t('EquipmentListHelp1A')"></div>
     <div class="help_q">{{ $t('EquipmentListHelp2Q') }}</div>
-    <div class="help_a">{{ $t('EquipmentListHelp2A') }}</div>
+    <div class="help_a" v-html="$t('EquipmentListHelp2A')"></div>
     <div class="help_more">
       <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Equipment">{{ $t('LearnMore') }}</a>
     </div>
-  </div>
+  </page-title>
 
   <!-- SLOTITEM TYPES -->
   <div class="page_panel bscolor4">

@@ -92,7 +92,7 @@
 				
 				// Tell service to pass a message to gamescreen on inspected window to get a screenshot
 				(new RMsg("service", "screenshot", {
-					tabId: chrome.devtools.inspectedWindow.tabId,
+					tabId: KC3GameTab.id,
 					playerName: PlayerManager.hq.name
 				}, function(response){
 					console.log(response);
@@ -105,7 +105,7 @@
 				
 				// Tell service to pass a message to gamescreen on inspected window to get a screenshot
 				(new RMsg("service", "screenshot", {
-					tabId: chrome.devtools.inspectedWindow.tabId,
+					tabId: KC3GameTab.id,
 					playerName: PlayerManager.hq.name
 				}, function(response){
 					console.log(response);

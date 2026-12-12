@@ -23,6 +23,7 @@
 			this.hotkeys();
 			this.exitConfirmation();
 			this.injectDMM();
+			this.attachPanel(response.tabId);
 
 			chrome.runtime.onMessage.addListener(this.subtitlesOverlay());
 			chrome.runtime.onMessage.addListener(this.reloadMeta());
@@ -114,6 +115,35 @@
 
 			var ol_quest_empty = $("<div>").addClass("overlay ol_quest ol_quest_empty")
 				.appendTo("#factory");
+		},
+
+		/**
+		 * Show the panel theme page as an iframe below the game when pan_host is embed.
+		 * The iframe height follows the KC3_PANEL:HEIGHT messages of the panel.
+		 * @param {number} tabId - the game tab id, for the panel URL
+		 */
+		attachPanel: (tabId) => {
+			if(config.pan_host !== "embed"){
+				return;
+			}
+			const theme = config.pan_theme;
+			const panelUrl = chrome.runtime.getURL(
+				`pages/devtools/themes/${theme}/${theme}.html?host=embed&tabId=${tabId}`
+			);
+			$("body").addClass("kc3_panel_embed");
+			// Full page width (see dmm.css): the theme switches layout by the window width, as in DevTools
+			const panelFrame = $("<iframe>").attr({ id: "kc3-panel", src: panelUrl })
+				.insertAfter("#root");
+			// The panel page posts its content height, see KC3Network.listen
+			window.addEventListener("message", (event) => {
+				if(event.source !== panelFrame[0].contentWindow) {
+					return;
+				}
+				const data = event.data || {};
+				if(data.type === "KC3_PANEL:HEIGHT" && Number.isFinite(data.height)) {
+					panelFrame.css("height", data.height);
+				}
+			});
 		},
 
 		/* DMM PAGE LAYOUT
@@ -650,9 +680,11 @@
 			return function(request, sender, response){
 				if(request.action != "getGamescreenOffset") return true;
 				var gameAreaOffset = $("#root > div > main").offset() || {};
+				// The capture is of the viewport, so remove the page scroll
+				// (the page scrolls down to an embedded panel)
 				response({
-					top: gameAreaOffset.top || 0,
-					left: gameAreaOffset.left || 0,
+					top: (gameAreaOffset.top || 0) - $(window).scrollTop(),
+					left: (gameAreaOffset.left || 0) - $(window).scrollLeft(),
 					devicePixelRatio: window.devicePixelRatio
 				});
 			};

@@ -1,12 +1,5 @@
 <div class="tab_jukebox">
-  <div class="page_title">
-    <span>Jukebox, the BGM player</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title title="Jukebox, the BGM player">
     <div class="help_q">What is this page for?</div>
     <div class="help_a">This page serves as a free game BGM player.
       Music information taken from in-game API data, so only those tracks currently used by game are listed here,
@@ -25,7 +18,7 @@
       For port section, tracks with ID starting from 200 are used by in-game jukebox furniture, so all of them have title.
       For map section, tracks are assigned to various sortie scenes and updated seasonally and duplicatedly.
     </div>
-  </div>
+  </page-title>
 
   <div class="page_padding">
     <div class="music-container">
