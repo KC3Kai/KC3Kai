@@ -29,7 +29,8 @@ KC3Strategy2.utils = (() => {
 
   /** Build a hash route, with a query only when there are params. */
   const hashRoute = (pageId, params) => {
-    const query = new URLSearchParams(params || {}).toString();
+    // Keep "," readable (gears `cat=bomber,dive,39`); it needs no escape
+    const query = new URLSearchParams(params || {}).toString().replace(/%2C/g, ",");
     return query ? `#${pageId}?${query}` : `#${pageId}`;
   };
 
@@ -129,6 +130,22 @@ KC3Strategy2.utils = (() => {
   };
 
   /**
+   * Item of a list `step` places away from `current`, wrapping at both ends.
+   * An item not in the list (index -1) goes to the first or last one.
+   * @param {Array} list - Items in order.
+   * @param {*} current - Current item.
+   * @param {number} step - -1 for previous, 1 for next.
+   * @returns {*} The next item.
+   */
+  const stepIn = (list, current, step) => {
+    const index = list.indexOf(current);
+    const next = index < 0
+      ? (step > 0 ? 0 : list.length - 1)
+      : (index + step + list.length) % list.length;
+    return list[next];
+  };
+
+  /**
    * Ship names show the full class name: the option is on and the auto-width page is wide enough.
    * @returns {boolean}
    */
@@ -179,6 +196,29 @@ KC3Strategy2.utils = (() => {
         timer = 0;
       }
     };
+  };
+
+  /**
+   * True until the first tab reload: the data loaded at page start-up is
+   * still fresh.
+   * @type {boolean}
+   */
+  let startupFresh = true;
+  /**
+   * Take the start-up data once: true for the first caller before any tab
+   * reload or tab change, false after.
+   * @returns {boolean} true when the caller may skip reloading the managers.
+   */
+  const takeStartupData = () => {
+    const fresh = startupFresh;
+    startupFresh = false;
+    return fresh;
+  };
+  /**
+   * Mark the start-up data as used; the next tab loads its own data.
+   */
+  const expireStartupData = () => {
+    startupFresh = false;
   };
 
   /**
@@ -490,9 +530,12 @@ KC3Strategy2.utils = (() => {
     appendStyle,
     openPicker,
     makeComparator,
+    stepIn,
     showsFullClassName,
 
     afterPaint,
+    takeStartupData,
+    expireStartupData,
     afterTheme,
     pinList,
 
