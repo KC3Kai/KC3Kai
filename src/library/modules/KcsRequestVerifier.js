@@ -317,6 +317,10 @@
   }
 
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    // An idle panel has stale fleet data: only the host panel of the game tab answers
+    if (!KC3GameTab.isHost() || !sender.tab || sender.tab.id !== KC3GameTab.id) {
+      return false;
+    }
     if (message.identifier === 'kc3_kcsRequestVerifier'
       && message.action === 'KCS_REQ_VERIFY:REQ'
       && message.id

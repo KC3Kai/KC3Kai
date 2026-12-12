@@ -62,14 +62,14 @@
 		
 		// Lastly, attempt to activate game on inspected window
 		(new RMsg("service", "activateGame", {
-			tabId: chrome.devtools.inspectedWindow.tabId
+			tabId: KC3GameTab.id
 		})).execute();
 		
 		// Remove translation when closing devtools
 		window.onbeforeunload = function(){
 			KC3Network.hasOverlay = false;
 			(new RMsg("service", "clearOverlays", {
-				tabId: chrome.devtools.inspectedWindow.tabId
+				tabId: KC3GameTab.id
 			})).execute();
 		};
 	}

@@ -73,6 +73,12 @@
 		// Start play without devtools panel
 		$("#startAnyway").on("click", activateDmmPlay);
 		
+		// The panel hosts without DevTools need no DevTools steps: one big play button
+		if(["embed", "popup"].includes(ConfigManager.pan_host)) {
+			$(".startupGuide, .startGame").addClass("hide");
+			$("#playPanelHost").show().on("click", activateDmmPlay);
+		}
+		
 		// Show instructions by OS
 		chrome.runtime.getPlatformInfo(function(platformInfo){
 			if ($(".instructF12."+platformInfo.os).length > 0) {

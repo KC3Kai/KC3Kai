@@ -572,7 +572,7 @@
 
 		// Get info of the inspected tab
 		(new RMsg("service", "getTabInfo", {
-			tabId: chrome.devtools.inspectedWindow.tabId
+			tabId: KC3GameTab.id
 		}, function(tabInfo){
 			localStorage.gameTabUrl = tabInfo.url;
 			errorReport.gameTabUrl = tabInfo.url;
@@ -584,7 +584,7 @@
 					// if not and mute on start setting enabled, try to mute it
 					const toggleTabSounds = function(expected) {
 						(new RMsg("service", "toggleSounds", {
-							tabId: chrome.devtools.inspectedWindow.tabId
+							tabId: KC3GameTab.id
 						}, function(isMuted){
 							$(".module.controls .btn_mute img")
 								.attr("src", "../../../../assets/img/ui/mute{0}.png".format(isMuted ? "-x" : ""));
@@ -601,7 +601,7 @@
 						tabMuteTimeout += 1;
 						console.debug("Checking game tab audible for", tabMuteTimeout, "sec(s)");
 						(new RMsg("service", "getTabInfo", {
-							tabId: chrome.devtools.inspectedWindow.tabId
+							tabId: KC3GameTab.id
 						}, function(tab){
 							if(tab.audible) {
 								toggleTabSounds(true);
@@ -1361,7 +1361,7 @@
 				}
 
 				(new RMsg("service", "taihaAlertStart", {
-					tabId: chrome.devtools.inspectedWindow.tabId
+					tabId: KC3GameTab.id
 				})).execute();
 			} else {
 				if(critAnim){ clearInterval(critAnim); }
@@ -1369,7 +1369,7 @@
 				critSound.pause();
 
 				(new RMsg("service", "taihaAlertStop", {
-					tabId: chrome.devtools.inspectedWindow.tabId
+					tabId: KC3GameTab.id
 				})).execute();
 			}
 
