@@ -1,0 +1,4 @@
+<select class="order_type_select" :value="modelValue || defaultValue" @change="$emit('update:modelValue', $event.target.value)">
+  <option value="default">{{ $t('ShipListSTypeOrderDefault') }}</option>
+  <option value="ingame">{{ $t('ShipListSTypeOrderIngame') }}</option>
+</select>

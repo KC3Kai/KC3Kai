@@ -25,6 +25,9 @@
   KC3Strategy2.components.ShipFilter = KC3Strategy2.loadComponent(
     "components/ship-filter/ship-filter.html",
     {
+      components: {
+        "order-type-select": KC3Strategy2.components.OrderTypeSelect,
+      },
       props: {
         layout: { type: Array, required: true },
         modelValue: { type: Object, required: true },

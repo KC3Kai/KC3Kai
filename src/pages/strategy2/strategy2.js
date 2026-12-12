@@ -80,6 +80,7 @@
           // jQuery UI puts tooltips on body, and Vue removes the old page
           // without jQuery, so its open tooltips get no close event
           $("body > .ui-tooltip").remove();
+          KC3Strategy2.utils.expireStartupData();
           this.tabKey += 1;
         },
         /**
