@@ -12,6 +12,10 @@ KC3Strategy2.gearsConstants = (() => {
       filterMode: "default",
       recentCategory: "",
     },
+    /** Cards shown at once when the list changes. */
+    BATCH_FIRST: 20,
+    /** Cards added per frame after the first batch. */
+    BATCH_SIZE: 50,
     ALL_PROPERTIES: [
       "sc",
       "fp",
@@ -749,9 +753,5 @@ KC3Strategy2.gearsConstants = (() => {
         ],
       },
     ],
-    /** Cards shown at once when the list changes. */
-    BATCH_FIRST: 20,
-    /** Cards added per frame after the first batch. */
-    BATCH_SIZE: 50,
   };
 })();
