@@ -47,7 +47,7 @@
         </div>
         <div class="eq_icon hover"><img :src="item.icon" :alt="item.id" @click="openGear(item.id, $event)"></div>
         <div class="eq_title">
-          <div class="eq_name hover" :title="item.title" @click="openGearList(item.type3, item.id)">{{ item.name }}</div>
+          <div class="eq_name hover" :title="item.title" @click="openGearList(item.id)">{{ item.name }}</div>
           <a class="eq_ext" :href="'https://akashi-list.me/#w' + item.id" target="_blank" rel="noopener"
             :title="$t('AkashiListLink')">akashi-list &#x2197;</a>
         </div>
@@ -80,7 +80,7 @@
                     <img :src="consumed.icon" :title="consumed.title" :class="{ hover: !consumed.useitem }"
                       @click="!consumed.useitem && openGear(consumed.id, $event)">
                     <span class="name" :class="{ hover: !consumed.useitem }" :title="consumed.title"
-                      @click="!consumed.useitem && openGearList(consumed.type3, consumed.id)">{{ consumed.name }}</span>
+                      @click="!consumed.useitem && openGearList(consumed.id)">{{ consumed.name }}</span>
                     <span class="cnt" :class="consumed.cntClass" :title="consumed.name">{{ consumed.cnt }}</span>
                   </template>
                 </div>
@@ -97,7 +97,7 @@
                   </div>
                   <div class="eq_res_value consumed_name">
                     <div class="val" :class="{ hover: !consumed.useitem }" :title="consumed.title"
-                      @click="!consumed.useitem && openGearList(consumed.type3, consumed.id)">{{ consumed.name }}</div>
+                      @click="!consumed.useitem && openGearList(consumed.id)">{{ consumed.name }}</div>
                     <div class="cnt" :class="consumed.cntClass" :title="consumed.cntTitle || null">{{ consumed.cnt }}</div>
                   </div>
                 </div>
@@ -107,7 +107,7 @@
               <div class="eq_arrow">&#x279c;</div>
               <div class="eq_res_icon hover"><img :src="box.next.icon" @click="openGear(box.next.id, $event)"></div>
               <div class="eq_res_name" :title="box.next.title">
-                <span class="name_val hover" @click="openGearList(box.next.type3, box.next.id)">{{ box.next.name }}</span>
+                <span class="name_val hover" @click="openGearList(box.next.id)">{{ box.next.name }}</span>
                 <span class="stars" v-if="box.next.stars">&nbsp;&#x2605;<span class="stars_val">{{ box.next.stars }}</span></span>
               </div>
             </div>

@@ -608,6 +608,16 @@
             : [main.id, sub.id];
         },
 
+        /**
+         * First main category that shows an icon type.
+         * @param {number} type - Icon type.
+         * @returns {string|undefined} The main id, or undefined if none.
+         */
+        mainOfType(type) {
+          const main = this.ingameCategories.find((category) => category.types.includes(type));
+          return main && main.id;
+        },
+
         // #endregion
 
         // #region VIEW
@@ -808,8 +818,10 @@
         /**
          * Apply the filter, item and sort from route params, then save them
          * as the recent filter and its sort. `cat` sets the in-game mode,
-         * `type` the default mode; without both the saved mode and its
-         * recent filter apply. Unknown category ids fall back to no filter.
+         * `type` the default mode; without both the saved mode stays. Then
+         * a known `id` picks its icon type, or its first main category in
+         * the in-game mode; else the recent filter applies. Unknown
+         * category ids fall back to no filter.
          * @param {URLSearchParams} params - Route params.
          */
         applyRoute(params) {
@@ -819,14 +831,20 @@
           } else if (params.has("type")) {
             settings.filterMode = "default";
           }
+          const master = !params.has("cat") && !params.has("type")
+            && KC3Master.slotitem(Number(params.get("id")));
+          const itemType = master ? master.api_type[3] : undefined;
           if (this.isIngame) {
             // Query path is joined by "." ("," still read for old links), the saved one by ":"
             this.catIds = this.parseCategory(params.has("cat")
               ? params.get("cat").split(/[.,]/)
-              : (settings.recentCategory || "").split(":"));
+              : itemType
+                ? [this.mainOfType(itemType)]
+                : (settings.recentCategory || "").split(":"));
             settings.recentCategory = this.catIds.join(":");
           } else {
             this.typeId = Utils.normalizeType(params.get("type")
+              || itemType
               || settings.recentType
               || this.typeIcons[0].type);
             settings.recentType = this.typeId;
@@ -858,11 +876,13 @@
          * Change the route in place, like `syncRoute` in sortie-logs.
          * `replaceState` fires no `popstate`, so the page is not remounted
          * and loaded data is kept; this avoids the empty-list flicker.
+         * An empty `cat` (no filter) stays, so `id` alone does not pick
+         * the item's main category.
          */
         select(params) {
           const query = {};
           Object.keys(params).forEach((key) => {
-            if (params[key]) {
+            if (params[key] || key === "cat") {
               query[key] = params[key];
             }
           });

@@ -704,7 +704,6 @@
           const master = gear.master();
           if (event.altKey) {
             KC3Strategy2.utils.gotoPage("gears", {
-              type: master.api_type[3],
               id: master.api_id,
             });
           } else {

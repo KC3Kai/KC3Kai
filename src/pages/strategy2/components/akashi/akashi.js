@@ -362,7 +362,6 @@
           return {
             useitem: false,
             id: consumedItem.api_id,
-            type3: consumedItem.api_type[3],
             icon: KC3Meta.itemIcon(consumedItem.api_type[3]),
             name: KC3Meta.gearName(consumedItem.api_name),
             title: "[{0}] {1}".format(consumedItem.api_id, KC3Meta.gearName(consumedItem.api_name)),
@@ -520,7 +519,6 @@
             const type3 = (upgradedItem.api_type || [])[3] || 0;
             next = {
               id: upgradedItem.api_id,
-              type3,
               icon: KC3Meta.itemIcon(type3),
               name: KC3Meta.gearName(upgradedItem.api_name),
               title: "[{0}] {1}".format(upgradedItem.api_id, KC3Meta.gearName(upgradedItem.api_name)),
@@ -554,7 +552,6 @@
             domId: `akashi-${dayName}-${itemId}`,
             favorite: this.priorities.includes(itemId),
             icon: KC3Meta.itemIcon(type3),
-            type3,
             name: itemName,
             title: "[{0}] {1}".format(itemId, itemName),
             ships: shipList.map((shipId) => ({
@@ -611,8 +608,8 @@
             KC3Strategy2.utils.gotoPage("mstgear", { id: masterId });
           }
         },
-        openGearList(type3, masterId) {
-          KC3Strategy2.utils.gotoPage("gears", { type: type3, id: masterId });
+        openGearList(masterId) {
+          KC3Strategy2.utils.gotoPage("gears", { id: masterId });
         },
 
         // #endregion
