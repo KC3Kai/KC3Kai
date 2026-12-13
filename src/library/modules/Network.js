@@ -142,6 +142,7 @@ Listens to network history and triggers callback if game events happen
 			}
 			if(KC3GameTab.host === "embed") {
 				this.fitEmbedHeight();
+				this.followEmbedDock();
 			}
 			if(KC3GameTab.host === "popup" && ConfigManager.api_askExit) {
 				this.askBeforeClose();
@@ -175,8 +176,6 @@ Listens to network history and triggers callback if game events happen
 		 * Tell the game page the panel height, so the iframe fits the content.
 		 */
 		fitEmbedHeight :function(){
-			// The iframe follows the content height, so the panel never needs its own scroll bar
-			document.documentElement.style.overflow = "hidden";
 			const panelElement = document.querySelector(".wrapper") || document.body;
 			new ResizeObserver(() => {
 				window.parent.postMessage({
@@ -186,6 +185,31 @@ Listens to network history and triggers callback if game events happen
 					height: Math.ceil(panelElement.offsetHeight) || 150,
 				}, "https://play.games.dmm.com");
 			}).observe(panelElement);
+		},
+
+		/**
+		 * Tell the game page the dock side, now and on each config change,
+		 * so a new pan_embed_dock applies without a game page reload.
+		 */
+		followEmbedDock :function(){
+			const applyDock = () => {
+				const dock = ConfigManager.pan_embed_dock;
+				// At the bottom the iframe follows the content height, so the panel needs no scroll bar;
+				// beside the game the iframe is as tall as the window, and the panel scrolls
+				document.documentElement.style.overflow = ["left", "right"].includes(dock) ? "" : "hidden";
+				window.parent.postMessage({
+					type: "KC3_PANEL:DOCK",
+					dock: dock,
+				}, "https://play.games.dmm.com");
+			};
+			applyDock();
+			// The settings page saves into the same extension localStorage
+			window.addEventListener("storage", (event) => {
+				if(event.key === ConfigManager.keyName()) {
+					ConfigManager.load();
+					applyDock();
+				}
+			});
 		},
 
 		/**

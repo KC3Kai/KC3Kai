@@ -273,7 +273,7 @@
 /* EMBEDDED PANEL
 -----------------------------*/
 /* The page must scroll down to the panel below the game */
-.kc3.kc3_panel_embed {
+.kc3.kc3_panel_embed.kc3_panel_dock_bottom {
 	overflow-y: auto !important;
 }
 .kc3 #kc3-panel {
@@ -281,4 +281,38 @@
 	width: 100%;
 	margin: 0 auto;
 	border: 0;
+}
+/* Panel beside the game: it fills the free width and the window height,
+   and scrolls in its own frame. The theme centers itself in the free width. */
+.kc3.kc3_panel_embed.kc3_panel_dock_left,
+.kc3.kc3_panel_embed.kc3_panel_dock_right {
+	display: flex;
+	align-items: flex-start;
+	/* The page scrolls only when the window is shorter than the game */
+	overflow-x: hidden !important;
+	overflow-y: auto !important;
+}
+.kc3.kc3_panel_dock_left #root,
+.kc3.kc3_panel_dock_right #root {
+	flex: none;
+}
+.kc3.kc3_panel_dock_left #kc3-panel,
+.kc3.kc3_panel_dock_right #kc3-panel {
+	flex: 1;
+	min-width: 0;
+	/* Ignore the inline height that follows the panel content */
+	height: 100vh !important;
+}
+.kc3.kc3_panel_dock_left #kc3-panel {
+	order: -1;
+}
+/* Stick subtitles (the only ones in body) follow the game at the window edge, not the window center */
+.kc3.kc3_panel_dock_right > .overlay_subtitles {
+	left: 0 !important;
+	margin-left: 0 !important;
+}
+.kc3.kc3_panel_dock_left > .overlay_subtitles {
+	left: auto !important;
+	right: 0 !important;
+	margin-left: 0 !important;
 }

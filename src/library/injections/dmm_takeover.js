@@ -131,7 +131,9 @@
 				`pages/devtools/themes/${theme}/${theme}.html?host=embed&tabId=${tabId}`
 			);
 			$("body").addClass("kc3_panel_embed");
-			// Full page width (see dmm.css): the theme switches layout by the window width, as in DevTools
+			DMMCustomizations.setPanelDock(config.pan_embed_dock);
+			// Full page width, or the free width beside the game (see dmm.css):
+			// the theme switches layout by the window width, as in DevTools
 			const panelFrame = $("<iframe>").attr({ id: "kc3-panel", src: panelUrl })
 				.insertAfter("#root");
 			// The panel page posts its content height, see KC3Network.listen
@@ -143,7 +145,22 @@
 				if(data.type === "KC3_PANEL:HEIGHT" && Number.isFinite(data.height)) {
 					panelFrame.css("height", data.height);
 				}
+				if(data.type === "KC3_PANEL:DOCK") {
+					DMMCustomizations.setPanelDock(data.dock);
+				}
 			});
+		},
+
+		/**
+		 * Put the embedded panel at a side of the game, see dmm.css.
+		 * @param {string} dock - pan_embed_dock: bottom, left or right; bottom if unknown
+		 */
+		setPanelDock: (dock) => {
+			const docks = ["bottom", "left", "right"];
+			const side = docks.includes(dock) ? dock : "bottom";
+			$("body")
+				.removeClass(docks.map(name => "kc3_panel_dock_" + name).join(" "))
+				.addClass("kc3_panel_dock_" + side);
 		},
 
 		/* DMM PAGE LAYOUT

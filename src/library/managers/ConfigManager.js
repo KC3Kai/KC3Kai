@@ -195,6 +195,7 @@ Retrieves when needed to apply on components
 				dmm_custom_css    : "",
 
 				pan_host        : "devtools",
+				pan_embed_dock  : "bottom",
 				pan_theme       : "natsuiro",
 				pan_size        : "big",
 				pan_gear_holder : "black",

@@ -1492,6 +1492,18 @@
 				}
 			},
 			{
+				"id" : "pan_embed_dock",
+				"name" : "SettingsPanelEmbedDock",
+				"type" : "radio",
+				"options" : {
+					"choices" : [
+						[ "bottom", "SettingsPanelEmbedDockBottom" ],
+						[ "left", "SettingsPanelEmbedDockLeft" ],
+						[ "right", "SettingsPanelEmbedDockRight" ]
+					]
+				}
+			},
+			{
 				"id" : "pan_theme",
 				"name" : "Theme",
 				"type" : "radio",
