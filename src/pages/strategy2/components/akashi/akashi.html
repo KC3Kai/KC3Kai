@@ -69,22 +69,39 @@
                 <div class="eq_res_value" :class="name">{{ box.material.values[index] }}</div>
               </template>
             </div>
-            <div v-for="line in box.lines" :key="line.stars" class="eq_res_line" :class="['plus' + line.stars, { insufficient: line.insufficient, locked: line.locked && !line.insufficient }]">
-              <div class="eq_res_label" :class="['plus' + line.stars, { insufficient: line.labelInsufficient }]" :title="line.labelTitle">{{ line.label }}</div>
-              <div class="eq_res_icon devmats"><img src="/assets/img/client/devmat.png"></div>
-              <div class="eq_res_value devmats"><span class="val" :class="{ insufficient: line.devmats.insufficient }">{{ line.devmats.val }}</span> <span class="cnt">{{ line.devmats.cnt }}</span></div>
-              <div class="eq_res_icon screws"><img src="/assets/img/client/screws.png"></div>
-              <div class="eq_res_value screws"><span class="val" :class="{ insufficient: line.screws.insufficient }">{{ line.screws.val }}</span> <span class="cnt">{{ line.screws.cnt }}</span></div>
-              <div v-for="(consumed, index) in line.consumed" :key="index" class="consumed_item" :class="{ extra_consumed: index > 0 }">
-                <div class="eq_res_icon consumed_icon" :class="consumed.useitem ? 'useitem' : 'hover'">
-                  <img :src="consumed.icon" @click="!consumed.useitem && openGear(consumed.id, $event)">
+            <div v-for="line in box.lines" :key="line.stars" class="eq_res_line" :class="['plus' + line.stars, { level_extras: !!line.extras, insufficient: line.insufficient, locked: line.locked && !line.insufficient }]">
+              <template v-if="line.extras">
+                <div class="eq_res_label">&nbsp;</div>
+                <div v-if="line.note" class="level_extra"><span class="level_label">{{ line.note }}</span></div>
+                <div v-for="extra in line.extras" :key="extra.stars" class="level_extra">
+                  <span class="level_label" :class="{ insufficient: extra.labelInsufficient }" :title="extra.labelTitle">{{ extra.label }}</span>
+                  <span v-if="extra.unknown" class="name">?</span>
+                  <template v-for="(consumed, index) in extra.consumed" :key="index">
+                    <img :src="consumed.icon" :title="consumed.title" :class="{ hover: !consumed.useitem }"
+                      @click="!consumed.useitem && openGear(consumed.id, $event)">
+                    <span class="name" :class="{ hover: !consumed.useitem }" :title="consumed.title"
+                      @click="!consumed.useitem && openGearList(consumed.type3, consumed.id)">{{ consumed.name }}</span>
+                    <span class="cnt" :class="consumed.cntClass" :title="consumed.name">{{ consumed.cnt }}</span>
+                  </template>
                 </div>
-                <div class="eq_res_value consumed_name">
-                  <div class="val" :class="{ hover: !consumed.useitem }" :title="consumed.title"
-                    @click="!consumed.useitem && openGearList(consumed.type3, consumed.id)">{{ consumed.name }}</div>
-                  <div class="cnt" :class="consumed.cntClass" :title="consumed.cntTitle || null">{{ consumed.cnt }}</div>
+              </template>
+              <template v-else>
+                <div class="eq_res_label" :class="['plus' + line.stars, { insufficient: line.labelInsufficient }]" :title="line.labelTitle">{{ line.label }}</div>
+                <div class="eq_res_icon devmats"><img src="/assets/img/client/devmat.png"></div>
+                <div class="eq_res_value devmats"><span class="val" :class="{ insufficient: line.devmats.insufficient }">{{ line.devmats.val }}</span> <span class="cnt">{{ line.devmats.cnt }}</span></div>
+                <div class="eq_res_icon screws"><img src="/assets/img/client/screws.png"></div>
+                <div class="eq_res_value screws"><span class="val" :class="{ insufficient: line.screws.insufficient }">{{ line.screws.val }}</span> <span class="cnt">{{ line.screws.cnt }}</span></div>
+                <div v-for="(consumed, index) in line.consumed" :key="index" class="consumed_item" :class="{ extra_consumed: index > 0 }">
+                  <div class="eq_res_icon consumed_icon" :class="consumed.useitem ? 'useitem' : 'hover'">
+                    <img :src="consumed.icon" @click="!consumed.useitem && openGear(consumed.id, $event)">
+                  </div>
+                  <div class="eq_res_value consumed_name">
+                    <div class="val" :class="{ hover: !consumed.useitem }" :title="consumed.title"
+                      @click="!consumed.useitem && openGearList(consumed.type3, consumed.id)">{{ consumed.name }}</div>
+                    <div class="cnt" :class="consumed.cntClass" :title="consumed.cntTitle || null">{{ consumed.cnt }}</div>
+                  </div>
                 </div>
-              </div>
+              </template>
             </div>
             <div class="eq_next" v-if="box.next">
               <div class="eq_arrow">&#x279c;</div>

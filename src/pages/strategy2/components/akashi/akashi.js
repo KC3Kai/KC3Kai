@@ -163,6 +163,9 @@
             counts.star0_5 += (!gear.stars || gear.stars < 6) & 1;
             counts.star6_9 += (gear.stars >= 6 && gear.stars < 10) & 1;
             counts.starmax += (gear.stars == 10) & 1;
+            // amount of every single level, for costs different from others in the same range
+            counts.byLevel = counts.byLevel || {};
+            counts.byLevel[gear.stars || 0] = (counts.byLevel[gear.stars || 0] || 0) + 1;
             counts.unequipped += 1 & !held;
             counts.free += 1 & (!gear.lock && !held);
             counts.freestar0 += 1 & (!gear.stars && !gear.lock && !held);
@@ -399,6 +402,56 @@
           });
           return line;
         },
+        /**
+         * Costs of some levels are different from others in the same range, eg: extra items consumed since +7,
+         * they are shown in additional lines after the line of their range, grouped by the same costs.
+         */
+        levelLines(itemId, imp, resArr) {
+          const groups = [];
+          Object.keys(imp.levels || {}).map(Number).sort((a, b) => a - b).forEach((level) => {
+            const row = imp.levels[level], last = groups[groups.length - 1];
+            // null means extra items consumed but unknown yet
+            if (!(Array.isArray(row) || row === null) || level < 0 || level > 9) return;
+            if (last && last.to === level - 1 && (level < 6) === (last.from < 6)
+              && JSON.stringify(last.row) === JSON.stringify(row)) {
+              last.to = level;
+            } else {
+              groups.push({ from: level, to: level, row });
+            }
+          });
+          return groups.map((group) => {
+            const single = group.from === group.to;
+            const stars = single ? String(group.from) : "{0}_{1}".format(group.from, group.to);
+            const counts = this.instances[itemId];
+            if (counts) {
+              counts["star" + stars] = 0;
+              for (let level = group.from; level <= group.to; level++) {
+                counts["star" + stars] += (counts.byLevel || {})[level] || 0;
+              }
+            }
+            const label = "\u2605+" + (single ? group.from : "{0}~+{1}".format(group.from, group.to));
+            const rangeRow = resArr[group.from < 6 ? 1 : 2] || [];
+            const isUnknown = group.row === null;
+            if (isUnknown) group.row = rangeRow;
+            const line = this.starLine(itemId, stars, label, group.row);
+            line.range = group.from < 6 ? "0_5" : "6_9";
+            line.unknown = isUnknown;
+            // Only show what are different from the line of range, mostly extra consumed items
+            const toItems = (row) => (Array.isArray(row[4]) ? row[4] : [[row[4], row[5]]])
+              .filter((res) => destructConsumeResource(res[0], res[1])[0] !== null);
+            const rangeItems = toItems(rangeRow).map((res) => JSON.stringify(res));
+            const levelItems = toItems(group.row);
+            const isExtra = levelItems.map((res) => !rangeItems.includes(JSON.stringify(res)));
+            // those consuming extra items only will share one compact line
+            line.extraOnly = isExtra.filter((v) => v).length === levelItems.length - rangeItems.length
+              && [0, 1, 2, 3].every((index) => group.row[index] === rangeRow[index]);
+            if (line.extraOnly) {
+              line.consumed = line.consumed.filter((_, index) => isExtra[index]);
+              line.label = "\u2605+" + (single ? group.from : "{0}~{1}".format(group.from, group.to));
+            }
+            return line;
+          });
+        },
         /** One improvement way: materials, the star lines and the upgrade. */
         resourceBox(itemId, imp, dayIdx, improveCount) {
           const resArr = imp.resource || [[]];
@@ -424,7 +477,34 @@
           const hasUpgrade = imp.upgrade && imp.upgrade[0] > 0 && !!KC3Master.slotitem(imp.upgrade[0]);
           const lines = Constants.STAR_LINES
             .filter(([stars]) => stars !== "max" || hasUpgrade)
+            // Costs unknown at all means improvement of these levels not opened by game yet
+            .filter(([stars, label, index]) => stars !== "6_9" || !(resArr[index] && resArr[index][0] < 0 && resArr[index][2] < 0))
             .map(([stars, label, index]) => this.starLine(itemId, stars, label, resArr[index] || []));
+          // Only the first part of improvement opened by game, eg: up to +4
+          if (imp.maxLevel > 0 && imp.maxLevel < 6 && lines[0]) {
+            lines[0].label = "\u2605+0~+" + (imp.maxLevel - 1);
+            lines.splice(1, 0, {
+              stars: "maxlevel", extras: [], note: "max \u2605+" + imp.maxLevel, insufficient: false, locked: false,
+            });
+          }
+          const rangeLineCount = lines.filter((line) => !line.extras).length;
+          this.levelLines(itemId, imp, resArr).forEach((levelLine) => {
+            // after the line of its range and lines of lower levels in the same range
+            let index = lines.findIndex((line) => line.stars === levelLine.range);
+            while (index + 1 < lines.length && lines[index + 1].range === levelLine.range) index++;
+            if (!levelLine.extraOnly) {
+              lines.splice(index + 1, 0, levelLine);
+            } else if (lines[index].extras) {
+              lines[index].extras.push(levelLine);
+            } else {
+              lines.splice(index + 1, 0, {
+                stars: "extras" + levelLine.range, range: levelLine.range, extras: [levelLine],
+                insufficient: false, locked: false,
+              });
+            }
+          });
+          // compact lines of extra items never count
+          const fullLineCount = lines.filter((line) => !line.extras).length;
           let next = null;
           if (hasUpgrade) {
             const upgradedItem = KC3Master.slotitem(imp.upgrade[0]);
@@ -445,7 +525,7 @@
             material,
             lines,
             next,
-            insufficient: material.insufficient || insufficientLines >= Constants.STAR_LINES.length,
+            insufficient: material.insufficient || insufficientLines >= Constants.STAR_LINES.length + fullLineCount - rangeLineCount,
           };
         },
         buildItem(itemId) {
