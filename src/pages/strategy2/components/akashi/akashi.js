@@ -409,7 +409,8 @@
         levelLines(itemId, imp, resArr) {
           const groups = [];
           Object.keys(imp.levels || {}).map(Number).sort((a, b) => a - b).forEach((level) => {
-            const row = imp.levels[level], last = groups[groups.length - 1];
+            const row = imp.levels[level];
+            const last = groups[groups.length - 1];
             // null means extra items consumed but unknown yet
             if (!(Array.isArray(row) || row === null) || level < 0 || level > 9) return;
             if (last && last.to === level - 1 && (level < 6) === (last.from < 6)
@@ -443,7 +444,7 @@
             const levelItems = toItems(group.row);
             const isExtra = levelItems.map((res) => !rangeItems.includes(JSON.stringify(res)));
             // those consuming extra items only will share one compact line
-            line.extraOnly = isExtra.filter((v) => v).length === levelItems.length - rangeItems.length
+            line.extraOnly = isExtra.filter(Boolean).length === levelItems.length - rangeItems.length
               && [0, 1, 2, 3].every((index) => group.row[index] === rangeRow[index]);
             if (line.extraOnly) {
               line.consumed = line.consumed.filter((_, index) => isExtra[index]);
@@ -478,13 +479,18 @@
           const lines = Constants.STAR_LINES
             .filter(([stars]) => stars !== "max" || hasUpgrade)
             // Costs unknown at all means improvement of these levels not opened by game yet
-            .filter(([stars, label, index]) => stars !== "6_9" || !(resArr[index] && resArr[index][0] < 0 && resArr[index][2] < 0))
+            .filter(([stars, label, index]) => stars !== "6_9"
+              || !(resArr[index] && resArr[index][0] < 0 && resArr[index][2] < 0))
             .map(([stars, label, index]) => this.starLine(itemId, stars, label, resArr[index] || []));
           // Only the first part of improvement opened by game, eg: up to +4
           if (imp.maxLevel > 0 && imp.maxLevel < 6 && lines[0]) {
             lines[0].label = "\u2605+0~+" + (imp.maxLevel - 1);
             lines.splice(1, 0, {
-              stars: "maxlevel", extras: [], note: "max \u2605+" + imp.maxLevel, insufficient: false, locked: false,
+              stars: "maxlevel",
+              extras: [],
+              note: "max \u2605+" + imp.maxLevel,
+              insufficient: false,
+              locked: false,
             });
           }
           const rangeLineCount = lines.filter((line) => !line.extras).length;
@@ -498,8 +504,11 @@
               lines[index].extras.push(levelLine);
             } else {
               lines.splice(index + 1, 0, {
-                stars: "extras" + levelLine.range, range: levelLine.range, extras: [levelLine],
-                insufficient: false, locked: false,
+                stars: "extras" + levelLine.range,
+                range: levelLine.range,
+                extras: [levelLine],
+                insufficient: false,
+                locked: false,
               });
             }
           });
@@ -525,7 +534,8 @@
             material,
             lines,
             next,
-            insufficient: material.insufficient || insufficientLines >= Constants.STAR_LINES.length + fullLineCount - rangeLineCount,
+            insufficient: material.insufficient
+              || insufficientLines >= Constants.STAR_LINES.length + fullLineCount - rangeLineCount,
           };
         },
         buildItem(itemId) {
