@@ -223,23 +223,32 @@ def find_misattributed(slotlists, series):
     the whole list equals the one of another ship on that day. Such record is found by:
       * the same list on the same day is submitted much more with helpers of another series,
       * and its recipes of specific helpers are never seen in any other list of its own series.
+    Series of a ship not in the ship db yet is unknown, its remodels can not be told from other ships.
+    So it is only judged by itself, and one more condition is needed:
+      * the ship is submitted more with other lists on that day, which have none of these recipes.
     -> {id of record: [id of real helper ships]}"""
     menu = lambda rec: tuple(sorted((r['api_id'], r['api_slot_id'], r['api_sp_type']) for r in rec['data']))
+    specials = lambda rec: {(r['api_id'], r['api_slot_id']) for r in rec['data'] if r['api_sp_type']}
+    series_of = lambda ship: series.get(ship, ('unknown', ship))
     by_menu = collections.defaultdict(collections.Counter); support = collections.Counter()
+    by_day = collections.defaultdict(list)
     for rec in slotlists:
         by_menu[(rec['day'], menu(rec))][rec['helper_ship_id']] += rec['hit']
-        for r in rec['data']:
-            if r['api_sp_type']: support[(series.get(rec['helper_ship_id']), r['api_id'], r['api_slot_id'])] += rec['hit']
+        by_day[(rec['day'], rec['helper_ship_id'])].append(rec)
+        for rid in specials(rec): support[(series_of(rec['helper_ship_id']),) + rid] += rec['hit']
     found = {}
     for rec in slotlists:
-        own = series.get(rec['helper_ship_id'])
-        special = [(r['api_id'], r['api_slot_id']) for r in rec['data'] if r['api_sp_type']]
-        if own is None or not special: continue
+        ship = rec['helper_ship_id']; own = series_of(ship); special = specials(rec)
+        if not special: continue
         peers = by_menu[(rec['day'], menu(rec))]
-        mine = sum(n for h, n in peers.items() if series.get(h) == own)
-        others = {h: n for h, n in peers.items() if series.get(h) != own}
-        if mine <= 2 and sum(others.values()) >= 3 * mine + 2 and all(support[(own,) + rid] == mine for rid in special):
-            found[rec['id']] = sorted(others)
+        mine = sum(n for h, n in peers.items() if series_of(h) == own)
+        others = {h: n for h, n in peers.items() if series_of(h) != own}
+        if not (mine <= 2 and sum(others.values()) >= 3 * mine + 2 and all(support[(own,) + rid] == mine for rid in special)):
+            continue
+        if ship not in series:
+            usual = sum(o['hit'] for o in by_day[(rec['day'], ship)] if specials(o) and not specials(o) & special)
+            if usual <= mine: continue
+        found[rec['id']] = sorted(others)
     return found
 def build(slotlists, details, results, fallbacks=(), start2=None):
     """@param fallbacks - [(name, {gear: improvement})] to fill gaps of KCRDB, in order of priority"""
