@@ -820,63 +820,34 @@ See Manifest File [manifest.json] under "background" > "scripts"
 		});
 	});
 
-	/* Game resource signals for a panel without DevTools
-	Send the few non-API game requests that KC3Network.received reacts to:
-	voices for subtitles, sound effects, furniture, damage cut-in, gadget server.
+	/* Gadget server signal for a panel without DevTools
+	The game frame sends its own resource signals (kcs2_injectable.js),
+	but the gadget server request is not in the game frame: send it from here,
+	so KC3Network.received can detect a 403 block.
 	------------------------------------------*/
-	if(chrome.webRequest) {
+	if (chrome.webRequest) {
 		/**
-		 * URL parts of the non-API game requests that KC3Network.received reacts to.
-		 * Only these are sent: the game loads thousands of other assets, and each
-		 * runtime message goes to every open extension page.
-		 * Keep in sync with the resource checks in KC3Network.received (Network.js).
-		 * - `/kcs/sound/`, `/kcs2/resources/voice/`: ship voices, for subtitles
-		 * - `/resources/se/217.`: shutter sound effect, for the next node blocker and game tab focus
-		 * - `/resources/se/252.`: sonar ping sound effect, tells that sound effects are not muted
-		 * - `/img/interior/interior_parts`: furniture assets, to clear the overlays
-		 * - `img/battle/battle_cutin_damage.json`: heavy damage cut-in, for game tab focus
-		 * - `/w00g.kancolle-server.com/gadget_html5/js/`: gadget server, to detect a 403 block
-		 * @type {string[]}
-		 */
-		const panelResourceUrlParts = [
-			"/kcs/sound/",
-			"/kcs2/resources/voice/",
-			"/resources/se/217.",
-			"/resources/se/252.",
-			"/img/interior/interior_parts",
-			"img/battle/battle_cutin_damage.json",
-			"/w00g.kancolle-server.com/gadget_html5/js/",
-		];
-		/**
-		 * Send a game resource request to the panels, when pan_host is not devtools.
+		 * Send a gadget server request to the panels, when pan_host is not devtools.
 		 * @param {Object} details - chrome.webRequest onCompleted or onErrorOccurred details
 		 */
-		const panelResourceListener = (details) => {
-			if((ConfigManager.pan_host || "devtools") === "devtools") {
+		const panelGadgetListener = (details) => {
+			if ((ConfigManager.pan_host || "devtools") === "devtools") {
 				return;
 			}
-			if(!panelResourceUrlParts.some(part => details.url.includes(part))) {
-				return;
-			}
-			// Voice file size is read by subtitles
-			const lengthHeader = (details.responseHeaders || [])
-				.find(header => header.name.toLowerCase() === "content-length");
 			(new RMsg("panel", "resource", {
 				tabId: details.tabId,
 				url: details.url,
 				status: details.statusCode || 0,
 				ip: details.ip || "",
-				size: lengthHeader ? Number(lengthHeader.value) || 0 : 0,
 			})).execute();
 		};
-		const panelResourceFilter = {
+		const panelGadgetFilter = {
 			urls: [
-				"*://*.kancolle-server.com/*",
-				"*://203.104.209.7/*",
+				"*://w00g.kancolle-server.com/gadget_html5/js/*",
 			],
 		};
-		chrome.webRequest.onCompleted.addListener(panelResourceListener, panelResourceFilter, ["responseHeaders"]);
-		chrome.webRequest.onErrorOccurred.addListener(panelResourceListener, panelResourceFilter);
+		chrome.webRequest.onCompleted.addListener(panelGadgetListener, panelGadgetFilter);
+		chrome.webRequest.onErrorOccurred.addListener(panelGadgetListener, panelGadgetFilter);
 	}
 
 	/* On Web Storage (localStorage here) Changed

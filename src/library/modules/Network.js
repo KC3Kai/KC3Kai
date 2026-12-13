@@ -154,22 +154,39 @@ Listens to network history and triggers callback if game events happen
 
 		/**
 		 * Listen to the game data without DevTools.
-		 * API replies come from the game frame (kcs2.js),
-		 * resource signals come from the background (Service.js).
+		 * API replies and resource signals come from the game frame (kcs2.js),
+		 * the gadget server signal comes from the background (Service.js).
 		 */
-		listenRuntimeMessages :function(){
+		listenRuntimeMessages: function () {
 			chrome.runtime.onMessage.addListener((message, sender) => {
-				if(!message || message.identifier !== "kc3_panel") {
+				if (!message || message.identifier !== "kc3_panel") {
 					return false;
 				}
-				const isOwnTab = message.action === "kcsapi"
-					? !!sender.tab && sender.tab.id === KC3GameTab.id
-					: message.action === "resource" && message.tabId === KC3GameTab.id;
-				if(isOwnTab) {
+				const isOwnTab = KC3Network.isOwnTabMessage(message, sender);
+				if (isOwnTab) {
 					KC3Network.received(KC3Network.toHar(message));
 				}
 				return false;
 			});
+		},
+
+		/**
+		 * Check that a "panel" runtime message comes from the game tab of this panel.
+		 * @param {Object} message - "kcsapi" or "resource" message
+		 * @param {Object} sender - runtime message sender
+		 * @returns {boolean} true if the message is for this panel
+		 */
+		isOwnTabMessage: function (message, sender) {
+			const senderTabId = sender.tab && sender.tab.id;
+			// API replies come only from the game frame (kcs2.js)
+			if (message.action === "kcsapi") {
+				return !!senderTabId && senderTabId === KC3GameTab.id;
+			}
+			if (message.action !== "resource") {
+				return false;
+			}
+			// From the background with tabId, or from the game frame (kcs2.js) with the sender tab
+			return (message.tabId || senderTabId) === KC3GameTab.id;
 		},
 
 		/**

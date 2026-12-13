@@ -164,6 +164,15 @@
 				(new RMsg('panel', 'kcsapi', payload)).execute();
 				return;
 			}
+			case 'KCS_RES:RESOURCE':
+				// Game resource for a panel without DevTools, see Network.listenRuntimeMessages;
+				// the panel reads the tab id from the sender
+				(new RMsg('panel', 'resource', {
+					url: data.url,
+					status: data.status,
+					size: data.size,
+				})).execute();
+				return;
 			default:
 				// all other data types not handled will be dropped here
 				// console.debug('window message event', event);
