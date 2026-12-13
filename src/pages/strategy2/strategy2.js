@@ -53,16 +53,22 @@
             .filter((group) => group.pages.length > 0),
       },
       mounted() {
-        if (this.menuTop) {
-          // Extend all dropdown columns to the tallest one when the panel opens
-          $("#menu").on("mouseenter", () => {
-            const lists = $("#menu").find(".submenu ul.menulist");
-            const panelHeight = Math.max.apply(null, lists.map(function () {
-              return $(this).outerHeight();
-            }).get());
-            lists.css("min-height", panelHeight);
-          });
+        if (!this.menuTop) {
+          // Feed the menu height to the sticky `top` in strategy2.css
+          const menu = document.getElementById("menu");
+          new ResizeObserver(() => {
+            menu.style.setProperty("--menu-height", `${menu.offsetHeight}px`);
+          }).observe(menu);
+          return;
         }
+        // Extend all dropdown columns to the tallest one when the panel opens
+        $("#menu").on("mouseenter", () => {
+          const lists = $("#menu").find(".submenu ul.menulist");
+          const panelHeight = Math.max.apply(null, lists.map(function () {
+            return $(this).outerHeight();
+          }).get());
+          lists.css("min-height", panelHeight);
+        });
       },
       methods: {
         selectTab(tabId) {

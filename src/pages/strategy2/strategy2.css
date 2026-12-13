@@ -26,6 +26,13 @@ body #menu {
   flex: 0 0 100px;
 }
 
+/* Sticky left menu: at the top when it fits the window, else its bottom sticks to the window bottom.
+`--menu-height` comes from strategy2.js: CSS cannot read the menu's own height. */
+body:not(.menu_top) #menu {
+  position: sticky;
+  top: min(0px, calc(100vh - var(--menu-height, 0px)));
+}
+
 body #content {
   width: auto;
   float: none;
