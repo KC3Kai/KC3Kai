@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global Vue, KC3Strategy2 */
+  /* global KC3Strategy2 */
 
   const Constants = KC3Strategy2.akashiConstants;
   const WEEKDAY_KEYS = KC3Strategy2.constants.WEEKDAY_KEYS;
@@ -18,7 +18,8 @@
     {
       components: {
         "page-title": KC3Strategy2.components.PageTitle,
-        "id-picker": KC3Strategy2.components.IdPicker,
+        "ship-picker": KC3Strategy2.components.ShipPicker,
+        "gear-picker": KC3Strategy2.components.GearPicker,
       },
       data: () => ({
         dayName: WEEKDAY_KEYS[Date.getJstDate().getDay()],
@@ -28,7 +29,6 @@
         showEquippedLocked: false,
         priorities: [],
         sortedIds: [],
-        pickerOptionsMax: Constants.PICKER_OPTIONS_MAX,
         loaded: false,
         version: 0,
         /** Picked helper ship master id, 0 = any. */
@@ -38,9 +38,9 @@
         /** The helper follows the 2nd ship of fleet 1 until the user picks one. */
         helperFollowsFleet: true,
         fleetHelperId: 0,
-        /** Autocomplete options, built once after akashi.json loads (non-reactive items). */
-        helperOptions: [],
-        gearOptions: [],
+        /** Picker master ids, built once after akashi.json loads. */
+        helperIds: [],
+        gearIds: [],
         /** Recent picked ids, newest first (`srAkashi`). */
         helperRecent: [],
         gearRecent: [],
@@ -98,9 +98,9 @@
               if (this.unmounted) return;
               this.upgrades = upgrades;
               this.reload();
-              this.buildOptions();
+              this.buildPickerIds();
               this.fleetHelperId = this.readFleetHelper();
-              this.gearId = this.gearOptions.some((option) => option.id === routeGearId) ? routeGearId : 0;
+              this.gearId = this.gearIds.includes(routeGearId) ? routeGearId : 0;
               // A known ship in the route wins over the fleet
               if (routeHelperId && KC3Master.ship(routeHelperId)) {
                 this.helperId = routeHelperId;
@@ -111,7 +111,7 @@
               } else {
                 this.helperId = this.fleetHelperId;
               }
-              this.addHelperOption(this.helperId);
+              this.addHelperId(this.helperId);
               this.sortDay();
               this.loaded = true;
               this.syncRoute();
@@ -231,29 +231,25 @@
         // #region FILTERS
 
         /**
-         * Options of every regular ship (any ship can be the 2nd one; a ship that is
+         * Ids of every regular ship (any ship can be the 2nd one; a ship that is
          * no helper finds no items) and every known gear in akashi.json, all days.
          */
-        buildOptions() {
+        buildPickerIds() {
           const gearIds = new Set();
           WEEKDAY_KEYS.forEach((day) => {
             Object.keys(this.upgrades[day] || {}).forEach((itemId) => gearIds.add(Number(itemId)));
           });
-          this.helperOptions = Vue.markRaw(Object.keys(KC3Master.all_ships(false, false))
+          this.helperIds = Object.keys(KC3Master.all_ships(false, false))
             .map(Number)
-            .filter((shipId) => KC3Master.isRegularShip(shipId))
-            .map(KC3Strategy2.utils.shipOption));
-          this.gearOptions = Vue.markRaw([...gearIds]
-            .filter((itemId) => KC3Master.slotitem(itemId))
-            .map(KC3Strategy2.utils.gearOption));
+            .filter((shipId) => KC3Master.isRegularShip(shipId));
+          this.gearIds = [...gearIds].filter((itemId) => KC3Master.slotitem(itemId));
         },
         /** Add a ship that is no helper in akashi.json, so the picker can show it. */
-        addHelperOption(shipId) {
-          if (!shipId || !KC3Master.ship(shipId)
-            || this.helperOptions.some((option) => option.id === shipId)) {
+        addHelperId(shipId) {
+          if (!shipId || !KC3Master.ship(shipId) || this.helperIds.includes(shipId)) {
             return;
           }
-          this.helperOptions = Vue.markRaw(this.helperOptions.concat(KC3Strategy2.utils.shipOption(shipId)));
+          this.helperIds = this.helperIds.concat(shipId);
         },
         /** Master id of the 2nd ship of fleet 1, or 0. */
         readFleetHelper() {
@@ -281,7 +277,7 @@
             return;
           }
           this.fleetHelperId = shipId;
-          this.addHelperOption(shipId);
+          this.addHelperId(shipId);
           this.helperId = shipId;
           this.syncRoute();
         },
@@ -289,14 +285,14 @@
         setHelper(shipId) {
           this.helperId = shipId;
           this.helperFollowsFleet = false;
-          this.helperRecent = KC3Strategy2.utils.pushRecent(this.helperRecent, shipId, Constants.PICKER_OPTIONS_MAX);
+          this.helperRecent = KC3Strategy2.utils.pushRecent(this.helperRecent, shipId, KC3Strategy2.constants.PICKER_OPTIONS_MAX);
           saveRecent(this.helperRecent, this.gearRecent);
           this.syncRoute();
         },
         /** Picker pick, clear (0) or Alt-click on a gear icon; a pick also goes to the recent list. */
         setGear(itemId) {
           this.gearId = itemId;
-          this.gearRecent = KC3Strategy2.utils.pushRecent(this.gearRecent, itemId, Constants.PICKER_OPTIONS_MAX);
+          this.gearRecent = KC3Strategy2.utils.pushRecent(this.gearRecent, itemId, KC3Strategy2.constants.PICKER_OPTIONS_MAX);
           saveRecent(this.helperRecent, this.gearRecent);
           this.syncRoute();
         },
@@ -602,7 +598,7 @@
         },
         /** Alt-click filters the list to this gear, otherwise opens the gear library. */
         openGear(masterId, event) {
-          if (event.altKey && this.gearOptions.some((option) => option.id === masterId)) {
+          if (event.altKey && this.gearIds.includes(masterId)) {
             this.setGear(masterId);
           } else {
             KC3Strategy2.utils.gotoPage("mstgear", { id: masterId });

@@ -110,6 +110,28 @@ KC3Strategy2.constants = (() => {
         ],
       },
     ],
+    /** Items per page of the paged lists, before the user picks one; in both lists. */
+    PAGE_SIZE_DEFAULT: 20,
+    /** Items per page choices of the paged lists, largest first. */
+    PAGE_SIZES_COMMON: [
+      100,
+      50,
+      30,
+      25,
+      20,
+      15,
+      10,
+    ],
+    /** Items per page choices of the maps and events sortie logs, largest first. */
+    PAGE_SIZES_MAPS: [
+      100,
+      50,
+      20,
+      10,
+      5,
+    ],
+    /** Options shown in a picker dropdown at most, and recent picks kept. */
+    PICKER_OPTIONS_MAX: 10,
     /** First event world with the casual difficulty (Winter 2018); game `diff` values shift +1 from here. */
     CASUAL_IMPL_WORLD: 41,
     /**

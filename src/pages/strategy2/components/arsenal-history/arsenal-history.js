@@ -39,31 +39,31 @@
       components: {
         "page-nav": KC3Strategy2.components.PageNav,
         "page-title": KC3Strategy2.components.PageTitle,
+        "ship-picker": KC3Strategy2.components.ShipPicker,
+        "gear-picker": KC3Strategy2.components.GearPicker,
       },
       props: {
         mode: { type: String, required: true },
       },
-      data() {
-        const config = Constants.MODES[this.mode];
-        return {
-          filters: {},
-          inputs: emptyInputs(),
-          itemsPerPage: config.itemsPerPage,
-          page: 1,
-          totalItems: 0,
-          filteredItems: 0,
-          rows: [],
-          failed: false,
-          secretaryOptions: [],
-          resultOptions: [],
-        };
-      },
+      data: () => ({
+        filters: {},
+        inputs: emptyInputs(),
+        itemsPerPage: KC3Strategy2.constants.PAGE_SIZE_DEFAULT,
+        page: 1,
+        totalItems: 0,
+        filteredItems: 0,
+        rows: [],
+        failed: false,
+        secretaryIds: [],
+        resultIds: [],
+      }),
       computed: {
         config() {
           return Constants.MODES[this.mode];
         },
         resources() {
           return Constants.RESOURCES.map((rsc, index) => Object.assign({
+            num: index + 1,
             title: this.config.rscTitles[index],
             pattern: `^[=#<>]?\\d{0,${this.config.rscDigits}}$`,
             maxlength: this.config.rscDigits + 1,
@@ -89,7 +89,7 @@
         },
       },
       created() {
-        this.pageSizes = Constants.PAGE_SIZES;
+        this.pageSizes = KC3Strategy2.constants.PAGE_SIZES_COMMON;
         this.devmatOptions = Constants.DEVMAT_OPTIONS;
         this.locale = KC3Translation.getLocale();
         this.request = 0;
@@ -121,20 +121,19 @@
           return KC3Database[`${action}_${this.config.database}`](...args);
         },
 
-        /** Fill the secretary and result selects with the keys in the DB. */
+        /** Fill the secretary and result pickers with the master ids in the DB. */
         loadOptions() {
-          const toOptions = (keys, nameOf) => keys
-            .filter((key) => key > 0)
-            .map((id) => ({ id, name: nameOf(id) || "" }))
-            .sort((a, b) => a.name.localeCompare(b.name, this.locale) || a.id - b.id);
+          const masterOf = this.config.result === "gear"
+            ? (id) => KC3Master.slotitem(id)
+            : (id) => KC3Master.ship(id);
           this.database("uniquekeys", "flag").then((keys) => {
             if (this.alive) {
-              this.secretaryOptions = toOptions(keys, (id) => KC3Meta.shipName(id));
+              this.secretaryIds = keys.filter((key) => key > 0 && KC3Master.ship(key));
             }
           });
           this.database("uniquekeys", "result").then((keys) => {
             if (this.alive) {
-              this.resultOptions = toOptions(keys, (id) => this.resultName(id));
+              this.resultIds = keys.filter((key) => key > 0 && masterOf(key));
             }
           });
         },
@@ -240,12 +239,12 @@
         // #region FILTERS
 
         /**
-         * Apply a select filter.
+         * Apply a picker, select or checkbox filter.
          * @param {string} key - `flagship`, `result` or `devmat`.
-         * @param {Event} event - Change event.
+         * @param {number} value - Filter value, 0 = unfiltered.
          */
-        selectFilter(key, event) {
-          this.filters[key] = Number(event.target.value);
+        setFilter(key, value) {
+          this.filters[key] = value;
           this.showList();
         },
 
@@ -271,7 +270,7 @@
         },
 
         changePageSize(event) {
-          this.itemsPerPage = Number(event.target.value) || this.config.itemsPerPage;
+          this.itemsPerPage = Number(event.target.value) || KC3Strategy2.constants.PAGE_SIZE_DEFAULT;
           this.showList();
         },
 

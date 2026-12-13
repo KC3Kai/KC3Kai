@@ -19,13 +19,13 @@
     <div class="filters">
       <div class="option picker">
         <span>{{ $t('AkashiHelperLabel') }}</span>
-        <id-picker :options="helperOptions" :model-value="helperId" @update:model-value="setHelper" :recent="helperRecent" :max-options="pickerOptionsMax"
-          :placeholder="$t('AkashiHelperPlaceholder')" :empty-text="$t('AkashiNoMatches')"></id-picker>
+        <ship-picker :ids="helperIds" :model-value="helperId" @update:model-value="setHelper" :recent="helperRecent"
+          :placeholder="$t('AkashiHelperPlaceholder')"></ship-picker>
       </div>
       <div class="option picker">
         <span>{{ $t('AkashiGearLabel') }}</span>
-        <id-picker :options="gearOptions" :model-value="gearId" @update:model-value="setGear" :recent="gearRecent" :max-options="pickerOptionsMax"
-          :placeholder="$t('AkashiGearPlaceholder')" :empty-text="$t('AkashiNoMatches')"></id-picker>
+        <gear-picker :ids="gearIds" :model-value="gearId" @update:model-value="setGear" :recent="gearRecent"
+          :placeholder="$t('AkashiGearPlaceholder')"></gear-picker>
       </div>
     </div>
     <div class="loading" v-if="!loaded"><img></div>

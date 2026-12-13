@@ -99,61 +99,121 @@ body.dark .tab_crafts .build_pages {
 
 /* #region FILTERS */
 
-.arsenal_history .filters .filter_row {
+/* Filters and pagination stay at the top; the padding keeps the gap above the list opaque */
+.arsenal_history .sticky_top {
+  padding-bottom: 10px;
+}
+
+/* SR1 dark theme fixes the height (65px) for the old one-row filters */
+.arsenal_history .page_panel.filters {
+  height: auto;
+}
+
+.arsenal_history .filters {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.arsenal_history .filters .build_name {
-  height: 25px;
-  margin-right: 10px;
-  margin-bottom: 5px;
+/* 2 rows of 4 cells: picker, resource, resource, devmat / failure / reset; DOM order is the Tab order */
+.arsenal_history .filters .filter_row {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  grid-template-areas:
+    "secretary rsc1 rsc3 extra"
+    "result rsc2 rsc4 reset";
+  justify-content: start;
+  align-items: center;
+  gap: 6px 12px;
 }
 
+.arsenal_history .filters .filter_secretary {
+  grid-area: secretary;
+}
+
+.arsenal_history .filters .filter_rsc1 {
+  grid-area: rsc1;
+}
+
+.arsenal_history .filters .filter_rsc2 {
+  grid-area: rsc2;
+}
+
+.arsenal_history .filters .filter_rsc3 {
+  grid-area: rsc3;
+}
+
+.arsenal_history .filters .filter_rsc4 {
+  grid-area: rsc4;
+}
+
+.arsenal_history .filters .filter_extra {
+  grid-area: extra;
+}
+
+.arsenal_history .filters .filter_result {
+  grid-area: result;
+}
+
+.arsenal_history .filters .filter_reset {
+  grid-area: reset;
+}
+
+/* An icon and its control */
+.arsenal_history .filters .filter_item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* One box for all icons, so the controls of a column start at the same x */
 .arsenal_history .filters .build_icon {
-  margin: 5px 2px 0 0;
-  height: 16px;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
 }
 
+.arsenal_history .filters .build_name,
 .arsenal_history .filters .build_rsc {
-  width: 45px;
-  height: 25px;
-  margin-right: 10px;
-  margin-bottom: 5px;
+  height: 24px;
+  margin: 0;
+}
+
+/* Same on the 3 pages: wide enough for the 4 digits of LSC */
+.arsenal_history .filters .build_rsc {
+  width: 60px;
   padding: 1px;
   border-width: 1px;
 }
 
-.arsenal_history .filters .secretary_ship {
-  width: 120px;
-}
-
-.arsenal_history .filters .build_result {
-  width: 140px;
-}
-
-.arsenal_history .filters .reset_all {
-  height: 25px;
-  padding: 2px 5px;
-}
-
-.tab_lscs .filters .build_name,
-.tab_lscs .filters .build_rsc {
-  margin-right: 5px;
-}
-
-.tab_lscs .filters .build_rsc {
-  width: 52px;
-}
-
-.tab_lscs .filters .secretary_ship,
-.tab_lscs .filters .build_result {
-  width: 100px;
+/* Same on the 3 pages; `.build_name` beats the SR1 dark theme `.tab_lscs` width (90px) */
+.arsenal_history .filters .build_name.secretary_ship,
+.arsenal_history .filters .build_name.build_result {
+  width: 220px;
 }
 
 .tab_lscs .filters .build_devmat {
   width: 48px;
+}
+
+.arsenal_history .filters .build_failure {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-weight: normal;
+  user-select: none;
+}
+
+.arsenal_history .filters .build_failure input {
+  margin: 0;
+}
+
+.arsenal_history .filters .reset_all {
+  justify-self: start;
+  height: 24px;
+  padding: 2px 8px;
 }
 
 .arsenal_history .page_items {
@@ -168,9 +228,10 @@ body.dark .tab_crafts .build_pages {
 
 /* #region PAGINATION */
 
-.arsenal_history .build_pages {
+/* The gap below is the sticky block padding; SR1 themes add a margin on crafts */
+.arsenal_history .page_panel.build_pages {
   min-height: 50px;
-  margin-bottom: 10px;
+  margin-bottom: 0;
 }
 
 .arsenal_history .build_pages .pagination {

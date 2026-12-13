@@ -21,14 +21,6 @@ KC3Strategy2.sortieLogConstants = (() => {
       evalYasen: false,
       clearMode: "all",
     },
-    PAGE_SIZES: [
-      100,
-      50,
-      20,
-      10,
-      5,
-    ],
-    DEFAULT_PAGE_SIZE: 20,
     // Row and batch helper buttons in display order.
     // `section` toggles the F/N/S panels; the rest toggle node detail sections.
     TOGGLES: [

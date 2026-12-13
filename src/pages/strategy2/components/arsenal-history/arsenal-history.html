@@ -9,43 +9,48 @@
     </div>
   </page-title>
 
-  <!-- FILTERS -->
-  <div class="page_panel filters">
-    <div class="filter_row">
-      <img class="build_icon" src="/assets/img/client/ship.png" />
-      <select class="build_name secretary_ship" :value="filters.flagship || 0" @change="selectFilter('flagship', $event)">
-        <option value="0"></option>
-        <option v-for="option in secretaryOptions" :key="option.id" :value="option.id">{{ option.name }}</option>
-      </select>
-      <template v-for="(rsc, index) in resources" :key="rsc.key">
-        <img class="build_icon" :src="'/assets/img/client/' + rsc.icon + '.png'" />
-        <input class="build_rsc" :class="'build_rsc' + (index + 1)" type="text" :title="rsc.title" :maxlength="rsc.maxlength" :pattern="rsc.pattern" v-model="inputs[rsc.key]" @focus="$event.target.select()" @input="$event.target.reportValidity()" @blur="applyResource(rsc.key, $event)" />
-      </template>
-      <template v-if="config.devmat">
-        <img class="build_icon" src="/assets/img/client/devmat.png" />
-        <select class="build_name build_devmat" :value="filters.devmat || 0" @change="selectFilter('devmat', $event)">
-          <option value="0"></option>
-          <option v-for="count in devmatOptions" :key="count" :value="count">{{ count }}</option>
-        </select>
-      </template>
-      <img class="build_icon" :src="'/assets/img/client/' + (config.result === 'gear' ? 'gear' : 'ship') + '.png'" />
-      <select class="build_name build_result" :value="filters.result || 0" @change="selectFilter('result', $event)">
-        <option value="0"></option>
-        <option v-if="config.result === 'gear'" value="-1" v-html="$t('DevelopmentFailureOption')"></option>
-        <option v-for="option in resultOptions" :key="option.id" :value="option.id">{{ option.name }}</option>
-      </select>
-      <div class="btn btn-primary reset_all" @click="resetFilters">{{ $t('ArsenalHistoryResetButton') }}</div>
+  <!-- FILTERS AND PAGINATION: stay at the top on scroll -->
+  <div class="sticky_top">
+    <div class="page_panel filters">
+      <!-- DOM order = Tab order: secretary, fuel, ammo, steel, bauxite, devmat or failure, result, reset; the grid areas place them -->
+      <div class="filter_row">
+        <div class="filter_item filter_secretary">
+          <img class="build_icon" src="/assets/img/client/ship.png" />
+          <ship-picker class="build_name secretary_ship" :ids="secretaryIds" :model-value="filters.flagship || 0" @update:model-value="setFilter('flagship', $event)"></ship-picker>
+        </div>
+        <div class="filter_item" :class="'filter_rsc' + rsc.num" v-for="rsc in resources" :key="rsc.key">
+          <img class="build_icon" :src="'/assets/img/client/' + rsc.icon + '.png'" />
+          <input class="build_rsc" :class="'build_rsc' + rsc.num" type="text" :title="rsc.title" :maxlength="rsc.maxlength" :pattern="rsc.pattern" v-model="inputs[rsc.key]" @focus="$event.target.select()" @input="$event.target.reportValidity()" @blur="applyResource(rsc.key, $event)" />
+        </div>
+        <div class="filter_item filter_extra" v-if="config.devmat">
+          <img class="build_icon" src="/assets/img/client/devmat.png" />
+          <select class="build_name build_devmat" :value="filters.devmat || 0" @change="setFilter('devmat', Number($event.target.value))">
+            <option value="0"></option>
+            <option v-for="count in devmatOptions" :key="count" :value="count">{{ count }}</option>
+          </select>
+        </div>
+        <label v-else-if="config.result === 'gear'" class="build_failure filter_extra">
+          <input type="checkbox" :checked="filters.result === -1" @change="setFilter('result', $event.target.checked ? -1 : 0)">
+          <span v-html="$t('DevelopmentFailureOption')"></span>
+        </label>
+        <div class="filter_item filter_result">
+          <img class="build_icon" :src="'/assets/img/client/' + (config.result === 'gear' ? 'gear' : 'ship') + '.png'" />
+          <component :is="config.result + '-picker'" class="build_name build_result" :ids="resultIds" :model-value="Math.max(filters.result || 0, 0)"
+            :disabled="filters.result === -1" @update:model-value="setFilter('result', $event)"></component>
+        </div>
+        <button type="button" class="btn btn-primary reset_all filter_reset" @click="resetFilters">{{ $t('ArsenalHistoryResetButton') }}</button>
+      </div>
+      <div class="page_items">
+        <select class="item_per_page" :value="itemsPerPage" @change="changePageSize">
+          <option v-for="size in pageSizes" :key="size" :value="size">{{ size }}</option>
+        </select><span v-html="pagingInfoHtml"></span>
+      </div>
     </div>
-    <div class="page_items">
-      <select class="item_per_page" :value="itemsPerPage" @change="changePageSize">
-        <option v-for="size in pageSizes" :key="size" :value="size">{{ size }}</option>
-      </select><span v-html="pagingInfoHtml"></span>
-    </div>
-  </div>
 
-  <!-- PAGINATION -->
-  <div class="page_panel build_pages">
-    <page-nav v-if="totalPages > 0" :page="page" :total-pages="totalPages" @page="showPage"></page-nav>
+    <!-- PAGINATION -->
+    <div class="page_panel build_pages">
+      <page-nav v-if="totalPages > 0" :page="page" :total-pages="totalPages" @page="showPage"></page-nav>
+    </div>
   </div>
 
   <!-- CURRENT PAGE -->

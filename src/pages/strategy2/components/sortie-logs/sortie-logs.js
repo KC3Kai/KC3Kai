@@ -27,8 +27,8 @@
           selectedWorld: 0,
           selectedMap: 0,
           page: 1,
-          itemsPerPage: Constants.DEFAULT_PAGE_SIZE,
-          pageSizes: Constants.PAGE_SIZES,
+          itemsPerPage: KC3Strategy2.constants.PAGE_SIZE_DEFAULT,
+          pageSizes: KC3Strategy2.constants.PAGE_SIZES_MAPS,
           totalCount: 0,
           loading: false,
           sorties: [],
@@ -58,7 +58,7 @@
         // Ledger tooltip per sortie id, kept across list reloads; not reactive
         this.ledgerTips = new Map();
         ConfigManager.load();
-        this.itemsPerPage = Number(ConfigManager.sr_items_per_page) || Constants.DEFAULT_PAGE_SIZE;
+        this.itemsPerPage = Number(ConfigManager.sr_items_per_page) || KC3Strategy2.constants.PAGE_SIZE_DEFAULT;
         this.maps = localStorage.getObject("maps") || {};
         this.worlds = Utils.eventWorlds(this.maps);
         const selection = Utils.applyRouteParams(
@@ -216,7 +216,7 @@
           this.loadPage(page);
         },
         setItemsPerPage(size) {
-          this.itemsPerPage = Number(size) || Constants.DEFAULT_PAGE_SIZE;
+          this.itemsPerPage = Number(size) || KC3Strategy2.constants.PAGE_SIZE_DEFAULT;
           this.page = 1;
           ConfigManager.load();
           ConfigManager.sr_items_per_page = this.itemsPerPage;

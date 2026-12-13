@@ -1,11 +1,11 @@
 <div class="id_picker">
-  <div v-if="picked && !open" class="id_picker_picked hover" :title="picked.raw" @click="edit">
+  <div v-if="picked && !open" class="id_picker_picked" :class="{ hover: !disabled }" :title="picked.raw" :tabindex="disabled ? -1 : 0" @click="edit" @focus="edit">
     <span class="id_picker_id">[{{ picked.id }}]</span>
     <img class="id_picker_icon" :src="picked.icon" alt="">
     <span class="id_picker_name">{{ picked.name }}</span>
-    <span class="id_picker_clear" @click.stop="pick(0)">&times;</span>
+    <span class="id_picker_clear" v-if="!disabled" @mousedown.prevent @click.stop="pick(0)">&times;</span>
   </div>
-  <input v-else ref="input" type="text" class="id_picker_input" :placeholder="placeholder" v-model="text"
+  <input v-else ref="input" type="text" class="id_picker_input" :placeholder="placeholder" :disabled="disabled" v-model="text"
     @focus="open = true" @blur="close" @keydown="onKey">
   <ul class="id_picker_list bscolor3" :style="{ '--id-chars': idChars }" v-if="matches.length || (open && text.trim() && emptyText)">
     <li class="id_picker_empty" v-if="!matches.length">{{ emptyText }}</li>
