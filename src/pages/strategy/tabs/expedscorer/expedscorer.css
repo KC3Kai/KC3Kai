@@ -42,8 +42,11 @@
 	min-height: 160px;
 }
 
+/* world boxes share the row width left by presets: 6 worlds of 91px take the same with 5 of 110px */
 .tab_expedscorer .control_box.world {
-	width: 110px;
+	flex: 1 1 91px;
+	min-width: 91px;
+	max-width: 150px;
 	padding-bottom: 5px;
 }
 
@@ -51,7 +54,8 @@
 	display: inline;
 }
 .tab_expedscorer .control_box.world .toggle_row {
-	padding: 0 0 0 15px;
+	display: flex;
+	justify-content: center;
 }
 .tab_expedscorer .control_box.world .toggle_row * {
 	float: left;
@@ -99,8 +103,15 @@
 	height: 25px;
 }
 
+.tab_expedscorer .control_row.row2 {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+/* grows like world boxes, to keep both rows in the same width */
 .tab_expedscorer .control_box.resource {
-	width: 400px;
+	flex: 1 1 400px;
+	min-width: 400px;
 }
 
 .tab_expedscorer .control_box.resource > .content {

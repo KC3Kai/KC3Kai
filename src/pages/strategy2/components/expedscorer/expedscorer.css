@@ -50,8 +50,11 @@
 
 /* #region WORLDS AND PRESETS */
 
+/* world boxes share the row width left by presets: 6 worlds of 91px take the same with 5 of 110px */
 .tab_expedscorer .control_box.world {
-  width: 110px;
+  flex: 1 1 91px;
+  min-width: 91px;
+  max-width: 150px;
   padding-bottom: 5px;
 }
 
@@ -63,7 +66,7 @@
 
 .tab_expedscorer .control_box.world .toggle_row {
   display: flex;
-  padding: 0 0 0 15px;
+  justify-content: center;
   line-height: 15px;
 }
 
@@ -101,8 +104,10 @@
   height: 120px;
 }
 
+/* grows like world boxes, to keep both rows in the same width */
 .tab_expedscorer .control_box.resource {
-  width: 400px;
+  flex: 1 1 400px;
+  min-width: 400px;
 }
 
 .tab_expedscorer .control_box.resource .resource_boxes {
