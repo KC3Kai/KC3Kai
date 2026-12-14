@@ -49,6 +49,7 @@
     1: "bucket",
     2: "ibuild",
     3: "devmat",
+    4: "screws",
     10: "box1",
     11: "box2",
     12: "box3",
@@ -58,17 +59,34 @@
     { ammo: 0, fuel: 50, expeds: [2, 4, 5, 7, 9, 11, 12, 14, 31] },
     { ammo: 80, fuel: 80, expeds: [23, 26, 27, 28, 35, 36, 37, 38] },
     { ammo: 40, fuel: 50, expeds: [13, 15, 16, 19, 20] },
+    { ammo: 95, fuel: 90, expeds: [105, 114, 133, 142] },
     { ammo: 70, fuel: 80, expeds: [21, 22, 40] },
     { ammo: 80, fuel: 50, expeds: [25, 33, 34] },
-    { ammo: 20, fuel: 50, expeds: [8, 18] },
+    { ammo: 20, fuel: 50, expeds: [8, 18, 101] },
+    { ammo: 90, fuel: 90, expeds: [39, 132] },
+    { ammo: 65, fuel: 80, expeds: [42, 111] },
     { ammo: 20, fuel: 30, expeds: [3, 6] },
     { ammo: 0, fuel: 30, expeds: [1, 10] },
-    { ammo: 90, fuel: 90, expeds: [39] },
+    { ammo: 95, fuel: 95, expeds: [115] },
+    { ammo: 85, fuel: 95, expeds: [141] },
+    { ammo: 90, fuel: 85, expeds: [43] },
+    { ammo: 95, fuel: 75, expeds: [46] },
+    { ammo: 85, fuel: 85, expeds: [113] },
     { ammo: 70, fuel: 90, expeds: [30] },
+    { ammo: 75, fuel: 80, expeds: [104] },
     { ammo: 60, fuel: 90, expeds: [24] },
+    { ammo: 80, fuel: 65, expeds: [112] },
+    { ammo: 60, fuel: 75, expeds: [103] },
     { ammo: 40, fuel: 90, expeds: [29] },
+    { ammo: 50, fuel: 75, expeds: [131] },
+    { ammo: 40, fuel: 80, expeds: [44] },
     { ammo: 30, fuel: 90, expeds: [32] },
+    { ammo: 50, fuel: 50, expeds: [41] },
+    { ammo: 40, fuel: 60, expeds: [45] },
+    { ammo: 35, fuel: 65, expeds: [102] },
     { ammo: 40, fuel: 30, expeds: [17] },
+    { ammo: 15, fuel: 45, expeds: [110] },
+    { ammo: 0, fuel: 35, expeds: [100] },
   ];
 
   // #region HELPERS
@@ -83,11 +101,13 @@
 
   /** Static info of one expedition: resources, time and reward items. */
   const buildExpedInfo = (eId) => {
-    const ExpedInfo = PS["KanColle.Expedition.New.Info"];
+    const expedInfo = Expedition.getExpedInfo(eId);
     const masterInfo = KC3Master._raw.mission[eId];
     const winItem = (winItemArr) => (winItemArr[0] !== 0
       ? {
-        icon: "../../assets/img/client/" + WIN_ITEMS[winItemArr[0]] + ".png",
+        icon: WIN_ITEMS[winItemArr[0]]
+          ? "../../assets/img/client/" + WIN_ITEMS[winItemArr[0]] + ".png"
+          : KC3Meta.useitemIcon(winItemArr[0]),
         text: "x" + winItemArr[1],
       }
       : null);
@@ -96,7 +116,8 @@
     const timeText = /(.*):00$/.exec(String(60 * masterInfo.api_time).toHHMMSS())[1];
     return {
       id: eId,
-      resource: ExpedInfo.getInformation(eId).resource,
+      name: expedInfo.name,
+      resource: expedInfo.resource,
       time: masterInfo.api_time,
       timeText,
       item1: winItem(masterInfo.api_win_item1),
@@ -421,7 +442,7 @@
         costPresetText(cost) {
           return "" + cost.fuel + "% Fuel, " + cost.ammo + "% Ammo, "
             + (cost.expeds.length > 1 ? "Expeditions" : "Expedition") + ": "
-            + cost.expeds.join(",");
+            + cost.expeds.map((eId) => Expedition.getExpedInfo(eId).name).join(",");
         },
         resetConfig() {
           // only require confirmation when it overwrites an existing config

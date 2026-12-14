@@ -68,7 +68,7 @@
           <label class="exped_toggle" v-for="exped in world.expeds" :key="exped.id">
             <div class="toggle_row">
               <input type="checkbox" :value="exped.id" v-model="candidates">
-              <div class="name">{{ exped.id }}</div>
+              <div class="name">{{ exped.name }}</div>
               <div class="time">{{ exped.time }}</div>
             </div>
           </label>
@@ -141,7 +141,7 @@
       </thead>
       <tbody>
         <tr v-for="(result, index) in results" :key="index">
-          <td>{{ result.set.join(",") }}</td>
+          <td>{{ result.names }}</td>
           <td>{{ result.fuel.toFixed(2) }}</td>
           <td>{{ result.ammo.toFixed(2) }}</td>
           <td>{{ result.steel.toFixed(2) }}</td>

@@ -1,19 +1,20 @@
 (function(){
 	"use strict";
 
-	let ExpedInfo = PS["KanColle.Expedition.New.Info"];
-
-	let enumFromTo = Expedition.enumFromTo;
 	let saturate = Expedition.saturate;
 
 	// - a preset overwrites user choices
 	// - recommended: exclude some non-beneficial expeditions
 	// - buckets: all expeditions that might yield buckets. (item2 included, without considering GS)
 	let recommendedBlacklist = [22,29,30,31,33,34];
+	// monthly expeditions can not be run repeatedly, so they are not scored by income per hour
+	let scoredExpedIds = Expedition.allExpedIds.filter( x => !Expedition.getExpedInfo(x).monthly );
+	let bucketItemId = 1;
 	let presets = {
-		"all": Expedition.allExpedIds,
-		"recommended": Expedition.allExpedIds.filter( x => recommendedBlacklist.indexOf(x) === -1),
-		"buckets": [2,4,9,10,11,13,14,18,24,26,36,39,40],
+		"all": scoredExpedIds,
+		"recommended": scoredExpedIds.filter( x => recommendedBlacklist.indexOf(x) === -1),
+		"buckets": scoredExpedIds.filter( x => Expedition.getExpedInfo(x).winItems
+			.some( winItem => winItem[0] === bucketItemId )),
 		"none": []
 	};
 
@@ -33,7 +34,7 @@
 		}
 
 		return {
-			candidates: enumFromTo(1,40),
+			candidates: scoredExpedIds,
 			priority: [5,5,5,5],
 			afkTime: 0,
 			fleetCount: 3
@@ -72,18 +73,23 @@
 			let jqControlRow1 = $(".control_row.row1", jqRoot);
 
 			// setup expedition checkboxes
-			enumFromTo(1,5).map( world => {
+			let scoredInfos = scoredExpedIds.map( eId => Expedition.getExpedInfo(eId) );
+			let worlds = scoredInfos.map( info => info.world )
+				.filter( (world, idx, arr) => arr.indexOf(world) === idx )
+				.sort( (a,b) => a - b );
+			worlds.map( world => {
 				let jqBox = $(".control_box", factoryRoot).clone();
 				jqBox.data("world", world);
 				jqBox.addClass("world");
 
 				$(".header",jqBox).text("World " + world);
 
-				enumFromTo(8*world-7, 8*world).map( eId => {
+				scoredInfos.filter( info => info.world === world ).map( info => {
+					let eId = info.id;
 					let jqExpedEntry = $("label.exped_toggle", factoryRoot).clone();
 					jqExpedEntry.data("eid", eId);
-					$(".name",jqExpedEntry).text( eId );
-					let timeText = (ExpedInfo.getInformation(eId).timeInMin*60)
+					$(".name",jqExpedEntry).text( info.name );
+					let timeText = (info.timeInMin*60)
 						.toString()
 						.toHHMMSS()
 						.substring(0,5);
@@ -272,8 +278,9 @@
 			// only compute income table for selected elements
 			let infoTable = {};
 			candidateIds.map( (eId) => {
-				let info = ExpedInfo.getInformation(eId);
+				let info = Expedition.getExpedInfo(eId);
 				infoTable[eId] = Expedition.computeNetIncome(config[eId],eId);
+				infoTable[eId].name = info.name;
 				infoTable[eId].timeInMin = Math.max(afkTimeInMin, info.timeInMin);
 			});
 
@@ -306,7 +313,7 @@
 
 			results.map( function (curVal) {
 				let row = $('<tr></tr>');
-				$('<td></td>').text(curVal.set.join(",")).appendTo(row);
+				$('<td></td>').text(curVal.set.map( eId => infoTable[eId].name ).join(",")).appendTo(row);
 				$('<td></td>').text(curVal.fuel.toFixed(2)).appendTo(row);
 				$('<td></td>').text(curVal.ammo.toFixed(2)).appendTo(row);
 				$('<td></td>').text(curVal.steel.toFixed(2)).appendTo(row);

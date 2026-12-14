@@ -30,7 +30,7 @@
 }
 
 .tab_expedscorer .control_row.row1 .control_box {
-  height: 160px;
+  min-height: 160px;
 }
 
 .tab_expedscorer .control_box .content button:hover {
@@ -52,6 +52,7 @@
 
 .tab_expedscorer .control_box.world {
   width: 110px;
+  padding-bottom: 5px;
 }
 
 .tab_expedscorer .control_box.world label {
