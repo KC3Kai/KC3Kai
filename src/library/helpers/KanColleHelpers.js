@@ -8193,7 +8193,7 @@ var PS = {};
           return income(350)(0)(0)(0);
       };
       if (eId === 10) {
-          return income(0)(50)(0)(30);
+          return income(0)(50)(0)(40);
       };
       if (eId === 11) {
           return income(0)(0)(0)(250);
@@ -8214,10 +8214,10 @@ var PS = {};
           return income(500)(500)(200)(200);
       };
       if (eId === 17) {
-          return income(70)(70)(50)(0);
+          return income(70)(90)(50)(0);
       };
       if (eId === 18) {
-          return income(0)(0)(300)(100);
+          return income(0)(0)(300)(150);
       };
       if (eId === 19) {
           return income(400)(50)(50)(30);
@@ -8232,7 +8232,7 @@ var PS = {};
           return income(0)(10)(0)(0);
       };
       if (eId === 23) {
-          return income(0)(20)(0)(100);
+          return income(0)(50)(0)(130);
       };
       if (eId === 24) {
           return income(500)(0)(0)(150);
@@ -8280,7 +8280,7 @@ var PS = {};
           return income(420)(0)(200)(0);
       };
       if (eId === 39) {
-          return income(0)(30)(300)(0);
+          return income(0)(0)(300)(0);
       };
       if (eId === 40) {
           return income(300)(300)(0)(100);
@@ -8322,7 +8322,7 @@ var PS = {};
           return income(100)(500)(100)(200);
       };
       if (eId === 110) {
-          return income(0)(0)(10)(30);
+          return income(0)(0)(20)(30);
       };
       if (eId === 111) {
           return income(300)(200)(100)(0);
