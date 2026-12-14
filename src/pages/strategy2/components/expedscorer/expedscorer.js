@@ -32,6 +32,8 @@
   // presets of expeditions that might yield these items. (item2 included, without considering GS)
   const scoredExpedIdsWithItems = (itemIds) => scoredExpedIds().filter((eId) => Expedition.getExpedInfo(eId).winItems
     .some((winItem) => itemIds.includes(winItem[0])));
+  // the same order with in-game expedition screen: World 7 is between World 3 and 4
+  const worldOrder = (world) => (world === 7 ? 3.5 : world);
   const PRESETS = [
     {
       name: "all",
@@ -116,7 +118,7 @@
       computed: {
         worlds() {
           const infos = scoredExpedIds().map((eId) => Expedition.getExpedInfo(eId));
-          return [...new Set(infos.map((info) => info.world))].sort((a, b) => a - b).map((world) => ({
+          return [...new Set(infos.map((info) => info.world))].sort((a, b) => worldOrder(a) - worldOrder(b)).map((world) => ({
             world,
             expeds: infos.filter((info) => info.world === world).map((info) => ({
               id: info.id,

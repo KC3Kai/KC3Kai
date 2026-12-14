@@ -77,10 +77,12 @@
 			let jqControlRow1 = $(".control_row.row1", jqRoot);
 
 			// setup expedition checkboxes
+			// the same order with in-game expedition screen: World 7 is between World 3 and 4
+			let worldOrder = world => world === 7 ? 3.5 : world;
 			let scoredInfos = scoredExpedIds.map( eId => Expedition.getExpedInfo(eId) );
 			let worlds = scoredInfos.map( info => info.world )
 				.filter( (world, idx, arr) => arr.indexOf(world) === idx )
-				.sort( (a,b) => a - b );
+				.sort( (a,b) => worldOrder(a) - worldOrder(b) );
 			worlds.map( world => {
 				let jqBox = $(".control_box", factoryRoot).clone();
 				jqBox.data("world", world);
