@@ -9,12 +9,16 @@
 	let recommendedBlacklist = [22,29,30,31,33,34];
 	// monthly expeditions can not be run repeatedly, so they are not scored by income per hour
 	let scoredExpedIds = Expedition.allExpedIds.filter( x => !Expedition.getExpedInfo(x).monthly );
-	let bucketItemId = 1;
+	// presets of expeditions that might yield these items. (item2 included, without considering GS)
+	let scoredExpedIdsWithItems = itemIds => scoredExpedIds.filter( x => Expedition.getExpedInfo(x).winItems
+		.some( winItem => itemIds.indexOf(winItem[0]) !== -1 ));
 	let presets = {
 		"all": scoredExpedIds,
 		"recommended": scoredExpedIds.filter( x => recommendedBlacklist.indexOf(x) === -1),
-		"buckets": scoredExpedIds.filter( x => Expedition.getExpedInfo(x).winItems
-			.some( winItem => winItem[0] === bucketItemId )),
+		"buckets": scoredExpedIdsWithItems([1]),
+		"devmats": scoredExpedIdsWithItems([3]),
+		"torches": scoredExpedIdsWithItems([2]),
+		"boxes": scoredExpedIdsWithItems([10,11,12]),
 		"none": []
 	};
 

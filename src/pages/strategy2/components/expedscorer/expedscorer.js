@@ -29,7 +29,9 @@
   ];
   // monthly expeditions can not be run repeatedly, so they are not scored by income per hour
   const scoredExpedIds = () => Expedition.allExpedIds.filter((eId) => !Expedition.getExpedInfo(eId).monthly);
-  const BUCKET_ITEM_ID = 1;
+  // presets of expeditions that might yield these items. (item2 included, without considering GS)
+  const scoredExpedIdsWithItems = (itemIds) => scoredExpedIds().filter((eId) => Expedition.getExpedInfo(eId).winItems
+    .some((winItem) => itemIds.includes(winItem[0])));
   const PRESETS = [
     {
       name: "all",
@@ -44,8 +46,22 @@
     {
       name: "buckets",
       label: "Buckets",
-      ids: () => scoredExpedIds().filter((eId) => Expedition.getExpedInfo(eId).winItems
-        .some((winItem) => winItem[0] === BUCKET_ITEM_ID)),
+      ids: () => scoredExpedIdsWithItems([1]),
+    },
+    {
+      name: "devmats",
+      label: "Dev Mats",
+      ids: () => scoredExpedIdsWithItems([3]),
+    },
+    {
+      name: "torches",
+      label: "Torches",
+      ids: () => scoredExpedIdsWithItems([2]),
+    },
+    {
+      name: "boxes",
+      label: "Coin Boxes",
+      ids: () => scoredExpedIdsWithItems([10, 11, 12]),
     },
     {
       name: "none",

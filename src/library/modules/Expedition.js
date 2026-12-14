@@ -170,7 +170,8 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 		let rawInfo = ExpedInfo.findRawInfo(eId);
 		return {
 			id: info.id,
-			name: info.displayName,
+			// no leading zero like "01", to be the same with expedition id shown before
+			name: info.displayName.replace(/^0+(?=\d)/, ""),
 			world: rawInfo.api_maparea_id,
 			monthly: rawInfo.api_reset_type === 1,
 			timeInMin: info.timeInMin,
