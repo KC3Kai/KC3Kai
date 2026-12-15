@@ -21,12 +21,7 @@ KC3Strategy2.shipdropUtils = (() => {
    * @returns {?Object}
    */
   const loadRaw = () => {
-    let saved;
-    try {
-      saved = localStorage.getObject(SETTINGS_KEY);
-    } catch (error) {
-      return null;
-    }
+    const saved = localStorage.getObject(SETTINGS_KEY);
     return saved && typeof saved === "object" ? saved : null;
   };
 

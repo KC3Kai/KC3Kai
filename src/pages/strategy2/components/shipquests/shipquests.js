@@ -156,14 +156,7 @@
           };
         },
         sortBy(name) {
-          if (this.sorter.name === name) {
-            this.sorter.reverse = !this.sorter.reverse;
-          } else {
-            this.sorter = {
-              name,
-              reverse: false,
-            };
-          }
+          this.sorter = KC3Strategy2.utils.toggleSorter(this.sorter, name);
         },
         /** Quest tooltips are heavy, so build them on the first hover. */
         setupTooltips() {

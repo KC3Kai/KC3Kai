@@ -2,13 +2,7 @@
   "use strict";
   /* global KC3Strategy2 */
 
-  const readSavedFleets = () => {
-    try {
-      return JSON.parse(localStorage.savedFleets || "{}");
-    } catch (e) {
-      return {};
-    }
-  };
+  const readSavedFleets = () => localStorage.getObject("savedFleets") || {};
 
   KC3Strategy2.components.Fleet = KC3Strategy2.loadComponent(
     "components/fleet/fleet.html",
@@ -71,7 +65,7 @@
         }
         // Ensure localStorage has the part we need.
         if (typeof localStorage.savedFleets === "undefined") {
-          localStorage.savedFleets = JSON.stringify({});
+          localStorage.setObject("savedFleets", {});
         }
         this.savedFleets = readSavedFleets();
         this.refreshSavedFleets();
@@ -135,10 +129,7 @@
               params.set("id", this.expedQuery);
             }
           }
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute("fleet", params);
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("fleet", params);
         },
         executeSelectedView() {
           this.executeView(this.viewChoice);
@@ -344,7 +335,7 @@
           return fleetsObj;
         },
         persistSaved() {
-          localStorage.savedFleets = JSON.stringify(this.savedFleets);
+          localStorage.setObject("savedFleets", this.savedFleets);
         },
         refreshSavedFleets() {
           const names = this.savedNames;

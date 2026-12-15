@@ -22,7 +22,7 @@
         exportProfileData() {
           const exportObject = {};
           PROFILE_KEYS.forEach((key) => {
-            exportObject[key] = JSON.parse(localStorage[key] || "{}");
+            exportObject[key] = localStorage.getObject(key) || {};
           });
           let exportString = JSON.stringify(exportObject);
           exportObject.hash = exportString.hashCode();
@@ -33,7 +33,7 @@
         exportConfig() {
           const exportObject = {};
           SETTINGS_KEYS.forEach((key) => {
-            exportObject[key] = JSON.parse(localStorage[key] || "{}");
+            exportObject[key] = localStorage.getObject(key) || {};
           });
           PRIVATE_CONFIG_KEYS.forEach((key) => {
             delete exportObject.config[key];

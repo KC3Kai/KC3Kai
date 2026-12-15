@@ -50,7 +50,7 @@
         },
       },
       mounted() {
-        const maps = localStorage.getObject("maps") || {};
+        const maps = KC3Strategy2.utils.loadMaps();
         this.worlds = Utils.buildWorldOptions(maps, KC3Meta.eventWorldTerm());
         const requested = Number(KC3Strategy2.utils.parseRoute().params.get("world")) || 0;
         this.selectedWorld = this.worlds.some((world) => world.id === requested)
@@ -65,11 +65,7 @@
       methods: {
         /** Keep the hash in the `#eventstats?world=NN` form. */
         syncRoute() {
-          window.history.replaceState(
-            null,
-            "",
-            KC3Strategy2.utils.hashRoute("eventstats", { world: this.selectedWorld })
-          );
+          KC3Strategy2.utils.replaceRoute("eventstats", { world: this.selectedWorld });
         },
         onWorldChange(event) {
           const value = Number(event.target.value);
@@ -95,7 +91,7 @@
           this.loading = true;
 
           const world = this.selectedWorld;
-          const maps = localStorage.getObject("maps") || {};
+          const maps = KC3Strategy2.utils.loadMaps();
           const hqId = PlayerManager.hq.id;
           const stats = createStats();
           const sortieMap = new Map();

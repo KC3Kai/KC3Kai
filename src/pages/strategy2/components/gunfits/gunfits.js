@@ -93,9 +93,7 @@
         items: [],
       }),
       mounted() {
-        this.tests = localStorage.tsundb_gunfits !== undefined
-          ? JSON.parse(localStorage.tsundb_gunfits).tests
-          : [];
+        this.tests = (localStorage.getObject("tsundb_gunfits") || {}).tests || [];
         this.cancelLoad = KC3Strategy2.utils.afterPaint(() => {
           KC3ShipManager.load();
           KC3GearManager.load();

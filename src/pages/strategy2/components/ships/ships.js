@@ -14,15 +14,9 @@
         filterLayout: { type: Array, required: true },
       },
       data() {
-        let settings = {};
-        try {
-          settings = JSON.parse(localStorage.srShiplist || "{}");
-        } catch (e) {
-          settings = {};
-        }
         return {
           statsVisible: false,
-          settings,
+          settings: KC3Strategy2.utils.loadSettings("srShiplist"),
         };
       },
       methods: {
@@ -30,7 +24,7 @@
           this.statsVisible = !this.statsVisible;
         },
         saveSettings(settings) {
-          localStorage.srShiplist = JSON.stringify(settings);
+          localStorage.setObject("srShiplist", settings);
         },
         resetAll() {
           this.$refs.list.resetAll();

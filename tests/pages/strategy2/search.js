@@ -47,3 +47,21 @@ QUnit.test("compareWorld order", (assert) => {
   const worlds = [62, 5, "7", 1, 4, 3, 61, 6, 2];
   assert.deepEqual(worlds.sort(KC3Strategy2.utils.compareWorld), [1, 2, 3, "7", 4, 5, 6, 62, 61]);
 });
+
+QUnit.test("loadSettings merges saved over defaults", (assert) => {
+  const getObject = localStorage.getObject;
+  const saved = { k: { b: 3 } };
+  localStorage.getObject = (key) => saved[key] || null;
+  const defaults = { a: 1, b: 2 };
+  assert.deepEqual(KC3Strategy2.utils.loadSettings("k", defaults), { a: 1, b: 3 });
+  assert.deepEqual(KC3Strategy2.utils.loadSettings("none", defaults), { a: 1, b: 2 });
+  assert.deepEqual(defaults, { a: 1, b: 2 });
+  localStorage.getObject = getObject;
+});
+
+QUnit.test("toggleSorter reverses the same column", (assert) => {
+  const toggleSorter = KC3Strategy2.utils.toggleSorter;
+  assert.deepEqual(toggleSorter({ name: "a", reverse: false }, "a"), { name: "a", reverse: true });
+  assert.deepEqual(toggleSorter({ name: "a", reverse: true }, "a"), { name: "a", reverse: false });
+  assert.deepEqual(toggleSorter({ name: "a", reverse: true }, "b"), { name: "b", reverse: false });
+});

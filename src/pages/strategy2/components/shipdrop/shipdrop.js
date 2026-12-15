@@ -194,7 +194,7 @@
         this.world = Number(params.get("world")) || 0;
         this.map = Number(params.get("map")) || 0;
         this.maps = KC3Strategy2.utils.loadSortedMaps();
-        const saved = Utils.readSettings(localStorage.getObject("maps") || {});
+        const saved = Utils.readSettings(KC3Strategy2.utils.loadMaps());
         if (saved) {
           // Hash world/map win over the saved ones
           if ((!this.world || !this.map) && saved.world !== undefined) {
@@ -245,13 +245,10 @@
         },
         /** Put the world and map in the hash, without a remount. */
         syncRoute() {
-          const url = new URL(window.location.href);
-          url.search = "";
           const params = {};
           if (this.world) params.world = this.world;
           if (this.map) params.map = this.map;
-          url.hash = KC3Strategy2.utils.hashRoute("shipdrop", params);
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("shipdrop", params);
         },
         selectRank(index) {
           this.rankValue = index;

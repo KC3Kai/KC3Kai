@@ -259,14 +259,7 @@
           });
         },
         sortBy(name) {
-          if (this.sorter.name === name) {
-            this.sorter.reverse = !this.sorter.reverse;
-          } else {
-            this.sorter = {
-              name,
-              reverse: false,
-            };
-          }
+          this.sorter = KC3Strategy2.utils.toggleSorter(this.sorter, name);
         },
         pageLabel(index) {
           return KC3Meta.term("ShipListPageNoPattern").format(Math.ceil((1 + index) / 10));

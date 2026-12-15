@@ -65,12 +65,7 @@
 
   /** Squad names, without empty names or planes that no longer exist. */
   const loadCleanedSquadNames = () => {
-    let squadNames = {};
-    try {
-      squadNames = JSON.parse(localStorage.planes || "{}");
-    } catch (error) {
-      console.log("Unexpected plane names in storage: " + localStorage.planes, error);
-    }
+    const squadNames = localStorage.getObject("planes") || {};
     const isGearCached = KC3GearManager.count() > 0;
     Object.keys(squadNames).forEach((pkey) => {
       if (!squadNames[pkey]
@@ -78,7 +73,7 @@
         delete squadNames[pkey];
       }
     });
-    localStorage.planes = JSON.stringify(squadNames);
+    localStorage.setObject("planes", squadNames);
     return squadNames;
   };
 
@@ -233,10 +228,7 @@
         /** Shows another type in place, the route keeps the type. */
         showType(type) {
           this.typeId = type;
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute("aircraft", { type });
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("aircraft", { type });
         },
         /**
          * Switch to the previous or next type, wrapping around at both ends.
@@ -322,7 +314,7 @@
         },
         saveSquadName(rosterId, event) {
           this.squadNames["p" + rosterId] = event.target.value;
-          localStorage.planes = JSON.stringify(this.squadNames);
+          localStorage.setObject("planes", this.squadNames);
         },
         openGear(masterId) {
           KC3Strategy2.utils.gotoPage("mstgear", { id: masterId });

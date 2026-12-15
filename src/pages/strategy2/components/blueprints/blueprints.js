@@ -312,10 +312,7 @@
           if (this.hideUnlock) query.locked = 1;
           if (this.hideDupe) query.nodupe = 1;
           if (this.hideCompleted) query.nocompleted = 1;
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute("blueprints", query);
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("blueprints", query);
         },
         setViewType(viewType) {
           this.viewType = viewType;
@@ -327,11 +324,7 @@
           this.syncRoute();
         },
         sortBy(name) {
-          if (this.sorter.name === name) {
-            this.sorter.reverse = !this.sorter.reverse;
-          } else {
-            this.sorter = { name, reverse: false };
-          }
+          this.sorter = KC3Strategy2.utils.toggleSorter(this.sorter, name);
         },
         openShip(masterId) {
           KC3Strategy2.utils.gotoPage("mstship", { id: masterId });

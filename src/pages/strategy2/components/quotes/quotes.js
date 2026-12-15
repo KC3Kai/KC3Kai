@@ -164,10 +164,7 @@
           this.stopVoice();
           this.sourcesVisible = {};
           this.shipId = shipId;
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute("quotes", { id: shipId });
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("quotes", { id: shipId });
         },
         openShip() {
           KC3Strategy2.utils.gotoPage("mstship", { id: this.shipId });

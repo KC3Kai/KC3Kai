@@ -200,10 +200,7 @@
           if (this.dayPicked) params.day = this.dayName;
           if (this.helperId && !this.helperFollowsFleet) params.helper_id = this.helperId;
           if (this.gearId) params.gear_id = this.gearId;
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute("akashi", params);
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("akashi", params);
         },
         /** Filters stay on a day change; Alt-click also clears the gear filter. */
         showDay(day, event) {
@@ -302,7 +299,7 @@
         // #region PRIORITIES
 
         savePriorities() {
-          localStorage.srAkashiPriorities = JSON.stringify(this.priorities);
+          localStorage.setObject("srAkashiPriorities", this.priorities);
         },
         /** Item keeps its place until the list is sorted again. */
         togglePriority(itemId) {

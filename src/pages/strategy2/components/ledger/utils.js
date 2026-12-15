@@ -53,12 +53,7 @@ KC3Strategy2.ledgerUtils = (() => {
    * @returns {?{durationIndex: (number|undefined), rate: (number|undefined), scope: (boolean|undefined), filters: (number|undefined)}}
    */
   const readSettings = () => {
-    let saved;
-    try {
-      saved = localStorage.getObject(Constants.SETTINGS_KEY);
-    } catch (error) {
-      return null;
-    }
+    const saved = localStorage.getObject(Constants.SETTINGS_KEY);
     if (!saved || typeof saved !== "object") {
       return null;
     }

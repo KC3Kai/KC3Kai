@@ -886,10 +886,7 @@
               query[key] = params[key];
             }
           });
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute("gears", query);
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("gears", query);
           this.applyRoute(new URLSearchParams(query));
           this.scrollToItem();
         },

@@ -86,7 +86,7 @@
         this.ledgerTips = new Map();
         ConfigManager.load();
         this.itemsPerPage = Number(ConfigManager.sr_items_per_page) || KC3Strategy2.constants.PAGE_SIZE_DEFAULT;
-        this.maps = localStorage.getObject("maps") || {};
+        this.maps = KC3Strategy2.utils.loadMaps();
         this.worlds = Utils.eventWorlds(this.maps);
         const selection = Utils.applyRouteParams(
           KC3Strategy2.utils.parseRoute().params,
@@ -147,7 +147,7 @@
           localStorage.setObject(Constants.STORAGE_KEY, this.settings);
         },
         loadList() {
-          this.maps = localStorage.getObject("maps") || {};
+          this.maps = KC3Strategy2.utils.loadMaps();
           this.worlds = Utils.eventWorlds(this.maps);
           this.loadCount();
         },
@@ -245,10 +245,7 @@
           if (this.page > 1) {
             params.p = this.page;
           }
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute(this.mode, params);
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute(this.mode, params);
         },
         setPage(page) {
           this.loadPage(page);
