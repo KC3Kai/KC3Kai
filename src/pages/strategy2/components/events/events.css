@@ -25,7 +25,8 @@
   padding: 2px 10px;
 }
 
-.tab_events .clear-mode-select {
+.tab_events .clear-mode-select,
+.tab_events .world_dropdownmenu .gauge_select {
   padding: 2px 10px;
 }
 

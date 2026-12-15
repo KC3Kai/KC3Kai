@@ -9,10 +9,12 @@ KC3Strategy2.sortieLogConstants = (() => {
       regular: {
         world: 0,
         map: 0,
+        gauge: 0,
       },
       event: {
         world: 0,
         map: 0,
+        gauge: 0,
       },
       loadLedger: false,
       bossArrival: false,
@@ -20,6 +22,7 @@ KC3Strategy2.sortieLogConstants = (() => {
       evalShipState: true,
       evalYasen: false,
       clearMode: "all",
+      onlyDebuff: false,
     },
     // Row and batch helper buttons in display order.
     // `section` toggles the F/N/S panels; the rest toggle node detail sections.

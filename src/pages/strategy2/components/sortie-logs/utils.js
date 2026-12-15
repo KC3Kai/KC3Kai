@@ -110,9 +110,40 @@ KC3Strategy2.sortieLogUtils = (() => {
   };
 
   /**
+   * Gauge number of a sortie, or 0 when not recorded.
+   * Normal maps record it only before clear, and only when above 1.
+   * @param {Object} sortie - sortie record
+   * @param {string} mode - "maps" or "events"
+   * @returns {number}
+   */
+  const sortieGauge = (sortie, mode) => {
+    if (mode === "events") {
+      return (sortie.eventmap && sortie.eventmap.api_gauge_num) || 0;
+    }
+    if (!sortie.mapinfo || sortie.mapinfo.api_cleared === 1) {
+      return 0;
+    }
+    return sortie.mapinfo.api_gauge_num || 1;
+  };
+
+  /**
    * Sortie list filter, copied from the classic `sortieFilter`.
+   * Cheap property checks run first; the boss node scan runs last.
+   * @param {Object} sortie - sortie record
+   * @param {Object} settings - normalized `srMaps` settings
+   * @param {string} mode - "maps" or "events"
+   * @returns {boolean}
    */
   const filterSortie = (sortie, settings, mode) => {
+    // Gauge phase to keep, 0 = all
+    const gaugeNum = settings[mode === "events" ? "event" : "regular"].gauge;
+    if (gaugeNum > 0 && sortieGauge(sortie, mode) !== gaugeNum) {
+      return false;
+    }
+    if (mode === "events" && settings.onlyDebuff
+      && !(sortie.eventobj && sortie.eventobj.api_m_flag2)) {
+      return false;
+    }
     if (mode === "events") {
       if (settings.clearMode === "pre") {
         if (!sortie.eventmap || sortie.eventmap.api_cleared !== 0) {
@@ -394,6 +425,7 @@ KC3Strategy2.sortieLogUtils = (() => {
     applyRouteParams,
 
     eventWorlds,
+    sortieGauge,
     filterSortie,
 
     buildConsumption,

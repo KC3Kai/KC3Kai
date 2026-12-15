@@ -3,4 +3,8 @@
     <input type="checkbox" :id="item.id" :checked="settings[item.key]" :disabled="isDisabled(item)" @change="onToggle(item, $event)" />
     <span>{{ $t(item.label) }}</span>
   </label>
+  <select v-if="mode === 'maps' && gaugeCount > 1" class="gauge_select" :value="gaugeNum" @change="$emit('gauge', Number($event.target.value))">
+    <option :value="0">{{ $t('BattleHistoryPhaseAll') }}</option>
+    <option v-for="gauge in gauges" :key="gauge" :value="gauge">{{ gauge }}</option>
+  </select>
 </div>
