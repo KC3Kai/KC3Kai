@@ -978,7 +978,11 @@ KC3Strategy2.ledgerUtils = (() => {
    * @param {Object} maps - `localStorage.maps`.
    * @returns {Array} `{ value, label, classes, length, clear, max, allClear }`.
    */
-  const buildWorldOptions = (state, maps) => Object.keys(state.mapBuffer).map((world) => {
+  const buildWorldOptions = (state, maps) => Object.keys(state.mapBuffer).sort((world1, world2) => (
+    // "All worlds" (0) first
+    (Number(world1) ? 1 : 0) - (Number(world2) ? 1 : 0)
+    || KC3Strategy2.utils.compareWorld(world1, world2)
+  )).map((world) => {
     const isWildcard = !Number(world);
     const isEventMap = isWildcard || KC3Meta.isEventWorld(world);
     const isBasicMap = isWildcard || !KC3Meta.isEventWorld(world);

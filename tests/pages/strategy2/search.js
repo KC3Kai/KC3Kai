@@ -42,3 +42,8 @@ QUnit.test("pushRecent: newest first, no repeats, cut at max", function(assert) 
   assert.deepEqual(pushRecent(null, 4, 3), [4]);
   assert.deepEqual(pushRecent([1], 0, 3), [1]);
 });
+
+QUnit.test("compareWorld order", (assert) => {
+  const worlds = [62, 5, "7", 1, 4, 3, 61, 6, 2];
+  assert.deepEqual(worlds.sort(KC3Strategy2.utils.compareWorld), [1, 2, 3, "7", 4, 5, 6, 62, 61]);
+});

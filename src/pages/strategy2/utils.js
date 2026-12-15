@@ -260,31 +260,40 @@ KC3Strategy2.utils = (() => {
   // #region MAP PICKERS
 
   /**
-   * Maps from `localStorage.maps` in the classic picker order: regular worlds
-   * (world 7 after world 3), then event worlds, newest first.
+   * Compare worlds in the classic picker order: regular worlds (world 7 after world 3),
+   * then event worlds, newest first.
+   * @param {number|string} world1
+   * @param {number|string} world2
+   * @returns {number} sort order, for `Array.sort`
+   */
+  const compareWorld = (world1, world2) => {
+    const isEvent1 = KC3Meta.isEventWorld(world1);
+    const isEvent2 = KC3Meta.isEventWorld(world2);
+    if (isEvent1 !== isEvent2) {
+      return isEvent1 ? 1 : -1;
+    }
+    if (isEvent1) {
+      return Number(world2) - Number(world1);
+    }
+    // world 7 goes between world 3 and world 4
+    const rank = (world) => (Number(world) === 7 ? 3.5 : Number(world));
+    return rank(world1) - rank(world2);
+  };
+
+  /**
+   * Maps from `localStorage.maps` in the `compareWorld` order, then by map number.
    * @returns {Object} maps by `m<id>` key, in display order
    */
   const loadSortedMaps = () => {
     const maps = localStorage.getObject("maps") || {};
-    const regularMaps = Object.keys(maps).filter((id) => !KC3Meta.isEventWorld(id.slice(1, -1)));
-    const eventMaps = Object.keys(maps).filter((id) => KC3Meta.isEventWorld(id.slice(1, -1)));
     const result = {};
-    regularMaps.sort((id1, id2) => {
-      const m1 = id1.slice(-1), m2 = id2.slice(-1);
-      let w1 = id1.slice(1, -1), w2 = id2.slice(1, -1);
-      if (w1 === "7") w1 = "3.5";
-      if (w2 === "7") w2 = "3.5";
-      return Number(w1) - Number(w2) || Number(m1) - Number(m2);
-    }).forEach((id) => {
-      result[id] = maps[id];
-    });
-    eventMaps.sort((id1, id2) => {
-      const m1 = id1.slice(-1), m2 = id2.slice(-1);
-      const w1 = id1.slice(1, -1), w2 = id2.slice(1, -1);
-      return Number(w2) - Number(w1) || Number(m1) - Number(m2);
-    }).forEach((id) => {
-      result[id] = maps[id];
-    });
+    Object.keys(maps)
+      .sort((id1, id2) => compareWorld(id1.slice(1, -1), id2.slice(1, -1))
+        || Number(id1.slice(-1)) - Number(id2.slice(-1))
+      )
+      .forEach((id) => {
+        result[id] = maps[id];
+      });
     return result;
   };
 
@@ -539,6 +548,7 @@ KC3Strategy2.utils = (() => {
     afterTheme,
     pinList,
 
+    compareWorld,
     loadSortedMaps,
     mapPickerOptions,
 
