@@ -61,7 +61,7 @@ KC3改 is a feature-rich Chrome extension that helps you play [Kantai Collection
 KC3改 also runs on Firefox 142 or later. There is no Firefox store release yet, so you build and install it yourself.
 
 #### Build
-Run `npm install` once, then `npm run build:firefox`. It makes `build/kc3kai-firefox.xpi`.
+Run `npm install --allow-git="all"` once, then `npm run build:firefox`. It makes `build/kc3kai-firefox.xpi`.
 
 #### Install
 * **Test:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, and select the `.xpi`. Firefox removes it when it closes.
