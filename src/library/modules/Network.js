@@ -177,7 +177,8 @@ Listens to network history and triggers callback if game events happen
 		 * @returns {boolean} true if the message is for this panel
 		 */
 		isOwnTabMessage: function (message, sender) {
-			const senderTabId = sender.tab && sender.tab.id;
+			// On Firefox the embedded panel gets the game frame messages from the background, with tabId
+			const senderTabId = sender.tab ? sender.tab.id : message.tabId;
 			// API replies come only from the game frame (kcs2.js)
 			if (message.action === "kcsapi") {
 				return !!senderTabId && senderTabId === KC3GameTab.id;

@@ -431,7 +431,11 @@
     // Hotkeys forwarded from the game frame
     RMsg.addListener((request, sender, response) => {
       if (request.identifier !== "kc3_devtools" || request.action !== "hotkey") return false;
-      if (!sender.tab || sender.tab.id !== KC3GameTab.id) return false;
+      // On Firefox the embedded panel gets the game frame hotkeys from the background, with tabId
+      const senderTabId = sender.tab ? sender.tab.id : request.tabId;
+      if (!senderTabId || senderTabId !== KC3GameTab.id) {
+        return false;
+      }
       // An idle panel must not handle the hotkey a second time
       if (!KC3GameTab.isHost()) {
         return false;

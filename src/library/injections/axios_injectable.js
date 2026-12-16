@@ -4,6 +4,9 @@
 
   const msgResolvers = new Map();
 
+  /** Time to wait for the request verifier reply before the request goes unchecked */
+  const VERIFY_TIMEOUT_MS = 3000;
+
   const kcsApisToVerify = new Set([
     // 'api_port/port',
     'api_req_map/start',
@@ -73,6 +76,15 @@
     return new Promise((resolve) => {
       const id = `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
       msgResolvers.set(id, resolve);
+      // No host panel to answer: let the request go unchecked, never hang the game
+      setTimeout(() => {
+        if (!msgResolvers.has(id)) {
+          return;
+        }
+        msgResolvers.delete(id);
+        console.warn('No request verifier reply, request not checked', data.url);
+        resolve(null);
+      }, VERIFY_TIMEOUT_MS);
       window.postMessage({
         id,
         type: 'KCS_REQ_VERIFY:REQ',

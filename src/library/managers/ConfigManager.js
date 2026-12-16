@@ -194,7 +194,7 @@ Retrieves when needed to apply on components
 				dmm_customize     : true,
 				dmm_custom_css    : "",
 
-				pan_host        : "devtools",
+				pan_host        : this.isFirefox() ? "embed" : "devtools",
 				pan_embed_dock  : "bottom",
 				pan_theme       : "natsuiro",
 				pan_size        : "big",
@@ -424,8 +424,22 @@ Retrieves when needed to apply on components
 			}
 
 			/* Force Revert */
-			if(this.language == "troll")
+			if (this.language == "troll") {
 				this.resetValueOf('language');
+			}
+
+			// Firefox cannot host the panel in DevTools, e.g. a config restored from Chrome
+			if (this.isFirefox() && this.pan_host === "devtools") {
+				this.pan_host = "embed";
+			}
+		},
+
+		/**
+		 * Firefox has the `browser` namespace in every extension context, Chrome does not.
+		 * @returns {boolean} true on Firefox
+		 */
+		isFirefox : function(){
+			return typeof browser !== "undefined";
 		},
 
 		loadIfNecessary : function(){
