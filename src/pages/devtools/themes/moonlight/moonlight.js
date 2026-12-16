@@ -613,6 +613,7 @@
 		KC3ThemeUtils.addCommonControls();
 		KC3ThemeUtils.addToggleSounds();
 		KC3ThemeUtils.addFitScreen();
+		KC3ThemeUtils.followPanelScale();
 
 		// Button to pause the Taiha Alert sound
 		$(".module.controls .btn_alert_toggle").on("click", function () {

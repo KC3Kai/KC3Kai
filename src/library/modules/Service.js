@@ -879,11 +879,26 @@ See Manifest File [manifest.json] under "background" > "scripts"
 	Reload our ConfigManager as soon as possible on the key `config` changed,
 	Instead of explicitly invoking `load` method everywhere.
 	------------------------------------------*/
-	window.addEventListener("storage", function({type, key, timeStamp, url}) {
+	window.addEventListener("storage", function({type, key, timeStamp, url, oldValue}) {
 		//console.debug("storageEvent", {type, key, timeStamp, url});
 		if(key === ConfigManager.keyName()) {
+			const oldGameScale = JSON.parse(oldValue || "{}").api_gameScale;
 			ConfigManager.load();
 			console.debug("Reload ConfigManager caused by", (url || "").match(/\/\/[^\/]+\/([^\?]+)/)[1]);
+			// The game page cannot see this event, send it the new scale, see dmm_takeover.js
+			if(oldGameScale !== ConfigManager.api_gameScale) {
+				chrome.tabs.query({ url: "*://play.games.dmm.com/*" }, function(tabs){
+					tabs.forEach(tab => {
+						chrome.tabs.sendMessage(tab.id, {
+							action: "gameScale",
+							scale: ConfigManager.api_gameScale
+						}, () => {
+							// A DMM tab without the takeover script has no listener: ignore
+							void chrome.runtime.lastError;
+						});
+					});
+				});
+			}
 		}
 	});
 	
