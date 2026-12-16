@@ -35,12 +35,14 @@
     "grunt-webstore-upload": "git+https://github.com/KC3Kai/grunt-webstore-upload.git#master",
     "jquery": "^2.2.1",
     "load-grunt-tasks": "^3.5.2",
+    "pixi.js": "4.8.8",
     "qunit": "^2.24.1"
   },
   "scripts": {
     "test": "grunt test-src && grunt test-unit",
     "build": "grunt build",
-    "webstore": "grunt webstore"
+    "webstore": "grunt webstore",
+    "build:firefox": "grunt firefox"
   },
   "dependencies": {
     "babel-polyfill": "^6.23.0"

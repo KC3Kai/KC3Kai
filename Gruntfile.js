@@ -458,6 +458,16 @@ module.exports = function(grunt) {
 				cwd: 'misc/',
 				src: [ 'update-kc3kai.py', 'start-chrome-win.bat' ],
 				dest: './'
+			},
+			firefox: {
+				options: {
+					archive: 'build/kc3kai-firefox.xpi',
+					mode: 'zip'
+				},
+				expand: true,
+				cwd: 'build/release/',
+				src: [ '**/*' ],
+				dest: './'
 			}
 		},
 		webstore_upload: {
@@ -519,6 +529,17 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-contrib-compress');
 	grunt.loadNpmTasks('grunt-webstore-upload');
 	grunt.loadNpmTasks('grunt-modify-json');
+
+	// Firefox add-on id is for dev/local Firefox only; keep it out of the Chrome release
+	grunt.registerTask('manifest_no_gecko', () => {
+		if (grunt.option('firefox')) {
+			return;
+		}
+		const file = 'build/tmp/manifest.json';
+		const manifest = grunt.file.readJSON(file);
+		delete manifest.browser_specific_settings;
+		grunt.file.write(file, JSON.stringify(manifest, null, '\t'));
+	});
 	
 	grunt.registerTask('local', [
 		'clean:tmp',
@@ -542,7 +563,8 @@ module.exports = function(grunt) {
 		'clean:battlePrediction',
 	]);
 	
-	grunt.registerTask('build', [
+	/** Steps of the release build, shared by the Chrome and Firefox packages */
+	const buildTasks = [
 		'clean:tmp',
 		'clean:release',
 		'copy:tmpsrc',
@@ -557,6 +579,7 @@ module.exports = function(grunt) {
 		'htmlmin',
 		'modify_json:manifest_scripts',
 		'modify_json:manifest_info',
+		'manifest_no_gecko',
 		'jsonlint:build',
 		'json-minify',
 		'copy:processed',
@@ -566,7 +589,9 @@ module.exports = function(grunt) {
 		'concat:library',
 		'concat:strategy',
 		'clean:battlePrediction'
-	]);
+	];
+	
+	grunt.registerTask('build', buildTasks);
 	
 	grunt.registerTask('test-src', [
 		'jshint:src',
@@ -580,6 +605,37 @@ module.exports = function(grunt) {
 		'babel:testenv',
 		'qunit'
 	]);
+	
+	/** PIXI.js from cdnjs, which map markers (SR1 and SR2) loads at run time; same file as the pixi.js dev dependency */
+	const PIXI_CDN_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pixi.js/4.8.8/pixi.min.js';
+	
+	// AMO does not allow remote code: put the same PIXI.js file in the Firefox package,
+	// point map markers to it, and remove the remote script hosts from the CSP
+	grunt.registerTask('firefox_local_pixi', () => {
+		const release = 'build/release/';
+		grunt.file.copy('node_modules/pixi.js/dist/pixi.min.js', release + 'assets/js/pixi.min.js');
+		const files = grunt.file.expand({ cwd: release }, 'pages/**/*.js')
+			.filter(name => grunt.file.read(release + name).includes(PIXI_CDN_URL));
+		if (files.length === 0) {
+			grunt.fail.warn('No page loads ' + PIXI_CDN_URL + '; update PIXI_CDN_URL and the pixi.js version');
+		}
+		files.forEach(name => {
+			const code = grunt.file.read(release + name);
+			grunt.file.write(release + name, code.split(PIXI_CDN_URL).join('/assets/js/pixi.min.js'));
+		});
+		const manifestFile = release + 'manifest.json';
+		const manifest = grunt.file.readJSON(manifestFile);
+		manifest.content_security_policy = manifest.content_security_policy.replace(/ https:\/\/\S+/g, '');
+		grunt.file.write(manifestFile, JSON.stringify(manifest));
+		grunt.log.ok('PIXI.js bundled for ' + files.join(', ') + '; CSP: ' + manifest.content_security_policy);
+	});
+	
+	// Firefox package: the release build without JS minify (readable for review),
+	// with the add-on id kept, zipped as an .xpi
+	grunt.registerTask('firefox', () => {
+		grunt.option('firefox', true);
+		grunt.task.run(buildTasks.filter(task => task !== 'uglify').concat('firefox_local_pixi', 'compress:firefox'));
+	});
 	
 	grunt.registerTask('webstore', [
 		'compress:release',

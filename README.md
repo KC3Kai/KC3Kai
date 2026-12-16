@@ -57,6 +57,26 @@ KC3改 is a feature-rich Chrome extension that helps you play [Kantai Collection
 * Furthermore, we have more amazing things _planned for the future_ such as the ability to fully customize your layout via drag-drop information boxes, color pickers, etc.
 
 
+## Firefox
+KC3改 also runs on Firefox 142 or later. There is no Firefox store release yet, so you build and install it yourself.
+
+#### Build
+Run `npm install` once, then `npm run build:firefox`. It makes `build/kc3kai-firefox.xpi`.
+
+#### Install
+* **Test:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, and select the `.xpi`. Firefox removes it when it closes.
+* **Keep it:** the `.xpi` is not signed by Mozilla. Release Firefox refuses it with "This add-on could not be installed because it has not been verified". Use Firefox Developer Edition or Nightly, and do these steps once per profile:
+  1. Open `about:config`, and accept the warning.
+  2. Set `xpinstall.signatures.required` to `false`.
+  3. Open `about:addons` → gear icon → **Install Add-on From File…** → the `.xpi`.
+
+  The add-on stays after a restart. A newer `.xpi` installed the same way updates it in place, and keeps your data.
+
+#### Differences from Chrome
+* Firefox has no DevTools panel for extensions, so the panel host is `embed` (default) or `popup`. A saved `devtools` changes to `embed`.
+* To play through KCCacheProxy, use [KCProxifier](https://github.com/planetarian/KCProxifier) in HTTPS MITM mode. Its README tells how to set it up on Firefox.
+
+
 ## Features
 We can't possibly list all our features here. We recommend adding it to your chrome instead and try it yourself, but we can highlight a few useful things that might catch your attention:
 * Automatic **Region Cookies**

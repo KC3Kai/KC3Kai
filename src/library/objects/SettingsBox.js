@@ -173,6 +173,8 @@ To be dynamically used on the settings page
 				.clone()
 				.addClass( choiceClass )
 				.addClass( (options.choices[ctr][0]==ConfigManager[ self.config ])?"active":"" )
+				.toggleClass( "disabled", ConfigManager.isFirefox()
+					&& (options.disabled_firefox || []).includes(options.choices[ctr][0]) )
 				.attr("data-id", options.choices[ctr][0] )
 				.data("class", choiceClass )
 				.data("value", options.choices[ctr][0] )

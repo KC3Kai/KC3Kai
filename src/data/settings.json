@@ -531,7 +531,8 @@
                 ["devtools", "SettingsPanelHostDevtools"],
                 ["embed", "SettingsPanelHostEmbed"],
                 ["popup", "SettingsPanelHostPopup"]
-              ]
+              ],
+              "disabled_firefox": ["devtools"]
             }
           },
           {
