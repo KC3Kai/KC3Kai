@@ -1,0 +1,95 @@
+/* #region SIDEBAR */
+
+.settings-nav {
+  position: sticky;
+  top: 12px;
+  align-self: flex-start;
+  flex: 0 0 230px;
+  max-height: calc(100vh - 24px);
+  margin-top: 12px;
+  padding: 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 10px;
+  background: var(--settings-card);
+}
+
+.settings-nav-group {
+  margin-bottom: 4px;
+}
+
+/* Hover and the active state change only colors, so nothing moves */
+.settings-nav-head,
+.settings-nav-section {
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-nav-head {
+  padding: 5px 8px;
+  color: var(--settings-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.settings-nav-section {
+  padding: 4px 8px 4px 28px;
+  color: var(--settings-text);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.settings-nav-head:hover,
+.settings-nav-section:hover {
+  background: var(--settings-row);
+}
+
+/* Bootstrap underlines a link with focus, and a clicked link keeps it */
+.settings-nav-head:hover,
+.settings-nav-head:focus,
+.settings-nav-section:hover,
+.settings-nav-section:focus {
+  text-decoration: none;
+}
+
+.settings-nav-head:hover,
+.settings-nav-head.is-on,
+.settings-nav-section:hover,
+.settings-nav-section.is-on {
+  color: var(--settings-accent);
+}
+
+/* #endregion */
+
+/* #region SMALL SCREENS */
+
+/* The sidebar becomes a drawer, opened by the menu button */
+@media (max-width: 900px) {
+  .settings-nav {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    /* Chrome aligns a fixed box too: flex-start would size it to its content, not top to bottom */
+    align-self: stretch;
+    width: min(260px, 80vw);
+    max-height: none;
+    margin: 0;
+    border-radius: 0 10px 10px 0;
+    box-shadow: 4px 0 20px #0008;
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+  }
+
+  .settings-page.is-nav-open .settings-nav {
+    transform: none;
+  }
+}
+
+/* #endregion */

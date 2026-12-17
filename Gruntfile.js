@@ -349,6 +349,8 @@ module.exports = function(grunt) {
 						'!pages/strategy2/**',
 						'!pages/update/update.html',
 						'!pages/popup/popup.html',
+						'!pages/settings/settings.html',
+						'!pages/settings/components/**',
 					],
 					dest: 'build/tmp/'
 				}]
@@ -423,6 +425,12 @@ module.exports = function(grunt) {
 			},
 		},
 		qunit: {
+			options: {
+				puppeteer: {
+					// some tests load JSON files of the source tree
+					args: ['--allow-file-access-from-files']
+				}
+			},
 			all: [
 				'build/testenv/tests/**/*.html'
 			]

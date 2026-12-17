@@ -41,7 +41,7 @@
       icon: "../../assets/img/ui/menu/settings.png",
       name: "SettingsTitle",
       desc: "MenuSettingsDesc",
-      url: "../settings/settings.html",
+      url: "../settings/index.html",
       target: "kc3kai_settings",
     },
     {

@@ -711,7 +711,7 @@
 							link: KC3Meta.term("PanelReloadReminderLink"),
 							onClick: function(e){
 								(new RMsg("service", "openExtensionPage", {
-									path: "pages/settings/settings.html#panel"
+									path: "pages/settings/index.html#panel"
 								})).execute();
 								return false;
 							}
