@@ -49,14 +49,15 @@ QUnit.test("compareWorld order", (assert) => {
 });
 
 QUnit.test("loadSettings merges saved over defaults", (assert) => {
-  const getObject = localStorage.getObject;
+  // A property set on localStorage itself is stored as a string item, so stub the prototype
+  const getObject = Storage.prototype.getObject;
   const saved = { k: { b: 3 } };
-  localStorage.getObject = (key) => saved[key] || null;
+  Storage.prototype.getObject = (key) => saved[key] || null;
   const defaults = { a: 1, b: 2 };
   assert.deepEqual(KC3Strategy2.utils.loadSettings("k", defaults), { a: 1, b: 3 });
   assert.deepEqual(KC3Strategy2.utils.loadSettings("none", defaults), { a: 1, b: 2 });
   assert.deepEqual(defaults, { a: 1, b: 2 });
-  localStorage.getObject = getObject;
+  Storage.prototype.getObject = getObject;
 });
 
 QUnit.test("toggleSorter reverses the same column", (assert) => {
