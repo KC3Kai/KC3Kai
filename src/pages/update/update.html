@@ -1,84 +1,67 @@
-<!DOCTYPE html>
-<html>
-	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-		<!-- @nonbuildstart -->
-		<link href="../../assets/css/bootstrap.css" rel="stylesheet" type="text/css">
-		<!-- @nonbuildend -->
-		<link href="../../assets/css/global.css" rel="stylesheet" type="text/css">
-		<link href="update.css" rel="stylesheet" type="text/css">
-		<title class="i18n">PageUpdateTitle</title>
-		<link rel="shortcut icon" href="../../assets/img/logo/48.png" type="image/x-icon" />
-		<base target="_blank" />
-	</head>
-	<body>
-		<!-- CONTENTS -->
-		<div id="header">
-			<div class="logo"><img src="../../assets/img/logo/32.png" /></div>
-			<div class="title i18n">PageUpdateTitle</div>
-			<a href="https://github.com/KC3Kai/KC3Kai/wiki/Updating" target="_blank" class="howToUpdateBtn i18n">PageUpdateHowToManual</a>
-		</div>
-		
-		<div id="updateReady" class="notice">
-			<div class="updateReadyTitle noticeTitle">
-				<span class="i18n">Version</span>
-				<span class="num"></span>
-				<span class="i18n">UpdateAvailableNow</span>
-			</div>
-			<div class="updateReadyText noticeText i18n">PageUpdateReadyText</div>
-			<div class="updateReadyButtons">
-				<div id="restartNow" class="updateReadyButton i18n hover">PageUpdateRestartNow</div>
-				<div id="restartLater" class="updateReadyButton i18n hover">PageUpdateRestartLater</div>
-				<div class="clear"></div>
-			</div>
-		</div>
-		
-		<div id="installed" class="notice">
-			<div class="installedTitle noticeTitle i18n">InstalledTitle</div>
-			<div class="installedText noticeText i18n">InstalledText</div>
-		</div>
-		
-		<div id="updated" class="notice">
-			<div class="updatedTitle noticeTitle i18n">UpdatedTitle</div>
-			<div class="updatedText noticeText i18n">UpdatedText</div>
-		</div>
-		
-		<div id="versions">
-			<div id="versionList">
-				<div class="loading"><img /></div>
-			</div>
-			<div id="versionText">
-				<div class="title"></div>
-				<div class="link"><a target="_blank"></a></div>
-				<div class="desc"></div>
-			</div>
-			<div class="clear"></div>
-		</div>
-		
-		<div id="factory">
-			
-			<div class="versionPR hover">
-				<div class="versionStatus"></div>
-				<div class="versionIcon"><img/></div>
-				<div class="versionName"></div>
-				<div class="versionDate"></div>
-				<div class="installed i18n">PageUpdateInstalled</div>
-				<div class="clear"></div>
-			</div>
-			
-		</div>
-		
-		<script type="text/javascript" src="../../assets/js/global.js"></script>
-		<script type="text/javascript" src="../../assets/js/markdown.min.js"></script>
-		<!-- @nonbuildstart -->
-		<script type="text/javascript" src="../../assets/js/jquery.min.js"></script>
-		<script type="text/javascript" src="../../library/managers/ConfigManager.js"></script>
-		<!-- @nonbuildend -->
-		<!-- @buildimportjs ../../library/objects.js -->
-		<!-- @buildimportjs ../../library/managers.js -->
-		<script type="text/javascript" src="../../library/modules/Meta.js"></script>
-		<script type="text/javascript" src="../../library/modules/Translation.js"></script>
-		<script type="text/javascript" src="update.js"></script>
-		
-	</body>
-</html>
+<div class="update-page">
+  <header class="update-header">
+    <img class="update-logo" src="../../assets/img/logo/32.png" />
+    <h1 class="update-title">{{ $t("PageUpdateTitle") }}</h1>
+    <a class="update-manual" href="https://github.com/KC3Kai/KC3Kai/wiki/Updating">{{ $t("PageUpdateHowToManual") }}</a>
+  </header>
+
+  <section v-if="updateAvailable" class="update-notice update-notice-ready">
+    <div class="update-notice-title">
+      {{ $t("Version") }} {{ updateAvailable }} {{ $t("UpdateAvailableNow") }}
+    </div>
+    <div>{{ $t("PageUpdateReadyText") }}</div>
+    <div class="update-notice-buttons">
+      <button type="button" @click="reloadExtension">{{ $t("PageUpdateRestartNow") }}</button>
+      <button type="button" @click="updateAvailable = null">{{ $t("PageUpdateRestartLater") }}</button>
+    </div>
+  </section>
+
+  <section v-if="notice === 'installed'" class="update-notice">
+    <div class="update-notice-title">{{ $t("InstalledTitle") }}</div>
+    <div>{{ $t("InstalledText") }}</div>
+  </section>
+
+  <section v-if="notice === 'updated'" class="update-notice">
+    <div class="update-notice-title">{{ $t("UpdatedTitle") }}</div>
+    <div>{{ $t("UpdatedText") }}</div>
+  </section>
+
+  <main class="update-versions">
+    <nav class="update-list">
+      <img v-if="loading" class="update-loading" src="../../assets/img/ui/indicator.svg" />
+      <div v-if="cachedAt" class="update-error">
+        Cached at {{ formatTime(cachedAt) }}: {{ error }}
+      </div>
+      <div v-else-if="error" class="update-error">
+        {{ error }} <a :href="listUrl">{{ listUrl }}</a>
+      </div>
+      <button
+        v-for="release in releases"
+        :key="release.number"
+        type="button"
+        class="update-release"
+        :class="{
+          'is-active': release === selected,
+          'is-pending': !release.mergedAt,
+          'is-up-to-date': release.upToDate,
+        }"
+        @click="selected = release"
+      >
+        <img class="update-release-icon" :src="releaseIcon(release)" />
+        <span class="update-release-text">
+          <span class="update-release-name">{{ release.title }}</span>
+          <span class="update-release-date">{{ releaseDate(release) }}</span>
+        </span>
+        <span v-if="release.installed" class="update-release-badge">{{ $t("PageUpdateInstalled") }}</span>
+      </button>
+    </nav>
+
+    <article class="update-detail">
+      <template v-if="selected">
+        <h2 class="update-detail-title">{{ selected.title }}</h2>
+        <a class="update-detail-link" :href="selected.link">{{ selected.link }}</a>
+        <div class="update-detail-body" v-html="selectedHtml"></div>
+      </template>
+    </article>
+  </main>
+</div>

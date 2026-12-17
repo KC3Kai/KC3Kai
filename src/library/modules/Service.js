@@ -26,10 +26,10 @@ See Manifest File [manifest.json] under "background" > "scripts"
 	switch (ConfigManager.updateNotification) {
 		case 2: // Open update status page
 			if (typeof localStorage.kc3version == "undefined"){
-				window.open("../../pages/update/update.html#installed", "kc3_update_page");
+				window.open("../../pages/update/index.html#installed", "kc3_update_page");
 			} else {
 				if (localStorage.kc3version != chrome.runtime.getManifest().version) {
-					window.open("../../pages/update/update.html#updated", "kc3_update_page");
+					window.open("../../pages/update/index.html#updated", "kc3_update_page");
 				}
 			}
 			break;
@@ -876,7 +876,7 @@ See Manifest File [manifest.json] under "background" > "scripts"
 				chrome.windows.getCurrent(null, function(cwindow){
 					chrome.tabs.create({
 						windowId: cwindow.id,
-						url: chrome.runtime.getURL("pages/update/update.html"),
+						url: chrome.runtime.getURL("pages/update/index.html"),
 						active: false
 					});
 				});
@@ -901,7 +901,7 @@ See Manifest File [manifest.json] under "background" > "scripts"
 	// Chrome Desktop Notifications: Box Click
 	chrome.notifications.onClicked.addListener(function(notificationId){
 		if (notificationId == "kc3kai_update") {
-			window.open("../../pages/update/update.html", "kc3_update_page");
+			window.open("../../pages/update/index.html", "kc3_update_page");
 			chrome.notifications.clear("kc3kai_update");
 		}
 	});

@@ -240,7 +240,7 @@ module.exports = function(grunt) {
 						"name": "KanColle Command Center 改",
 						"browser_action": {
 							"default_icon": "assets/img/logo/19.png",
-							"default_popup": "pages/popup/popup.html"
+							"default_popup": "pages/popup/index.html"
 						}
 					}
 				},
@@ -347,6 +347,8 @@ module.exports = function(grunt) {
 						'pages/**/*.html',
 						// Vue templates: the minifier cannot parse `@` attributes, and Vue keeps whitespace
 						'!pages/strategy2/**',
+						'!pages/update/update.html',
+						'!pages/popup/popup.html',
 					],
 					dest: 'build/tmp/'
 				}]
