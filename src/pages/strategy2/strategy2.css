@@ -7,6 +7,11 @@ html {
   overflow-y: scroll;
 }
 
+/* The theme loads before Vue mounts; hide the raw template until then. */
+[v-cloak] {
+  display: none !important;
+}
+
 /* Fit narrow windows instead of forcing the theme's 800px wrapper. */
 @media (max-width: 849px) {
   body #wrapper {

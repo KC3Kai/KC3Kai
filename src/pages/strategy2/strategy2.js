@@ -137,9 +137,8 @@
     RemodelDb.init();
     WhoCallsTheFleetDb.init("../../");
 
-    const themeName = ConfigManager.sr_theme || "dark";
-    KC3Strategy2.utils.appendStyle(`../strategy/themes/${themeName}.css`, "themeCSS");
-    $("body").addClass(themeName);
+    // The theme stylesheet is loaded by theme-boot.js in the head
+    $("body").addClass(ConfigManager.sr_theme || "dark");
 
     if (ConfigManager.sr_auto_width) {
       KC3Strategy2.utils.appendStyle("../strategy/themes/wider.css", "widerCSS");

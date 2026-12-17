@@ -89,12 +89,15 @@
     <link href="components/mapmarkers/mapmarkers.css" rel="stylesheet" type="text/css">
     <link href="components/storage/storage.css" rel="stylesheet" type="text/css">
 
+    <!-- Theme before the first paint -->
+    <script type="text/javascript" src="theme-boot.js"></script>
+
     <title>KC3改 Strategy Room</title>
     <link rel="shortcut icon" href="../../assets/img/logo/48.png" type="image/x-icon" />
   </head>
 
   <body class="xhidden">
-    <div id="wrapper">
+    <div id="wrapper" v-cloak>
       <div id="error" class="alert alert-danger" v-if="!masterAvailable" style="display:block">{{ $t('FirstRunMessage') }}</div>
       <div id="body">
         <div id="menu">
