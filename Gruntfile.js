@@ -349,6 +349,8 @@ module.exports = function(grunt) {
 						'!pages/strategy2/**',
 						'!pages/update/update.html',
 						'!pages/popup/popup.html',
+						'!pages/settings/settings.html',
+						'!pages/settings/components/**',
 					],
 					dest: 'build/tmp/'
 				}]
@@ -423,6 +425,15 @@ module.exports = function(grunt) {
 			},
 		},
 		qunit: {
+			options: {
+				puppeteer: {
+					// some tests load JSON files of the source tree;
+					// these args replace the task defaults, so keep its CI flag:
+					// the Chrome sandbox does not work on the CI runners
+					args: ['--allow-file-access-from-files']
+						.concat((process.env.CHROMIUM_FLAGS || (process.env.CI ? '--no-sandbox' : '')).split(' ').filter(Boolean))
+				}
+			},
 			all: [
 				'build/testenv/tests/**/*.html'
 			]

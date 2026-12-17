@@ -5,7 +5,7 @@
 	"description": "Kantai Collection Game Viewer and Helper",
 	"version": "35.9.1",
 	"devtools_page": "pages/devtools/init.html",
-	"options_page": "pages/settings/settings.html",
+	"options_page": "pages/settings/index.html",
 	"icons": {
 		"16": "assets/img/logo/16.png",
 		"48": "assets/img/logo/48.png",
