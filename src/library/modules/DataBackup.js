@@ -14,6 +14,27 @@
 	};
 
 	/**
+	 * Free a download's blob URL when the download ends: Firefox still reads the URL after the
+	 * `downloads.download` callback, so a free in the callback saves nothing.
+	 * @param {number} downloadId - id from `downloads.download`; undefined when it did not start
+	 * @param {string} url - blob URL of the download
+	 */
+	const revokeWhenDone = (downloadId, url) => {
+		if (downloadId === undefined) {
+			URL.revokeObjectURL(url);
+			return;
+		}
+		const listener = delta => {
+			if (delta.id !== downloadId || !delta.state || delta.state.current === "in_progress") {
+				return;
+			}
+			chrome.downloads.onChanged.removeListener(listener);
+			URL.revokeObjectURL(url);
+		};
+		chrome.downloads.onChanged.addListener(listener);
+	};
+
+	/**
 	 * Read-only folder from a folder input, for browsers without `showDirectoryPicker` (Firefox).
 	 * Has the methods of a directory handle that the backup v2 restore uses.
 	 * @returns {Promise<Object>} rejects with AbortError when the picker is closed
@@ -62,12 +83,14 @@
 						},
 						// ponytail: the whole file stays in memory until close; fine for one table at a time
 						close: () => new Promise((resolve, reject) => {
+							const url = URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" }));
 							chrome.downloads.download({
-								url: URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" })),
+								url,
 								filename: `${folder}/${name}`,
 								conflictAction: "uniquify",
 								saveAs: false,
 							}, downloadId => {
+								revokeWhenDone(downloadId, url);
 								if (chrome.runtime.lastError) {
 									reject(new Error(chrome.runtime.lastError.message));
 									return;
@@ -165,6 +188,7 @@
 					conflictAction: "uniquify"
 				}, function(downloadId){
 					downloadItemId = downloadId;
+					revokeWhenDone(downloadId, objurl);
 				});
 				callback();
 			});//transaction
