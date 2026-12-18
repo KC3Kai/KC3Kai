@@ -247,95 +247,6 @@ module.exports = function(grunt) {
 				files: {
 					'build/tmp/manifest.json': ['build/tmp/manifest.json'],
 				}
-			},
-			manifest_scripts: {
-				options: {
-					fields: {
-						"background": {
-							"scripts": [
-								"assets/js/global.js",
-								"assets/js/dexie.min.js",
-								"library/objects.js",
-								"library/managers.js",
-								"library/modules/ChromeSync.js",
-								"library/modules/QuestSync/Sync.js",
-								"library/modules/QuestSync/Background.js",
-								"library/modules/Database.js",
-								"library/modules/Log/Log.js",
-								"library/modules/Log/Background.js",
-								"library/modules/ImageExport.js",
-								"library/modules/Master.js",
-								"library/modules/RemodelDb.js",
-								"library/modules/Meta.js",
-								"library/modules/Translation.js",
-								"library/helpers/StrategyRoomHelper.js",
-								"library/modules/Service.js"
-							]
-						},
-						"content_scripts": [
-							{
-								"matches": ["*://*.dmm.com/*"],
-								"js": ["library/injections/cookie.js"],
-								"run_at": "document_end",
-								"all_frames": true
-							},
-							{
-								"matches": ["*://play.games.dmm.com/game/kancolle*"],
-								"css": [
-									"library/injections/dmm.css"
-								],
-								"js": [
-									"assets/js/global.js",
-									"library/objects.js",
-									"library/managers.js",
-									"library/modules/Log/Log.js",
-									"library/modules/Log/Messaging.js",
-									"library/modules/Log/ContentScript.js",
-									"library/modules/ChromeSync.js",
-									"library/modules/QuestSync/Sync.js",
-									"library/modules/QuestSync/ContentScript.js",
-									"library/modules/Master.js",
-									"library/modules/Meta.js",
-									"library/modules/RemodelDb.js",
-									"library/modules/Translation.js",
-									"library/injections/hotkeys.js",
-									"library/injections/dmm_takeover.js",
-									"library/injections/dmm.js"
-								],
-								"run_at": "document_end",
-								"all_frames": true
-							},
-							{
-								"matches": [
-									"*://osapi.dmm.com/gadgets/*aid=854854*",
-									"*://osapi.games.dmm.com/gadgets/*aid=854854*",
-								],
-								"js": [
-									"assets/js/global.js",
-									"library/objects.js",
-									"library/injections/osapi.js"
-								],
-								"run_at": "document_end",
-								"all_frames": true
-							},
-							{
-								"matches": ["*://*/kcs2/index.php?api_root=/kcsapi*"],
-								"include_globs": ["*://*.kancolle-server.com/*", "*://192.168.1.*/*", "*://127.0.0.1/*"],
-								"js": [
-									"assets/js/global.js",
-									"library/objects.js",
-									"library/injections/hotkeys.js",
-									"library/injections/kcs2.js"
-								],
-								"run_at": "document_end",
-								"all_frames": true
-							}
-						],
-					}
-				},
-				files: {
-					'build/tmp/manifest.json': ['build/tmp/manifest.json'],
-				}
 			}
 		},
 		htmlmin: {
@@ -534,6 +445,29 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-webstore-upload');
 	grunt.loadNpmTasks('grunt-modify-json');
 
+	/**
+	 * Script paths of src/manifest.json for the release build, where some sources are merged
+	 * (see concat:global_js and concat:library). The source manifest stays the only list.
+	 */
+	grunt.registerTask('manifest_scripts', () => {
+		const file = 'build/tmp/manifest.json';
+		const manifest = grunt.file.readJSON(file);
+		const releasePath = (path) => {
+			if (path === 'assets/js/jquery.min.js') {
+				return 'assets/js/global.js';
+			}
+			const merged = path.match(/^library\/(objects|managers)\/[^/]+\.js$/);
+			return merged ? `library/${merged[1]}.js` : path;
+		};
+		// Keep the first of the paths that become the same file
+		const releasePaths = (paths) => [...new Set(paths.map(releasePath))];
+		manifest.background.scripts = releasePaths(manifest.background.scripts);
+		manifest.content_scripts.forEach((script) => {
+			script.js = releasePaths(script.js);
+		});
+		grunt.file.write(file, JSON.stringify(manifest, null, '\t'));
+	});
+
 	// Firefox add-on id is for dev/local Firefox only; keep it out of the Chrome release
 	grunt.registerTask('manifest_no_gecko', () => {
 		if (grunt.option('firefox')) {
@@ -554,7 +488,7 @@ module.exports = function(grunt) {
 		'cssmin',
 		'string-replace:allhtml',
 		'htmlmin',
-		'modify_json:manifest_scripts',
+		'manifest_scripts',
 		'jsonlint:build',
 		'json-minify',
 		'copy:processed',
@@ -581,7 +515,7 @@ module.exports = function(grunt) {
 		'uglify',
 		'string-replace:allhtml',
 		'htmlmin',
-		'modify_json:manifest_scripts',
+		'manifest_scripts',
 		'modify_json:manifest_info',
 		'manifest_no_gecko',
 		'jsonlint:build',
