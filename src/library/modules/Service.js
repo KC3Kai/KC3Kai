@@ -671,7 +671,7 @@ See Manifest File [manifest.json] under "background" > "scripts"
 		// so pass the game frame messages on to the panel embedded in the game page (see KC3Network.isOwnTabMessage).
 		// A popup panel is in its own window, so it gets them directly.
 		const relayToEmbed = !!sender.tab
-			&& !!chrome.runtime.getBrowserInfo
+			&& BrowserHelper.isFirefox()
 			&& ConfigManager.pan_host === "embed";
 		// kc3_devtools: the hotkeys pressed in the game page
 		if (relayToEmbed && (request.identifier === "kc3_panel" || request.identifier === "kc3_devtools")) {

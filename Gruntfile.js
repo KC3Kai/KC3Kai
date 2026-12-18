@@ -50,6 +50,7 @@ module.exports = function(grunt) {
 					'assets/swf/**',
 					'assets/js/*.js',
 					'!assets/js/jquery.min.js',
+					'!assets/js/bowser.min.js',
 					'!assets/js/KanColleHelpers.js'
 				],
 				dest: 'build/release/'
@@ -309,6 +310,8 @@ module.exports = function(grunt) {
 			global_js: {
 				src: [
 					'build/tmp/assets/js/jquery.min.js',
+					'build/tmp/assets/js/bowser.min.js',
+					'build/tmp/library/helpers/BrowserHelper.js',
 					'build/tmp/assets/js/global.js'
 				],
 				dest: 'build/release/assets/js/global.js'
@@ -452,8 +455,14 @@ module.exports = function(grunt) {
 	grunt.registerTask('manifest_scripts', () => {
 		const file = 'build/tmp/manifest.json';
 		const manifest = grunt.file.readJSON(file);
+		// Sources merged into global.js, see concat:global_js
+		const globalJsParts = [
+			'assets/js/jquery.min.js',
+			'assets/js/bowser.min.js',
+			'library/helpers/BrowserHelper.js',
+		];
 		const releasePath = (path) => {
-			if (path === 'assets/js/jquery.min.js') {
+			if (globalJsParts.includes(path)) {
 				return 'assets/js/global.js';
 			}
 			const merged = path.match(/^library\/(objects|managers)\/[^/]+\.js$/);

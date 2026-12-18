@@ -70,7 +70,7 @@
       headers: {
         "accept": "application/json",
         "content-type": "application/json",
-        "x-origin": ConfigManager.isFirefox() ? "KC3_FF" : "KC3",
+        "x-origin": BrowserHelper.isFirefox() ? "KC3_FF" : "KC3",
         "x-version": kc3version,
       },
       data: JSON.stringify(body),
