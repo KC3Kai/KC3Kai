@@ -90,8 +90,9 @@ Sample Usage:
 	};
 	
 	TMsg.prototype.execute = function(){
-		// Execute required Chrome APIs
-		chrome.tabs.sendMessage(this.tabId, this.params, this.callback);
+		// Send plain data as Chrome does (JSON): Firefox clones the message
+		// and refuses functions, such as the methods of a sent ConfigManager
+		chrome.tabs.sendMessage(this.tabId, JSON.parse(JSON.stringify(this.params)), this.callback);
 		return true; // for async callbacks
 	};
 
