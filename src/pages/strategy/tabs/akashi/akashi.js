@@ -522,7 +522,12 @@
 							}
 							// Only the first part of improvement opened by game, eg: up to +4
 							if(imp.maxLevel > 0 && imp.maxLevel < 6){
-								$(".eq_res_label.plus0_5", ResBox).html("&#x2605;+0~+{0}".format(imp.maxLevel - 1));
+								// Gears reached the max level can not be improved any more
+								const byLevel = (self.instances[itemId] || {}).byLevel || {};
+								const owned = Object.keys(byLevel).reduce((sum, level) => sum + (level < imp.maxLevel ? byLevel[level] : 0), 0);
+								$(".eq_res_label.plus0_5", ResBox).html("&#x2605;+0~+{0}".format(imp.maxLevel - 1))
+									.attr("title", owned).toggleClass("insufficient", !owned);
+								if(!owned) $(".eq_res_line.plus0_5", ResBox).addClass("insufficient");
 								$("<div/>").addClass("eq_res_line plus_level level_extras")
 									.append($("<div/>").addClass("eq_res_label").html("&nbsp;"))
 									.append($("<div/>").addClass("level_extra").append(

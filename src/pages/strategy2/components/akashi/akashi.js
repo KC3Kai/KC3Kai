@@ -468,15 +468,27 @@
             insufficient: [0, 1, 2, 3].some((index) => lastMaterial[index] < resArr[0][index]),
           };
           const hasUpgrade = imp.upgrade && imp.upgrade[0] > 0 && !!KC3Master.slotitem(imp.upgrade[0]);
+          // Costs unknown at all means improvement of these levels not opened by game yet
+          const isClosed = ([stars, label, index]) => stars === "6_9"
+            && !!resArr[index] && resArr[index][0] < 0 && resArr[index][2] < 0;
+          const closedLineCount = Constants.STAR_LINES.filter(isClosed).length;
           const lines = Constants.STAR_LINES
             .filter(([stars]) => stars !== "max" || hasUpgrade)
-            // Costs unknown at all means improvement of these levels not opened by game yet
-            .filter(([stars, label, index]) => stars !== "6_9"
-              || !(resArr[index] && resArr[index][0] < 0 && resArr[index][2] < 0))
+            .filter((starLine) => !isClosed(starLine))
             .map(([stars, label, index]) => this.starLine(itemId, stars, label, resArr[index] || []));
           // Only the first part of improvement opened by game, eg: up to +4
           if (imp.maxLevel > 0 && imp.maxLevel < 6 && lines[0]) {
             lines[0].label = "\u2605+0~+" + (imp.maxLevel - 1);
+            // Gears reached the max level can not be improved any more
+            const byLevel = (this.instances[itemId] || {}).byLevel || {};
+            const owned = Object.keys(byLevel)
+              .filter((level) => level < imp.maxLevel)
+              .reduce((sum, level) => sum + byLevel[level], 0);
+            lines[0].labelTitle = owned;
+            if (!owned) {
+              lines[0].labelInsufficient = true;
+              lines[0].insufficient = true;
+            }
             lines.splice(1, 0, {
               stars: "maxlevel",
               extras: [],
@@ -518,8 +530,10 @@
               stars: imp.upgrade[1] ? (imp.upgrade[1] >= 10 ? "max" : "+" + imp.upgrade[1]) : "",
             };
           }
-          // The max line counts as insufficient when there is no upgrade
-          const insufficientLines = lines.filter((line) => line.insufficient).length + (hasUpgrade ? 0 : 1);
+          // The max line counts as insufficient when there is no upgrade, so do lines of levels not opened
+          const insufficientLines = lines.filter((line) => line.insufficient).length
+            + (hasUpgrade ? 0 : 1)
+            + closedLineCount;
           return {
             reqShips,
             material,
