@@ -513,6 +513,7 @@
 		KC3ThemeUtils.addCommonControls();
 		KC3ThemeUtils.addToggleSounds();
 		KC3ThemeUtils.addFitScreen();
+		KC3ThemeUtils.followPanelScale();
 
 		// Taiha Alert toggle button
 		$(".module.controls .btn_alert_toggle").on("click", function (){

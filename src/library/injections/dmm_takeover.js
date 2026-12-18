@@ -34,6 +34,7 @@
 			chrome.runtime.onMessage.addListener(this.getGamescreenOffset());
 			chrome.runtime.onMessage.addListener(this.idleTimer());
 			chrome.runtime.onMessage.addListener(this.nextBlockShow());
+			chrome.runtime.onMessage.addListener(this.gameScale());
 		},
 
 		/* WINDOW KEEP FOCUS, NOT FLASH
@@ -168,8 +169,32 @@
 		--------------------------------------*/
 		resizeTimer: 0,
 		gameZoomScale: 1,
+		/**
+		 * Zoom the game by api_gameScale.
+		 * @param {number} scalePercent - api_gameScale, 100 if empty
+		 */
+		applyGameZoom: function(scalePercent){
+			this.gameZoomScale = (scalePercent || 100) / 100;
+			$("#area-game, #root > div > main").css("zoom", this.gameZoomScale);
+		},
+
+		/**
+		 * Listen to the background for a new api_gameScale, so it applies without a reload.
+		 */
+		gameScale: function(){
+			return (request, sender, response) => {
+				if(request.action != "gameScale") {
+					return true;
+				}
+				config.api_gameScale = request.scale;
+				this.applyGameZoom(request.scale);
+				// Run the background height fit and the frame size again
+				$(window).trigger("resize");
+			};
+		},
+
 		layout: function(){
-			this.gameZoomScale = (config.api_gameScale || 100) / 100;
+			this.applyGameZoom(config.api_gameScale);
 			$("body").addClass("kc3");
 			$("body").css({ margin:0, padding:0, 'min-width':0, 'min-height':0 });
 			$("#main-ntg").css({ position: 'static' });
@@ -180,8 +205,7 @@
 				width: 1200,
 				height: 720,
 				position: 'relative',
-				display: 'block',
-				zoom: this.gameZoomScale
+				display: 'block'
 			});
 			var altFontFamily = KC3Translation.getDefaultFontFamily(config.language);
 			if(altFontFamily) $("#area-game, #root > div > main").css("font-family", altFontFamily);

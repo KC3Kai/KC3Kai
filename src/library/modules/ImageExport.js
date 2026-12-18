@@ -172,7 +172,10 @@
         filename: path,
         conflictAction: 'uniquify',
       }, (downloadId) => {
-        downloadIdPathMap[downloadId] = path;
+        // Firefox has no onDeterminingFilename: the given filename is kept
+        if (chrome.downloads.onDeterminingFilename) {
+          downloadIdPathMap[downloadId] = path;
+        }
         cleanup();
         resolve({ downloadId, filename: path });
       });
@@ -198,8 +201,9 @@
 
   KC3ImageExport.registerDeterminingFilenameListener = function () {
     const { filenameSuggester } = KC3ImageExport;
-    if (!chrome.downloads.onDeterminingFilename.hasListener(filenameSuggester)) {
-      chrome.downloads.onDeterminingFilename.addListener(filenameSuggester);
+    const event = chrome.downloads.onDeterminingFilename;
+    if (event && !event.hasListener(filenameSuggester)) {
+      event.addListener(filenameSuggester);
     }
   };
 
@@ -210,7 +214,8 @@
     if (disableTimer) {
       clearTimeout(disableTimer);
     }
-    if (this.disableDownloadShelf) {
+    // Firefox has no download shelf API
+    if (this.disableDownloadShelf && chrome.downloads.setShelfEnabled) {
       chrome.downloads.setShelfEnabled(false);
       disableDone = true;
     }

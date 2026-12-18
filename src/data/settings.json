@@ -531,7 +531,8 @@
                 ["devtools", "SettingsPanelHostDevtools"],
                 ["embed", "SettingsPanelHostEmbed"],
                 ["popup", "SettingsPanelHostPopup"]
-              ]
+              ],
+              "disabled_firefox": ["devtools"]
             }
           },
           {
@@ -558,6 +559,15 @@
                 ["plain", "Plain"]
               ]
             }
+          },
+          {
+            "id": "pan_scale",
+            "name": "SettingsPanelScale",
+            "type": "small_text",
+            "bound": {
+              "type": "Number"
+            },
+            "options": {}
           },
           {
             "id": "pan_reloadreminder_start",

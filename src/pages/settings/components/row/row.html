@@ -32,7 +32,7 @@
         :key="choice[0]"
         type="button"
         :class="{ 'is-on': choice[0] == value }"
-        :disabled="setting.disabled"
+        :disabled="setting.disabled || isChoiceOff(choice[0])"
         @click="choose(choice[0])"
       >{{ $t(choice[1]) }}</button>
     </span>

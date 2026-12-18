@@ -177,7 +177,8 @@ Listens to network history and triggers callback if game events happen
 		 * @returns {boolean} true if the message is for this panel
 		 */
 		isOwnTabMessage: function (message, sender) {
-			const senderTabId = sender.tab && sender.tab.id;
+			// On Firefox the embedded panel gets the game frame messages from the background, with tabId
+			const senderTabId = sender.tab ? sender.tab.id : message.tabId;
 			// API replies come only from the game frame (kcs2.js)
 			if (message.action === "kcsapi") {
 				return !!senderTabId && senderTabId === KC3GameTab.id;
@@ -194,14 +195,18 @@ Listens to network history and triggers callback if game events happen
 		 */
 		fitEmbedHeight :function(){
 			const panelElement = document.querySelector(".wrapper") || document.body;
-			new ResizeObserver(() => {
+			const postHeight = () => {
 				window.parent.postMessage({
 					type: "KC3_PANEL:HEIGHT",
+					// The rect includes the pan_scale zoom, offsetHeight does not.
 					// ponytail: fixed 150px fits the theme loading screen while the wrapper is hidden,
 					// measure the loading elements if a theme needs more
-					height: Math.ceil(panelElement.offsetHeight) || 150,
+					height: Math.ceil(panelElement.getBoundingClientRect().height) || 150,
 				}, "https://play.games.dmm.com");
-			}).observe(panelElement);
+			};
+			new ResizeObserver(postHeight).observe(panelElement);
+			// A zoom change alone may not fire the observer, see KC3ThemeUtils.followPanelScale
+			window.addEventListener("kc3panelscale", postHeight);
 		},
 
 		/**

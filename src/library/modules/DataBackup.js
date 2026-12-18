@@ -13,6 +13,94 @@
 		return chunks;
 	};
 
+	/**
+	 * Read-only folder from a folder input, for browsers without `showDirectoryPicker` (Firefox).
+	 * Has the methods of a directory handle that the backup v2 restore uses.
+	 * @returns {Promise<Object>} rejects with AbortError when the picker is closed
+	 */
+	const pickInputFolder = () => new Promise((resolve, reject) => {
+		const input = document.createElement("input");
+		input.type = "file";
+		input.webkitdirectory = true;
+		input.addEventListener("change", () => {
+			const files = {};
+			// Files of the picked folder only, not of its subfolders
+			Array.from(input.files)
+				.filter(file => file.webkitRelativePath.split("/").length === 2)
+				.forEach(file => { files[file.name] = file; });
+			resolve({
+				requestPermission: () => Promise.resolve("granted"),
+				getFileHandle: name => files[name]
+					? Promise.resolve({ getFile: () => Promise.resolve(files[name]) })
+					: Promise.reject(new window.DOMException(`${name} not found in the folder`, "NotFoundError")),
+			});
+		});
+		input.addEventListener("cancel", () => reject(new window.DOMException("Folder picker closed", "AbortError")));
+		input.click();
+	});
+
+	/**
+	 * Write-only folder that saves each file as a download in a new backup folder,
+	 * for browsers without `showDirectoryPicker` (Firefox).
+	 * Has the methods of a directory handle that the full backup v2 export uses.
+	 * @returns {Object}
+	 */
+	const downloadFolder = () => {
+		const folder = ConfigManager.ss_directory.toSafeFilename(undefined, true)
+			+ "/Backup/"
+			+ ("[" + PlayerManager.hq.name + "] " + dateFormat("yyyy-mm-dd HH-MM-ss")).toSafeFilename();
+		return {
+			path: folder,
+			requestPermission: () => Promise.resolve("granted"),
+			getFileHandle: name => Promise.resolve({
+				createWritable: () => {
+					const parts = [];
+					return Promise.resolve({
+						write: data => {
+							parts.push(data);
+							return Promise.resolve();
+						},
+						// ponytail: the whole file stays in memory until close; fine for one table at a time
+						close: () => new Promise((resolve, reject) => {
+							chrome.downloads.download({
+								url: URL.createObjectURL(new Blob(parts, { type: "application/octet-stream" })),
+								filename: `${folder}/${name}`,
+								conflictAction: "uniquify",
+								saveAs: false,
+							}, downloadId => {
+								if (chrome.runtime.lastError) {
+									reject(new Error(chrome.runtime.lastError.message));
+									return;
+								}
+								resolve(downloadId);
+							});
+						}),
+					});
+				},
+			}),
+		};
+	};
+
+	/**
+	 * Folder for backup v2: the File System Access picker where it exists,
+	 * else a folder input to read, or downloads to write.
+	 * @param {boolean} write - true to export, false to restore
+	 * @returns {Promise<Object>} a directory handle, or a stand-in with the methods used here
+	 */
+	const pickFolder = write => {
+		if (window.showDirectoryPicker) {
+			return window.showDirectoryPicker();
+		}
+		if (!write) {
+			return pickInputFolder();
+		}
+		// Firefox cannot write to a picked folder, so ask before saving into the downloads folder
+		const folder = downloadFolder();
+		return confirm(`The backup will be saved in your downloads folder:\n${folder.path}\n\nContinue?`)
+			? Promise.resolve(folder)
+			: Promise.reject(Object.assign(new Error("Backup cancelled"), { name: "AbortError" }));
+	};
+
 	window.KC3DataBackup = {
 		saveData : function(elementkey,callback){//Save All Data to file, elementkey can be null
 			var fullDBData={};
@@ -66,8 +154,11 @@
 						chrome.downloads.onDeterminingFilename.removeListener(onetimeFilenameSuggester);
 					}
 				};
-				chrome.downloads.onDeterminingFilename.removeListener(onetimeFilenameSuggester);
-				chrome.downloads.onDeterminingFilename.addListener(onetimeFilenameSuggester);
+				// Firefox has no onDeterminingFilename: the given filename is kept
+				if(chrome.downloads.onDeterminingFilename) {
+					chrome.downloads.onDeterminingFilename.removeListener(onetimeFilenameSuggester);
+					chrome.downloads.onDeterminingFilename.addListener(onetimeFilenameSuggester);
+				}
 				chrome.downloads.download({
 					url: objurl,
 					filename: zipFilename,
@@ -287,8 +378,9 @@
 
 		// Backup v2 functions
 		saveDataToFolder: function (elementkey, callback, incremental = false) {
-			if (!window.showDirectoryPicker || navigator.chromeVersion < 86) {
-				alert("This feature is only supported by Chrome 86 and later");
+			if (incremental && !window.showDirectoryPicker) {
+				// Firefox: no folder access to read the old backup
+				alert("Incremental backup needs a browser with folder access, like Chrome. Please make a full backup.");
 				callback(true);
 				return;
 			}
@@ -355,7 +447,7 @@
 
 			console.time("saveData:total");
 			// Let user pick folder to dump DB data into
-			window.showDirectoryPicker()
+			pickFolder(true)
 				.then(dhandle => {
 					dhandle.requestPermission({ readwrite: true });
 
@@ -476,12 +568,6 @@
 		},
 
 		loadDataFromFolder: function(elementkey, callback) {
-			if (!window.showDirectoryPicker || navigator.chromeVersion < 86) {
-				alert("This feature is only supported by Chrome 86 and later");
-				callback(true);
-				return;
-			}
-
 			const ekex = $(elementkey).length > 0;
 			if (ekex) $(elementkey).html(`<div>== Import Progress ==</div>`);
 			const startTime = Date.now();
@@ -541,7 +627,7 @@
 			});
 			if (ekex) $(elementkey).append(`<div id="_timer">Elapsed time : 00:00:00</div>`);
 
-			window.showDirectoryPicker().then(dhandle => {
+			pickFolder(false).then(dhandle => {
 				dhandle.requestPermission({ read: true });
 				// Check if all files are present in dir
 				Promise.all(files.map(filename => dhandle.getFileHandle(filename))).then(() => {
@@ -675,12 +761,6 @@
 		 * @param {function} callback - called with (isError, errorMessage) when import completes
 		 */
 		loadDataFromFolder_2: function (elementkey, callback) {
-			if (!window.showDirectoryPicker || navigator.chromeVersion < 86) {
-				alert("This feature is only supported by Chrome 86 and later");
-				callback(true);
-				return;
-			}
-
 			const ekex = $(elementkey).length > 0;
 			if (ekex) $(elementkey).html(`<div>== Import Progress ==</div>`);
 			const startTime = Date.now();
@@ -742,7 +822,7 @@
 			if (ekex) $(elementkey).append(`<div id="_timer">Elapsed time : 00:00:00</div>`);
 
 			console.time("loadData:total");
-			window.showDirectoryPicker()
+			pickFolder(false)
 				.then(dhandle => {
 					dhandle.requestPermission({ read: true });
 					// Check if all files are present in dir
