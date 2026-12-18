@@ -4,7 +4,7 @@ QUnit.module("StrategyRoomHelper");
 	var r = function(tabPath, version) {
 		return StrategyRoomHelper.resolvePath(tabPath, version);
 	};
-	var SR2 = "pages/strategy2/strategy2.html";
+	var SR2 = "pages/strategy2/index.html";
 
 	QUnit.test("Helpers > StrategyRoomHelper > no version opens SR1", function(assert) {
 		assert.strictEqual(r("mstship-5", undefined), "pages/strategy/strategy.html#mstship-5");

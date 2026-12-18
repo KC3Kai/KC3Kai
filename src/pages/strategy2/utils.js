@@ -52,7 +52,7 @@ KC3Strategy2.utils = (() => {
    */
   const openPage = (pageId, params) => {
     chrome.tabs.create({
-      url: chrome.runtime.getURL("/pages/strategy2/strategy2.html") + hashRoute(pageId, params),
+      url: chrome.runtime.getURL("/pages/strategy2/index.html") + hashRoute(pageId, params),
       active: true,
     });
   };

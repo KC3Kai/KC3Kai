@@ -34,7 +34,7 @@
       name: "MenuStrategyName",
       suffix: " NEXT",
       desc: "MenuStrategyDesc",
-      url: "../strategy2/strategy2.html",
+      url: "../strategy2/index.html",
       target: "kc3kai_strategy2",
     },
     {
