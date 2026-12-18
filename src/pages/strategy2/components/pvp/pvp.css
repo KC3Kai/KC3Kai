@@ -4,11 +4,6 @@
   padding: 0 0 10px 0;
 }
 
-.tab_pvp .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_pvp .page_list {
   background: #f0f5ff;
   border-bottom: 1px solid #369;
@@ -216,9 +211,10 @@
   vertical-align: top;
 }
 
+/* Same place as SR1 (float right, right: -2px): on the box's right border */
 .tab_pvp .pvp_ship_ribbon {
   position: absolute;
-  right: 0;
+  right: -2px;
   top: 0;
   width: 8px;
   height: 32px;

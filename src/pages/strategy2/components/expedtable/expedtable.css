@@ -1,10 +1,5 @@
 /* #region PAGE */
 
-.tab_expedtable .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_expedtable .btn-secondary {
   color: #292b2c;
   background-color: #fff;

@@ -4,12 +4,14 @@
 	window.WhoCallsTheFleetDb = {
 		db: {},
 		expectedShipCount: 873,
-		expectedItemCount: 523,
+		expectedItemCount: 556,
 		init: function(repo) {
 			var self = this;
 			var loadAndParseDb = function(prefix, filename, expectedCount) {
 				var rawDb = $.ajax({
 					url : repo + 'data/' + filename,
+					// Firefox parses an unknown file type as XML and logs an error
+					mimeType: "text/plain",
 					async: false
 				}).responseText;
 

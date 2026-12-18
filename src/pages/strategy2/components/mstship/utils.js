@@ -6,6 +6,8 @@ KC3Strategy2.mstshipUtils = (() => {
 
   const Constants = KC3Strategy2.mstshipConstants;
 
+  // #region COMMON
+
   const ensureArray = (array) => Array.isArray(array) ? array : [array];
 
   const gearName = (id) => KC3Meta.gearName(KC3Master.slotitem(id).api_name);
@@ -114,6 +116,8 @@ KC3Strategy2.mstshipUtils = (() => {
     return availableTypes;
   };
 
+  // #endregion
+
   // #region EQUIPPABLE
 
   // order items by types asc first for better readability
@@ -148,9 +152,7 @@ KC3Strategy2.mstshipUtils = (() => {
       icon: KC3Meta.itemIcon(gearMst.api_type[3]),
       iconTitle: `[${gearId}]`,
       name: KC3Meta.gearName(gearMst.api_name),
-      star: exslotShip && exslotShip.minStars > 0
-        ? "\u2605" + (exslotShip.minStars >= 10 ? "m" : exslotShip.minStars)
-        : "",
+      star: KC3Strategy2.utils.starLabel(exslotShip && exslotShip.minStars),
     };
   };
 
@@ -549,9 +551,12 @@ KC3Strategy2.mstshipUtils = (() => {
   return {
     mergedShip,
     cgListTypes,
+
     buildEquippable,
+
     buildAaciList,
     buildGunfits,
+
     buildBonusList,
   };
 })();

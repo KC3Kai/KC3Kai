@@ -1,13 +1,5 @@
 <div class="tab_iconmaker">
-  <div class="page_title">
-    <span>Icon Maker</span>
-    <div class="page_help_btn hover" @click="helpVisible = !helpVisible">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title title="Icon Maker">
     <div class="help_q">Basic Usages:</div>
     <div class="help_a"><ul>
       <li>To start up, input the ID of a shipgirl first, her image URL will be auto generated.
@@ -22,7 +14,7 @@
       <li>To remove a reference or cropped icon, left click on it.</li>
       <li>To save a cropped icon, use `Save image as` in its context menu.</li>
     </ul></div>
-  </div>
+  </page-title>
 
   <!-- CONTENT -->
   <div class="page_padding">

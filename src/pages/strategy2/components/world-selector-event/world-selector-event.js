@@ -9,12 +9,19 @@
         worlds: { type: Array, required: true },
         world: { type: Number, required: true },
         clearMode: { type: String, required: true },
+        gaugeCount: { type: Number, default: 0 },
+        gaugeNum: { type: Number, default: 0 },
       },
       emits: [
         "update:world",
         "update:clearMode",
+        "update:gaugeNum",
       ],
       computed: {
+        /** Gauge numbers 1..gaugeCount for the phase select */
+        gauges() {
+          return Array.from({ length: this.gaugeCount }, (_, index) => index + 1);
+        },
         options() {
           return this.worlds.map((world) => ({
             id: world.id,

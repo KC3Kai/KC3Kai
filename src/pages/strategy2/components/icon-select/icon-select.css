@@ -1,0 +1,97 @@
+/* #region ICON SELECT */
+
+.icon_select {
+  position: relative;
+  outline: none;
+}
+
+.icon_select_box,
+.icon_select_option,
+.icon_select_child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 60px;
+  height: 32px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+.icon_select_box {
+  position: relative;
+}
+
+.icon_select:focus-visible .icon_select_box {
+  outline: 2px solid #4a90d9;
+}
+
+/* Sort frames (72x28, 70x40) scaled down to fit the box. */
+.icon_select_box img,
+.icon_select_option img,
+.icon_select_child img {
+  max-width: 52px;
+  max-height: 24px;
+}
+
+/* Text badge for options without an icon image (all, others). */
+.icon_select_text {
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.icon_select_caret {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  border-bottom: 0;
+}
+
+/* Opens under the box, above the item list; scrolls when taller than the screen. */
+.icon_select_list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 70vh;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Keep the full size in a long list; it scrolls instead of shrinking the options. */
+.icon_select_option {
+  flex-shrink: 0;
+}
+
+.icon_select_option.active,
+.icon_select_child.active {
+  border-color: #4a90d9;
+  background: rgba(74, 144, 217, 0.2);
+}
+
+/* Children of the hovered option, right of the list; wraps after 6. */
+.icon_select_row {
+  position: absolute;
+  z-index: 11;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(6 * 60px + 5 * 6px);
+  padding: 6px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* #endregion */

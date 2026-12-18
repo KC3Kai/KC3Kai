@@ -13,15 +13,6 @@ KC3Strategy2.arsenalHistoryConstants = (() => {
 
   return {
     RESOURCES,
-    PAGE_SIZES: [
-      50,
-      30,
-      25,
-      20,
-      15,
-      10,
-    ],
-    VISIBLE_PAGES: 9,
     DATE_TIME_OPTIONS: {
       year: "numeric",
       month: "short",
@@ -37,7 +28,6 @@ KC3Strategy2.arsenalHistoryConstants = (() => {
         help: "ConstructionHelp",
         wiki: "Strategy-Room%3A-Construction",
         database: "build",
-        itemsPerPage: 30,
         result: "ship",
         devmat: false,
         rscTitles: [
@@ -54,7 +44,6 @@ KC3Strategy2.arsenalHistoryConstants = (() => {
         help: "LargeShipConstrHelp",
         wiki: "Strategy-Room%3A-LSC",
         database: "lscs",
-        itemsPerPage: 30,
         result: "ship",
         devmat: true,
         rscTitles: [
@@ -71,7 +60,6 @@ KC3Strategy2.arsenalHistoryConstants = (() => {
         help: "DevelopmentHelp",
         wiki: "Strategy-Room%3A-Crafting",
         database: "devmt",
-        itemsPerPage: 25,
         result: "gear",
         devmat: false,
         rscTitles: [

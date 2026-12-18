@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global KC3Strategy2, Vue, ConfigManager, KC3Database, KC3QueueManager, KC3ImageBuilder */
+  /* global Vue, KC3Strategy2, ConfigManager, KC3Database, KC3QueueManager, KC3ImageBuilder, KC3Meta */
 
   const Constants = KC3Strategy2.sortieLogConstants;
   const Utils = KC3Strategy2.sortieLogUtils;
@@ -26,9 +26,11 @@
           worlds: [],
           selectedWorld: 0,
           selectedMap: 0,
+          /** Highest gauge among the selected map runs, noted by the last count */
+          maxGauge: 0,
           page: 1,
-          itemsPerPage: Constants.DEFAULT_PAGE_SIZE,
-          pageSizes: Constants.PAGE_SIZES,
+          itemsPerPage: KC3Strategy2.constants.PAGE_SIZE_DEFAULT,
+          pageSizes: KC3Strategy2.constants.PAGE_SIZES_MAPS,
           totalCount: 0,
           loading: false,
           sorties: [],
@@ -50,16 +52,41 @@
         isEvent() {
           return this.mode === "events";
         },
+        /** This page's part of the settings: "event" or "regular" */
+        settingsKey() {
+          return this.isEvent ? "event" : "regular";
+        },
+        /** Gauge phase to keep, 0 = all; saved with the page's world and map */
+        gaugeNum() {
+          return this.settings[this.settingsKey].gauge || 0;
+        },
         totalPages() {
           return Math.ceil(this.totalCount / this.itemsPerPage);
+        },
+        /**
+         * Gauge count of the selected map, 0 without a map. The most of: the map record
+         * (current maps only), the known gauge lists, the max gauge in its runs (old events).
+         */
+        gaugeCount() {
+          if (this.selectedMap <= 0) {
+            return 0;
+          }
+          const mapId = String(this.selectedWorld) + this.selectedMap;
+          const map = this.maps["m" + mapId] || {};
+          return Math.max(
+            map.gaugeNum || 0,
+            (KC3Meta.gauge(mapId) || []).length,
+            Object.keys(KC3Meta.eventGauge(mapId) || {}).length,
+            this.maxGauge
+          );
         },
       },
       created() {
         // Ledger tooltip per sortie id, kept across list reloads; not reactive
         this.ledgerTips = new Map();
         ConfigManager.load();
-        this.itemsPerPage = Number(ConfigManager.sr_items_per_page) || Constants.DEFAULT_PAGE_SIZE;
-        this.maps = localStorage.getObject("maps") || {};
+        this.itemsPerPage = Number(ConfigManager.sr_items_per_page) || KC3Strategy2.constants.PAGE_SIZE_DEFAULT;
+        this.maps = KC3Strategy2.utils.loadMaps();
         this.worlds = Utils.eventWorlds(this.maps);
         const selection = Utils.applyRouteParams(
           KC3Strategy2.utils.parseRoute().params,
@@ -67,6 +94,11 @@
           this.settings,
           this.worlds
         );
+        // The saved phase belongs to the saved map: drop it when the route picks another one
+        const saved = this.settings[this.settingsKey];
+        if (selection.world !== saved.world || selection.map !== saved.map) {
+          saved.gauge = 0;
+        }
         this.selectedWorld = selection.world;
         this.selectedMap = selection.map;
         this.page = selection.page;
@@ -115,7 +147,7 @@
           localStorage.setObject(Constants.STORAGE_KEY, this.settings);
         },
         loadList() {
-          this.maps = localStorage.getObject("maps") || {};
+          this.maps = KC3Strategy2.utils.loadMaps();
           this.worlds = Utils.eventWorlds(this.maps);
           this.loadCount();
         },
@@ -123,9 +155,9 @@
           return (sortie) => Utils.filterSortie(sortie, this.settings, this.mode);
         },
         rememberSelection() {
-          const key = this.mode === "events" ? "event" : "regular";
-          this.settings[key].world = this.selectedWorld;
-          this.settings[key].map = this.selectedMap;
+          const saved = this.settings[this.settingsKey];
+          saved.world = this.selectedWorld;
+          saved.map = this.selectedMap;
           this.saveSettings();
         },
         loadCount() {
@@ -133,18 +165,24 @@
           this.enterCount = request;
           this.loading = true;
           const filter = this.filter();
+          let maxGauge = 0;
           let query;
           if (this.selectedWorld === 0) {
             query = KC3Database.count_normal_sorties(filter);
           } else if (this.selectedMap === 0) {
             query = KC3Database.count_world(this.selectedWorld, filter);
           } else {
-            query = KC3Database.count_map(this.selectedWorld, this.selectedMap, filter);
+            // The count reads every run of the map anyway: note the max gauge on the way (no extra query)
+            query = KC3Database.count_map(this.selectedWorld, this.selectedMap, (sortie) => {
+              maxGauge = Math.max(maxGauge, Utils.sortieGauge(sortie, this.mode));
+              return filter(sortie);
+            });
           }
           query.then((count) => {
             if (request !== this.enterCount) {
               return;
             }
+            this.maxGauge = maxGauge;
             this.totalCount = count;
             if (this.totalPages === 0) {
               this.sorties = [];
@@ -207,16 +245,13 @@
           if (this.page > 1) {
             params.p = this.page;
           }
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute(this.mode, params);
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute(this.mode, params);
         },
         setPage(page) {
           this.loadPage(page);
         },
         setItemsPerPage(size) {
-          this.itemsPerPage = Number(size) || Constants.DEFAULT_PAGE_SIZE;
+          this.itemsPerPage = Number(size) || KC3Strategy2.constants.PAGE_SIZE_DEFAULT;
           this.page = 1;
           ConfigManager.load();
           ConfigManager.sr_items_per_page = this.itemsPerPage;
@@ -241,15 +276,28 @@
           this.saveSettings();
           this.loadCount();
         },
+        /**
+         * Keep only the runs on one gauge phase.
+         * @param {number} gaugeNum - 0 = all
+         */
+        onGauge(gaugeNum) {
+          this.settings[this.settingsKey].gauge = gaugeNum;
+          this.page = 1;
+          this.saveSettings();
+          this.loadCount();
+        },
+
         onWorld(world) {
           this.selectedWorld = Number(world) || 0;
           this.selectedMap = 0;
+          this.settings[this.settingsKey].gauge = 0;
           this.page = 1;
           this.rememberSelection();
           this.loadCount();
         },
         onMap(map) {
           this.selectedMap = Number(map) || 0;
+          this.settings[this.settingsKey].gauge = 0;
           this.page = 1;
           this.rememberSelection();
           this.loadCount();

@@ -1,4 +1,4 @@
-# BUILD AND DEPLOY PACKAGE ON WEBSTORE PUSH
+# BUILD AND PUBLISH A GITHUB RELEASE ON WEBSTORE PUSH
 name: CI Build
 
 on:
@@ -8,94 +8,67 @@ on:
 
 jobs:
   build:
-    name: Build and deploy
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      matrix:
-        node-version: [24.x]
-        os: [ubuntu-latest]
+    name: Build and release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
 
     steps:
     # PREPARE SOURCE CODES AND DEPENDENCIES
     - uses: actions/checkout@v7
       with:
         submodules: true
-    - name: Use node.js ${{ matrix.node-version }}
+    - name: Use node.js 24.x
       uses: actions/setup-node@v7
       with:
-        node-version: ${{ matrix.node-version }}
+        node-version: 24.x
     - name: Install dependencies
       timeout-minutes: 10
-      run: |
-        npm install
-    # ENSURE CODES TESTED SINCE JOBS RUN IN PARALLEL
+      run: npm install
+    # RUN LINT AND UNIT TESTS
     - name: Unit tests
       timeout-minutes: 10
       run: npm test
-    # BUILD CODES TO RELEASE
+    # BUILD ALL RELEASE PACKAGES
     - name: Get package version
-      # https://github.com/nyaayaya/package-version
-      uses: nyaayaya/package-version@v1
-      with:
-        path: 'package.json'
-    - name: Build release
-      timeout-minutes: 10
+      run: echo "VER=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+    - name: Build packages
+      timeout-minutes: 15
       run: |
         npx grunt build
         npx grunt compress:release
-        echo KC3Kai $PACKAGE_VERSION package: $GITHUB_WORKSPACE/build/release.zip
-    # PACKAGE AND DEPLOY TO CHROME WEBSTORE
-    # - name: Publish to webstore
-    #   timeout-minutes: 10
-    #   env:
-    #    WEBSTORE_CLIENT_ID: ${{ secrets.WEBSTORE_CLIENT_ID }}
-    #    WEBSTORE_CLIENT_SECRET: ${{ secrets.WEBSTORE_CLIENT_SECRET }}
-    #    WEBSTORE_REFRESH_TOKEN: ${{ secrets.WEBSTORE_REFRESH_TOKEN }}
-    #  run: grunt webstore_upload:kc3kai
-    # DEPLOY TO GITHUB RELEASES
-    - name: Push git tag
-      timeout-minutes: 10
+        npx grunt compress:updater
+        npx grunt firefox
+        mkdir dist
+        mv build/release.zip "dist/kc3kai-$VER.zip"
+        mv build/updater-win64.zip dist/kc3kai-chromium-standalone-updater-win64.zip
+        mv build/kc3kai-firefox.xpi "dist/kc3kai-firefox-$VER.xpi"
+    # RELEASE NOTES: NEWEST MERGED WEBSTORE PR WITH THE VERSION AS A TITLE WORD AND A BODY
+    # (PR LIST API, NOT SEARCH: SEARCH INDEXES A JUST-MERGED PR WITH A DELAY)
+    - name: Write release notes
       env:
-        KC3_VERSION: ${{ env.PACKAGE_VERSION }}
-        GITHUB_TOKEN: ${{ secrets.GH_API_KEY }}
+        GH_TOKEN: ${{ github.token }}
       run: |
-        git config --global user.email "dragonjet@kc3.moe"
-        git config --global user.name "Github Actions"
-        git tag $KC3_VERSION -a -m "Automated GitHub release for $KC3_VERSION"
-        git push -q https://dragonjet:$GITHUB_TOKEN@github.com/KC3Kai/KC3Kai --tags
+        gh api "repos/$GITHUB_REPOSITORY/pulls?base=webstore&state=closed&sort=created&direction=desc&per_page=30" \
+          | node -e '
+            const fs = require("fs");
+            const ver = process.env.VER;
+            const prs = JSON.parse(fs.readFileSync(0, "utf8"));
+            const pr = prs.find((pr) => pr.merged_at && (pr.body || "").trim()
+              && pr.title.split(/\s+/).includes(ver));
+            const part = (file) => fs.readFileSync(file, "utf8").replaceAll("{VER}", ver);
+            const parts = [
+              part(".github/release-header.md"),
+              pr ? pr.body : "",
+              part(".github/release-footer.md"),
+            ];
+            // An empty line between parts, so a "---" is a rule, not a heading underline
+            const notes = parts.map((text) => text.trim()).filter(Boolean).join("\n\n");
+            process.stdout.write(notes + "\n");
+          ' > notes.md
+    # PUBLISH TO GITHUB RELEASES (CREATES THE TAG)
     - name: Create release
-      id: create_release
-      # https://github.com/actions/create-release
-      uses: actions/create-release@v1
       env:
-        KC3_VERSION: ${{ env.PACKAGE_VERSION }}
-        GITHUB_TOKEN: ${{ secrets.GH_API_KEY }}
-      with:
-        tag_name: ${{ env.KC3_VERSION }}
-        release_name: ${{ env.KC3_VERSION }}
-        draft: false
-        prerelease: false
-    - name: Upload release asset
-      # https://github.com/actions/upload-release-asset
-      uses: actions/upload-release-asset@v1
-      env:
-        KC3_VERSION: ${{ env.PACKAGE_VERSION }}
-        GITHUB_TOKEN: ${{ secrets.GH_API_KEY }}
-      with:
-        upload_url: ${{ steps.create_release.outputs.upload_url }}
-        asset_path: ${{ github.workspace }}/build/release.zip
-        asset_name: kc3kai-${{ env.KC3_VERSION }}.zip
-        asset_content_type: application/zip
-    - name: Package auto-updater asset
-      timeout-minutes: 10
-      run: npx grunt compress:updater
-    - name: Upload auto-updater asset
-      uses: actions/upload-release-asset@v1
-      env:
-        GITHUB_TOKEN: ${{ secrets.GH_API_KEY }}
-      with:
-        upload_url: ${{ steps.create_release.outputs.upload_url }}
-        asset_path: ${{ github.workspace }}/build/updater-win64.zip
-        asset_name: kc3kai-chromium-standalone-updater-win64.zip
-        asset_content_type: application/zip
+        GH_TOKEN: ${{ github.token }}
+      run: gh release create "$VER" dist/* --target "$GITHUB_SHA" --title "$VER" --notes-file notes.md

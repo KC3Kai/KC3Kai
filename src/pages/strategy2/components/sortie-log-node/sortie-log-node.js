@@ -295,11 +295,7 @@
         this.bindTooltips();
       },
       beforeUnmount() {
-        $(this.$el).find("[titlealt]").each(function () {
-          if ($(this).tooltip("instance") !== undefined) {
-            $(this).tooltip("destroy");
-          }
-        });
+        $(this.$el).find("[titlealt]").tooltipIfAny("destroy");
       },
       methods: {
         bindTooltips() {
@@ -313,7 +309,7 @@
               return;
             }
             const $element = $(element);
-            if ($element.tooltip("instance") !== undefined) {
+            if ($element.tooltip("instance")) {
               return;
             }
             $element
@@ -330,7 +326,7 @@
             bind(".node_friend", () => this.friendly.build());
           }
           this.$el.querySelectorAll(".node_eship").forEach((element) => {
-            if ($(element).tooltip("instance") !== undefined) {
+            if ($(element).tooltip("instance")) {
               return;
             }
             const match = element.className.match(/node_eship_(\d+)/);

@@ -1,8 +1,3 @@
-.tab_mstship .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_mstship ol,
 .tab_mstship ul {
   padding-left: 1em;

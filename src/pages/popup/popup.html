@@ -1,84 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-		<!-- @nonbuildstart -->
-		<link href="../../assets/css/bootstrap.css" rel="stylesheet" type="text/css">
-		<!-- @nonbuildend -->
-		<link href="../../assets/css/global.css" rel="stylesheet" type="text/css">
-		<link href="popup.css" rel="stylesheet" type="text/css">
-	</head>
-	<body>
-		<div class="wrapper">
-			<div class="menu hover" id="play_dmm">
-				<div class="icon"><img src="../../assets/img/ui/menu/kancolle.png" /></div>
-				<div class="text i18n">MenuKancolleName</div>
-				<div class="desc i18n">MenuKancolleDesc</div>
-				<div class="clear"></div>
-			</div>
-			<div class="menu hover" id="strategy">
-				<div class="icon"><img src="../../assets/img/ui/menu/strategy.png" /></div>
-				<div class="text i18n">MenuStrategyName</div>
-				<div class="desc i18n">MenuStrategyDesc</div>
-				<div class="clear"></div>
-			</div>
-			<div class="menu hover" id="strategy2">
-				<div class="icon"><img src="../../assets/img/ui/menu/strategy.png" /></div>
-				<div class="text"><span class="i18n">MenuStrategyName</span> NEXT</div>
-				<div class="desc i18n">MenuStrategyDesc</div>
-				<div class="clear"></div>
-			</div>
-			<div class="menu hover" id="settings">
-				<div class="icon"><img src="../../assets/img/ui/menu/settings.png" /></div>
-				<div class="text i18n">SettingsTitle</div>
-				<div class="desc i18n">MenuSettingsDesc</div>
-				<div class="clear"></div>
-			</div>
-			<div class="menu hover" id="about">
-				<div class="icon"><img src="../../assets/img/logo/64.png" /></div>
-				<div class="text i18n">AboutTitle</div>
-				<div class="desc i18n">MenuAboutDesc</div>
-				<div class="clear"></div>
-			</div>
-			
-			<div class="footData">
-				<span class="i18n">MenuVersion</span> :
-				<span class="resetTime myVersion">?.?.?</span>
-				<a href="../update/update.html" target="kc3_update_page" class="changelog i18n">MenuChangelog</a>
-			</div>
-			<div class="footData">
-				<span class="i18n">MenuUpdate</span> :
-				<span class="updateTime nextVersion">...</span>
-			</div>
-			<div class="footData">
-				<span class="i18n">MenuPvPReset</span> :
-				<span class="resetTime timePvP">??:??:??</span>
-			</div>
-			<div class="footData">
-				<span class="i18n">MenuQuestReset</span> :
-				<span class="resetTime timeQuest">??:??:??</span>
-			</div>
-			<div class="footData">
-				<span class="i18n">MenuServerMaintenance</span> :
-				<span class="resetTime timeServerMaintenance">...</span>
-			</div>
-			<div class="footData">
-				<span class="i18n">MenuGameVersion</span> :
-				<span class="resetTime gameVersion">?.?.?.?</span>
-			</div>
-		</div>
-		
-		<script type="text/javascript" src="../../assets/js/no_ga.js"></script>
-		<script type="text/javascript" src="../../assets/js/global.js"></script>
-		<!-- @buildimportjs ../../library/objects.js -->
-		<!-- @buildimportjs ../../library/managers.js -->
-		<!-- @nonbuildstart -->
-		<script type="text/javascript" src="../../assets/js/jquery.min.js"></script>
-		<script type="text/javascript" src="../../library/objects/Messengers.js"></script>
-		<script type="text/javascript" src="../../library/managers/ConfigManager.js"></script>
-		<!-- @nonbuildend -->
-		<script type="text/javascript" src="../../library/modules/Meta.js"></script>
-		<script type="text/javascript" src="../../library/modules/Translation.js"></script>
-		<script type="text/javascript" src="popup.js"></script>
-	</body>
-</html>
+<div class="popup">
+  <button
+    v-for="item in menu"
+    :key="item.target"
+    type="button"
+    class="popup-menu"
+    @click="open(item)"
+  >
+    <img class="popup-menu-icon" :src="item.icon" />
+    <span class="popup-menu-text">
+      <span class="popup-menu-name">{{ $t(item.name) }}{{ item.suffix }}</span>
+      <span class="popup-menu-desc">{{ $t(item.desc) }}</span>
+    </span>
+  </button>
+
+  <table class="popup-info">
+    <tr>
+      <th>{{ $t("MenuVersion") }}</th>
+      <td>
+        {{ myVersion }}
+        <a class="popup-changelog" href="../update/index.html" target="kc3_update_page">{{ $t("MenuChangelog") }}</a>
+      </td>
+    </tr>
+    <tr>
+      <th>{{ $t("MenuUpdate") }}</th>
+      <td class="is-update">{{ releaseText }}</td>
+    </tr>
+    <tr>
+      <th>{{ $t("MenuPvPReset") }}</th>
+      <td>{{ timeSpan(resets.pvp) }}</td>
+    </tr>
+    <tr>
+      <th>{{ $t("MenuQuestReset") }}</th>
+      <td>{{ timeSpan(resets.quest) }}</td>
+    </tr>
+    <tr>
+      <th>{{ $t("MenuServerMaintenance") }}</th>
+      <td :class="{ 'is-maintenance': maintenance && maintenance.state === 'during' }">{{ maintenanceText }}</td>
+    </tr>
+    <tr>
+      <th>{{ $t("MenuGameVersion") }}</th>
+      <td>{{ gameVersion }}</td>
+    </tr>
+  </table>
+</div>

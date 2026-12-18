@@ -12,8 +12,10 @@
   KC3Strategy2.components.Badge = KC3Strategy2.loadComponent(
     "components/badge/badge.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         fields: [],
         method: "shiplist",
         pictureBookStatus: [],

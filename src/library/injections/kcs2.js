@@ -19,6 +19,7 @@
 		'rv_enabled',
 		'apiretry_enhancer',
 		'game_fps',
+		'pan_host',
 	];
 
 	function loadScript(src, attrs) {
@@ -125,6 +126,10 @@
 
 	// Adaptor between window messages and runtime messages for injected document scripts
 	window.addEventListener('message', (event) => {
+		// Only this frame's own injected scripts, not other frames
+		if (event.source !== window) {
+			return;
+		}
 		const data = event.data;
 		if (!data || !data.type) {
 			return;
@@ -150,6 +155,22 @@
 						type: 'AXIOS_INT_CONFIG:DATA',
 						config: newConfig,
 					}, windowOrigin);
+				})).execute();
+				return;
+			case 'KCSAPI:RES': {
+				// API reply for a panel without DevTools, see Network.listen
+				const payload = Object.assign({}, data);
+				delete payload.type;
+				(new RMsg('panel', 'kcsapi', payload)).execute();
+				return;
+			}
+			case 'KCS_RES:RESOURCE':
+				// Game resource for a panel without DevTools, see Network.listenRuntimeMessages;
+				// the panel reads the tab id from the sender
+				(new RMsg('panel', 'resource', {
+					url: data.url,
+					status: data.status,
+					size: data.size,
 				})).execute();
 				return;
 			default:

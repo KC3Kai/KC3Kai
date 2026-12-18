@@ -118,7 +118,7 @@
             const ke = JSON.parse(d.ke || null);
             const letter = KC3Meta.nodeLetter(d.world, d.map, d.node);
             return d.world <= 0 || !Array.isArray(ke) || ke.length < 6
-              || (d.world < 10 && letter === d.node)
+              || (!KC3Meta.isEventWorld(d.world) && letter === d.node)
               || d.uniqid.indexOf(d.ke) === -1;
           }).delete().then((count) => {
             if (count) alert("Done!"); else alert("No bug found!");
@@ -374,10 +374,7 @@
           }
         },
         isEventMapInfoMissing() {
-          if (!localStorage.maps) {
-            return true;
-          }
-          return !Object.keys(localStorage.getObject("maps"))
+          return !Object.keys(KC3Strategy2.utils.loadMaps())
             .map((v) => Number(v.substr(1, v.length > 3 ? 2 : 1))).some((v) => v >= 10);
         },
         /** Craft localStorage.maps for event maps if player loses his data for some reasons */
@@ -387,7 +384,7 @@
             "Continue to complete your missing data?")) {
             return;
           }
-          const maps = JSON.parse(localStorage.maps || "{}");
+          const maps = KC3Strategy2.utils.loadMaps();
           const fixed = [], cleared = {};
           KC3Database.con.sortie.where("world").above(9).reverse().each((r) => {
             const mapId = [r.world, r.mapnum].join(""), key = "m" + mapId;

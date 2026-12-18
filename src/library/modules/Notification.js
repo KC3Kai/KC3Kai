@@ -54,7 +54,7 @@
     }
 
     (new RMsg('service', 'focusGameTab', {
-      tabId: chrome.devtools.inspectedWindow.tabId
+      tabId: KC3GameTab.id
     })).execute();
   }
 
@@ -66,7 +66,7 @@
     (new RMsg('service', 'notify_desktop', {
       notifId,
       data,
-      tabId: chrome.devtools.inspectedWindow.tabId
+      tabId: KC3GameTab.id
     })).execute();
   }
 

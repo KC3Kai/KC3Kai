@@ -33,6 +33,13 @@
       label: "BattleHistoryToggleButtonOlabel",
       tip: "BattleHistoryToggleButtonOtip",
     },
+    {
+      key: "onlyDebuff",
+      id: "debuff_toggle",
+      label: "BattleHistoryToggleButtonDlabel",
+      tip: "BattleHistoryToggleButtonDtip",
+      eventOnly: true,
+    },
   ];
 
   KC3Strategy2.components.SortieLogSettings = KC3Strategy2.loadComponent(
@@ -42,13 +49,23 @@
         settings: { type: Object, required: true },
         mode: { type: String, required: true },
         world: { type: Number, default: 0 },
+        gaugeCount: { type: Number, default: 0 },
+        gaugeNum: { type: Number, default: 0 },
       },
       emits: [
         "toggle",
+        "gauge",
       ],
-      data: () => ({
-        items: ITEMS,
-      }),
+      computed: {
+        /** Items shown in this mode */
+        items() {
+          return ITEMS.filter((item) => !item.eventOnly || this.mode === "events");
+        },
+        /** Gauge numbers 1..gaugeCount for the phase select (maps mode; events has it in the world row) */
+        gauges() {
+          return Array.from({ length: this.gaugeCount }, (_, index) => index + 1);
+        },
+      },
       methods: {
         isDisabled(item) {
           return item.id === "boss_node_toggle" && this.mode === "maps" && this.world === 0;

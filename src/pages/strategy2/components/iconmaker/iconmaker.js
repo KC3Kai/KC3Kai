@@ -28,8 +28,10 @@
   KC3Strategy2.components.Iconmaker = KC3Strategy2.loadComponent(
     "components/iconmaker/iconmaker.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         // form inputs
         shipIdInput: memory.shipId || "",
         damagedInput: memory.isDamaged,

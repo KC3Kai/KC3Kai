@@ -1,12 +1,3 @@
-/* #region PAGE */
-
-.tab_shipquests .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
-/* #endregion */
-
 /* #region QUEST TYPES */
 
 /* The even and odd rules beat the theme row colors of `.ship_field` */

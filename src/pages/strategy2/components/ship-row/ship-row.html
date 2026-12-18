@@ -1,7 +1,7 @@
 <div class="ship_cells">
   <div class="ship_field ship_id" :style="cellStyle('id')" :class="cellClass('id')">{{ ship.id }}</div>
   <div class="ship_field ship_img hover" :style="cellStyle('img')" :class="cellClass('img')">
-    <img class="ship_icon shipiconimg" :src="shipIcon(ship)" :alt="ship.bid" @click="openShip(ship)" />
+    <img class="ship_icon shipiconimg" loading="lazy" :src="shipIcon(ship)" :alt="ship.bid" @click="openShip(ship)" />
   </div>
   <div class="ship_field ship_stat_icon ship_lock" :style="[cellStyle('lock'), { display: lockVisible(ship) ? '' : 'none' }]" :class="[cellClass('lock'), { unlock: view.lock === 2 }]">
     <img v-if="lockVisible(ship)" :src="lockIcon(ship)" />
@@ -9,12 +9,13 @@
   <div class="ship_field ship_stat_icon ship_marry" :style="cellStyle('marry')" :class="cellClass('marry')">
     <img v-if="mode === 'locking'" src="/assets/img/client/kekkon.png" />
   </div>
+  <div class="ship_field ship_class" :style="cellStyle('class')" :class="cellClass('class')" :title="ship.className">{{ ship.className }}</div>
   <div class="ship_field ship_name" :style="cellStyle('name')" :class="[cellClass('name'), nameClass(ship)]">{{ shipName(ship) }}</div>
   <div class="ship_field ship_stat_icon ship_ribbon" :style="[cellStyle('ribbon'), { display: ship.ribbon > 0 ? 'block' : 'none' }]" :class="[cellClass('ribbon'), ribbonClass(ship)]">
     <img v-if="ship.ribbon > 0" src="/assets/img/client/ribbons/1.png" />
   </div>
   <div class="ship_field ship_sally" :style="cellStyle('sally')" :class="[cellClass('sally'), sallyClass(ship)]" @click="onSallyClick(ship)">{{ sallyText(ship) }}</div>
-  <div class="ship_field ship_type" :style="cellStyle('type')" :class="cellClass('type')">{{ shipType(ship) }}</div>
+  <div class="ship_field ship_type" :style="cellStyle('type')" :class="cellClass('type')" :title="shipTypeTitle(ship)">{{ shipType(ship) }}</div>
   <div class="ship_field ship_lv" :style="cellStyle('lv')" :class="cellClass('lv')"><span class="value" :class="ship.levelClass">{{ ship.level }}</span></div>
   <div class="ship_field ship_morale" :style="cellStyle('morale')" :class="[cellClass('morale'), { sparkled: ship.morale >= 50 }]">{{ ship.morale }}</div>
 
@@ -68,7 +69,7 @@
 
   <div class="ship_field ship_equip" :style="cellStyle('equip')" :class="[cellClass('equip'), { slot5: hasFiveSlots(ship) }]">
     <div class="ship_equip_icon hover" v-for="cell in equipCells(ship)" :key="cell.key" :class="['ship_equip_' + cell.key, { slot_open: !view.equipicons && cell.key !== 'ex' && cell.key <= ship.slotNum }]" :style="{ display: equipCellVisible(ship, cell) ? '' : 'none' }" :data-gear-id="cell.gearId" :data-slot-size="cell.slotSize">
-      <img v-if="view.equipicons && cell.src" :style="{ display: cell.imgVisible ? 'inline' : 'none' }" :src="cell.src" :alt="cell.alt" @click="openGear(ship, cell.gearId)" />
+      <img v-if="view.equipicons && cell.src" loading="lazy" :style="{ display: cell.imgVisible ? 'inline' : 'none' }" :src="cell.src" :alt="cell.alt" @click="openGear(ship, cell.gearId)" />
       <span v-if="view.equipicons" :class="cell.spanClass" v-show="cell.spanVisible">{{ cell.text }}</span>
       <span v-else v-show="cell.size > 0">{{ cell.size }}</span>
     </div>

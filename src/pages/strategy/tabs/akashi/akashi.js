@@ -82,6 +82,9 @@
 				self.instances[ThisGear.masterId].star0_5 += (!ThisGear.stars || ThisGear.stars < 6) & 1;
 				self.instances[ThisGear.masterId].star6_9 += (ThisGear.stars >= 6 && ThisGear.stars < 10) & 1;
 				self.instances[ThisGear.masterId].starmax += (ThisGear.stars == 10) & 1;
+				// amount of every single level, for costs different from others in the same range
+				const byLevel = self.instances[ThisGear.masterId].byLevel = self.instances[ThisGear.masterId].byLevel || {};
+				byLevel[ThisGear.stars || 0] = (byLevel[ThisGear.stars || 0] || 0) + 1;
 				self.instances[ThisGear.masterId].unequipped += 1 & (self.heldGearRosterIds.indexOf(ThisGear.itemId) === -1);
 				self.instances[ThisGear.masterId].free += 1 & (!ThisGear.lock &&
 					self.heldGearRosterIds.indexOf(ThisGear.itemId) === -1);
@@ -513,6 +516,121 @@
 							showDevScrew("6_9", resArr[2][0], resArr[2][1], resArr[2][2], resArr[2][3]);
 							checkDevScrew("6_9", itemId, resArr[2][1], resArr[2][2]);
 							showConsumedItemList("6_9", resArr[2][4], resArr[2][5]);
+							// Costs unknown at all means improvement of these levels not opened by game yet
+							if(resArr[2][0] < 0 && resArr[2][2] < 0){
+								$(".eq_res_line.plus6_9", ResBox).addClass("insufficient").hide();
+							}
+							// Only the first part of improvement opened by game, eg: up to +4
+							if(imp.maxLevel > 0 && imp.maxLevel < 6){
+								// Gears reached the max level can not be improved any more
+								const byLevel = (self.instances[itemId] || {}).byLevel || {};
+								const owned = Object.keys(byLevel).reduce((sum, level) => sum + (level < imp.maxLevel ? byLevel[level] : 0), 0);
+								$(".eq_res_label.plus0_5", ResBox).html("&#x2605;+0~+{0}".format(imp.maxLevel - 1))
+									.attr("title", owned).toggleClass("insufficient", !owned);
+								if(!owned) $(".eq_res_line.plus0_5", ResBox).addClass("insufficient");
+								$("<div/>").addClass("eq_res_line plus_level level_extras")
+									.append($("<div/>").addClass("eq_res_label").html("&nbsp;"))
+									.append($("<div/>").addClass("level_extra").append(
+										$("<span/>").addClass("level_label").html("max &#x2605;+{0}".format(imp.maxLevel))
+									)).insertBefore($(".eq_res_line.plus6_9", ResBox))
+									.after($("<div/>").addClass("clear"));
+							}
+							// Costs of some levels are different from others in the same range,
+							// eg: extra items consumed since +7, show them in additional lines grouped by the same costs
+							const levelGroups = [];
+							Object.keys(imp.levels || {}).map(Number).sort((a, b) => a - b).forEach(level => {
+								const row = imp.levels[level], last = levelGroups[levelGroups.length - 1];
+								// null means extra items consumed but unknown yet
+								if(!(Array.isArray(row) || row === null) || level < 0 || level > 9) return;
+								if(last && last.to === level - 1 && (level < 6) === (last.from < 6)
+									&& JSON.stringify(last.row) === JSON.stringify(row)){
+									last.to = level;
+								} else {
+									levelGroups.push({ from: level, to: level, row: row });
+								}
+							});
+							levelGroups.forEach(group => {
+								const range = group.from < 6 ? "0_5" : "6_9";
+								const stars = group.from === group.to ? String(group.from) : "{0}_{1}".format(group.from, group.to);
+								// lines of 0~5 go before line of 6~9, lines of 6~9 go before line of max
+								const nextLine = $(".eq_res_line.plus{0}".format(group.from < 6 ? "6_9" : "max"), ResBox);
+								let owned = 0;
+								for(let level = group.from; level <= group.to; level++){
+									owned += ((self.instances[itemId] || {}).byLevel || {})[level] || 0;
+								}
+								// Only show what are different from the line of range, mostly extra consumed items
+								const rangeRow = resArr[group.from < 6 ? 1 : 2] || [];
+								const isUnknown = group.row === null;
+								if(isUnknown) group.row = rangeRow;
+								const toItems = (row) => (Array.isArray(row[4]) ? row[4] : [[row[4], row[5]]])
+									.filter(res => destructConsumeResource(res[0], res[1])[0] !== null);
+								const rangeItems = toItems(rangeRow).map(res => JSON.stringify(res));
+								const levelItems = toItems(group.row);
+								const extraItems = levelItems.filter(res => !rangeItems.includes(JSON.stringify(res)));
+								const isExtraOnly = extraItems.length === levelItems.length - rangeItems.length
+									&& [0, 1, 2, 3].every(i => group.row[i] === rangeRow[i]);
+								if(isExtraOnly){
+									// All levels of a range consuming extra items only, share one compact line
+									let extrasLine = $(".eq_res_line.level_extras.range{0}".format(range), ResBox);
+									if(!extrasLine.length){
+										extrasLine = $("<div/>").addClass("eq_res_line plus_level level_extras range" + range)
+											.append($("<div/>").addClass("eq_res_label").html("&nbsp;"))
+											.insertBefore(nextLine);
+										$("<div/>").addClass("clear").insertAfter(extrasLine);
+									}
+									const extraBox = $("<div/>").addClass("level_extra").appendTo(extrasLine);
+									$("<span/>").addClass("level_label").toggleClass("insufficient", !owned)
+										.attr("title", owned).html("&#x2605;+{0}".format(
+											group.from === group.to ? group.from : "{0}~{1}".format(group.from, group.to)
+										)).appendTo(extraBox);
+									if(isUnknown) $("<span/>").addClass("name").text("?").appendTo(extraBox);
+									extraItems.forEach(res => {
+										const [itemName, itemCount] = destructConsumeResource(res[0], res[1]);
+										const consumedItem = toSlotOrUseItem(itemName);
+										const isUseitem = Array.isArray(consumedItem);
+										const counts = isUseitem ? {} : self.instances[consumedItem.api_id] || {};
+										const name = isUseitem ? consumedItem[1] : KC3Meta.gearName(consumedItem.api_name);
+										const isInsufficient = isUseitem
+											? (PlayerManager.getConsumableById(consumedItem[0] || 0) || 0) < itemCount
+											: (counts.star0 || 0) < itemCount;
+										$("<img/>").attr("src", isUseitem ? KC3Meta.useitemIcon(consumedItem[0])
+											: KC3Meta.itemIcon((consumedItem.api_type || [])[3]))
+											.attr("title", "[{0}] {1}".format(isUseitem ? consumedItem[0] : consumedItem.api_id, name))
+											.attr("alt", isUseitem ? "" : consumedItem.api_id)
+											.toggleClass("hover", !isUseitem)
+											.appendTo(extraBox);
+										$("<span/>").addClass("name").text(name)
+											.attr("title", "[{0}] {1}".format(isUseitem ? consumedItem[0] : consumedItem.api_id, name))
+											.attr("data-item_id", isUseitem ? "" : consumedItem.api_id)
+											.attr("data-item_type3", isUseitem ? "" : (consumedItem.api_type || [])[3])
+											.toggleClass("hover", !isUseitem)
+											.appendTo(extraBox);
+										$("<span/>").addClass("cnt").text("x{0}".format(toAmountStr(itemCount)))
+											.toggleClass("insufficient", isInsufficient)
+											.toggleClass("locked", !isUseitem && !isInsufficient && (counts.freestar0 || 0) < itemCount)
+											.attr("title", name)
+											.appendTo(extraBox);
+									});
+									return;
+								}
+								// a fresh line from template, since the one in ResBox already filled
+								const levelLine = $(".eq_res_line.plus{0}".format(range), resBoxTemplate).clone();
+								levelLine.find("*").addBack().each(function(){
+									if($(this).hasClass("plus" + range)){
+										$(this).removeClass("plus" + range).addClass("plus" + stars);
+									}
+								});
+								levelLine.addClass("plus_level");
+								$(".eq_res_label", levelLine).html("&#x2605;+{0}".format(
+									group.from === group.to ? group.from : "{0}~+{1}".format(group.from, group.to)
+								));
+								levelLine.insertBefore(nextLine);
+								$("<div/>").addClass("clear").insertAfter(levelLine);
+								if(self.instances[itemId]) self.instances[itemId]["star" + stars] = owned;
+								showDevScrew(stars, group.row[0], group.row[1], group.row[2], group.row[3]);
+								checkDevScrew(stars, itemId, group.row[1], group.row[2]);
+								showConsumedItemList(stars, group.row[4], group.row[5]);
+							});
 							if(imp.upgrade && imp.upgrade[0] > 0){
 								showDevScrew("max", resArr[3][0], resArr[3][1], resArr[3][2], resArr[3][3]);
 								checkDevScrew("max", itemId, resArr[3][1], resArr[3][2]);
@@ -546,7 +664,7 @@
 								hasGear && hasShip && (
 								$(".eq_res_line.material", ResBox).hasClass("insufficient") ||
 								$(".eq_res_line.insufficient", ResBox).length >=
-									$(".eq_res_line", ResBox).length - 1
+									$(".eq_res_line", ResBox).not(".level_extras").length - 1
 								)
 							);
 						});
@@ -564,12 +682,14 @@
 			$([
 				".eq_icon img",
 				".eq_next .eq_res_icon",
-				".eq_res_icon.consumed_icon.hover"
+				".eq_res_icon.consumed_icon.hover",
+				".level_extra img.hover"
 			].join(","), equipListElm).click(gearClickFunc);
 			$([
 				".eq_name",
 				".eq_next .eq_res_name .name_val",
-				".eq_res_value.consumed_name .val.hover"
+				".eq_res_value.consumed_name .val.hover",
+				".level_extra .name.hover"
 			].join(","), equipListElm).click(gearNameClickFunc);
 			//console.timeEnd(dowKey);
 			

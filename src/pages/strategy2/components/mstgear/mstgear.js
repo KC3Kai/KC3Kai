@@ -26,11 +26,13 @@
   KC3Strategy2.components.Mstgear = KC3Strategy2.loadComponent(
     "components/mstgear/mstgear.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data() {
         // Read the route here, so the detail panel renders once with the right gear
         const routeId = Number(KC3Strategy2.utils.parseRoute().params.get("id"));
         return {
-          helpVisible: false,
           gearId: KC3Master.slotitem(routeId) ? routeId : Constants.DEFAULT_GEAR_ID,
           gearRows: [],
         };
@@ -112,9 +114,7 @@
           if (id === this.gearId) {
             return;
           }
-          const url = new URL(window.location.href);
-          url.hash = KC3Strategy2.utils.hashRoute("mstgear", { id });
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("mstgear", { id });
           this.gearId = id;
         },
 
@@ -255,7 +255,7 @@
               .concat(this.toShipIcons(excludes, true)),
             reicon: !!equipOn.exslot || exslotShips.length > 0 || exslotStypes.length > 0,
             reiconIncapable: !equipOn.exslot,
-            reiconStar: minStars > 0 ? "\u2605" + (minStars >= 10 ? "m" : minStars) : "",
+            reiconStar: KC3Strategy2.utils.starLabel(minStars),
             exslotShips: this.toShipIcons(exslotShips)
               .concat(this.toShipIcons(exslotIncapable, true)),
             exslotStypes: exslotStypes.map((stype) => ({ id: stype, name: KC3Meta.stype(stype) })),

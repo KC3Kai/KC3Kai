@@ -204,11 +204,10 @@
 				$(".pvp_ship_aa", shipBox).text(data.stats[2]).toggleClass("long", data.stats[2] > 99);
 				$(".pvp_ship_ar", shipBox).text(data.stats[3]).toggleClass("long", data.stats[3] > 99);
 			}
-			if (Array.isArray(ribbonTypes)) {
-				const ribbonId = ribbonTypes.slice(0).sort((a, b) => a - b).pop();
-				if (ribbonId > 0) $(".pvp_ship_ribbon", shipBox).show()
-					.addClass("r-" + ribbonId);
-			}
+			const ribbonId = KC3StrategyConfig.debug.ribbon
+				|| (Array.isArray(ribbonTypes) && ribbonTypes.slice(0).sort((a, b) => a - b).pop());
+			if (ribbonId > 0) $(".pvp_ship_ribbon", shipBox).show()
+				.addClass("r-" + ribbonId);
 			
 			$.each(data.equip, function(index, itemMstId){
 				if (itemMstId > 0) {

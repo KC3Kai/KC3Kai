@@ -1,16 +1,9 @@
 <div class="tab_ships">
-  <div class="page_title">
-    <span>{{ $t('ShipListPageTitle') }}</span>
-    <div class="page_help_btn hover" @click="toggleHelp">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <div class="page_help" v-if="helpVisible">
+  <page-title :title="$t('ShipListPageTitle')">
     <div class="help_q">{{ $t('ShipListHelp1Q') }}</div>
     <div class="help_a" v-html="$t('ShipListHelp1A')"></div>
     <div class="help_q">{{ $t('ShipListHelp2Q') }}</div>
-    <div class="help_a">{{ $t('ShipListHelp2A') }}</div>
+    <div class="help_a" v-html="$t('ShipListHelp2A')"></div>
     <div class="help_q">{{ $t('ShipListHelp3Q') }}</div>
     <div class="help_a" v-html="$t('ShipListHelp3A')"></div>
     <div class="help_q">{{ $t('ShipListHelp4Q') }}</div>
@@ -20,7 +13,7 @@
     <div class="help_more">
       <a href="https://github.com/KC3Kai/KC3Kai/wiki/Strategy-Room%3A-Ships">{{ $t('LearnMore') }}</a>
     </div>
-  </div>
+  </page-title>
 
   <ship-list
     ref="list"

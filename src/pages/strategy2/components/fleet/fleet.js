@@ -2,20 +2,16 @@
   "use strict";
   /* global KC3Strategy2 */
 
-  const readSavedFleets = () => {
-    try {
-      return JSON.parse(localStorage.savedFleets || "{}");
-    } catch (e) {
-      return {};
-    }
-  };
+  const readSavedFleets = () => localStorage.getObject("savedFleets") || {};
 
   KC3Strategy2.components.Fleet = KC3Strategy2.loadComponent(
     "components/fleet/fleet.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data() {
         return {
-          helpVisible: false,
           viewChoice: "current",
           viewType: "current",
           horizontal: false,
@@ -69,7 +65,7 @@
         }
         // Ensure localStorage has the part we need.
         if (typeof localStorage.savedFleets === "undefined") {
-          localStorage.savedFleets = JSON.stringify({});
+          localStorage.setObject("savedFleets", {});
         }
         this.savedFleets = readSavedFleets();
         this.refreshSavedFleets();
@@ -133,10 +129,7 @@
               params.set("id", this.expedQuery);
             }
           }
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute("fleet", params);
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("fleet", params);
         },
         executeSelectedView() {
           this.executeView(this.viewChoice);
@@ -342,7 +335,7 @@
           return fleetsObj;
         },
         persistSaved() {
-          localStorage.savedFleets = JSON.stringify(this.savedFleets);
+          localStorage.setObject("savedFleets", this.savedFleets);
         },
         refreshSavedFleets() {
           const names = this.savedNames;
@@ -529,9 +522,6 @@
         },
         setupTooltips() {
           const root = this.$el;
-          $(root).find(".detail_value").each(function () {
-            $(this).lazyInitTooltip();
-          });
           $(root).find(".ship_name").each(function () {
             $(this).lazyInitTooltip();
           });
@@ -541,6 +531,9 @@
             if (!entry) {
               return;
             }
+            $(boxEl).find(".detail_value").each((_, el) => {
+              $(el).lazyTooltip(() => this.fleetTitle(entry.fleet, el.dataset.tip));
+            });
             const ships = entry.fleet.ship();
             boxEl.querySelectorAll(".fleet_ship").forEach((shipEl) => {
               const shipIndex = Number(shipEl.dataset.shipIndex);
@@ -555,31 +548,23 @@
                 if (!gear || !nameEl) {
                   return;
                 }
-                $(nameEl)
-                  .attr("title", gear.htmlTooltip(ship.slotSize(index), ship))
-                  .lazyInitTooltip();
+                $(nameEl).lazyTooltip(() => gear.htmlTooltip(ship.slotSize(index), ship));
               });
               // Only available for current fleet as no ship attribute omitted
               if (this.viewType === "current" && ship.exists()) {
-                KC3QueueManager.deferTooltip(() => {
-                  if (!shipEl.isConnected) {
-                    return;
-                  }
-                  // Show a rich text tool-tip like stats in game
-                  const tooltipBox = ship.htmlTooltip($(this.$refs.tooltipTemplate).clone());
-                  const hover = $(shipEl).find(".ship_hover");
-                  if (hover.tooltip("instance") !== undefined) {
-                    hover.tooltip("destroy");
-                  }
-                  hover.tooltip({
-                    position: {
-                      my: "left top",
-                      at: "right+10 top",
-                    },
-                    items: "div",
-                    content: tooltipBox.prop("outerHTML"),
-                    open: KC3Ship.onShipTooltipOpen,
-                  });
+                const template = this.$refs.tooltipTemplate;
+                const hover = $(shipEl).find(".ship_hover");
+                hover.tooltipIfAny("destroy");
+                // Show a rich text tool-tip like stats in game, built only when it opens.
+                // A closure: with items "div" jQuery UI may call content on a child div.
+                hover.tooltip({
+                  position: {
+                    my: "left top",
+                    at: "right+10 top",
+                  },
+                  items: "div",
+                  content: () => ship.htmlTooltip($(template).clone()).prop("outerHTML"),
+                  open: KC3Ship.onShipTooltipOpen,
                 });
               }
             });
@@ -647,11 +632,11 @@
           return `/assets/img/client/morale/${ship.moraleIcon()}.png`;
         },
         ribbonClass(ship) {
-          const ribbon = ship.ribbonType();
+          const ribbon = KC3Strategy2.constants.DEBUG.ribbon || ship.ribbonType();
           return ribbon > 0 ? `r-${ribbon}` : "";
         },
         ribbonVisible(ship) {
-          return ship.ribbonType() > 0;
+          return (KC3Strategy2.constants.DEBUG.ribbon || ship.ribbonType()) > 0;
         },
         gearCell(ship, gear, index) {
           if (!gear || !gear.masterId || !ship.masterId) {
@@ -692,7 +677,7 @@
             icon: KC3Meta.itemIcon(master.api_type[3]),
             alt: master.api_id,
             name: gear.name(),
-            stars: gear.stars > 0 ? `★${gear.stars >= 10 ? "m" : gear.stars}` : "",
+            stars: KC3Strategy2.utils.starLabel(gear.stars),
             ace: gear.ace > 0 ? `/assets/img/client/achev/${Math.min(gear.ace, 7)}.png` : "",
             exSlot: isExslot,
           };
@@ -710,7 +695,6 @@
           const master = gear.master();
           if (event.altKey) {
             KC3Strategy2.utils.gotoPage("gears", {
-              type: master.api_type[3],
               id: master.api_id,
             });
           } else {

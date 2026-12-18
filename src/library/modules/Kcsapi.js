@@ -1331,7 +1331,7 @@ Previously known as "Reactor"
 			KC3SortieManager.advanceNode( response.api_data, utcSeconds );
 			KC3Network.hasOverlay = true;
 			(new RMsg("service", "mapMarkers", {
-				tabId: chrome.devtools.inspectedWindow.tabId,
+				tabId: KC3GameTab.id,
 				nextNode: response.api_data,
 				startSortie: true
 			})).execute();
@@ -1402,7 +1402,7 @@ Previously known as "Reactor"
 			);
 			KC3Network.hasOverlay = true;
 			(new RMsg("service", "mapMarkers", {
-				tabId: chrome.devtools.inspectedWindow.tabId,
+				tabId: KC3GameTab.id,
 				nextNode: response.api_data
 			})).execute();
 			KC3Network.trigger("CompassResult");
@@ -1949,7 +1949,7 @@ Previously known as "Reactor"
 			// Tell service to pass a message to gamescreen on inspected window to show overlays
 			KC3Network.hasOverlay = true;
 			(new RMsg("service", "questOverlay", {
-				tabId: chrome.devtools.inspectedWindow.tabId,
+				tabId: KC3GameTab.id,
 				questlist: response.api_data.api_list
 			})).execute();
 			

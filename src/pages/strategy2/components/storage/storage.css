@@ -1,0 +1,159 @@
+/* #region PAGE */
+
+.tab_storage {
+  /* Height of the sticky contents bar: the group headers stick under it */
+  --storage-toc-height: 36px;
+  --storage-menu-offset: 0px;
+}
+
+body.menu_top .tab_storage {
+  --storage-menu-offset: 32px;
+}
+
+.tab_storage .storage_toc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--storage-toc-height);
+  margin-bottom: 8px;
+  /* Above the group headers (sticky_top z-index 9): a header slides up under the bar at the end of its group */
+  z-index: 10;
+}
+
+.tab_storage .storage_toc button {
+  padding: 2px 10px;
+  border: 1px solid rgba(128, 128, 128, 0.5);
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+}
+
+.tab_storage .storage_toc button:hover {
+  background: rgba(128, 128, 128, 0.2);
+}
+
+.tab_storage .storage_section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+  scroll-margin-top: calc(var(--storage-menu-offset) + var(--storage-toc-height));
+}
+
+/* Sticky 2: the group header sticks under the contents bar (sticky 1) */
+.tab_storage .storage_table thead {
+  top: calc(var(--storage-menu-offset) + var(--storage-toc-height));
+}
+
+.tab_storage .storage_header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab_storage .storage_title {
+  font-weight: bold;
+  flex: 1;
+}
+
+.tab_storage .storage_filter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-weight: normal;
+}
+
+.tab_storage .storage_filter input {
+  margin: 0;
+  width: 200px;
+}
+
+/* #endregion */
+
+/* #region TABLE */
+
+.tab_storage .storage_table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tab_storage .storage_table th,
+.tab_storage .storage_table td {
+  padding: 2px 6px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.tab_storage .storage_table th {
+  user-select: none;
+}
+
+/* The filter row has no line under it, so the block reads as one header */
+.tab_storage .storage_table thead tr:not(:last-child) td {
+  border-bottom: 0;
+}
+
+.tab_storage .storage_table tbody tr:hover {
+  background: rgba(128, 128, 128, 0.2);
+}
+
+.tab_storage .storage_num {
+  width: 40px;
+  text-align: right;
+  opacity: 0.7;
+}
+
+.tab_storage .storage_name {
+  word-break: break-all;
+}
+
+.tab_storage .storage_size {
+  width: 100px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tab_storage .storage_table .storage_pct {
+  width: 260px;
+}
+
+.tab_storage .storage_pct_cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab_storage .storage_none,
+.tab_storage .storage_count {
+  opacity: 0.7;
+}
+
+.tab_storage .storage_count {
+  text-align: right;
+}
+
+/* #endregion */
+
+/* #region BAR */
+
+.tab_storage .storage_bar {
+  flex: 1;
+  height: 10px;
+  background: rgba(128, 128, 128, 0.25);
+}
+
+.tab_storage .storage_bar_total {
+  flex: 0 0 160px;
+}
+
+.tab_storage .storage_bar > div {
+  height: 100%;
+  background: #4a90d9;
+}
+
+.tab_storage .storage_percent {
+  width: 48px;
+  text-align: right;
+}
+
+/* #endregion */

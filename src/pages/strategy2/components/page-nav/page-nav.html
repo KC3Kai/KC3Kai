@@ -1,0 +1,7 @@
+<ul class="pagination pagination-sm page_nav" :style="{ '--page-digits': String(totalPages).length }" @mousedown.prevent @mouseenter="listenKeys(true)" @mouseleave="listenKeys(false)">
+  <li class="page_nav_arrow page_nav_first" :class="{ disabled: page <= 1 }"><a href="#" :title="$t('TwbsPaginationFirstLabel')" :aria-label="$t('TwbsPaginationFirstLabel')" @click.prevent="go(1)"></a></li>
+  <li class="page_nav_arrow page_nav_prev" :class="{ disabled: page <= 1 }"><a href="#" :title="$t('TwbsPaginationPrevLabel')" :aria-label="$t('TwbsPaginationPrevLabel')" @click.prevent="go(page - 1)"></a></li>
+  <li v-for="number in visiblePages" :key="number" class="page_nav_num" :class="{ active: number === page }"><a href="#" @click.prevent="go(number)">{{ number }}</a></li>
+  <li class="page_nav_arrow page_nav_next" :class="{ disabled: page >= totalPages }"><a href="#" :title="$t('TwbsPaginationNextLabel')" :aria-label="$t('TwbsPaginationNextLabel')" @click.prevent="go(page + 1)"></a></li>
+  <li class="page_nav_arrow page_nav_last" :class="{ disabled: page >= totalPages }"><a href="#" :title="$t('TwbsPaginationLastLabel')" :aria-label="$t('TwbsPaginationLastLabel')" @click.prevent="go(totalPages)"></a></li>
+</ul>

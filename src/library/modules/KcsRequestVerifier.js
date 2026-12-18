@@ -317,6 +317,12 @@
   }
 
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    // On Firefox the embedded panel gets the game frame request from the background, with tabId
+    const senderTabId = sender.tab ? sender.tab.id : message.tabId;
+    // An idle panel has stale fleet data: only the host panel of the game tab answers
+    if (!KC3GameTab.isHost() || !senderTabId || senderTabId !== KC3GameTab.id) {
+      return false;
+    }
     if (message.identifier === 'kc3_kcsRequestVerifier'
       && message.action === 'KCS_REQ_VERIFY:REQ'
       && message.id

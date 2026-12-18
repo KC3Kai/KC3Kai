@@ -6,6 +6,7 @@
     "components/ships/ships.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "ship-list": KC3Strategy2.components.ShipList,
       },
       props: {
@@ -13,27 +14,17 @@
         filterLayout: { type: Array, required: true },
       },
       data() {
-        let settings = {};
-        try {
-          settings = JSON.parse(localStorage.srShiplist || "{}");
-        } catch (e) {
-          settings = {};
-        }
         return {
-          helpVisible: false,
           statsVisible: false,
-          settings,
+          settings: KC3Strategy2.utils.loadSettings("srShiplist"),
         };
       },
       methods: {
-        toggleHelp() {
-          this.helpVisible = !this.helpVisible;
-        },
         toggleStats() {
           this.statsVisible = !this.statsVisible;
         },
         saveSettings(settings) {
-          localStorage.srShiplist = JSON.stringify(settings);
+          localStorage.setObject("srShiplist", settings);
         },
         resetAll() {
           this.$refs.list.resetAll();

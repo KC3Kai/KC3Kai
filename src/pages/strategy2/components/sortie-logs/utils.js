@@ -6,6 +6,8 @@ KC3Strategy2.sortieLogUtils = (() => {
 
   const Constants = KC3Strategy2.sortieLogConstants;
 
+  // #region SETTINGS
+
   const normalizeSettings = (saved) => {
     const source = saved || {};
     const settings = Object.assign({}, Constants.DEFAULT_SETTINGS, source);
@@ -13,6 +15,10 @@ KC3Strategy2.sortieLogUtils = (() => {
     settings.event = Object.assign({}, Constants.DEFAULT_SETTINGS.event, source.event);
     return settings;
   };
+
+  // #endregion
+
+  // #region ROUTE
 
   const normalizePage = (page, totalPages) => {
     const number = Math.trunc(Number(page));
@@ -62,6 +68,10 @@ KC3Strategy2.sortieLogUtils = (() => {
     };
   };
 
+  // #endregion
+
+  // #region FILTER
+
   /**
    * Event worlds for the selector: `eventWorldTerm()` plus event worlds found
    * only in the saved maps, newest first. Missing worlds carry `missing: true`
@@ -100,9 +110,40 @@ KC3Strategy2.sortieLogUtils = (() => {
   };
 
   /**
+   * Gauge number of a sortie, or 0 when not recorded.
+   * Normal maps record it only before clear, and only when above 1.
+   * @param {Object} sortie - sortie record
+   * @param {string} mode - "maps" or "events"
+   * @returns {number}
+   */
+  const sortieGauge = (sortie, mode) => {
+    if (mode === "events") {
+      return (sortie.eventmap && sortie.eventmap.api_gauge_num) || 0;
+    }
+    if (!sortie.mapinfo || sortie.mapinfo.api_cleared === 1) {
+      return 0;
+    }
+    return sortie.mapinfo.api_gauge_num || 1;
+  };
+
+  /**
    * Sortie list filter, copied from the classic `sortieFilter`.
+   * Cheap property checks run first; the boss node scan runs last.
+   * @param {Object} sortie - sortie record
+   * @param {Object} settings - normalized `srMaps` settings
+   * @param {string} mode - "maps" or "events"
+   * @returns {boolean}
    */
   const filterSortie = (sortie, settings, mode) => {
+    // Gauge phase to keep, 0 = all
+    const gaugeNum = settings[mode === "events" ? "event" : "regular"].gauge;
+    if (gaugeNum > 0 && sortieGauge(sortie, mode) !== gaugeNum) {
+      return false;
+    }
+    if (mode === "events" && settings.onlyDebuff
+      && !(sortie.eventobj && sortie.eventobj.api_m_flag2)) {
+      return false;
+    }
     if (mode === "events") {
       if (settings.clearMode === "pre") {
         if (!sortie.eventmap || sortie.eventmap.api_cleared !== 0) {
@@ -123,25 +164,9 @@ KC3Strategy2.sortieLogUtils = (() => {
     );
   };
 
-  /** Pack saved equipment ids into compact icon slots, ex slot included. */
-  const equipSlots = (equipIds) => (equipIds || []).reduce((slots, gearId) => {
-    if (gearId > 0) {
-      slots.push({
-        slot: slots.length + 1,
-        gearId,
-      });
-    }
-    return slots;
-  }, []);
+  // #endregion
 
-  /** First recorded boss state key for this sortie, in classic priority order. */
-  const bossStateKey = (mapStat, sortieId) => {
-    if (!mapStat || !mapStat.onBoss) {
-      return null;
-    }
-    return Object.keys(Constants.BOSS_STATES).find((key) =>
-      (mapStat.onBoss[key] || []).includes(sortieId)) || null;
-  };
+  // #region CONSUMPTION
 
   /** Sum ledger consumption rows; null when everything is zero. */
   const buildConsumption = (rows) => {
@@ -171,6 +196,30 @@ KC3Strategy2.sortieLogUtils = (() => {
     }
     return `<img src="/assets/img/client/${Constants.LEDGER_ICONS[index]}" class="sr2_ledger_icon">${value}`;
   }).join(" ");
+
+  // #endregion
+
+  // #region SORTIE
+
+  /** Pack saved equipment ids into compact icon slots, ex slot included. */
+  const equipSlots = (equipIds) => (equipIds || []).reduce((slots, gearId) => {
+    if (gearId > 0) {
+      slots.push({
+        slot: slots.length + 1,
+        gearId,
+      });
+    }
+    return slots;
+  }, []);
+
+  /** First recorded boss state key for this sortie, in classic priority order. */
+  const bossStateKey = (mapStat, sortieId) => {
+    if (!mapStat || !mapStat.onBoss) {
+      return null;
+    }
+    return Object.keys(Constants.BOSS_STATES).find((key) =>
+      (mapStat.onBoss[key] || []).includes(sortieId)) || null;
+  };
 
   /**
    * Add the map gauge info used by the replay data, copied from the classic
@@ -367,16 +416,23 @@ KC3Strategy2.sortieLogUtils = (() => {
     return title;
   };
 
+  // #endregion
+
   return {
     normalizeSettings,
+
     normalizePage,
     applyRouteParams,
+
     eventWorlds,
+    sortieGauge,
     filterSortie,
-    equipSlots,
-    bossStateKey,
+
     buildConsumption,
     ledgerMessage,
+
+    equipSlots,
+    bossStateKey,
     updateMapHpInfo,
     battleType,
     airRaidInfo,

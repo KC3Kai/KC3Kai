@@ -188,4 +188,48 @@
 		}
 	});
 
+	/**
+	 * URL parts of the game resources KC3Network.received reacts to.
+	 * Only these are sent: the game loads thousands of other assets.
+	 * Keep in sync with the resource checks in KC3Network.received (Network.js).
+	 * - `/kcs/sound/`, `/kcs2/resources/voice/`: ship voices, for subtitles
+	 * - `/resources/se/217.`: shutter sound effect, for the next node blocker and game tab focus
+	 * - `/resources/se/252.`: sonar ping sound effect, tells that sound effects are not muted
+	 * - `/img/interior/interior_parts`: furniture assets, to clear the overlays
+	 * - `img/battle/battle_cutin_damage.json`: heavy damage cut-in, for game tab focus
+	 * @type {string[]}
+	 */
+	const panelResourceUrlParts = [
+		"/kcs/sound/",
+		"/kcs2/resources/voice/",
+		"/resources/se/217.",
+		"/resources/se/252.",
+		"/img/interior/interior_parts",
+		"img/battle/battle_cutin_damage.json",
+	];
+
+	/**
+	 * Send the game resources to kcs2.js, for a panel without DevTools.
+	 * The game frame sees every request, also from a local cache server
+	 * that chrome.webRequest in the background cannot see.
+	 */
+	try {
+		new window.PerformanceObserver((list) => {
+			list.getEntries()
+				.filter((entry) => panelResourceUrlParts.some((part) => entry.name.includes(part)))
+				.forEach((entry) => {
+					window.postMessage({
+						type: "KCS_RES:RESOURCE",
+						url: entry.name,
+						// responseStatus since Chrome 109
+						status: entry.responseStatus || 200,
+						// Voice file size is read by subtitles
+						size: entry.encodedBodySize || 0,
+					}, window.origin || "*");
+				});
+		}).observe({ type: "resource", buffered: true });
+	} catch (error) {
+		console.warn("Game resource observer failed", error);
+	}
+
 })();

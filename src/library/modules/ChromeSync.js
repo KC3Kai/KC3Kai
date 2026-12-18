@@ -138,9 +138,11 @@
 
     /* ------------------[ CHROME STORAGE ]------------------ */
 
-    getQuota() { return chrome.storage.sync.QUOTA_BYTES; },
+    // Firefox has the same limits but does not expose these constants:
+    // without them generateChunk returns empty chunks and formatValue never ends
+    getQuota() { return chrome.storage.sync.QUOTA_BYTES || 102400; },
 
-    getChunkLength() { return chrome.storage.sync.QUOTA_BYTES_PER_ITEM; },
+    getChunkLength() { return chrome.storage.sync.QUOTA_BYTES_PER_ITEM || 8192; },
 
     load() {
       return new Promise((resolve, reject) => {

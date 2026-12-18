@@ -3,7 +3,6 @@
   /* global KC3Strategy2 */
 
   const ITEMS_PER_PAGE = 10;
-  const VISIBLE_PAGES = 9;
 
   // #region RECORD MODEL
 
@@ -23,7 +22,7 @@
       mvp: !!data.mvp,
       hp: data.hp,
       stats: data.opponent ? data.stats : [],
-      ribbon,
+      ribbon: KC3Strategy2.constants.DEBUG.ribbon || ribbon,
       items: (data.equip || []).filter((itemMstId) => itemMstId > 0).map((itemMstId) => {
         const thisItem = KC3Master.slotitem(itemMstId);
         return {
@@ -102,7 +101,7 @@
           ],
         },
       ],
-      planesTip: thisPvP.buildAirBattleLossMessage(),
+      planesTip: () => thisPvP.buildAirBattleLossMessage(),
     };
   };
 
@@ -155,8 +154,11 @@
   KC3Strategy2.components.Pvp = KC3Strategy2.loadComponent(
     "components/pvp/pvp.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+        "page-nav": KC3Strategy2.components.PageNav,
+      },
       data: () => ({
-        helpVisible: false,
         total: 0,
         page: 1,
         // 1: ship data, 2: battle info
@@ -166,16 +168,6 @@
       computed: {
         totalPages() {
           return Math.ceil(this.total / ITEMS_PER_PAGE);
-        },
-        visiblePages() {
-          if (this.totalPages <= VISIBLE_PAGES) {
-            return Array.from({ length: this.totalPages }, (unused, index) => index + 1);
-          }
-          const start = Math.max(
-            1,
-            Math.min(this.page - Math.floor(VISIBLE_PAGES / 2), this.totalPages - VISIBLE_PAGES + 1)
-          );
-          return Array.from({ length: VISIBLE_PAGES }, (unused, index) => start + index);
         },
         countLine() {
           return KC3Meta.term("PvpHistoryPagingInfoLine").format(this.total, this.totalPages, ITEMS_PER_PAGE);
@@ -204,12 +196,6 @@
             }
           });
         },
-        go(page) {
-          if (page < 1 || page > this.totalPages || page === this.page) {
-            return;
-          }
-          this.showPage(page);
-        },
         /**
          * Show specific page.
          * @param {number} page - 1-based page number
@@ -221,6 +207,7 @@
             if (this.unmounted || this.page !== page) return;
             this.records = results.map((pvpBattle) => buildRecord(pvpBattle, this.locale));
             this.$nextTick(() => {
+              $(this.$el).find(".pvp_list .node_planes").lazyInitTooltip({ content: $.lazyTooltipContent });
               $(this.$el).find(".pvp_list [title], .pvp_list [titlealt]").lazyInitTooltip();
             });
             this.records.forEach((record) => {

@@ -3,12 +3,7 @@
   /* global KC3Strategy2 */
 
   const parseSettings = () => {
-    let saved = {};
-    try {
-      saved = JSON.parse(localStorage.srLocking || "{}");
-    } catch (e) {
-      saved = {};
-    }
+    const saved = KC3Strategy2.utils.loadSettings("srLocking");
     const savedViews = saved.views || {};
     const views = Object.assign({
       equip: 0,
@@ -36,6 +31,7 @@
     "components/locking/locking.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "ship-list": KC3Strategy2.components.ShipList,
       },
       props: {
@@ -45,7 +41,6 @@
       data() {
         const settings = parseSettings();
         return {
-          helpVisible: false,
           settings: {
             filters: settings.filters,
             views: settings.views,
@@ -93,14 +88,7 @@
       },
       methods: {
         loadPlans() {
-          let plans = [];
-          if (localStorage.lock_plan !== undefined) {
-            try {
-              plans = JSON.parse(localStorage.lock_plan);
-            } catch (e) {
-              plans = [];
-            }
-          }
+          const plans = localStorage.getObject("lock_plan") || [];
           while (plans.length < this.lockLimit) {
             plans.push([]);
           }
@@ -108,11 +96,8 @@
           this.lockPlans = plans;
         },
         savePlans() {
-          localStorage.lock_plan = JSON.stringify(this.lockPlans);
+          localStorage.setObject("lock_plan", this.lockPlans);
           this.$nextTick(this.adjustHeight);
-        },
-        toggleHelp() {
-          this.helpVisible = !this.helpVisible;
         },
         saveSettings(settings) {
           const views = {
@@ -122,7 +107,7 @@
             lock: settings.views.lock,
             locktab: this.lockTab,
           };
-          localStorage.srLocking = JSON.stringify({
+          localStorage.setObject("srLocking", {
             filters: settings.filters,
             views,
           });

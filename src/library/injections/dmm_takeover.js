@@ -23,6 +23,7 @@
 			this.hotkeys();
 			this.exitConfirmation();
 			this.injectDMM();
+			this.attachPanel(response.tabId);
 
 			chrome.runtime.onMessage.addListener(this.subtitlesOverlay());
 			chrome.runtime.onMessage.addListener(this.reloadMeta());
@@ -33,6 +34,7 @@
 			chrome.runtime.onMessage.addListener(this.getGamescreenOffset());
 			chrome.runtime.onMessage.addListener(this.idleTimer());
 			chrome.runtime.onMessage.addListener(this.nextBlockShow());
+			chrome.runtime.onMessage.addListener(this.gameScale());
 		},
 
 		/* WINDOW KEEP FOCUS, NOT FLASH
@@ -116,13 +118,83 @@
 				.appendTo("#factory");
 		},
 
+		/**
+		 * Show the panel theme page as an iframe below the game when pan_host is embed.
+		 * The iframe height follows the KC3_PANEL:HEIGHT messages of the panel.
+		 * @param {number} tabId - the game tab id, for the panel URL
+		 */
+		attachPanel: (tabId) => {
+			if(config.pan_host !== "embed"){
+				return;
+			}
+			const theme = config.pan_theme;
+			const panelUrl = chrome.runtime.getURL(
+				`pages/devtools/themes/${theme}/${theme}.html?host=embed&tabId=${tabId}`
+			);
+			$("body").addClass("kc3_panel_embed");
+			DMMCustomizations.setPanelDock(config.pan_embed_dock);
+			// Full page width, or the free width beside the game (see dmm.css):
+			// the theme switches layout by the window width, as in DevTools
+			const panelFrame = $("<iframe>").attr({ id: "kc3-panel", src: panelUrl })
+				.insertAfter("#root");
+			// The panel page posts its content height, see KC3Network.listen
+			window.addEventListener("message", (event) => {
+				if(event.source !== panelFrame[0].contentWindow) {
+					return;
+				}
+				const data = event.data || {};
+				if(data.type === "KC3_PANEL:HEIGHT" && Number.isFinite(data.height)) {
+					panelFrame.css("height", data.height);
+				}
+				if(data.type === "KC3_PANEL:DOCK") {
+					DMMCustomizations.setPanelDock(data.dock);
+				}
+			});
+		},
+
+		/**
+		 * Put the embedded panel at a side of the game, see dmm.css.
+		 * @param {string} dock - pan_embed_dock: bottom, left or right; bottom if unknown
+		 */
+		setPanelDock: (dock) => {
+			const docks = ["bottom", "left", "right"];
+			const side = docks.includes(dock) ? dock : "bottom";
+			$("body")
+				.removeClass(docks.map(name => "kc3_panel_dock_" + name).join(" "))
+				.addClass("kc3_panel_dock_" + side);
+		},
+
 		/* DMM PAGE LAYOUT
 		Override layout to only show game frame
 		--------------------------------------*/
 		resizeTimer: 0,
 		gameZoomScale: 1,
+		/**
+		 * Zoom the game by api_gameScale.
+		 * @param {number} scalePercent - api_gameScale, 100 if empty
+		 */
+		applyGameZoom: function(scalePercent){
+			this.gameZoomScale = (scalePercent || 100) / 100;
+			$("#area-game, #root > div > main").css("zoom", this.gameZoomScale);
+		},
+
+		/**
+		 * Listen to the background for a new api_gameScale, so it applies without a reload.
+		 */
+		gameScale: function(){
+			return (request, sender, response) => {
+				if(request.action != "gameScale") {
+					return true;
+				}
+				config.api_gameScale = request.scale;
+				this.applyGameZoom(request.scale);
+				// Run the background height fit and the frame size again
+				$(window).trigger("resize");
+			};
+		},
+
 		layout: function(){
-			this.gameZoomScale = (config.api_gameScale || 100) / 100;
+			this.applyGameZoom(config.api_gameScale);
 			$("body").addClass("kc3");
 			$("body").css({ margin:0, padding:0, 'min-width':0, 'min-height':0 });
 			$("#main-ntg").css({ position: 'static' });
@@ -133,8 +205,7 @@
 				width: 1200,
 				height: 720,
 				position: 'relative',
-				display: 'block',
-				zoom: this.gameZoomScale
+				display: 'block'
 			});
 			var altFontFamily = KC3Translation.getDefaultFontFamily(config.language);
 			if(altFontFamily) $("#area-game, #root > div > main").css("font-family", altFontFamily);
@@ -650,9 +721,11 @@
 			return function(request, sender, response){
 				if(request.action != "getGamescreenOffset") return true;
 				var gameAreaOffset = $("#root > div > main").offset() || {};
+				// The capture is of the viewport, so remove the page scroll
+				// (the page scrolls down to an embedded panel)
 				response({
-					top: gameAreaOffset.top || 0,
-					left: gameAreaOffset.left || 0,
+					top: (gameAreaOffset.top || 0) - $(window).scrollTop(),
+					left: (gameAreaOffset.left || 0) - $(window).scrollLeft(),
 					devicePixelRatio: window.devicePixelRatio
 				});
 			};

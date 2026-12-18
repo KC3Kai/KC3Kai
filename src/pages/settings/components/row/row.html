@@ -1,0 +1,122 @@
+<div
+  :id="'setting-' + setting.id"
+  class="settings-row"
+  :class="{
+    'is-check': setting.type === 'check',
+    'is-top': setting.type === 'textarea' || setting.type === 'json',
+    'is-changed': isChanged,
+    'is-danger': setting.chui,
+    'is-deprecated': setting.deprecated,
+    'is-disabled': setting.disabled,
+    'is-flash': flash,
+    'is-tip': !!tooltip,
+  }"
+  :title="tooltip"
+  @click="rowClick"
+>
+  <span class="settings-dot" :title="$t('SettingsNotDefaultTip')"></span>
+  <span class="settings-label">{{ setting.chui ? "⚠ " : "" }}{{ $t(setting.name) }}</span>
+
+  <span class="settings-control">
+    <button
+      v-if="setting.type === 'check'"
+      type="button"
+      class="settings-switch"
+      :class="{ 'is-on': value }"
+      :disabled="setting.disabled"
+    ></button>
+
+    <span v-else-if="setting.type === 'radio'" class="settings-choices">
+      <button
+        v-for="choice in options.choices"
+        :key="choice[0]"
+        type="button"
+        :class="{ 'is-on': choice[0] == value }"
+        :disabled="setting.disabled || isChoiceOff(choice[0])"
+        @click="choose(choice[0])"
+      >{{ $t(choice[1]) }}</button>
+    </span>
+
+    <select
+      v-else-if="setting.type === 'dropdown'"
+      :value="String(value)"
+      :disabled="setting.disabled"
+      @change="changeDropdown"
+    >
+      <option
+        v-for="choice in options.choices"
+        :key="choice[0]"
+        :value="String(choice[0])"
+        :disabled="choice[2] !== undefined"
+      >{{ $t(choice[1]) }}</option>
+    </select>
+
+    <template v-else-if="setting.type === 'hotkey'">
+      <input
+        type="text"
+        readonly
+        class="settings-hotkey"
+        :class="{ 'is-recording': recording }"
+        :value="recording ? '' : hotkeyLabel"
+        :placeholder="recording ? $t('SettingsHotkeyPressKey') : $t('SettingsHotkeyUnassigned')"
+        :disabled="setting.disabled"
+        @click="startCapture"
+        @blur="stopCapture"
+      />
+      <button
+        type="button"
+        class="settings-hotkey-clear"
+        :class="{ 'is-hidden': !value }"
+        :title="$t('SettingsHotkeyClear')"
+        :disabled="setting.disabled"
+        @click="clearHotkey"
+      >✕</button>
+    </template>
+
+    <textarea
+      v-else-if="setting.type === 'textarea' || setting.type === 'json'"
+      :class="{ 'is-json': setting.type === 'json' }"
+      spellcheck="false"
+      maxlength="64000"
+      :value="draft"
+      @input="draft = $event.target.value"
+      :disabled="setting.disabled"
+      @change="changeText"
+    ></textarea>
+
+    <template v-else>
+      <input
+        type="text"
+        :class="setting.type === 'long_text' ? 'is-long' : 'is-short'"
+        :value="draft"
+        @input="draft = $event.target.value"
+        :placeholder="options.placeholder ? $t(options.placeholder) : ''"
+        :disabled="setting.disabled"
+        @change="changeText"
+      />
+      <span v-if="options.label" class="settings-unit">{{ $t(options.label) }}</span>
+      <button
+        v-if="isSound"
+        type="button"
+        class="settings-play"
+        :title="$t('SettingsSoundPlay')"
+        :disabled="setting.disabled || !draft.trim()"
+        @click="playSound"
+      >▶</button>
+    </template>
+  </span>
+
+  <span
+    v-if="note"
+    :key="note.id"
+    class="settings-note"
+    :class="{ 'is-error': note.error, 'is-reset': note.reset }"
+  >{{ note.text }}</span>
+  <button
+    v-if="setting.id !== 'language'"
+    type="button"
+    class="settings-reset"
+    :title="$t('SettingsReset')"
+    @click.stop="reset"
+  >↺</button>
+</div>

@@ -94,6 +94,9 @@
   KC3Strategy2.components.Translations = KC3Strategy2.loadComponent(
     "components/translations/translations.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
         files: Object.keys(DEFS),
         file: "terms",

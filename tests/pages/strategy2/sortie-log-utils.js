@@ -121,6 +121,31 @@ QUnit.test("filterSortie boss arrival", function(assert) {
   );
 });
 
+QUnit.test("filterSortie phase", function(assert) {
+  const phase = (gauge) => Utils.normalizeSettings({ event: { gauge }, regular: { gauge } });
+  const gauge2 = { eventmap: { api_gauge_num: 2 } };
+  assert.strictEqual(Utils.filterSortie(gauge2, phase(2), "events"), true);
+  assert.strictEqual(Utils.filterSortie(gauge2, phase(1), "events"), false);
+  assert.strictEqual(Utils.filterSortie(gauge2, phase(0), "events"), true);
+  assert.strictEqual(Utils.filterSortie({}, phase(1), "events"), false);
+  assert.strictEqual(Utils.filterSortie({ mapinfo: { api_cleared: 0 } }, phase(1), "maps"), true);
+  assert.strictEqual(Utils.filterSortie({ mapinfo: { api_cleared: 0 } }, phase(2), "maps"), false);
+  assert.strictEqual(
+    Utils.filterSortie({ mapinfo: { api_cleared: 0, api_gauge_num: 3 } }, phase(3), "maps"),
+    true
+  );
+  assert.strictEqual(Utils.filterSortie({ mapinfo: { api_cleared: 1 } }, phase(1), "maps"), false);
+  assert.strictEqual(Utils.filterSortie({}, phase(1), "maps"), false);
+});
+
+QUnit.test("filterSortie debuff", function(assert) {
+  const debuff = Utils.normalizeSettings({ onlyDebuff: true });
+  assert.strictEqual(Utils.filterSortie({ eventobj: { api_m_flag2: 1 } }, debuff, "events"), true);
+  assert.strictEqual(Utils.filterSortie({ eventobj: {} }, debuff, "events"), false);
+  assert.strictEqual(Utils.filterSortie({}, debuff, "events"), false);
+  assert.strictEqual(Utils.filterSortie({}, debuff, "maps"), true);
+});
+
 QUnit.test("equipSlots compacts gaps", function(assert) {
   assert.deepEqual(Utils.equipSlots([10, 0, 20, 0, 0, 30]), [
     { slot: 1, gearId: 10 },

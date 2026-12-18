@@ -57,6 +57,7 @@
     "components/mstship/mstship.html",
     {
       components: {
+        "page-title": KC3Strategy2.components.PageTitle,
         "mstship-level-stats": KC3Strategy2.components.MstshipLevelStats,
       },
       data() {
@@ -65,7 +66,6 @@
         const routeId = Number(params.get("id"));
         const openSections = (params.get("open") || "").split(",");
         return {
-          helpVisible: false,
           shipId: Utils.mergedShip(routeId) ? routeId : defaultShipId(),
           tryBigMode: false,
           tryDamaged: false,
@@ -429,9 +429,7 @@
           if (id === this.shipId || !Utils.mergedShip(id)) {
             return;
           }
-          const url = new URL(window.location.href);
-          url.hash = KC3Strategy2.utils.hashRoute("mstship", { id });
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("mstship", { id });
           this.shipId = id;
           if (scroll) {
             this.$nextTick(() => this.scrollListToSelected());

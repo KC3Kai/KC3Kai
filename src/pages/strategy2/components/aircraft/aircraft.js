@@ -65,12 +65,7 @@
 
   /** Squad names, without empty names or planes that no longer exist. */
   const loadCleanedSquadNames = () => {
-    let squadNames = {};
-    try {
-      squadNames = JSON.parse(localStorage.planes || "{}");
-    } catch (error) {
-      console.log("Unexpected plane names in storage: " + localStorage.planes, error);
-    }
+    const squadNames = localStorage.getObject("planes") || {};
     const isGearCached = KC3GearManager.count() > 0;
     Object.keys(squadNames).forEach((pkey) => {
       if (!squadNames[pkey]
@@ -78,7 +73,7 @@
         delete squadNames[pkey];
       }
     });
-    localStorage.planes = JSON.stringify(squadNames);
+    localStorage.setObject("planes", squadNames);
     return squadNames;
   };
 
@@ -160,8 +155,10 @@
   KC3Strategy2.components.Aircraft = KC3Strategy2.loadComponent(
     "components/aircraft/aircraft.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         typeId: ITEM_TYPES[0],
         showJapanese: ConfigManager.language != "jp",
         loaded: false,
@@ -231,18 +228,14 @@
         /** Shows another type in place, the route keeps the type. */
         showType(type) {
           this.typeId = type;
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute("aircraft", { type });
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("aircraft", { type });
         },
         /**
          * Switch to the previous or next type, wrapping around at both ends.
          * @param {number} step - -1 for previous, 1 for next.
          */
         stepType(step) {
-          const index = ITEM_TYPES.indexOf(this.typeId);
-          this.showType(ITEM_TYPES[(index + step + ITEM_TYPES.length) % ITEM_TYPES.length]);
+          this.showType(KC3Strategy2.utils.stepIn(ITEM_TYPES, this.typeId, step));
         },
         /** Determine if an item has a specific stat. */
         slotitemStat(slotItem, stat, term, isInterceptor) {
@@ -321,7 +314,7 @@
         },
         saveSquadName(rosterId, event) {
           this.squadNames["p" + rosterId] = event.target.value;
-          localStorage.planes = JSON.stringify(this.squadNames);
+          localStorage.setObject("planes", this.squadNames);
         },
         openGear(masterId) {
           KC3Strategy2.utils.gotoPage("mstgear", { id: masterId });

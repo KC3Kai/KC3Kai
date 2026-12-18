@@ -15,7 +15,11 @@
     );
   };
 
-  const mountApp = () => {
+  /**
+   * Mount the root app with its template.
+   * @param {string} template - the root template from strategy2.html
+   */
+  const mountApp = (template) => {
     const route = KC3Strategy2.utils.parseRoute();
     const initialTab = validTabId(route.tabId);
     if (route.tabId !== initialTab || !window.location.hash) {
@@ -24,11 +28,13 @@
     updateTitle(initialTab);
 
     const app = Vue.createApp({
+      template,
       data: () => ({
         masterAvailable: KC3Master.available,
         currentTab: initialTab,
         tabKey: 0,
         menuTop: ConfigManager.sr_menu_top,
+        widthMax: ConfigManager.sr_width_max,
       }),
       computed: {
         currentPage() {
@@ -53,16 +59,22 @@
             .filter((group) => group.pages.length > 0),
       },
       mounted() {
-        if (this.menuTop) {
-          // Extend all dropdown columns to the tallest one when the panel opens
-          $("#menu").on("mouseenter", () => {
-            const lists = $("#menu").find(".submenu ul.menulist");
-            const panelHeight = Math.max.apply(null, lists.map(function () {
-              return $(this).outerHeight();
-            }).get());
-            lists.css("min-height", panelHeight);
-          });
+        if (!this.menuTop) {
+          // Feed the menu height to the sticky `top` in strategy2.css
+          const menu = document.getElementById("menu");
+          new ResizeObserver(() => {
+            menu.style.setProperty("--menu-height", `${menu.offsetHeight}px`);
+          }).observe(menu);
+          return;
         }
+        // Extend all dropdown columns to the tallest one when the panel opens
+        $("#menu").on("mouseenter", () => {
+          const lists = $("#menu").find(".submenu ul.menulist");
+          const panelHeight = Math.max.apply(null, lists.map(function () {
+            return $(this).outerHeight();
+          }).get());
+          lists.css("min-height", panelHeight);
+        });
       },
       methods: {
         selectTab(tabId) {
@@ -80,6 +92,7 @@
           // jQuery UI puts tooltips on body, and Vue removes the old page
           // without jQuery, so its open tooltips get no close event
           $("body > .ui-tooltip").remove();
+          KC3Strategy2.utils.expireStartupData();
           this.tabKey += 1;
         },
         /**
@@ -107,12 +120,14 @@
       },
     });
     app.config.globalProperties.$t = (key) => KC3Meta.term(key);
-    const vm = app.mount("#wrapper");
+    const vm = app.mount("#app");
     // a hash change fires popstate too; a hashchange listener ran the route twice
     window.addEventListener("popstate", () => vm.applyRoute());
   };
 
   $(document).ready(() => {
+    // Panel links open the SR version used last
+    localStorage.srRecentVersion = "2";
     ConfigManager.load();
     KC3Master.init();
     KC3Meta.init("../../data/", true);
@@ -128,20 +143,18 @@
     RemodelDb.init();
     WhoCallsTheFleetDb.init("../../");
 
-    const themeName = ConfigManager.sr_theme || "dark";
-    KC3Strategy2.utils.appendStyle(`../strategy/themes/${themeName}.css`, "themeCSS");
-    $("body").addClass(themeName);
+    // The theme stylesheet is loaded by theme-boot.js in the head
+    $("body").addClass(ConfigManager.sr_theme || "dark");
 
     if (ConfigManager.sr_auto_width) {
       KC3Strategy2.utils.appendStyle("../strategy/themes/wider.css", "widerCSS");
-    }
-    if (ConfigManager.sr_width_max > 0) {
-      $("#wrapper").css("max-width", ConfigManager.sr_width_max + "px");
     }
     if (ConfigManager.sr_menu_top) {
       $("body").addClass("menu_top");
     }
 
-    mountApp();
+    fetch("strategy2.html")
+      .then((response) => response.text())
+      .then(mountApp);
   });
 })();

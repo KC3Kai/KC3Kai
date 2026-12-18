@@ -18,6 +18,9 @@
   KC3Strategy2.components.Quotes = KC3Strategy2.loadComponent(
     "components/quotes/quotes.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
         shipId: DEFAULT_SHIP_ID,
         showFriendLines: false,
@@ -161,10 +164,7 @@
           this.stopVoice();
           this.sourcesVisible = {};
           this.shipId = shipId;
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute("quotes", { id: shipId });
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("quotes", { id: shipId });
         },
         openShip() {
           KC3Strategy2.utils.gotoPage("mstship", { id: this.shipId });

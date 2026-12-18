@@ -1,14 +1,13 @@
 /* #region PAGE */
 
-.tab_aircraft .page_help {
-  /* The theme hides `.page_help`; the template only renders it when open. */
-  display: block;
-}
-
 .tab_aircraft .item_types {
   display: flex;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+}
+
+/* Space below the sticky types bar, on the list so rows do not show through it */
+.tab_aircraft .item_list {
+  margin-top: 10px;
 }
 
 .tab_aircraft .item_types .item_type {

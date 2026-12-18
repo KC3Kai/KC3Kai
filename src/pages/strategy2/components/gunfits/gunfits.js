@@ -85,15 +85,15 @@
   KC3Strategy2.components.Gunfits = KC3Strategy2.loadComponent(
     "components/gunfits/gunfits.html",
     {
+      components: {
+        "page-title": KC3Strategy2.components.PageTitle,
+      },
       data: () => ({
-        helpVisible: false,
         settingDisabled: !(ConfigManager.TsunDBSubmissionExtra_enabled && ConfigManager.TsunDBSubmission_enabled),
         items: [],
       }),
       mounted() {
-        this.tests = localStorage.tsundb_gunfits !== undefined
-          ? JSON.parse(localStorage.tsundb_gunfits).tests
-          : [];
+        this.tests = (localStorage.getObject("tsundb_gunfits") || {}).tests || [];
         this.cancelLoad = KC3Strategy2.utils.afterPaint(() => {
           KC3ShipManager.load();
           KC3GearManager.load();

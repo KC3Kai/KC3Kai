@@ -1,109 +1,94 @@
-/* GLOBAL
---------------------------*/
 body {
-	background:#f9f9f9;
-}
-.wrapper {
-	width:240px;
-	height:447px;
-	overflow:hidden;
-}
-.separator {
-	width:240px;
-	margin:5px auto;
-	border-top:1px solid #e5e5e5;
-	border-bottom:1px solid #fff;
+  background: #f9f9f9;
 }
 
-/* MENU
---------------------------*/
-.menu {
-	width:240px;
-	height:63px;
-	padding:5px;
-	border-top:1px solid #fff;
-	border-bottom:1px solid #e5e5e5;
-}
-.menu:hover {
-	background:#e5effa;
-}
-.menu .icon {
-	width:30px;
-	height:50px;
-	margin:0px 5px 0px 0px;
-	float:left;
-}
-.menu .icon img {
-	width:30px;
-	height:30px;
-	margin:4px 0px 0px 0px;
-}
-.menu .text {
-	width:195px;
-	height:20px;
-	overflow:hidden;
-	line-height:20px;
-	font-size:14px;
-	font-weight:bold;
-	float:left;
-}
-.menu .desc {
-	width:195px;
-	height:30px;
-	overflow:hidden;
-	line-height:15px;
-	font-size:11px;
-	float:left;
-	color:#999;
+/* Fixed size, so the popup does not resize when the template loads */
+#app {
+  width: 240px;
+  height: 447px;
+  overflow: hidden;
 }
 
-/* MENU: SHORT
---------------------------*/
-.menu.short {
-	height:35px;
-	padding-bottom:10px;
-}
-.menu.short .icon {
-	width:20px;
-	height:20px;
-	margin:0px 5px 0px 0px;
-	float:left;
-}
-.menu.short .icon img {
-	width:20px;
-	height:20px;
-	margin:0px 0px 0px 0px;
-}
-.menu.short .text {
-	line-height:20px;
-	height:20px;
-}
-.menu.short .desc {
-	
+.popup-menu {
+  display: flex;
+  gap: 5px;
+  width: 100%;
+  height: 63px;
+  padding: 5px;
+  border: 0;
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #e5e5e5;
+  background: none;
+  text-align: left;
 }
 
-/* FOOTER DATA
---------------------------*/
-.footData {
-	width:240px;
-	height:20px;
-	line-height:18px;
-	border-top:1px solid #fff;
-	border-bottom:1px solid #e5e5e5;
-	font-size:12px;
-	padding:0px 0px 0px 5px;
-	word-break: break-all;
-	overflow: hidden;
+.popup-menu:hover {
+  background: #e5effa;
 }
-.updateTime {
-	color:#f00;
-	font-weight:bold;
+
+.popup-menu-icon {
+  width: 30px;
+  height: 30px;
+  margin-top: 4px;
 }
-.resetTime {
-	color:#00f;
-	font-weight:bold;
+
+.popup-menu-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
-.maintTime {
-	color:#0a0;
-	font-weight:bold;
+
+.popup-menu-name {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.popup-menu-desc {
+  overflow: hidden;
+  max-height: 30px;
+  color: #999;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.popup-info {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.popup-info th,
+.popup-info td {
+  height: 20px;
+  padding: 0 5px;
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #e5e5e5;
+  white-space: nowrap;
+}
+
+.popup-info th {
+  font-weight: normal;
+}
+
+/* The value column takes the rest of the width */
+.popup-info td {
+  width: 100%;
+  color: #00f;
+  font-weight: bold;
+}
+
+.popup-info td.is-update {
+  color: #f00;
+}
+
+.popup-info td.is-maintenance {
+  color: #0a0;
+}
+
+.popup-changelog {
+  font-weight: normal;
 }

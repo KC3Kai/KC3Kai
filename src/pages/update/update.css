@@ -1,237 +1,184 @@
-/* GLOBAL
---------------------------*/
 body {
-	background:#eee;
-}
-#factory {
-	display:none;
+  background: #eee;
 }
 
-/* NOTICE BOXES
---------------------------*/
-.notice {
-	width:800px;
-	margin:0px auto 10px;
-	border-radius:4px;
-	min-height:50px;
-	font-size:12px;
-	display:none;
-}
-.noticeTitle {
-	font-size:14px;
-	font-weight: bold;
-}
-.noticeText {
-	font-size:12px;
+.update-page {
+  width: 800px;
+  margin: 10px auto;
 }
 
-/* HEADER
---------------------------*/
-#header {
-	width:800px;
-	margin:10px auto 10px;
-	height:30px;
-	line-height:30px;
-}
-#header .logo {
-	width:30px;
-	height:30px;
-	float:left;
-	margin:0px 6px 0px 0px;
-}
-#header .logo img {
-	width:30px;
-	height:30px;
-	vertical-align: top;
-}
-#header .title {
-	width:530px;
-	height:30px;
-	float:left;
-	font-size:20px;
-}
-#header .howToUpdateBtn {
-	float:left;
-	display:block;
-	width:230px;
-	height:30px;
-	line-height:30px;
-	text-align:right;
-	font-size:12px;
-	text-decoration: none;
+/* Header */
+.update-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
 }
 
-/* UPDATE READY
---------------------------*/
-#updateReady {
-	border:2px solid #e3d081;
-	background:url('../../assets/img/ui/catbomb.png') 5px 5px no-repeat #f1ebcf;
-	padding:5px 10px 10px 65px;
-}
-#updateReady .updateReadyTitle {
-	height:20px;
-	line-height:20px;
-	margin:0px 0px 2px 0px;
-}
-#updateReady .updateReadyText {
-	margin:0px 0px 5px 0px;
-}
-#updateReady .updateReadyButtons {
-	width:500px;
-}
-#updateReady .updateReadyButton {
-	padding:0px 20px;
-	height:20px;
-	line-height:20px;
-	border-top:1px solid #e3d081;
-	border-bottom:1px solid #e3d081;
-	float:left;
-	margin:0px 10px 0px 0px;
-	text-align: center;
-	color:#00f;
-	background: linear-gradient(to right, #f1ebcf 0%,#ebdda4 50%,#f1ebcf 100%);
+.update-logo {
+  width: 30px;
+  height: 30px;
 }
 
-/* RECENTLY INSTALLED
---------------------------*/
-#installed {
-	border:2px solid #a1c488;
-	background: #c8f4aa;
-	padding:5px 10px 10px 10px;
-}
-#installed .installedTitle {
-	margin:0px 0px 2px 0px;
-}
-#installed .installedText {
-	
+.update-title {
+  flex: 1;
+  margin: 0;
+  font-size: 20px;
 }
 
-/* RECENTLY UPDATED
---------------------------*/
-#updated {
-	border:2px solid #a1c488;
-	background: #c8f4aa;
-	padding:5px 10px 10px 10px;
-}
-#updated .updatedTitle {
-	margin:0px 0px 2px 0px;
-}
-#updated .updatedText {
-	
-}
-/* VERSIONS
---------------------------*/
-#versions {
-	width:800px;
-	margin:0px auto;
+.update-manual {
+  font-size: 12px;
+  text-decoration: none;
 }
 
-#versions .loading {
-	width:200px;
-}
-#versions .loading img {
-	content:url(../../assets/img/ui/indicator.svg);
-	width:32px;
-	height:32px;
-	margin-left:auto;
-	margin-right:auto;
-	display:block;
+/* Notices */
+.update-notice {
+  margin-bottom: 10px;
+  padding: 5px 10px 10px;
+  border: 2px solid #a1c488;
+  border-radius: 4px;
+  background: #c8f4aa;
+  font-size: 12px;
 }
 
-/* Version List */
-#versionList {
-	width:200px;
-	float:left;
-	padding:10px 0px 0px 0px;
-}
-.versionPR {
-	width:200px;
-	height:40px;
-	margin:0px 0px 3px 0px;
-	background:#f7f7f7;
-	position:relative;
-}
-.versionPR.active {
-	background:#fff;
-}
-.versionPR .versionStatus {
-	width:6px;
-	height:40px;
-	float:left;
-	margin:0px 2px 0px 0px;
-}
-.versionPR .versionIcon {
-	width:30px;
-	float:left;
-	height:40px;
-	padding:5px 0px;
-	margin:0px 2px 0px 0px;
-}
-.versionPR .versionIcon img {
-	width:30px;
-	height:30px;
-}
-.versionPR .versionName {
-	width:160px;
-	float:left;
-	height:18px;
-	line-height:18px;
-	font-weight:bold;
-	font-size:14px;
-	color:#000;
-	margin:5px 0px 0px 0px;
-}
-.versionPR .versionDate {
-	width:160px;
-	float:left;
-	height:12px;
-	line-height:12px;
-	font-size:10px;
-	color:#999;
-}
-.versionPR .installed {
-	display:none;
-}
-.versionPR.pending img {
-	width:16px;
-	height:16px;
-	margin:7px;
-}
-.versionPR.installed .installed {
-	display:block;
-	position:absolute;
-	top:4px;
-	right:-5px;
-	height:10px;
-	line-height:10px;
-	font-size:9px;
-	padding:0px 3px 0px 3px;
-	background:#933;
-	color:#dddd99;
+.update-notice-title {
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: bold;
 }
 
-/* Version Text */
-#versionText {
-	width:600px;
-	float:left;
-	min-height:550px;
-	background:#fff;
-	padding:10px 20px;
-	margin:0px 0px 10px 0px;
+.update-notice-ready {
+  padding-left: 65px;
+  border-color: #e3d081;
+  background: url("../../assets/img/ui/catbomb.png") 5px 5px no-repeat #f1ebcf;
 }
-#versionText .title {
-	width:560px;
-	height:24px;
-	line-height:24px;
-	font-size:18px;
+
+.update-notice-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
 }
-#versionText .link {
-	width:560px;
-	height:16px;
-	line-height:16px;
-	font-size:12px;
-	margin:0px 0px 10px 0px;
+
+.update-notice-buttons button {
+  padding: 0 20px;
+  border: 0;
+  border-top: 1px solid #e3d081;
+  border-bottom: 1px solid #e3d081;
+  background: linear-gradient(to right, #f1ebcf 0%, #ebdda4 50%, #f1ebcf 100%);
+  color: #00f;
+  line-height: 20px;
 }
-#versionText .desc {
-	zoom:90%;
+
+/* Release list and detail */
+.update-versions {
+  display: flex;
+  align-items: flex-start;
+}
+
+.update-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 0 0 200px;
+  padding-top: 10px;
+}
+
+.update-loading {
+  align-self: center;
+  width: 32px;
+  height: 32px;
+}
+
+.update-error {
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.update-release {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-left: 6px solid #f99;
+  background: #f7f7f7;
+  text-align: left;
+}
+
+.update-release:hover,
+.update-release.is-active {
+  background: #fff;
+}
+
+.update-release.is-up-to-date {
+  border-left-color: #7c7;
+}
+
+.update-release-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.update-release.is-pending .update-release-icon {
+  padding: 7px;
+}
+
+.update-release-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.update-release-name {
+  overflow: hidden;
+  color: #000;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.update-release-date {
+  color: #999;
+  font-size: 10px;
+  line-height: 12px;
+}
+
+.update-release-badge {
+  position: absolute;
+  top: 4px;
+  right: -5px;
+  padding: 0 3px;
+  background: #933;
+  color: #dd9;
+  font-size: 9px;
+  line-height: 10px;
+}
+
+.update-detail {
+  flex: 1;
+  min-width: 0;
+  min-height: 550px;
+  margin-bottom: 10px;
+  padding: 10px 20px;
+  background: #fff;
+}
+
+.update-detail-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.update-detail-link {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.update-detail-body {
+  zoom: 90%;
 }

@@ -1,2072 +1,2304 @@
 [
-	{
-		"section": "SettingsGlobal",
-		"help" : "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-Global",
-		"contents" : [
-			{
-				"id" : "language",
-				"name" : "SettingsLanguage",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ "en", "English" ],
-						[ "de", "Deutsch" ],
-						[ "nl", "Dutch" ],
-						[ "es", "Español" ],
-						[ "fr", "Français" ],
-						[ "id", "Indonesian" ],
-						[ "it", "Italiano" ],
-						[ "jp", "日本語" ],
-						[ "kr", "한국어" ],
-						[ "pt", "Português" ],
-						[ "ru", "Русский" ],
-						[ "scn", "简体中文" ],
-						[ "tcn", "繁體中文" ],
-						[ "tcn-yue", "粵語(粵字)" ],
-						[ "th", "ภาษาไทย" ],
-						[ "vi", "Tiếng Việt" ],
-						[ "ua", "Українська" ]
-					]
-				}
-			},
-			{
-				"id" : "hqExpDetail",
-				"name" : "SettingsHQExpDetail",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 1, "SettingsHQExpLeft" ],
-						[ 2, "SettingsHQExpCurrent" ],
-						[ 3, "SettingsHQExpTotal" ]
-					]
-				}
-			},
-			{
-				"id": "timerDisplayType",
-				"name": "SettingsTimerDisplayType",
-				"type": "radio",
-				"options" : {
-					"choices" : [
-						[ 1, "SettingsTimeRemaining" ],
-						[ 2, "SettingsTimeFinished" ]
-					]
-				}
-			},
-			{
-				"id": "datetime_format",
-				"name": "SettingsDatetimeFormat",
-				"type": "dropdown",
-				"options" : {
-					"tooltip": "SettingsDatetimeFormatTip",
-					"choices" : [
-						[ "default", "SettingsDatetimeFormatDefault" ],
-						[ "iso", "SettingsDatetimeFormatISO" ]
-					]
-				}
-			},
-			{
-				"id": "checkLiveQuests",
-				"name": "SettingsCheckLiveQuests",
-				"type": "check"
-			},
-			{
-				"id": "devOnlyPages",
-				"name": "SettingsDevOnlyPages",
-				"type": "check"
-			},
-			{
-				"id": "forceDMMLogin",
-				"name": "SettingsForceDMMLogin",
-				"hide": 1,
-				"type": "check"
-			},
-			{
-				"id": "apiRecorder",
-				"name": "SettingsAPIRecorder",
-				"type": "check"
-			},
-			{
-				"id": "updateNotification",
-				"name": "SettingsUpdateNotification",
-				"type": "radio",
-				"options" : {
-					"choices" : [
-						[ 1, "SettingsUpdateNotifNone" ],
-						[ 2, "SettingsUpdateNotifPage" ],
-						[ 3, "SettingsUpdateNotifPop" ]
-					]
-				}
-			}
-		]
-	},
-	{
-		"section": "SettingsErrors",
-		"help" : "",
-		"contents" : [
-			{
-				"id": "showCatBombs",
-				"name": "SettingsShowCatBombs",
-				"type": "check"
-			},
-			{
-				"id": "showApiError",
-				"name": "SettingsShowAPIError",
-				"type": "check",
-				"disabled": true
-			},
-			{
-				"id": "repeatApiError",
-				"name": "SettingsRepeatAPIError",
-				"type": "check"
-			},
-			{
-				"id": "detailedApiError",
-				"name": "SettingsDetailedAPIError",
-				"type": "check"
-			}
-		]
-	},
-	{
-		"section": "SettingsGameInfo",
-		"help" : "",
-		"contents" : [
-			{
-				"id" : "info_quest_activity",
-				"name" : "SettingsQuestListActivity",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_face",
-				"name" : "SettingsConstructionFaces",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_drop",
-				"name" : "SettingsDropFaces",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_craft",
-				"name" : "SettingsCraftBox",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_compass",
-				"name" : "SettingsCompass",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_prevencounters",
-				"name" : "SettingsPrevEncounters",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_battle",
-				"name" : "SettingsBattleData",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_btrank",
-				"name" : "SettingsBattleRank",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_btmvp",
-				"name" : "SettingsBattleMvp",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_btstamp",
-				"name" : "SettingsBattleStamp",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_fleetstat",
-				"name" : "SettingsFleetStatus",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_delta",
-				"name" : "SettingsHQDelta",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_blink_gauge",
-				"name" : "SettingsBlinkGauge",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_boss",
-				"name" : "SettingsBossComp",
-				"type" : "check",
-				"hide" : 1,
-				"options" : {}
-			},
-			{
-				"id" : "info_auto_exped_tab",
-				"name" : "SettingsAutoExpedTab",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_auto_fleet_view",
-				"name" : "SettingsAutoSwitchFleetView",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_pvp_info",
-				"name" : "SettingsPvPInfoActivity",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_eng_stype",
-				"name" : "SettingsEnglishShipType",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_stype_cve",
-				"name" : "SettingsAltCveShipType",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_force_ship_lang",
-				"name" : "SettingsShipNamesLang",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ ""  , "SettingsShipNamesGlobal" ],
-						[ "en", "English" ],
-						[ "jp", "日本語" ]
-					]
-				}
-			},
-			{
-				"id" : "info_ship_class_name",
-				"name" : "SettingsShipClassName",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_stats_diff",
-				"name" : "SettingsShipStatsDiffType",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "SettingsShipStatsCurrent" ],
-						[ 1, "SettingsShipStatsUnequipped" ],
-						[ 2, "SettingsShipStatsLeftToMax" ],
-						[ 3, "SettingsShipStatsAll" ]
-					]
-				}
-			},
-			{
-				"id" : "info_dex_owned_ship",
-				"name" : "SettingsCheckNewShipFromDex",
-				"type" : "check",
-				"options" : {
-					"tooltip" : "SettingsCheckNewShipFromDexTip"
-				}
-			},
-			{
-				"id" : "info_chuuha_icon",
-				"name" : "SettingsDamagedShipIcon",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_seasonal_icon",
-				"name" : "SettingsSeasonalShipIcon",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_items_iconset",
-				"name" : "SettingsItemsIconSet",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "SettingsAuto" ],
-						[ 1, "SettingsIconSetPhase1" ],
-						[ 2, "SettingsIconSetPhase2" ]
-					]
-				}
-			},
-			{
-				"id" : "info_stats_iconset",
-				"name" : "SettingsStatsIconSet",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "SettingsAuto" ],
-						[ 1, "SettingsIconSetPhase1" ],
-						[ 2, "SettingsIconSetPhase2" ]
-					]
-				}
-			},
-			{
-				"id" : "info_format_numbers",
-				"name" : "SettingsFormatNumbers",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_lbas_exclude",
-				"name" : "SettingsLbasInfoExcludeBases",
-				"type" : "json",
-				"options" : {
-					"tooltip" : "SettingsLbasInfoExcludeBasesTip"
-				}
-			},
-			{
-				"id" : "info_salt",
-				"name" : "SettingsSaltyShip",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "info_troll",
-				"name" : "SettingsYasenTroll",
-				"type" : "check",
-				"options" : {}
-			}
-		]
-	},
-	{
-		"section": "SettingsFormulas",
-		"help" : "",
-		"contents" : [
-			{
-				"id" : "elosFormula",
-				"name" : "SettingsELosFormula",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 1, "SettingsELosF33" ],
-						[ 2, "SettingsELosF33x2" ],
-						[ 3, "SettingsELosF33x3" ],
-						[ 4, "SettingsELosF33x4" ]
-					]
-				}
-			},
-			{
-				"id" : "air_formula",
-				"name" : "SettingsAirFormula",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 1, "SettingsAFPNoBonus" ],
-						[ 2, "SettingsAFPVeteran" ],
-						[ 3, "SettingsAFPRange" ]
-					]
-				}
-			},
-			{
-				"id" : "aaFormation",
-				"name" : "SettingsPlayerFormation",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 1, "SettingsForLineAhead" ],
-						[ 2, "SettingsForDoubleLine" ],
-						[ 3, "SettingsForDiamond" ],
-						[ 4, "SettingsForEchelon" ],
-						[ 5, "SettingsForLineAbreast" ],
-						[ 6, "SettingsForVanguard" ],
-						[ 11, "SettingsForCombAntiSub" ],
-						[ 12, "SettingsForCombForward" ],
-						[ 13, "SettingsForCombDiamond" ],
-						[ 14, "SettingsForCombBattle" ]
-					]
-				}
-			},
-			{
-				"id" : "imaginaryEnemyType",
-				"name" : "SettingsImaginaryEnemyType",
-				"type" : "radio",
-				"hide" : 1,
-				"options" : {
-					"choices" : [
-						[ 0, "SettingsEnemySurface" ],
-						[ 1, "SettingsEnemyLand" ],
-						[ 2, "SettingsEnemySubmarine" ]
-					]
-				}
-			},
-			{
-				"id" : "imaginaryEnemyArmor",
-				"name" : "SettingsImaginaryEnemyArmor",
-				"type" : "small_text",
-				"hide" : 1,
-				"bound" : {
-					"min" :  0,
-					"max" : 999,
-					"type": "Integer"
-				},
-				"options" : { "label" : "" }
-			},
-			{
-				"id" : "imaginaryEnemySlot",
-				"name" : "SettingsImaginaryEnemySlot",
-				"type" : "small_text",
-				"bound" : {
-					"min" :  0,
-					"max" : 255,
-					"type": "Integer"
-				},
-				"options" : { "label" : "" }
-			},
-			{
-				"id" : "powerCapApplyLevel",
-				"name" : "SettingsPowerCapLevel",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "SettingsPowerCapNone" ],
-						[ 1, "SettingsPowerCapPrecap" ],
-						[ 2, "SettingsPowerCapCapped" ],
-						[ 3, "SettingsPowerCapPostcap" ]
-					]
-				}
-			},
-			{
-				"id" : "powerCritical",
-				"name" : "SettingsPowerCritical",
-				"type" : "check",
-				"options" : {
-					"tooltip" : "SettingsPowerCriticalTip"
-				}
-			}
-		]
-	},
-	{
-		"section": "SettingsScreenshot",
-		"help" : "",
-		"contents" : [
-			{
-				"id" : "ss_mode",
-				"name" : "SettingsSSOutput",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "SettingsSSDownload" ],
-						[ 1, "SettingsSSImgur" ],
-						[ 2, "SettingsSSNewTab" ]
-					]
-				}
-			},
-			{
-				"id" : "ss_type",
-				"name" : "SettingsSSFileType",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ "JPG", "JPG" ],
-						[ "PNG", "PNG" ]
-					]
-				}
-			},
-			{
-				"id" : "ss_quality",
-				"name" : "SettingsSSQuality",
-				"type" : "small_text",
-				"bound" : {
-					"min" : 0,
-					"max" :  100,
-					"type": "Integer"
-				},
-				"options" : { "label" : "%" }
-			},
-			{
-				"id" : "ss_smooth",
-				"name" : "SettingsSSSmoothing",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "ss_directory",
-				"name" : "SettingsSSDirectory",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsSSDirDesc",
-					"tooltip" : "SettingsSSDirDesc",
-					"invalidregexp" : "(?:^[\\\\/]|[\\\\/]\\.\\.?|\\.\\.?[\\\\/]|[\\\\/]{2,}|[?*:~\"<>|\\x00]|[\\\\/]$)"
-				}
-			},
-			{
-				"id" : "ss_dppx",
-				"name" : "SettingsSSDppx",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "SettingsAuto" ],
-						[ 1.0, "1x" ],
-						[ 1.25, "1.25x" ],
-						[ 1.3, "1.3x" ],
-						[ 1.5, "1.5x" ],
-						[ 1.6, "1.6x" ],
-						[ 1.75, "1.75x" ],
-						[ 2.0, "Retina (2x)" ]
-					]
-				}
-			},
-			{
-				"id" : "ss_origin",
-				"name" : "SettingsSSOriginalSize",
-				"type" : "check",
-				"options" : {}
-			}
-		]
-	},
-	{
-		"section": "SettingsAlerts",
-		"help" : "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-Alerts",
-		"contents" : [
-			{
-				"id" : "alert_diff",
-				"name" : "SettingsTimeDiff",
-				"type" : "small_text",
-				"bound" : {
-					"min" : -300,
-					"max" :  300,
-					"type": "Integer"
-				},
-				"options" : { "label" : "SettingsSeconds" }
-			},
-			{
-				"id" : "alert_supply",
-				"name" : "SettingsSupplyRate",
-				"type" : "small_text",
-				"bound" : {
-					"min" : 0,
-					"length_min" : 1,
-					"length_max" : 1,
-					"type": "Integer"
-				},
-				"options" : { "label" : "SettingsSupplyBarLabel" }
-			},
-			{
-				"id" : "alert_supply_exped",
-				"name" : "SettingsSupplyExped",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "alert_morale_notif",
-				"name" : "SettingsMoraleNotif",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "alert_morale_value",
-				"name" : "SettingsMoraleValue",
-				"type" : "small_text",
-				"bound" : {
-					"min" :  1,
-					"max" : 49,
-					"type": "Integer"
-				},
-				"options" : { "label" : "" }
-			},
-			{
-				"id" : "alert_type",
-				"name" : "SettingsSoundTypeMorale",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "None" ],
-						[ 1, "SettingsSFXpop" ],
-						[ 3, "SettingsSFXding" ],
-						[ 4, "SettingsSFXdong" ],
-						[ 5, "SettingsSFXbell" ],
-						[ 2, "SettingsCustom" ]
-					]
-				}
-			},
-			{
-				"id" : "alert_custom",
-				"name" : "SettingsCustomSound",
-				"type" : "long_text",
-				"options" : { "placeholder" : "http://" }
-			},
-			{
-				"id" : "alert_volume",
-				"name" : "Volume",
-				"type" : "small_text",
-				"bound" : {
-					"min" :   0.0,
-					"max" : 100.0,
-					"type": "Number"
-				},
-				"options" : { "label" : "%" }
-			},
-			{
-				"id" : "alert_sparkle",
-				"name" : "SettingsSparkleNotif",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "SettingsSparkleNever" ],
-						[ 1, "SettingsSparkleEveryTick" ],
-						[ 2, "SettingsSparkleFirstTick" ],
-						[ 3, "SettingsSparkleSecondTick" ]
-					]
-				}
-			},
-			{
-				"id" : "alert_type_sparkle",
-				"name" : "SettingsSoundTypeSparkle",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "None" ],
-						[ 1, "SettingsSFXpop" ],
-						[ 3, "SettingsSFXding" ],
-						[ 4, "SettingsSFXdong" ],
-						[ 5, "SettingsSFXbell" ],
-						[ 2, "SettingsCustom" ]
-					]
-				}
-			},
-			{
-				"id" : "alert_custom_sparkle",
-				"name" : "SettingsCustomSound",
-				"type" : "long_text",
-				"options" : { "placeholder" : "http://" }
-			},
-			{
-				"id" : "alert_type_exped",
-				"name" : "SettingsSoundTypeExped",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "None" ],
-						[ 1, "SettingsSFXpop" ],
-						[ 3, "SettingsSFXding" ],
-						[ 4, "SettingsSFXdong" ],
-						[ 5, "SettingsSFXbell" ],
-						[ 2, "SettingsCustom" ]
-					]
-				}
-			},
-			{
-				"id" : "alert_custom_exped",
-				"name" : "SettingsCustomSound",
-				"type" : "long_text",
-				"options" : { "placeholder" : "http://" }
-			},
-			{
-				"id" : "alert_type_repair",
-				"name" : "SettingsSoundTypeRepair",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "None" ],
-						[ 1, "SettingsSFXpop" ],
-						[ 3, "SettingsSFXding" ],
-						[ 4, "SettingsSFXdong" ],
-						[ 5, "SettingsSFXbell" ],
-						[ 2, "SettingsCustom" ]
-					]
-				}
-			},
-			{
-				"id" : "alert_custom_repair",
-				"name" : "SettingsCustomSound",
-				"type" : "long_text",
-				"options" : { "placeholder" : "http://" }
-			},
-			{
-				"id" : "alert_type_cship",
-				"name" : "SettingsSoundTypeConstruction",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "None" ],
-						[ 1, "SettingsSFXpop" ],
-						[ 3, "SettingsSFXding" ],
-						[ 4, "SettingsSFXdong" ],
-						[ 5, "SettingsSFXbell" ],
-						[ 2, "SettingsCustom" ]
-					]
-				}
-			},
-			{
-				"id" : "alert_custom_cship",
-				"name" : "SettingsCustomSound",
-				"type" : "long_text",
-				"options" : { "placeholder" : "http://" }
-			},
-			{
-				"id" : "alert_desktop",
-				"name" : "SettingsDesktopNotif",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "alert_focustab",
-				"name" : "SettingsSwitchToTab",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "alert_idle_counter",
-				"name" : "SettingsIdleWarning",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "None"],
-						[ 1, "SettingsHideCounter"],
-						[ 2, "SettingsShowCounter"]
-					]
-				}
-			},
-			{
-				"id" : "alert_idle_start",
-				"name" : "SettingsIdleWarnStartAt",
-				"type" : "small_text",
-				"bound" : {
-					"min" :  0,
-					"type": "Number"
-				},
-				"options" : {
-					"label": "SettingsSeconds",
-					"tooltip" : "SettingsIdleWarnDesc"
-				}
-			},
-			{
-				"id" : "alert_rsc_cap",
-				"name" : "SettingsRscCapWarnFrom",
-				"type" : "small_text",
-				"bound" : {
-					"min" :   0,
-					"max" : 100,
-					"type": "Number"
-				},
-				"options" : { "label" : "%" }
-			},
-			{
-				"id" : "pan_sfxnotify_eventonly",
-				"name" : "SettingsPanelPortSoundNotifyEventOnly",
-				"type" : "check",
-				"options" : {}
-			}
-		]
-	},
-	{
-		"section": "SettingsTaihaAlert",
-		"help" : "https://github.com/KC3Kai/KC3Kai/wiki",
-		"contents" : [
-			{
-				"id" : "alert_taiha",
-				"name" : "Enabled",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "alert_taiha_homeport",
-				"name" : "SettingsDisableHomePort",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "alert_taiha_damecon",
-				"name" : "SettingsDisableHasDamecon",
-				"type" : "check",
-				"options" : {
-					"tooltip": "SettingsDisableHasDameconTip"
-				}
-			},
-			{
-				"id" : "alert_taiha_blur",
-				"name" : "SettingsScreenBlur",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "alert_taiha_blood",
-				"name" : "SettingsScreenBlood",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "alert_taiha_ss",
-				"name" : "SettingsAppearOnScreenshots",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "alert_taiha_sound",
-				"name" : "SettingsHeartbeatSound",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "alert_taiha_sound_src",
-				"name" : "SettingsAlertCustomSound",
-				"type" : "long_text",
-				"options" : { "placeholder" : "http://" }
-			},
-			{
-				"id" : "alert_taiha_panel",
-				"name" : "SettingsRedShadeOnPanel",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "alert_taiha_noanim",
-				"name" : "SettingsNoAnimation",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "next_blocker",
-				"name" : "SettingsNextBlocker",
-				"type" : "radio",
-				"options" : {
-					"tooltip": "SettingsNextBlockerTip",
-					"choices" : [
-						[ 0, "Disabled" ],
-						[ 1, "SettingsNextBlockerSE" ],
-						[ 2, "SettingsNextBlockerNetwork" ]
-					]
-				}
-			},
-			{
-				"id" : "next_blocker_2_fs",
-				"name" : "SettingsNextBlockerSecondFS",
-				"type" : "check",
-				"options" : {
-					"tooltip": "SettingsNextBlockerSecondFSTip"
-				}
-			},
-			{
-				"id" : "alert_taiha_unlock",
-				"name" : "SettingsDisableUnlockShips",
-				"type" : "check",
-				"options" : {
-					"tooltip": "SettingsDisableUnlockShipsTip"
-				}
-			}
-		]
-	},
-	{
-		"section": "SettingsRequestVerifier",
-		"help": "",
-		"contents": [
-			{
-				"id" : "alert_pre_sortie",
-				"name" : "SettingsPreSortieAlert",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "None"],
-						[ 1, "#1"],
-						[ 2, "#2"],
-						[ 3, "#3"],
-						[ 4, "#4"]
-					],
-					"tooltip": "SettingsPreSortieAlertTip"
-				}
-			},
-			{
-				"id": "rv_enabled",
-				"name": "SettingsRequestVerifierEnabled",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierEnabledTip"
-				}
-			},
-			{
-				"id": "rv_ship_unlock_ignore",
-				"name": "SettingsRequestVerifierShipUnlockIgnore",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierShipUnlockIgnoreTip"
-				}
-			},
-			{
-				"id": "rv_sortie_ship_hp_threshold",
-				"name": "SettingsRequestVerifierSortieShipHpThreshold",
-				"type": "radio",
-				"options": {
-					"choices": [
-						[ 0, "None" ],
-						[ 1, "SettingsRequestVerifierHpTaiha" ],
-						[ 2, "SettingsRequestVerifierHpChuuha" ],
-						[ 3, "SettingsRequestVerifierHpShouha" ]
-					],
-					"tooltip": "SettingsRequestVerifierSortieShipHpThresholdTip"
-				}
-			},
-			{
-				"id": "rv_sortie_ship_morale_threshold",
-				"name": "SettingsRequestVerifierSortieShipMoraleThreshold",
-				"type": "small_text",
-				"bound": {
-					"min": 0,
-					"max": 100,
-					"type": "Integer"
-				},
-				"options": {
-					"tooltip": "SettingsRequestVerifierSortieShipMoraleThresholdTip"
-				}
-			},
-			{
-				"id": "rv_sortie_ship_unsupplied",
-				"name": "SettingsRequestVerifierSortieShipUnsupplied",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierSortieShipUnsuppliedTip"
-				}
-			},
-			{
-				"id": "rv_sortie_ship_untag",
-				"name": "SettingsRequestVerifierSortieShipUntag",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierSortieShipUntagTip"
-				}
-			},
-			{
-				"id": "rv_sortie_lbas_unsupplied_sortie",
-				"name": "SettingsRequestVerifierSortieLbasUnsuppliedSortie",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierSortieLbasUnsuppliedSortieTip"
-				}
-			},
-			{
-				"id": "rv_sortie_lbas_unsupplied_defense",
-				"name": "SettingsRequestVerifierSortieLbasUnsuppliedDefense",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierSortieLbasUnsuppliedDefenseTip"
-				}
-			},
-			{
-				"id": "rv_sortie_fleet_strike_force_idle",
-				"name": "SettingsRequestVerifierSortieFleetStrikeForceIdle",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierSortieFleetStrikeForceIdleTip"
-				}
-			},
-			{
-				"id": "rv_sortie_fleet_combined_idle",
-				"name": "SettingsRequestVerifierSortieFleetCombinedIdle",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierSortieFleetCombinedIdleTip"
-				}
-			},
-			{
-				"id": "rv_sortie_fleet_1_blocked",
-				"name": "SettingsRequestVerifierSortieFleet1Blocked",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierSortieFleet1BlockedTip"
-				}
-			},
-			{
-				"id": "rv_sortie_fleet_2_blocked",
-				"name": "SettingsRequestVerifierSortieFleet2Blocked",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierSortieFleet2BlockedTip"
-				}
-			},
-			{
-				"id": "rv_sortie_fleet_3_blocked",
-				"name": "SettingsRequestVerifierSortieFleet3Blocked",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierSortieFleet3BlockedTip"
-				}
-			},
-			{
-				"id": "rv_sortie_fleet_4_blocked",
-				"name": "SettingsRequestVerifierSortieFleet4Blocked",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierSortieFleet4BlockedTip"
-				}
-			},
-			{
-				"id": "rv_sortie_friendly_idle",
-				"name": "SettingsRequestVerifierSortieFriendlyIdle",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierSortieFriendlyIdleTip"
-				}
-			},
-			{
-				"id": "rv_exped_ship_unsupplied",
-				"name": "SettingsRequestVerifierExpedShipUnsupplied",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierExpedShipUnsuppliedTip"
-				}
-			},
-			{
-				"id": "rv_exped_fleet_combined_idle",
-				"name": "SettingsRequestVerifierExpedFleetCombinedIdle",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierExpedFleetCombinedIdleTip"
-				}
-			},
-			{
-				"id": "rv_exped_fleet_support_idle",
-				"name": "SettingsRequestVerifierExpedFleetSupportIdle",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierExpedFleetSupportIdleTip"
-				}
-			},
-			{
-				"id": "rv_ship_destroy",
-				"name": "SettingsRequestVerifierShipDestroy",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsRequestVerifierShipDestroyTip"
-				}
-			}
-		]
-	},
-	{
-		"section": "SettingsAPIGameScreen",
-		"help" : "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-Screen",
-		"contents" : [
-			{
-				"id" : "api_translation",
-				"name" : "SettingsQuestOverlay",
-				"type" : "check",
-				"options" : {
-					"tooltip": "SettingsBrokenTip"
-				}
-			},
-			{
-				"id" : "google_translate",
-				"name" : "SettingsGoogleTranslate",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "api_tracking",
-				"name" : "SettingsQuestTracking",
-				"type" : "check",
-				"options" : {
-					"tooltip": "SettingsBrokenTip"
-				}
-			},
-			{
-				"id" : "map_markers",
-				"name" : "SettingsMapNodeMarkers",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "map_letters",
-				"name" : "SettingsMapClearerLetters",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "api_askExit",
-				"name" : "SettingsConfirmExit",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "api_askReload",
-				"name" : "SettingsReloadIframeConfirmation",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "api_mustPanel",
-				"name" : "SettingsPanelRequirement",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "api_directRefresh",
-				"name" : "SettingsDirectRefresh",
-				"type" : "check",
-				"chui" : 1,
-				"options" : {}
-			},
-			{
-				"id" : "api_margin",
-				"name" : "SettingsScreenMargin",
-				"type" : "small_text",
-				"bound" : {
-					"length_min": 1,
-					"type": "Number"
-				},
-				"options" : { "label" : "pixels" }
-			},
-			{
-				"id" : "api_bg_color",
-				"name" : "SettingsBGColor",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsBGColorDesc",
-					"tooltip" : "SettingsBGColorDesc"
-				}
-			},
-			{
-				"id" : "api_bg_image",
-				"name" : "SettingsBGImage",
-				"type" : "long_text",
-				"options" : { "placeholder" : "http://" }
-			},
-			{
-				"id" : "api_bg_size",
-				"name" : "SettingsBGSize",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsBGSizeDesc",
-					"tooltip" : "SettingsBGSizeDesc"
-				}
-			},
-			{
-				"id" : "api_bg_position",
-				"name" : "SettingsBGPosition",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsBGPositionDesc",
-					"tooltip" : "SettingsBGPositionDesc"
-				}
-			},
-			{
-				"id" : "api_gameScale",
-				"name" : "SettingsPlayerScale",
-				"type" : "small_text",
-				"bound" : {
-					"min" :  0.0,
-					"max" : null,
-					"type": "Number"
-				},
-				"options" : { "label" : "%" }
-			},
-			{
-				"id" : "api_subtitles",
-				"name" : "SettingsSubtitles",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "subtitle_lang",
-				"name" : "SettingsSubtitleLang",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ ""  , "SettingsShipNamesGlobal" ],
-						[ "en", "English" ],
-						[ "jp", "日本語" ]
-					]
-				}
-			},
-			{
-				"id" : "subtitle_font",
-				"name" : "SettingsSubtitleFont",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsSubtitleFontDesc",
-					"tooltip" : "SettingsSubtitleFontDesc"
-				}
-			},
-			{
-				"id" : "subtitle_size",
-				"name" : "SettingsSubtitleSize",
-				"type" : "small_text",
-				"bound" : {
-					"min" : 10,
-					"max" : 50,
-					"type": "Integer"
-				},
-				"options" : {
-					"label" : "px"
-				}
-			},
-			{
-				"id" : "subtitle_bold",
-				"name" : "SettingsSubtitleBold",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "subtitle_display",
-				"name" : "SettingsSubtitleDisplay",
-				"type" : "dropdown",
-				"options" : {
-					"choices" : [
-						[ "bottom", "SubtitleDisplayBottom" ],
-						[ "below", "SubtitleDisplayBelow" ],
-						[ "stick", "SubtitleDisplayStick" ],
-						[ "evade", "SubtitleDisplayEvade" ],
-						[ "ghost", "SubtitleDisplayGhost" ],
-						[ "free", "SubtitleDisplayFree", "disabled" ]
-					]
-				}
-			},
-			{
-				"id" : "subtitle_speaker",
-				"name" : "SettingsSubtitleSpeaker",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "subtitle_hourly",
-				"name" : "SettingsSubtitleHourly",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "subtitle_duration",
-				"name" : "SettingsSubtitleAccurateDuration",
-				"type" : "check",
-				"hide" : 1,
-				"options" : {}
-			},
-			{
-				"id" : "mute_game_tab",
-				"name" : "SettingsMuteGameTab",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "focus_game_tab",
-				"name" : "SettingsFocusGameTab",
-				"type" : "check",
-				"options" : {
-					"tooltip": "SettingsFocusGameTabTip"
-				}
-			},
-			{
-				"id" : "game_fps",
-				"name" : "SettingsGameFps",
-				"type" : "dropdown",
-				"options" : {
-					"tooltip": "SettingsGameFpsTip",
-					"casting": "Number",
-					"choices" : [
-						[ "30", "30" ],
-						[ "60", "60" ],
-						[ "120", "120" ]
-					]
-				}
-			},
-			{
-				"id" : "fix_game_code",
-				"name" : "SettingsGameLibFixes",
-				"type" : "check",
-				"hide" : 1,
-				"options" : {}
-			}
-		]
-	},
-	{
-		"section": "SettingsDMMGameplay",
-		"help" : "",
-		"contents" : [
-			{
-				"id" : "dmm_customize",
-				"name" : "SettingsDMMCustomize",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "dmm_custom_css",
-				"name" : "SettingsDMMCustomCSS",
-				"type" : "textarea",
-				"options" : {
-					"tooltip" : "SettingsDMMCustomCSSTip"
-				}
-			}
-		]
-	},
-	{
-		"section": "SettingsDMMAreaErrors",
-		"help" : "https://github.com/KC3Kai/KC3Kai/wiki/Startup-problems",
-		"contents" : [
-			{
-				"id" : "dmm_forcecookies",
-				"name" : "SettingsDMMForceCookies",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "dmm_redirgadget",
-				"name" : "SettingsDMMRedirectGadget",
-				"type" : "check",
-				"options" : {
-					"tooltip" : "SettingsDMMRedirectGadgetTip"
-				}
-			},
-			{
-				"id" : "dmm_gadgetcache",
-				"name" : "SettingsDMMGadgetCacheUrl",
-				"type" : "long_text",
-				"options" : {
-					"tooltip" : "SettingsDMMGadgetCacheUrlTip",
-					"placeholder" : "https://kcwiki.github.io/cache/"
-				}
-			}
-		]
-	},
-	{
-		"section": "SettingsCacheProxy",
-		"contents": [
-			{
-				"id" : "cache_proxy_enabled",
-				"name" : "SettingsCacheProxyEnabled",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "cache_proxy_url",
-				"name" : "SettingsCacheProxyUrl",
-				"type" : "long_text",
-				"options" : {
-					"tooltip" : "SettingsCacheProxyUrlTip",
-					"placeholder" : "http://localhost:8081"
-				}
-			}
-		]
-	},
-	{
-		"section" : "SettingsDataSynchronization",
-		"help" : "https://github.com/KC3Kai/KC3Kai/wiki/Privacy-Policy",
-		"contents" : [
-			{
-				"id" : "chromeSyncQuests",
-				"name" : "SettingsChromeSyncQuests",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "dataSyncNotification",
-				"name" : "SettingsEnableDataSyncNotif",
-				"type" : "check",
-				"options" : {}
-			}
-		]
-	},
-	{
-		"section" : "SettingsDataBackupReminder",
-		"help" : "",
-		"contents" : [
-			{
-				"id" : "backupReminder",
-				"name" : "SettingsBackupFrequency",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ 0, "SettingsBackupFrequencyNone" ],
-						[ 604800000, "SettingsBackupFrequencyWeekly" ],
-						[ 2629746000, "SettingsBackupFrequencyMonthly" ],
-						[ 7889238000, "SettingsBackupFrequencyQuarterly" ]
-					]
-				}
-			}
-		]
-	},
-	{
-		"section": "SettingsTsunDBSubmission",
-		"help" : "https://github.com/KC3Kai/KC3Kai/wiki/Settings:-Database-Submissions#tsundb-extra-submission",
-		"contents" :[
-			{
-				"id" : "TsunDBSubmission_enabled",
-				"name" : "SettingsEnableTsunDBSubmission",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "TsunDBSubmissionExtra_enabled",
-				"name" : "SettingsEnableTsunDBExtraSubmission",
-				"type" : "check",
-				"options" : {}
-			}
-		]
-	},
-	{
-		"section": "SettingsKCRDBSubmission",
-		"help" : "https://kcrdb.hitomaru.dev/docs",
-		"contents" :[
-			{
-				"id" : "KCRDBSubmission_enabled",
-				"name" : "SettingsEnableKCRDBSubmission",
-				"type" : "check",
-				"options" : {}
-			}
-		]
-	},
-	{
-		"section": "SettingsPushAlerts",
-		"help" : "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-PushNotifications",
-		"contents" :[
-			{
-				"id" : "PushAlerts_enabled",
-				"name" : "SettingsEnablePushAlerts",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "PushAlerts_expedonly",
-				"name" : "SettingsPushAlertsExpeditionOnly",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "PushAlerts_key",
-				"name" : "SettingsPushAlertsKey",
-				"type" : "long_text",
-				"options" : {"placeholder" : "Access Token" },
-				"bound" : {
-					"length_min" : 27,
-					"length_max" : 27
-				}
-			}
-		]
-	},
-	{
-		"section": "SettingsPoiDBSubmission",
-		"help" : "https://github.com/KC3Kai/KC3Kai/wiki/Privacy-Policy",
-		"contents" :[
-			{
-				"id" : "PoiDBSubmission_enabled",
-				"name" : "SettingsEnablePoiDBSubmission",
-				"type" : "check",
-				"options" : {}
-			}
-		]
-	},
-	{
-		"section": "SettingsOpenDBSubmission",
-		"help" : "https://github.com/KC3Kai/KC3Kai/issues/2973",
-		"deprecated" : 1,
-		"hide" : 1,
-		"contents" :[
-			{
-				"id" : "OpenDBSubmission_enabled",
-				"name" : "SettingsEnableOpenDBSubmission",
-				"type" : "check",
-				"options" : {}
-			}
-		]
-	},
-	{
-		"section": "Panel",
-		"help" : "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-Panel",
-		"contents" : [
-			{
-				"id" : "pan_theme",
-				"name" : "Theme",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ "moonlight", "Moonlight" ],
-						[ "natsuiro", "Natsuiro" ],
-						[ "murasaki", "Murasaki" ],
-						[ "plain", "Plain" ]
-					]
-				}
-			},
-			{
-				"id": "pan_reloadreminder_start",
-				"name": "SettingsPanelReloadReminderStart",
-				"type": "small_text",
-				"bound": {
-					"min": 0,
-					"type": "Number"
-				},
-				"options": {
-					"label": "SettingsMinutes",
-					"tooltip": "SettingsPanelReloadReminderStartTip"
-				}
-			},
-			{
-				"id": "pan_reloadreminder_repeat",
-				"name": "SettingsPanelReloadReminderStartRepeat",
-				"type": "small_text",
-				"bound": {
-					"min": 0,
-					"type": "Number"
-				},
-				"options": {
-					"label": "SettingsMinutes",
-					"tooltip": "SettingsPanelReloadReminderStartRepeatTip"
-				}
-			},
-			{
-				"id" : "pan_bg_color",
-				"name" : "SettingsBGColor",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsBGColorDesc",
-					"tooltip" : "SettingsBGColorDesc"
-				}
-			},
-			{
-				"id" : "pan_bg_image",
-				"name" : "SettingsBGImage",
-				"type" : "long_text",
-				"options" : { "placeholder" : "http://" }
-			},
-			{
-				"id" : "pan_bg_size",
-				"name" : "SettingsBGSize",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsBGSizeDesc",
-					"tooltip" : "SettingsBGSizeDesc"
-				}
-			},
-			{
-				"id" : "pan_bg_position",
-				"name" : "SettingsBGPosition",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsBGPositionDesc",
-					"tooltip" : "SettingsBGPositionDesc"
-				}
-			},
-			{
-				"id" : "pan_opacity",
-				"name" : "SettingsPanelOpacity",
-				"type" : "small_text",
-				"bound" : {
-					"min" :   0.0,
-					"max" : 100.0,
-					"length_min" : 1,
-					"type": "Number"
-				},
-				"options" : { "label" : "%" }
-			},
-			{
-				"id" : "pan_pvp_friends",
-				"name" : "SettingsPanelPvPFriends",
-				"type" : "textarea",
-				"options" : {
-					"tooltip" : "SettingsPanelPvPFriendsTip"
-				}
-			}
-		]
-	},
-	{
-		"section": "SettingsHotkeys",
-		"contents" : [
-			{ "id" : "hotkeys_enabled", "name" : "SettingsHotkeysEnabled", "type" : "check", "options" : {} },
-			{ "id" : "hotkey_toggle", "name" : "SettingsHotkeyToggle", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_fleet_1", "name" : "SettingsHotkeyFleet1", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_fleet_2", "name" : "SettingsHotkeyFleet2", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_fleet_3", "name" : "SettingsHotkeyFleet3", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_fleet_4", "name" : "SettingsHotkeyFleet4", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_fleet_combined", "name" : "SettingsHotkeyFleetCombined", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_lbas", "name" : "SettingsHotkeyLbas", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_activity_basic", "name" : "SettingsHotkeyActivityBasic", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_activity_battle", "name" : "SettingsHotkeyActivityBattle", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_activity_quest", "name" : "SettingsHotkeyActivityQuest", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_activity_exped", "name" : "SettingsHotkeyActivityExped", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_reload_iframe", "name" : "SettingsHotkeyReloadIframe", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_mute", "name" : "SettingsHotkeyMute", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_alert", "name" : "SettingsHotkeyAlert", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_screenshot", "name" : "SettingsHotkeyScreenshot", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_export", "name" : "SettingsHotkeyExport", "type" : "hotkey", "options" : {} },
-			{ "id" : "hotkey_clear_overlays", "name" : "SettingsHotkeyClearOverlays", "type" : "hotkey", "options" : {} }
-		]
-	},
-	{
-		"section": "Moonlight",
-		"contents" : [
-			{
-				"id" : "pan_moon_element_shape",
-				"name" : "SettingsPanelElementShape",
-				"type" : "dropdown",
-				"options" : {
-					"choices" : [
-						[ "shape_rect", "SettingsPanelBarRect" ],
-						[ "shape_round", "SettingsPanelBarRound" ],
-						[ "shape_rounder", "SettingsPanelBarRounder" ]
-					]
-				}
-			},
-			{
-				"id" : "pan_moon_bar_style",
-				"name" : "SettingsPanelBarStyle",
-				"type" : "dropdown",
-				"options" : {
-					"choices" : [
-						[ "fluid", "SettingsPanelBarFluid" ],
-						[ "flats", "SettingsPanelBarFlats" ],
-						[ "natsuiro", "Natsuiro" ],
-						[ "glassy", "SettingsPanelBarGlassy" ]
-					]
-				}
-			},
-			{
-				"id" : "pan_moon_bar_shape",
-				"name" : "SettingsPanelBarShape",
-				"type" : "dropdown",
-				"options" : {
-					"choices" : [
-						[ "shape_rect", "SettingsPanelBarRect" ],
-						[ "shape_round", "SettingsPanelBarRound" ],
-						[ "shape_rounder", "SettingsPanelBarRounder" ]
-					]
-				}
-			},
-			{
-				"id" : "pan_moon_bar_colors",
-				"name" : "SettingsPanelBarColors",
-				"type" : "dropdown",
-				"options" : {
-					"choices" : [
-						[ "clrmoonlight", "Moonlight" ],
-						[ "clrnatsuiro", "Natsuiro" ],
-						[ "clrdim", "SettingsPanelBarDim" ]
-					]
-				}
-			},
-			{
-				"id" : "pan_moon_bar_indicators",
-				"name" : "SettingsPanelBarIndicators",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "pan_moon_conbut_shape",
-				"name" : "SettingsPanelConButShape",
-				"type" : "dropdown",
-				"options" : {
-					"choices" : [
-						[ "shape_rect", "SettingsPanelBarRect" ],
-						[ "shape_round", "SettingsPanelBarRound" ],
-						[ "shape_rounder", "SettingsPanelBarRounder" ]
-					]
-				}
-			},
-			{
-				"id" : "pan_moon_conbut_skew",
-				"name" : "SettingsPanelConButSkew",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "pan_box_bcolor_moon",
-				"name" : "SettingsPanelBoxBackColor",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsBGColorDesc",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_shiplist_bg_moon",
-				"name" : "SettingsShipListBG",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsShipListBG",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_misc_bg_moon",
-				"name" : "SettingsMiscBG",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsMiscBG",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_drop_shadow_moon",
-				"name" : "SettingsPanelDropShadow",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsPanelDropShadow",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_ship_icon_bg_moon",
-				"name" : "SettingsShipIconBG",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsShipIconBG",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_ship_icon_border_moon",
-				"name" : "SettingsShipIconBorder",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsShipIconBorder",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_outline_moon",
-				"name" : "SettingsPanelOutline",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsPanelOutline",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_outline_bright_moon",
-				"name" : "SettingsPanelOutlineBright",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsPanelOutlineBright",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "moon_small_font",
-				"name" : "SettingsMoonSmallFont",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "moon_lighting_effect",
-				"name" : "SettingsMoonLightingEffect",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "pan_custom_css_moon",
-				"name" : "SettingsPanelCustomCSS",
-				"type" : "textarea",
-				"options" : {
-					"tooltip" : "SettingsPanelCustomCSSTip"
-				}
-			}
-		]
-	},
-	{
-		"section": "Natsuiro",
-		"contents" : [
-			{
-				"id" : "pan_hp_bar_metrics",
-				"name" : "SettingsPanelBarIndicators",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "pan_compact_quests",
-				"name" : "SettingsPanelCompactQuests",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "pan_wider_lbas",
-				"name" : "SettingsPanelWideLbasView",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "pan_box_bcolor",
-				"name" : "SettingsPanelBoxBackColor",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsBGColorDesc",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_shiplist_bg",
-				"name" : "SettingsShipListBG",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsShipListBG",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_drop_shadow",
-				"name" : "SettingsPanelDropShadow",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsPanelDropShadow",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_ship_icon_bg",
-				"name" : "SettingsShipIconBG",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsShipIconBG",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_ship_icon_border",
-				"name" : "SettingsShipIconBorder",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsShipIconBorder",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_custom_css",
-				"name" : "SettingsPanelCustomCSS",
-				"type" : "textarea",
-				"options" : {
-					"tooltip" : "SettingsPanelCustomCSSTip"
-				}
-			}
-		]
-	},
-	{
-		"section": "Murasaki",
-		"help" : "https://github.com/KC3Kai/KC3Kai/wiki/Panel-Theme%3A-Murasaki",
-		"contents" : [
-			{
-				"id" : "pan_hp_bar_metrics_murasaki",
-				"name" : "SettingsPanelBarIndicators",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "pan_box_bcolor_murasaki",
-				"name" : "SettingsPanelBoxBackColor",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsBGColorDesc",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_shiplist_bg_murasaki",
-				"name" : "SettingsShipListBG",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsShipListBG",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_drop_shadow_murasaki",
-				"name" : "SettingsPanelDropShadow",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsPanelDropShadow",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_ship_icon_bg_murasaki",
-				"name" : "SettingsShipIconBG",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsShipIconBG",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_ship_icon_border_murasaki",
-				"name" : "SettingsShipIconBorder",
-				"type" : "long_text",
-				"options" : {
-					"placeholder" : "SettingsShipIconBorder",
-					"tooltip" : "SettingsPanelColorTip"
-				}
-			},
-			{
-				"id" : "pan_custom_css_murasaki",
-				"name" : "SettingsPanelCustomCSS",
-				"type" : "textarea",
-				"options" : {
-					"tooltip" : "SettingsPanelCustomCSSTip"
-				}
-			}
-		]
-	},
-	{
-		"section":"SettingsStrategyRoom",
-		"help":"",
-		"contents":[
-			{
-				"id" : "sr_theme",
-				"name" : "SettingsStrategyTheme",
-				"type" : "radio",
-				"options" : {
-					"choices" : [
-						[ "legacy", "Traditional" ],
-						[ "dark", "Dark" ]
-					]
-				}
-			},
-			{
-				"id" : "sr_custom_css",
-				"name" : "SettingsStrategyCustomCSS",
-				"type" : "textarea",
-				"options" : {
-					"tooltip" : "SettingsStrategyCustomCSSTip"
-				}
-			},
-			{
-				"id" : "sr_auto_width",
-				"name" : "SettingsAutofitWidth",
-				"type" : "check",
-				"options" : {
-					"tooltip" : "SettingsWiderStylesTip"
-				}
-			},
-			{
-				"id" : "sr_width_max",
-				"name" : "SettingsWidthMax",
-				"type" : "small_text",
-				"bound" : {
-					"min" : 0,
-					"max" : 10000,
-					"type" : "Integer"
-				},
-				"options" : {
-					"label" : "px",
-					"tooltip" : "SettingsWidthMaxTip"
-				}
-			},
-			{
-				"id" : "sr_menu_top",
-				"name" : "SettingsMenuTop",
-				"type" : "check",
-				"options" : {
-					"tooltip" : "SettingsMenuTopTip"
-				}
-			},
-			{
-				"id" : "sr_locktag_max",
-				"name" : "SettingsMaxEventTags",
-				"type" : "dropdown",
-				"options" : {
-					"tooltip": "SettingsMaxEventTagsTip",
-					"casting": "Number",
-					"choices" : [
-						[ "0", "SettingsAuto" ],
-						[ "2", "2" ],
-						[ "3", "3" ],
-						[ "4", "4" ],
-						[ "5", "5" ],
-						[ "6", "6" ],
-						[ "7", "7" ],
-						[ "8", "8" ],
-						[ "9", "9" ],
-						[ "10", "10" ],
-						[ "11", "11" ],
-						[ "12", "12" ],
-						[ "13", "13" ],
-						[ "14", "14" ],
-						[ "15", "15" ],
-						[ "16", "16" ],
-						[ "17", "17" ],
-						[ "18", "18" ]
-					]
-				}
-			},
-			{
-				"id" : "sr_dexmark",
-				"name" : "SettingsLibrarySyncMarks",
-				"type" : "check",
-				"options" : {
-					"tooltip" : "SettingsCheckNewShipFromDexTip"
-				}
-			},
-			{
-				"id" : "sr_dexorder",
-				"name" : "SettingsShipLibraryOrder",
-				"type" : "check",
-				"options" : {}
-			},
-			{
-				"id" : "idbSaveSortie",
-				"name" : "SettingsSaveSortieToDb",
-				"type" : "check",
-				"options" : {
-					"tooltip" : "SettingsSaveSortieToDbTip"
-				}
-			},
-			{
-				"id" : "idbSaveExcludeMaps",
-				"name" : "SettingsSaveSortieButMaps",
-				"type" : "json",
-				"options" : {
-					"tooltip" : "SettingsSaveSortieButMapsTip"
-				}
-			},
-			{
-				"id" : "idbSavePvP",
-				"name" : "SettingsSavePvpToDb",
-				"type" : "check",
-				"options" : {
-					"tooltip" : "SettingsSavePvpToDbTip"
-				}
-			}
-		]
-	},
-	{
-		"section": "SettingsLogging",
-		"help": "",
-		"contents": [
-			{
-				"id": "disableConsoleLogHooks",
-				"name": "SettingsConsoleLogHooks",
-				"type": "check",
-				"options": {
-					"tooltip": "SettingsConsoleLogHooksTip"
-				}
-			},
-			{
-				"id": "hoursToKeepErrors",
-				"name": "SettingsErrorKeepDuration",
-				"type" : "small_text",
-				"bound" : {
-					"min" : 0,
-					"type": "Integer"
-				},
-				"options": {
-					"label": "SettingsHours",
-					"tooltip": "SettingsErrorKeepDurationTip"
-				}
-			},
-			{
-				"id": "hoursToKeepLogs",
-				"name": "SettingsLogKeepDuration",
-				"type" : "small_text",
-				"bound" : {
-					"min" : 0,
-					"type": "Integer"
-				},
-				"options": {
-					"label": "SettingsHours",
-					"tooltip": "SettingsLogKeepDurationTip"
-				}
-			}
-		]
-	}
+  {
+    "group": "SettingsGroupGeneral",
+    "icon": "⚙",
+    "sections": [
+      {
+        "section": "SettingsGlobal",
+        "help": "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-Global",
+        "contents": [
+          {
+            "id": "language",
+            "name": "SettingsLanguage",
+            "type": "radio",
+            "options": {
+              "choices": [
+                ["en", "English"],
+                ["de", "Deutsch"],
+                ["nl", "Dutch"],
+                ["es", "Español"],
+                ["fr", "Français"],
+                ["id", "Indonesian"],
+                ["it", "Italiano"],
+                ["jp", "日本語"],
+                ["kr", "한국어"],
+                ["pt", "Português"],
+                ["ru", "Русский"],
+                ["scn", "简体中文"],
+                ["tcn", "繁體中文"],
+                ["tcn-yue", "粵語(粵字)"],
+                ["th", "ภาษาไทย"],
+                ["vi", "Tiếng Việt"],
+                ["ua", "Українська"]
+              ]
+            }
+          },
+          {
+            "id": "hqExpDetail",
+            "name": "SettingsHQExpDetail",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [1, "SettingsHQExpLeft"],
+                [2, "SettingsHQExpCurrent"],
+                [3, "SettingsHQExpTotal"]
+              ]
+            }
+          },
+          {
+            "id": "timerDisplayType",
+            "name": "SettingsTimerDisplayType",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [1, "SettingsTimeRemaining"],
+                [2, "SettingsTimeFinished"]
+              ]
+            }
+          },
+          {
+            "id": "datetime_format",
+            "name": "SettingsDatetimeFormat",
+            "type": "dropdown",
+            "options": {
+              "tooltip": "SettingsDatetimeFormatTip",
+              "choices": [
+                ["default", "SettingsDatetimeFormatDefault"],
+                ["iso", "SettingsDatetimeFormatISO"]
+              ]
+            }
+          },
+          {
+            "id": "checkLiveQuests",
+            "name": "SettingsCheckLiveQuests",
+            "type": "check"
+          },
+          {
+            "id": "forceDMMLogin",
+            "name": "SettingsForceDMMLogin",
+            "hide": 1,
+            "type": "check"
+          },
+          {
+            "id": "updateNotification",
+            "name": "SettingsUpdateNotification",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [1, "SettingsUpdateNotifNone"],
+                [2, "SettingsUpdateNotifPage"],
+                [3, "SettingsUpdateNotifPop"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "section": "SettingsErrors",
+        "contents": [
+          {
+            "id": "showCatBombs",
+            "name": "SettingsShowCatBombs",
+            "type": "check"
+          },
+          {
+            "id": "showApiError",
+            "name": "SettingsShowAPIError",
+            "type": "check",
+            "disabled": true
+          },
+          {
+            "id": "repeatApiError",
+            "name": "SettingsRepeatAPIError",
+            "type": "check"
+          },
+          {
+            "id": "detailedApiError",
+            "name": "SettingsDetailedAPIError",
+            "type": "check"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "SettingsGroupGameWindow",
+    "icon": "🖥",
+    "sections": [
+      {
+        "section": "SettingsGameLayout",
+        "help": "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-Screen",
+        "aliases": ["apigamescreen"],
+        "contents": [
+          {
+            "id": "api_gameScale",
+            "name": "SettingsPlayerScale",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "max": null,
+              "type": "Number"
+            },
+            "options": {
+              "label": "%"
+            }
+          },
+          {
+            "id": "api_margin",
+            "name": "SettingsScreenMargin",
+            "type": "small_text",
+            "bound": {
+              "length_min": 1,
+              "type": "Number"
+            },
+            "options": {
+              "label": "pixels"
+            }
+          },
+          {
+            "id": "api_bg_color",
+            "name": "SettingsBGColor",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsBGColorDesc",
+              "tooltip": "SettingsBGColorDesc"
+            }
+          },
+          {
+            "id": "api_bg_image",
+            "name": "SettingsBGImage",
+            "type": "long_text",
+            "options": {
+              "placeholder": "http://"
+            }
+          },
+          {
+            "id": "api_bg_size",
+            "name": "SettingsBGSize",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsBGSizeDesc",
+              "tooltip": "SettingsBGSizeDesc"
+            }
+          },
+          {
+            "id": "api_bg_position",
+            "name": "SettingsBGPosition",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsBGPositionDesc",
+              "tooltip": "SettingsBGPositionDesc"
+            }
+          }
+        ]
+      },
+      {
+        "section": "SettingsGameFrameRate",
+        "contents": [
+          {
+            "id": "game_fps",
+            "name": "SettingsGameFps",
+            "type": "dropdown",
+            "options": {
+              "tooltip": "SettingsGameFpsTip",
+              "casting": "Number",
+              "choices": [
+                ["30", "30"],
+                ["60", "60"],
+                ["120", "120"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "section": "SettingsGameTranslation",
+        "help": "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-Screen",
+        "contents": [
+          {
+            "id": "api_translation",
+            "name": "SettingsQuestOverlay",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsBrokenTip"
+            }
+          },
+          {
+            "id": "google_translate",
+            "name": "SettingsGoogleTranslate",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "api_subtitles",
+            "name": "SettingsSubtitles",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "subtitle_lang",
+            "name": "SettingsSubtitleLang",
+            "type": "radio",
+            "options": {
+              "choices": [
+                ["", "SettingsShipNamesGlobal"],
+                ["en", "English"],
+                ["jp", "日本語"]
+              ]
+            }
+          },
+          {
+            "id": "subtitle_font",
+            "name": "SettingsSubtitleFont",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsSubtitleFontDesc",
+              "tooltip": "SettingsSubtitleFontDesc"
+            }
+          },
+          {
+            "id": "subtitle_size",
+            "name": "SettingsSubtitleSize",
+            "type": "small_text",
+            "bound": {
+              "min": 10,
+              "max": 50,
+              "type": "Integer"
+            },
+            "options": {
+              "label": "px"
+            }
+          },
+          {
+            "id": "subtitle_bold",
+            "name": "SettingsSubtitleBold",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "subtitle_display",
+            "name": "SettingsSubtitleDisplay",
+            "type": "dropdown",
+            "options": {
+              "choices": [
+                ["bottom", "SubtitleDisplayBottom"],
+                ["below", "SubtitleDisplayBelow"],
+                ["stick", "SubtitleDisplayStick"],
+                ["evade", "SubtitleDisplayEvade"],
+                ["ghost", "SubtitleDisplayGhost"],
+                ["free", "SubtitleDisplayFree", "disabled"]
+              ]
+            }
+          },
+          {
+            "id": "subtitle_speaker",
+            "name": "SettingsSubtitleSpeaker",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "subtitle_hourly",
+            "name": "SettingsSubtitleHourly",
+            "type": "check",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "section": "SettingsGameBehavior",
+        "help": "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-Screen",
+        "contents": [
+          {
+            "id": "api_tracking",
+            "name": "SettingsQuestTracking",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsBrokenTip"
+            }
+          },
+          {
+            "id": "map_markers",
+            "name": "SettingsMapNodeMarkers",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "map_letters",
+            "name": "SettingsMapClearerLetters",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "api_askExit",
+            "name": "SettingsConfirmExit",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "api_askReload",
+            "name": "SettingsReloadIframeConfirmation",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "api_mustPanel",
+            "name": "SettingsPanelRequirement",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "api_directRefresh",
+            "name": "SettingsDirectRefresh",
+            "type": "check",
+            "chui": 1,
+            "options": {}
+          },
+          {
+            "id": "subtitle_duration",
+            "name": "SettingsSubtitleAccurateDuration",
+            "type": "check",
+            "hide": 1,
+            "options": {}
+          },
+          {
+            "id": "mute_game_tab",
+            "name": "SettingsMuteGameTab",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "focus_game_tab",
+            "name": "SettingsFocusGameTab",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsFocusGameTabTip"
+            }
+          },
+          {
+            "id": "fix_game_code",
+            "name": "SettingsGameLibFixes",
+            "type": "check",
+            "hide": 1,
+            "options": {}
+          }
+        ]
+      },
+      {
+        "section": "SettingsScreenshot",
+        "contents": [
+          {
+            "id": "ss_mode",
+            "name": "SettingsSSOutput",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "SettingsSSDownload"],
+                [1, "SettingsSSImgur"],
+                [2, "SettingsSSNewTab"]
+              ]
+            }
+          },
+          {
+            "id": "ss_type",
+            "name": "SettingsSSFileType",
+            "type": "radio",
+            "options": {
+              "choices": [
+                ["JPG", "JPG"],
+                ["PNG", "PNG"]
+              ]
+            }
+          },
+          {
+            "id": "ss_quality",
+            "name": "SettingsSSQuality",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "max": 100,
+              "type": "Integer"
+            },
+            "options": {
+              "label": "%"
+            }
+          },
+          {
+            "id": "ss_smooth",
+            "name": "SettingsSSSmoothing",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "ss_directory",
+            "name": "SettingsSSDirectory",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsSSDirDesc",
+              "tooltip": "SettingsSSDirDesc",
+              "invalidregexp": "(?:^[\\\\/]|[\\\\/]\\.\\.?|\\.\\.?[\\\\/]|[\\\\/]{2,}|[?*:~\"<>|\\x00]|[\\\\/]$)"
+            }
+          },
+          {
+            "id": "ss_dppx",
+            "name": "SettingsSSDppx",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "SettingsAuto"],
+                [1, "1x"],
+                [1.25, "1.25x"],
+                [1.3, "1.3x"],
+                [1.5, "1.5x"],
+                [1.6, "1.6x"],
+                [1.75, "1.75x"],
+                [2, "Retina (2x)"]
+              ]
+            }
+          },
+          {
+            "id": "ss_origin",
+            "name": "SettingsSSOriginalSize",
+            "type": "check",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "section": "SettingsDMMGameplay",
+        "contents": [
+          {
+            "id": "dmm_customize",
+            "name": "SettingsDMMCustomize",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "dmm_custom_css",
+            "name": "SettingsDMMCustomCSS",
+            "type": "textarea",
+            "options": {
+              "tooltip": "SettingsDMMCustomCSSTip"
+            }
+          }
+        ]
+      },
+      {
+        "section": "SettingsDMMAreaErrors",
+        "help": "https://github.com/KC3Kai/KC3Kai/wiki/Startup-problems",
+        "contents": [
+          {
+            "id": "dmm_forcecookies",
+            "name": "SettingsDMMForceCookies",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "dmm_redirgadget",
+            "name": "SettingsDMMRedirectGadget",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsDMMRedirectGadgetTip"
+            }
+          },
+          {
+            "id": "dmm_gadgetcache",
+            "name": "SettingsDMMGadgetCacheUrl",
+            "type": "long_text",
+            "options": {
+              "tooltip": "SettingsDMMGadgetCacheUrlTip",
+              "placeholder": "https://kcwiki.github.io/cache/"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "SettingsGroupPanel",
+    "icon": "📋",
+    "sections": [
+      {
+        "section": "Panel",
+        "help": "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-Panel",
+        "contents": [
+          {
+            "id": "pan_host",
+            "name": "SettingsPanelHost",
+            "type": "radio",
+            "options": {
+              "tooltip": "SettingsPanelHostTip",
+              "choices": [
+                ["devtools", "SettingsPanelHostDevtools"],
+                ["embed", "SettingsPanelHostEmbed"],
+                ["popup", "SettingsPanelHostPopup"]
+              ],
+              "disabled_firefox": ["devtools"]
+            }
+          },
+          {
+            "id": "pan_embed_dock",
+            "name": "SettingsPanelEmbedDock",
+            "type": "radio",
+            "options": {
+              "choices": [
+                ["bottom", "SettingsPanelEmbedDockBottom"],
+                ["left", "SettingsPanelEmbedDockLeft"],
+                ["right", "SettingsPanelEmbedDockRight"]
+              ]
+            }
+          },
+          {
+            "id": "pan_theme",
+            "name": "Theme",
+            "type": "radio",
+            "options": {
+              "choices": [
+                ["moonlight", "Moonlight"],
+                ["natsuiro", "Natsuiro"],
+                ["murasaki", "Murasaki"],
+                ["plain", "Plain"]
+              ]
+            }
+          },
+          {
+            "id": "pan_scale",
+            "name": "SettingsPanelScale",
+            "type": "small_text",
+            "bound": {
+              "type": "Number"
+            },
+            "options": {}
+          },
+          {
+            "id": "pan_reloadreminder_start",
+            "name": "SettingsPanelReloadReminderStart",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "type": "Number"
+            },
+            "options": {
+              "label": "SettingsMinutes",
+              "tooltip": "SettingsPanelReloadReminderStartTip"
+            }
+          },
+          {
+            "id": "pan_reloadreminder_repeat",
+            "name": "SettingsPanelReloadReminderStartRepeat",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "type": "Number"
+            },
+            "options": {
+              "label": "SettingsMinutes",
+              "tooltip": "SettingsPanelReloadReminderStartRepeatTip"
+            }
+          },
+          {
+            "id": "pan_bg_color",
+            "name": "SettingsBGColor",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsBGColorDesc",
+              "tooltip": "SettingsBGColorDesc"
+            }
+          },
+          {
+            "id": "pan_bg_image",
+            "name": "SettingsBGImage",
+            "type": "long_text",
+            "options": {
+              "placeholder": "http://"
+            }
+          },
+          {
+            "id": "pan_bg_size",
+            "name": "SettingsBGSize",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsBGSizeDesc",
+              "tooltip": "SettingsBGSizeDesc"
+            }
+          },
+          {
+            "id": "pan_bg_position",
+            "name": "SettingsBGPosition",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsBGPositionDesc",
+              "tooltip": "SettingsBGPositionDesc"
+            }
+          },
+          {
+            "id": "pan_opacity",
+            "name": "SettingsPanelOpacity",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "max": 100,
+              "length_min": 1,
+              "type": "Number"
+            },
+            "options": {
+              "label": "%"
+            }
+          },
+          {
+            "id": "pan_pvp_friends",
+            "name": "SettingsPanelPvPFriends",
+            "type": "textarea",
+            "options": {
+              "tooltip": "SettingsPanelPvPFriendsTip"
+            }
+          }
+        ]
+      },
+      {
+        "section": "SettingsGameInfo",
+        "contents": [
+          {
+            "id": "info_quest_activity",
+            "name": "SettingsQuestListActivity",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_face",
+            "name": "SettingsConstructionFaces",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_drop",
+            "name": "SettingsDropFaces",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_craft",
+            "name": "SettingsCraftBox",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_compass",
+            "name": "SettingsCompass",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_prevencounters",
+            "name": "SettingsPrevEncounters",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_battle",
+            "name": "SettingsBattleData",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_btrank",
+            "name": "SettingsBattleRank",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_btmvp",
+            "name": "SettingsBattleMvp",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_btstamp",
+            "name": "SettingsBattleStamp",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_fleetstat",
+            "name": "SettingsFleetStatus",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_delta",
+            "name": "SettingsHQDelta",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_blink_gauge",
+            "name": "SettingsBlinkGauge",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_boss",
+            "name": "SettingsBossComp",
+            "type": "check",
+            "hide": 1,
+            "options": {}
+          },
+          {
+            "id": "info_auto_exped_tab",
+            "name": "SettingsAutoExpedTab",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_auto_fleet_view",
+            "name": "SettingsAutoSwitchFleetView",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_pvp_info",
+            "name": "SettingsPvPInfoActivity",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_eng_stype",
+            "name": "SettingsEnglishShipType",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_stype_cve",
+            "name": "SettingsAltCveShipType",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_force_ship_lang",
+            "name": "SettingsShipNamesLang",
+            "type": "radio",
+            "options": {
+              "choices": [
+                ["", "SettingsShipNamesGlobal"],
+                ["en", "English"],
+                ["jp", "日本語"]
+              ]
+            }
+          },
+          {
+            "id": "info_ship_class_name",
+            "name": "SettingsShipClassName",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_stats_diff",
+            "name": "SettingsShipStatsDiffType",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "SettingsShipStatsCurrent"],
+                [1, "SettingsShipStatsUnequipped"],
+                [2, "SettingsShipStatsLeftToMax"],
+                [3, "SettingsShipStatsAll"]
+              ]
+            }
+          },
+          {
+            "id": "info_dex_owned_ship",
+            "name": "SettingsCheckNewShipFromDex",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsCheckNewShipFromDexTip"
+            }
+          },
+          {
+            "id": "info_chuuha_icon",
+            "name": "SettingsDamagedShipIcon",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_seasonal_icon",
+            "name": "SettingsSeasonalShipIcon",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_items_iconset",
+            "name": "SettingsItemsIconSet",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "SettingsAuto"],
+                [1, "SettingsIconSetPhase1"],
+                [2, "SettingsIconSetPhase2"]
+              ]
+            }
+          },
+          {
+            "id": "info_stats_iconset",
+            "name": "SettingsStatsIconSet",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "SettingsAuto"],
+                [1, "SettingsIconSetPhase1"],
+                [2, "SettingsIconSetPhase2"]
+              ]
+            }
+          },
+          {
+            "id": "info_format_numbers",
+            "name": "SettingsFormatNumbers",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_lbas_exclude",
+            "name": "SettingsLbasInfoExcludeBases",
+            "type": "json",
+            "options": {
+              "tooltip": "SettingsLbasInfoExcludeBasesTip"
+            }
+          },
+          {
+            "id": "info_salt",
+            "name": "SettingsSaltyShip",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "info_troll",
+            "name": "SettingsYasenTroll",
+            "type": "check",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "section": "SettingsFormulas",
+        "contents": [
+          {
+            "id": "elosFormula",
+            "name": "SettingsELosFormula",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [1, "SettingsELosF33"],
+                [2, "SettingsELosF33x2"],
+                [3, "SettingsELosF33x3"],
+                [4, "SettingsELosF33x4"]
+              ]
+            }
+          },
+          {
+            "id": "air_formula",
+            "name": "SettingsAirFormula",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [1, "SettingsAFPNoBonus"],
+                [2, "SettingsAFPVeteran"],
+                [3, "SettingsAFPRange"]
+              ]
+            }
+          },
+          {
+            "id": "aaFormation",
+            "name": "SettingsPlayerFormation",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [1, "SettingsForLineAhead"],
+                [2, "SettingsForDoubleLine"],
+                [3, "SettingsForDiamond"],
+                [4, "SettingsForEchelon"],
+                [5, "SettingsForLineAbreast"],
+                [6, "SettingsForVanguard"],
+                [11, "SettingsForCombAntiSub"],
+                [12, "SettingsForCombForward"],
+                [13, "SettingsForCombDiamond"],
+                [14, "SettingsForCombBattle"]
+              ]
+            }
+          },
+          {
+            "id": "imaginaryEnemyType",
+            "name": "SettingsImaginaryEnemyType",
+            "type": "radio",
+            "hide": 1,
+            "options": {
+              "choices": [
+                [0, "SettingsEnemySurface"],
+                [1, "SettingsEnemyLand"],
+                [2, "SettingsEnemySubmarine"]
+              ]
+            }
+          },
+          {
+            "id": "imaginaryEnemyArmor",
+            "name": "SettingsImaginaryEnemyArmor",
+            "type": "small_text",
+            "hide": 1,
+            "bound": {
+              "min": 0,
+              "max": 999,
+              "type": "Integer"
+            },
+            "options": {
+              "label": ""
+            }
+          },
+          {
+            "id": "imaginaryEnemySlot",
+            "name": "SettingsImaginaryEnemySlot",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "max": 255,
+              "type": "Integer"
+            },
+            "options": {
+              "label": ""
+            }
+          },
+          {
+            "id": "powerCapApplyLevel",
+            "name": "SettingsPowerCapLevel",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "SettingsPowerCapNone"],
+                [1, "SettingsPowerCapPrecap"],
+                [2, "SettingsPowerCapCapped"],
+                [3, "SettingsPowerCapPostcap"]
+              ]
+            }
+          },
+          {
+            "id": "powerCritical",
+            "name": "SettingsPowerCritical",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsPowerCriticalTip"
+            }
+          }
+        ]
+      },
+      {
+        "section": "Natsuiro",
+        "title": "SettingsThemeNatsuiro",
+        "contents": [
+          {
+            "id": "pan_hp_bar_metrics",
+            "name": "SettingsPanelBarIndicators",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "pan_compact_quests",
+            "name": "SettingsPanelCompactQuests",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "pan_wider_lbas",
+            "name": "SettingsPanelWideLbasView",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "pan_box_bcolor",
+            "name": "SettingsPanelBoxBackColor",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsBGColorDesc",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_shiplist_bg",
+            "name": "SettingsShipListBG",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsShipListBG",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_drop_shadow",
+            "name": "SettingsPanelDropShadow",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsPanelDropShadow",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_ship_icon_bg",
+            "name": "SettingsShipIconBG",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsShipIconBG",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_ship_icon_border",
+            "name": "SettingsShipIconBorder",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsShipIconBorder",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_custom_css",
+            "name": "SettingsPanelCustomCSS",
+            "type": "textarea",
+            "options": {
+              "tooltip": "SettingsPanelCustomCSSTip"
+            }
+          }
+        ]
+      },
+      {
+        "section": "Moonlight",
+        "title": "SettingsThemeMoonlight",
+        "contents": [
+          {
+            "id": "pan_moon_element_shape",
+            "name": "SettingsPanelElementShape",
+            "type": "dropdown",
+            "options": {
+              "choices": [
+                ["shape_rect", "SettingsPanelBarRect"],
+                ["shape_round", "SettingsPanelBarRound"],
+                ["shape_rounder", "SettingsPanelBarRounder"]
+              ]
+            }
+          },
+          {
+            "id": "pan_moon_bar_style",
+            "name": "SettingsPanelBarStyle",
+            "type": "dropdown",
+            "options": {
+              "choices": [
+                ["fluid", "SettingsPanelBarFluid"],
+                ["flats", "SettingsPanelBarFlats"],
+                ["natsuiro", "Natsuiro"],
+                ["glassy", "SettingsPanelBarGlassy"]
+              ]
+            }
+          },
+          {
+            "id": "pan_moon_bar_shape",
+            "name": "SettingsPanelBarShape",
+            "type": "dropdown",
+            "options": {
+              "choices": [
+                ["shape_rect", "SettingsPanelBarRect"],
+                ["shape_round", "SettingsPanelBarRound"],
+                ["shape_rounder", "SettingsPanelBarRounder"]
+              ]
+            }
+          },
+          {
+            "id": "pan_moon_bar_colors",
+            "name": "SettingsPanelBarColors",
+            "type": "dropdown",
+            "options": {
+              "choices": [
+                ["clrmoonlight", "Moonlight"],
+                ["clrnatsuiro", "Natsuiro"],
+                ["clrdim", "SettingsPanelBarDim"]
+              ]
+            }
+          },
+          {
+            "id": "pan_moon_bar_indicators",
+            "name": "SettingsPanelBarIndicators",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "pan_moon_conbut_shape",
+            "name": "SettingsPanelConButShape",
+            "type": "dropdown",
+            "options": {
+              "choices": [
+                ["shape_rect", "SettingsPanelBarRect"],
+                ["shape_round", "SettingsPanelBarRound"],
+                ["shape_rounder", "SettingsPanelBarRounder"]
+              ]
+            }
+          },
+          {
+            "id": "pan_moon_conbut_skew",
+            "name": "SettingsPanelConButSkew",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "pan_box_bcolor_moon",
+            "name": "SettingsPanelBoxBackColor",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsBGColorDesc",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_shiplist_bg_moon",
+            "name": "SettingsShipListBG",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsShipListBG",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_misc_bg_moon",
+            "name": "SettingsMiscBG",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsMiscBG",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_drop_shadow_moon",
+            "name": "SettingsPanelDropShadow",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsPanelDropShadow",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_ship_icon_bg_moon",
+            "name": "SettingsShipIconBG",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsShipIconBG",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_ship_icon_border_moon",
+            "name": "SettingsShipIconBorder",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsShipIconBorder",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_outline_moon",
+            "name": "SettingsPanelOutline",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsPanelOutline",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_outline_bright_moon",
+            "name": "SettingsPanelOutlineBright",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsPanelOutlineBright",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "moon_small_font",
+            "name": "SettingsMoonSmallFont",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "moon_lighting_effect",
+            "name": "SettingsMoonLightingEffect",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "pan_custom_css_moon",
+            "name": "SettingsPanelCustomCSS",
+            "type": "textarea",
+            "options": {
+              "tooltip": "SettingsPanelCustomCSSTip"
+            }
+          }
+        ]
+      },
+      {
+        "section": "Murasaki",
+        "title": "SettingsThemeMurasaki",
+        "help": "https://github.com/KC3Kai/KC3Kai/wiki/Panel-Theme%3A-Murasaki",
+        "contents": [
+          {
+            "id": "pan_hp_bar_metrics_murasaki",
+            "name": "SettingsPanelBarIndicators",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "pan_box_bcolor_murasaki",
+            "name": "SettingsPanelBoxBackColor",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsBGColorDesc",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_shiplist_bg_murasaki",
+            "name": "SettingsShipListBG",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsShipListBG",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_drop_shadow_murasaki",
+            "name": "SettingsPanelDropShadow",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsPanelDropShadow",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_ship_icon_bg_murasaki",
+            "name": "SettingsShipIconBG",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsShipIconBG",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_ship_icon_border_murasaki",
+            "name": "SettingsShipIconBorder",
+            "type": "long_text",
+            "options": {
+              "placeholder": "SettingsShipIconBorder",
+              "tooltip": "SettingsPanelColorTip"
+            }
+          },
+          {
+            "id": "pan_custom_css_murasaki",
+            "name": "SettingsPanelCustomCSS",
+            "type": "textarea",
+            "options": {
+              "tooltip": "SettingsPanelCustomCSSTip"
+            }
+          }
+        ]
+      },
+      {
+        "section": "SettingsHotkeys",
+        "contents": [
+          {
+            "id": "hotkeys_enabled",
+            "name": "SettingsHotkeysEnabled",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "hotkey_toggle",
+            "name": "SettingsHotkeyToggle",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_fleet_1",
+            "name": "SettingsHotkeyFleet1",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_fleet_2",
+            "name": "SettingsHotkeyFleet2",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_fleet_3",
+            "name": "SettingsHotkeyFleet3",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_fleet_4",
+            "name": "SettingsHotkeyFleet4",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_fleet_combined",
+            "name": "SettingsHotkeyFleetCombined",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_lbas",
+            "name": "SettingsHotkeyLbas",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_activity_basic",
+            "name": "SettingsHotkeyActivityBasic",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_activity_battle",
+            "name": "SettingsHotkeyActivityBattle",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_activity_quest",
+            "name": "SettingsHotkeyActivityQuest",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_activity_exped",
+            "name": "SettingsHotkeyActivityExped",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_reload_iframe",
+            "name": "SettingsHotkeyReloadIframe",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_mute",
+            "name": "SettingsHotkeyMute",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_alert",
+            "name": "SettingsHotkeyAlert",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_screenshot",
+            "name": "SettingsHotkeyScreenshot",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_export",
+            "name": "SettingsHotkeyExport",
+            "type": "hotkey",
+            "options": {}
+          },
+          {
+            "id": "hotkey_clear_overlays",
+            "name": "SettingsHotkeyClearOverlays",
+            "type": "hotkey",
+            "options": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "SettingsGroupStrategyRoom",
+    "icon": "📊",
+    "sections": [
+      {
+        "section": "SettingsStrategyRoom",
+        "contents": [
+          {
+            "id": "sr_theme",
+            "name": "SettingsStrategyTheme",
+            "type": "radio",
+            "options": {
+              "choices": [
+                ["legacy", "Traditional"],
+                ["dark", "Dark"]
+              ]
+            }
+          },
+          {
+            "id": "sr_custom_css",
+            "name": "SettingsStrategyCustomCSS",
+            "type": "textarea",
+            "options": {
+              "tooltip": "SettingsStrategyCustomCSSTip"
+            }
+          },
+          {
+            "id": "sr_auto_width",
+            "name": "SettingsAutofitWidth",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsWiderStylesTip"
+            }
+          },
+          {
+            "id": "sr_width_max",
+            "name": "SettingsWidthMax",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "max": 10000,
+              "type": "Integer"
+            },
+            "options": {
+              "label": "px",
+              "tooltip": "SettingsWidthMaxTip"
+            }
+          },
+          {
+            "id": "sr_menu_top",
+            "name": "SettingsMenuTop",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsMenuTopTip"
+            }
+          },
+          {
+            "id": "sr_locktag_max",
+            "name": "SettingsMaxEventTags",
+            "type": "dropdown",
+            "options": {
+              "tooltip": "SettingsMaxEventTagsTip",
+              "casting": "Number",
+              "choices": [
+                ["0", "SettingsAuto"],
+                ["2", "2"],
+                ["3", "3"],
+                ["4", "4"],
+                ["5", "5"],
+                ["6", "6"],
+                ["7", "7"],
+                ["8", "8"],
+                ["9", "9"],
+                ["10", "10"],
+                ["11", "11"],
+                ["12", "12"],
+                ["13", "13"],
+                ["14", "14"],
+                ["15", "15"],
+                ["16", "16"],
+                ["17", "17"],
+                ["18", "18"]
+              ]
+            }
+          },
+          {
+            "id": "sr_dexmark",
+            "name": "SettingsLibrarySyncMarks",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsCheckNewShipFromDexTip"
+            }
+          },
+          {
+            "id": "sr_dexorder",
+            "name": "SettingsShipLibraryOrder",
+            "type": "check",
+            "options": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "SettingsGroupCacheProxy",
+    "icon": "📦",
+    "sections": [
+      {
+        "section": "SettingsCacheProxy",
+        "contents": [
+          {
+            "id": "cache_proxy_enabled",
+            "name": "SettingsCacheProxyEnabled",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "cache_proxy_url",
+            "name": "SettingsCacheProxyUrl",
+            "type": "long_text",
+            "options": {
+              "tooltip": "SettingsCacheProxyUrlTip",
+              "placeholder": "http://localhost:8081"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "SettingsGroupAlerts",
+    "icon": "🔔",
+    "sections": [
+      {
+        "section": "SettingsAlerts",
+        "help": "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-Alerts",
+        "contents": [
+          {
+            "id": "alert_diff",
+            "name": "SettingsTimeDiff",
+            "type": "small_text",
+            "bound": {
+              "min": -300,
+              "max": 300,
+              "type": "Integer"
+            },
+            "options": {
+              "label": "SettingsSeconds"
+            }
+          },
+          {
+            "id": "alert_supply",
+            "name": "SettingsSupplyRate",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "length_min": 1,
+              "length_max": 1,
+              "type": "Integer"
+            },
+            "options": {
+              "label": "SettingsSupplyBarLabel"
+            }
+          },
+          {
+            "id": "alert_supply_exped",
+            "name": "SettingsSupplyExped",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "alert_morale_notif",
+            "name": "SettingsMoraleNotif",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "alert_morale_value",
+            "name": "SettingsMoraleValue",
+            "type": "small_text",
+            "bound": {
+              "min": 1,
+              "max": 49,
+              "type": "Integer"
+            },
+            "options": {
+              "label": ""
+            }
+          },
+          {
+            "id": "alert_type",
+            "name": "SettingsSoundTypeMorale",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "None"],
+                [1, "SettingsSFXpop"],
+                [3, "SettingsSFXding"],
+                [4, "SettingsSFXdong"],
+                [5, "SettingsSFXbell"],
+                [2, "SettingsCustom"]
+              ]
+            }
+          },
+          {
+            "id": "alert_custom",
+            "name": "SettingsCustomSound",
+            "type": "long_text",
+            "options": {
+              "placeholder": "http://"
+            }
+          },
+          {
+            "id": "alert_volume",
+            "name": "Volume",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "max": 100,
+              "type": "Number"
+            },
+            "options": {
+              "label": "%"
+            }
+          },
+          {
+            "id": "alert_sparkle",
+            "name": "SettingsSparkleNotif",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "SettingsSparkleNever"],
+                [1, "SettingsSparkleEveryTick"],
+                [2, "SettingsSparkleFirstTick"],
+                [3, "SettingsSparkleSecondTick"]
+              ]
+            }
+          },
+          {
+            "id": "alert_type_sparkle",
+            "name": "SettingsSoundTypeSparkle",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "None"],
+                [1, "SettingsSFXpop"],
+                [3, "SettingsSFXding"],
+                [4, "SettingsSFXdong"],
+                [5, "SettingsSFXbell"],
+                [2, "SettingsCustom"]
+              ]
+            }
+          },
+          {
+            "id": "alert_custom_sparkle",
+            "name": "SettingsCustomSound",
+            "type": "long_text",
+            "options": {
+              "placeholder": "http://"
+            }
+          },
+          {
+            "id": "alert_type_exped",
+            "name": "SettingsSoundTypeExped",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "None"],
+                [1, "SettingsSFXpop"],
+                [3, "SettingsSFXding"],
+                [4, "SettingsSFXdong"],
+                [5, "SettingsSFXbell"],
+                [2, "SettingsCustom"]
+              ]
+            }
+          },
+          {
+            "id": "alert_custom_exped",
+            "name": "SettingsCustomSound",
+            "type": "long_text",
+            "options": {
+              "placeholder": "http://"
+            }
+          },
+          {
+            "id": "alert_type_repair",
+            "name": "SettingsSoundTypeRepair",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "None"],
+                [1, "SettingsSFXpop"],
+                [3, "SettingsSFXding"],
+                [4, "SettingsSFXdong"],
+                [5, "SettingsSFXbell"],
+                [2, "SettingsCustom"]
+              ]
+            }
+          },
+          {
+            "id": "alert_custom_repair",
+            "name": "SettingsCustomSound",
+            "type": "long_text",
+            "options": {
+              "placeholder": "http://"
+            }
+          },
+          {
+            "id": "alert_type_cship",
+            "name": "SettingsSoundTypeConstruction",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "None"],
+                [1, "SettingsSFXpop"],
+                [3, "SettingsSFXding"],
+                [4, "SettingsSFXdong"],
+                [5, "SettingsSFXbell"],
+                [2, "SettingsCustom"]
+              ]
+            }
+          },
+          {
+            "id": "alert_custom_cship",
+            "name": "SettingsCustomSound",
+            "type": "long_text",
+            "options": {
+              "placeholder": "http://"
+            }
+          },
+          {
+            "id": "alert_desktop",
+            "name": "SettingsDesktopNotif",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "alert_focustab",
+            "name": "SettingsSwitchToTab",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "alert_idle_counter",
+            "name": "SettingsIdleWarning",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "None"],
+                [1, "SettingsHideCounter"],
+                [2, "SettingsShowCounter"]
+              ]
+            }
+          },
+          {
+            "id": "alert_idle_start",
+            "name": "SettingsIdleWarnStartAt",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "type": "Number"
+            },
+            "options": {
+              "label": "SettingsSeconds",
+              "tooltip": "SettingsIdleWarnDesc"
+            }
+          },
+          {
+            "id": "alert_rsc_cap",
+            "name": "SettingsRscCapWarnFrom",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "max": 100,
+              "type": "Number"
+            },
+            "options": {
+              "label": "%"
+            }
+          },
+          {
+            "id": "pan_sfxnotify_eventonly",
+            "name": "SettingsPanelPortSoundNotifyEventOnly",
+            "type": "check",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "section": "SettingsTaihaAlert",
+        "help": "https://github.com/KC3Kai/KC3Kai/wiki",
+        "contents": [
+          {
+            "id": "alert_taiha",
+            "name": "Enabled",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "alert_taiha_homeport",
+            "name": "SettingsDisableHomePort",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "alert_taiha_damecon",
+            "name": "SettingsDisableHasDamecon",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsDisableHasDameconTip"
+            }
+          },
+          {
+            "id": "alert_taiha_blur",
+            "name": "SettingsScreenBlur",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "alert_taiha_blood",
+            "name": "SettingsScreenBlood",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "alert_taiha_ss",
+            "name": "SettingsAppearOnScreenshots",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "alert_taiha_sound",
+            "name": "SettingsHeartbeatSound",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "alert_taiha_sound_src",
+            "name": "SettingsAlertCustomSound",
+            "type": "long_text",
+            "options": {
+              "placeholder": "http://"
+            }
+          },
+          {
+            "id": "alert_taiha_panel",
+            "name": "SettingsRedShadeOnPanel",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "alert_taiha_noanim",
+            "name": "SettingsNoAnimation",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "next_blocker",
+            "name": "SettingsNextBlocker",
+            "type": "radio",
+            "options": {
+              "tooltip": "SettingsNextBlockerTip",
+              "choices": [
+                [0, "Disabled"],
+                [1, "SettingsNextBlockerSE"],
+                [2, "SettingsNextBlockerNetwork"]
+              ]
+            }
+          },
+          {
+            "id": "next_blocker_2_fs",
+            "name": "SettingsNextBlockerSecondFS",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsNextBlockerSecondFSTip"
+            }
+          },
+          {
+            "id": "alert_taiha_unlock",
+            "name": "SettingsDisableUnlockShips",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsDisableUnlockShipsTip"
+            }
+          }
+        ]
+      },
+      {
+        "section": "SettingsRequestVerifier",
+        "contents": [
+          {
+            "id": "alert_pre_sortie",
+            "name": "SettingsPreSortieAlert",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "None"],
+                [1, "#1"],
+                [2, "#2"],
+                [3, "#3"],
+                [4, "#4"]
+              ],
+              "tooltip": "SettingsPreSortieAlertTip"
+            }
+          },
+          {
+            "id": "rv_enabled",
+            "name": "SettingsRequestVerifierEnabled",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierEnabledTip"
+            }
+          },
+          {
+            "id": "rv_ship_unlock_ignore",
+            "name": "SettingsRequestVerifierShipUnlockIgnore",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierShipUnlockIgnoreTip"
+            }
+          },
+          {
+            "id": "rv_sortie_ship_hp_threshold",
+            "name": "SettingsRequestVerifierSortieShipHpThreshold",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "None"],
+                [1, "SettingsRequestVerifierHpTaiha"],
+                [2, "SettingsRequestVerifierHpChuuha"],
+                [3, "SettingsRequestVerifierHpShouha"]
+              ],
+              "tooltip": "SettingsRequestVerifierSortieShipHpThresholdTip"
+            }
+          },
+          {
+            "id": "rv_sortie_ship_morale_threshold",
+            "name": "SettingsRequestVerifierSortieShipMoraleThreshold",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "max": 100,
+              "type": "Integer"
+            },
+            "options": {
+              "tooltip": "SettingsRequestVerifierSortieShipMoraleThresholdTip"
+            }
+          },
+          {
+            "id": "rv_sortie_ship_unsupplied",
+            "name": "SettingsRequestVerifierSortieShipUnsupplied",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierSortieShipUnsuppliedTip"
+            }
+          },
+          {
+            "id": "rv_sortie_ship_untag",
+            "name": "SettingsRequestVerifierSortieShipUntag",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierSortieShipUntagTip"
+            }
+          },
+          {
+            "id": "rv_sortie_lbas_unsupplied_sortie",
+            "name": "SettingsRequestVerifierSortieLbasUnsuppliedSortie",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierSortieLbasUnsuppliedSortieTip"
+            }
+          },
+          {
+            "id": "rv_sortie_lbas_unsupplied_defense",
+            "name": "SettingsRequestVerifierSortieLbasUnsuppliedDefense",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierSortieLbasUnsuppliedDefenseTip"
+            }
+          },
+          {
+            "id": "rv_sortie_fleet_strike_force_idle",
+            "name": "SettingsRequestVerifierSortieFleetStrikeForceIdle",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierSortieFleetStrikeForceIdleTip"
+            }
+          },
+          {
+            "id": "rv_sortie_fleet_combined_idle",
+            "name": "SettingsRequestVerifierSortieFleetCombinedIdle",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierSortieFleetCombinedIdleTip"
+            }
+          },
+          {
+            "id": "rv_sortie_fleet_1_blocked",
+            "name": "SettingsRequestVerifierSortieFleet1Blocked",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierSortieFleet1BlockedTip"
+            }
+          },
+          {
+            "id": "rv_sortie_fleet_2_blocked",
+            "name": "SettingsRequestVerifierSortieFleet2Blocked",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierSortieFleet2BlockedTip"
+            }
+          },
+          {
+            "id": "rv_sortie_fleet_3_blocked",
+            "name": "SettingsRequestVerifierSortieFleet3Blocked",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierSortieFleet3BlockedTip"
+            }
+          },
+          {
+            "id": "rv_sortie_fleet_4_blocked",
+            "name": "SettingsRequestVerifierSortieFleet4Blocked",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierSortieFleet4BlockedTip"
+            }
+          },
+          {
+            "id": "rv_sortie_friendly_idle",
+            "name": "SettingsRequestVerifierSortieFriendlyIdle",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierSortieFriendlyIdleTip"
+            }
+          },
+          {
+            "id": "rv_exped_ship_unsupplied",
+            "name": "SettingsRequestVerifierExpedShipUnsupplied",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierExpedShipUnsuppliedTip"
+            }
+          },
+          {
+            "id": "rv_exped_fleet_combined_idle",
+            "name": "SettingsRequestVerifierExpedFleetCombinedIdle",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierExpedFleetCombinedIdleTip"
+            }
+          },
+          {
+            "id": "rv_exped_fleet_support_idle",
+            "name": "SettingsRequestVerifierExpedFleetSupportIdle",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierExpedFleetSupportIdleTip"
+            }
+          },
+          {
+            "id": "rv_ship_destroy",
+            "name": "SettingsRequestVerifierShipDestroy",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsRequestVerifierShipDestroyTip"
+            }
+          }
+        ]
+      },
+      {
+        "section": "SettingsPushAlerts",
+        "help": "https://github.com/KC3Kai/KC3Kai/wiki/Settings%3A-PushNotifications",
+        "contents": [
+          {
+            "id": "PushAlerts_enabled",
+            "name": "SettingsEnablePushAlerts",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "PushAlerts_expedonly",
+            "name": "SettingsPushAlertsExpeditionOnly",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "PushAlerts_key",
+            "name": "SettingsPushAlertsKey",
+            "type": "long_text",
+            "options": {
+              "placeholder": "Access Token"
+            },
+            "bound": {
+              "length_min": 27,
+              "length_max": 27
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "SettingsGroupData",
+    "icon": "☁",
+    "sections": [
+      {
+        "section": "SettingsDataSynchronization",
+        "help": "https://github.com/KC3Kai/KC3Kai/wiki/Privacy-Policy",
+        "contents": [
+          {
+            "id": "chromeSyncQuests",
+            "name": "SettingsChromeSyncQuests",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "dataSyncNotification",
+            "name": "SettingsEnableDataSyncNotif",
+            "type": "check",
+            "options": {}
+          }
+        ]
+      },
+      {
+        "section": "SettingsDataBackupReminder",
+        "contents": [
+          {
+            "id": "backupReminder",
+            "name": "SettingsBackupFrequency",
+            "type": "radio",
+            "options": {
+              "choices": [
+                [0, "SettingsBackupFrequencyNone"],
+                [604800000, "SettingsBackupFrequencyWeekly"],
+                [2629746000, "SettingsBackupFrequencyMonthly"],
+                [7889238000, "SettingsBackupFrequencyQuarterly"]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "section": "SettingsBattleRecords",
+        "contents": [
+          {
+            "id": "idbSaveSortie",
+            "name": "SettingsSaveSortieToDb",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsSaveSortieToDbTip"
+            }
+          },
+          {
+            "id": "idbSaveExcludeMaps",
+            "name": "SettingsSaveSortieButMaps",
+            "type": "json",
+            "options": {
+              "tooltip": "SettingsSaveSortieButMapsTip"
+            }
+          },
+          {
+            "id": "idbSavePvP",
+            "name": "SettingsSavePvpToDb",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsSavePvpToDbTip"
+            }
+          }
+        ]
+      },
+      {
+        "section": "SettingsContributeData",
+        "desc": "SettingsContributeDataDesc",
+        "contents": [
+          {
+            "heading": "SettingsTsunDBSubmission",
+            "help": "https://github.com/KC3Kai/KC3Kai/wiki/Settings:-Database-Submissions#tsundb-extra-submission"
+          },
+          {
+            "id": "TsunDBSubmission_enabled",
+            "name": "SettingsEnableTsunDBSubmission",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "id": "TsunDBSubmissionExtra_enabled",
+            "name": "SettingsEnableTsunDBExtraSubmission",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "heading": "SettingsKCRDBSubmission",
+            "help": "https://kcrdb.hitomaru.dev/docs"
+          },
+          {
+            "id": "KCRDBSubmission_enabled",
+            "name": "SettingsEnableKCRDBSubmission",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "heading": "SettingsPoiDBSubmission",
+            "help": "https://github.com/KC3Kai/KC3Kai/wiki/Privacy-Policy"
+          },
+          {
+            "id": "PoiDBSubmission_enabled",
+            "name": "SettingsEnablePoiDBSubmission",
+            "type": "check",
+            "options": {}
+          },
+          {
+            "heading": "SettingsOpenDBSubmission",
+            "help": "https://github.com/KC3Kai/KC3Kai/issues/2973",
+            "deprecated": 1,
+            "hide": 1
+          },
+          {
+            "id": "OpenDBSubmission_enabled",
+            "name": "SettingsEnableOpenDBSubmission",
+            "type": "check",
+            "options": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "group": "SettingsGroupAdvanced",
+    "icon": "🛠",
+    "sections": [
+      {
+        "section": "SettingsDeveloper",
+        "contents": [
+          {
+            "id": "devOnlyPages",
+            "name": "SettingsDevOnlyPages",
+            "type": "check"
+          },
+          {
+            "id": "apiRecorder",
+            "name": "SettingsAPIRecorder",
+            "type": "check"
+          }
+        ]
+      },
+      {
+        "section": "SettingsLogging",
+        "contents": [
+          {
+            "id": "disableConsoleLogHooks",
+            "name": "SettingsConsoleLogHooks",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsConsoleLogHooksTip"
+            }
+          },
+          {
+            "id": "hoursToKeepErrors",
+            "name": "SettingsErrorKeepDuration",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "type": "Integer"
+            },
+            "options": {
+              "label": "SettingsHours",
+              "tooltip": "SettingsErrorKeepDurationTip"
+            }
+          },
+          {
+            "id": "hoursToKeepLogs",
+            "name": "SettingsLogKeepDuration",
+            "type": "small_text",
+            "bound": {
+              "min": 0,
+              "type": "Integer"
+            },
+            "options": {
+              "label": "SettingsHours",
+              "tooltip": "SettingsLogKeepDurationTip"
+            }
+          }
+        ]
+      }
+    ]
+  }
 ]
-

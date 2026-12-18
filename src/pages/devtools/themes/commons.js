@@ -88,7 +88,7 @@
   Utils.prototype.activateGame = function () {
     // Attempt to activate game on inspected window
     (new RMsg("service", "activateGame", {
-      tabId: chrome.devtools.inspectedWindow.tabId
+      tabId: KC3GameTab.id
     })).execute();
   };
 
@@ -212,7 +212,7 @@
       isTakingScreenshot = true;
       $(this).addClass("active");
 
-      const tabId = chrome.devtools.inspectedWindow.tabId;
+      const tabId = KC3GameTab.id;
       const doScreenshot = function () {
         // Tell service to pass a message to gamescreen on inspected window to get a screenshot
         (new RMsg("service", "screenshot", {
@@ -250,7 +250,7 @@
     const reloadGameIframe = () => {
       ConfigManager.loadIfNecessary();
       (new RMsg("service", "reloadIframe", {
-        tabId: chrome.devtools.inspectedWindow.tabId,
+        tabId: KC3GameTab.id,
         text: KC3Meta.term("PanelReloadIframeConfirm"),
         ask: ConfigManager.api_askReload,
       })).execute();
@@ -400,7 +400,7 @@
         e.preventDefault();
         if (!isRepeat(e)) {
           (new RMsg("service", "toggleHotkeys", {
-            tabId: chrome.devtools.inspectedWindow.tabId,
+            tabId: KC3GameTab.id,
           })).execute();
         }
         return;
@@ -431,7 +431,15 @@
     // Hotkeys forwarded from the game frame
     RMsg.addListener((request, sender, response) => {
       if (request.identifier !== "kc3_devtools" || request.action !== "hotkey") return false;
-      if (!sender.tab || sender.tab.id !== chrome.devtools.inspectedWindow.tabId) return false;
+      // On Firefox the embedded panel gets the game frame hotkeys from the background, with tabId
+      const senderTabId = sender.tab ? sender.tab.id : request.tabId;
+      if (!senderTabId || senderTabId !== KC3GameTab.id) {
+        return false;
+      }
+      // An idle panel must not handle the hotkey a second time
+      if (!KC3GameTab.isHost()) {
+        return false;
+      }
       handleHotkey({
         code: request.code,
         ctrlKey: !!request.ctrlKey,
@@ -482,7 +490,7 @@
     $(".module.controls .btn_mute").on("click", function () {
       // Send toggle sound request to service to be forwarded to gameplay page
       (new RMsg("service", "toggleSounds", {
-        tabId: chrome.devtools.inspectedWindow.tabId
+        tabId: KC3GameTab.id
       }, function (isMuted) {
         $(".module.controls .btn_mute img")
           .attr("src", "../../../../assets/img/ui/mute{0}.png".format(isMuted ? "-x" : ""));
@@ -495,9 +503,51 @@
     $(".module.controls .btn_resize").on("click", function () {
       // Send fit-screen request to service to be forwarded to gameplay page
       (new RMsg("service", "fitScreen", {
-        tabId: chrome.devtools.inspectedWindow.tabId
+        tabId: KC3GameTab.id
       })).execute();
     });
+  };
+
+  /**
+   * Zoom the panel by pan_scale (1 = 100%), now and on each config change.
+   * Dispatches `kc3panelscale` on window after each change, see KC3Network.fitEmbedHeight.
+   */
+  Utils.prototype.followPanelScale = function () {
+    let appliedScale = null;
+    const applyScale = () => {
+      const value = Number(ConfigManager.pan_scale);
+      // CSS zoom ignores 0 and negative values
+      const scale = value > 0 ? value : 1;
+      if (scale === appliedScale) {
+        return;
+      }
+      appliedScale = scale;
+      this.panelScale = scale;
+      document.body.style.zoom = scale;
+      window.dispatchEvent(new Event("kc3panelscale"));
+      // The themes choose the layout on resize, see `panelWidth`
+      $(window).trigger("resize");
+    };
+    applyScale();
+    window.addEventListener("storage", (event) => {
+      if (event.key !== ConfigManager.keyName()) {
+        return;
+      }
+      ConfigManager.load();
+      applyScale();
+    });
+  };
+
+  /** The applied pan_scale zoom, see `followPanelScale`. */
+  Utils.prototype.panelScale = 1;
+
+  /**
+   * The window width in zoomed panel px, for the layout choice:
+   * at pan_scale 2, an 1200px window has room for 600px of panel.
+   * @return {number}
+   */
+  Utils.prototype.panelWidth = function () {
+    return $(window).width() / this.panelScale;
   };
 
   Utils.prototype.addReloadQuotes = function () {
@@ -506,7 +556,7 @@
       // TODO request latest quotes.json for current lang from remote repo
       // Tell game screen tab use latest meta
       (new RMsg("service", "reloadMeta", {
-        tabId: chrome.devtools.inspectedWindow.tabId,
+        tabId: KC3GameTab.id,
         type: "Quotes"
       })).execute();
       // TODO add UI response to show reloading status
@@ -520,7 +570,7 @@
       KC3Meta.reloadQuests();
       // Tell game screen tab use latest meta
       (new RMsg("service", "reloadMeta", {
-        tabId: chrome.devtools.inspectedWindow.tabId,
+        tabId: KC3GameTab.id,
         type: "Quests"
       })).execute();
       // TODO add UI response to show reloading status

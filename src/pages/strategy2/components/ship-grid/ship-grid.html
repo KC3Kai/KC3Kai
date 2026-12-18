@@ -2,6 +2,7 @@
   <div class="ship_item" :style="headerStyle">
     <div class="ship_field hover ship_id" data-type="id" :style="cellStyle('id')" :class="[cellClass('id'), { sorted: isSorted('id') }]" @click="sort('id')">{{ $t('ShipListGridTitleId') }}</div>
     <div class="ship_field ship_img" :style="cellStyle('img')" :class="cellClass('img')"></div>
+    <div class="ship_field ship_class" :style="cellStyle('class')" :class="cellClass('class')">{{ $t('ShipListGridTitleSClass') }}</div>
     <div class="ship_field hover ship_name" data-type="name" :style="cellStyle('name')" :class="[cellClass('name'), { sorted: isSorted('name') }]" @click="sort('name')">{{ $t('ShipListGridTitleName') }}</div>
     <div class="ship_field hover ship_sortno" data-type="sortno" :title="$t('ShipListGridTitleSClassTip')" :style="cellStyle('sortno')" :class="[cellClass('sortno'), { sorted: isSorted('sortno') }]" @click="sort('sortno')">{{ $t('ShipListGridTitleSClassShort') }}</div>
     <div class="ship_field hover ship_sally" data-type="sally" :style="cellStyle('sally')" :class="[cellClass('sally'), { sorted: isSorted('sally') }]" @click="sort('sally')">{{ $t('ShipListGridTitleTag') }}</div>

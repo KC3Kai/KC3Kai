@@ -1,18 +1,10 @@
 <div class="tab_eventstats">
-  <div class="page_title">
-    Event Statistics
-    <div class="page_help_btn hover" @click="toggleHelp">
-      <span>?</span> <span>{{ $t('PageCommonHelpTopics') }}</span>
-    </div>
-  </div>
-
-  <!-- HELP TOPICS -->
-  <div class="page_help" v-if="helpVisible">
+  <page-title title="Event Statistics">
     <div class="help_q">Some of my sorties are not counted?</div>
     <div class="help_a">If you play on multiple devices, the data is not carried over to this KC3. Alternatively, some data may be affected by server transfers or other factors.</div>
     <div class="help_q">Why is some data missing on older events?</div>
     <div class="help_a">Due to game API updates and changes, there is missing data or API no longer supported by parsing functions of current KC3 version.</div>
-  </div>
+  </page-title>
 
   <!-- WORLD LIST -->
   <div class="map_switcher">

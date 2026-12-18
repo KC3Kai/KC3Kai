@@ -1,5 +1,12 @@
 (function(){
 	"use strict";
+	/* global KC3Strategy2 */
+
+	/** SR2 blueprints helpers, loaded by `strategy.html`: the remodel material lists and counts. */
+	const Utils = KC3Strategy2.blueprintsUtils;
+
+	/** Remodel tooltip items (icon id or path, RemodelDb field) in display order. */
+	const TOOLTIP_ITEMS = KC3Strategy2.constants.REMODEL_TOOLTIP_ITEMS;
 
 	class KC3BlueprintsDefinition extends KC3ShipListGrid {
 		constructor() {
@@ -135,11 +142,7 @@
 			this.shipList.length = 0;
 			Object.keys(allRemodelInfo).forEach(key => {
 				const remodelInfo = allRemodelInfo[key];
-				if(remodelInfo.blueprint || remodelInfo.catapult || remodelInfo.report
-					|| remodelInfo.gunmat || remodelInfo.airmat || remodelInfo.armmat
-					|| remodelInfo.boiler || remodelInfo.slosmax
-					|| remodelInfo.t21radars4 || remodelInfo.t22radars4
-					|| remodelInfo.techmat || remodelInfo.arsenalmat) {
+				if(Utils.hasMaterial(remodelInfo)) {
 					const shipMaster = KC3Master.ship(remodelInfo.ship_id_from);
 					const shipData = {
 						id: remodelInfo.ship_id_from,
@@ -159,7 +162,7 @@
 						ship => remodelFormIds.indexOf(ship.masterId) >=
 							remodelFormIds.indexOf(remodelInfo.ship_id_to)
 					).length > 0 ? remodelInfo.ship_id_to : 0;
-					this.attachRemodelMaterials(shipData, [shipData.masterId], ownedMasterId);
+					Utils.attachRemodelMaterials(shipData, [shipData.masterId], ownedMasterId);
 					this.shipList.push(shipData);
 				}
 			});
@@ -168,120 +171,8 @@
 
 		mapRemodelMaterials(shipObj) {
 			const mappedObj = this.defaultShipDataMapping(shipObj);
-			this.attachRemodelMaterials(mappedObj,
+			Utils.attachRemodelMaterials(mappedObj,
 				RemodelDb.remodelGroup(mappedObj.masterId));
-			return mappedObj;
-		}
-
-		attachRemodelMaterials(mappedObj, remodelFormIds = [], ownedMasterId = 0) {
-			const remodelGroup = RemodelDb.remodelGroup(mappedObj.masterId);
-			mappedObj.materials = [];
-			mappedObj.materialsUsed = 0;
-			for(const masterId of remodelFormIds) {
-				const remodelInfo = RemodelDb.remodelInfo(masterId);
-				if(remodelInfo) {
-					// Check and mark possibly used material
-					const isUsed = remodelGroup.indexOf(ownedMasterId || mappedObj.masterId)
-						>= remodelGroup.indexOf(remodelInfo.ship_id_to);
-					// Current remodel info support these materials
-					if(remodelInfo.blueprint) {
-						mappedObj.materials.push({
-							icon: 58,
-							info: remodelInfo,
-							used: isUsed
-						});
-						mappedObj.materialsUsed += isUsed;
-					}
-					if(remodelInfo.catapult) {
-						mappedObj.materials.push({
-							icon: 65,
-							info: remodelInfo,
-							used: isUsed
-						});
-						mappedObj.materialsUsed += isUsed;
-					}
-					if(remodelInfo.report) {
-						mappedObj.materials.push({
-							icon: 78,
-							info: remodelInfo,
-							used: isUsed
-						});
-						mappedObj.materialsUsed += isUsed;
-					}
-					if(remodelInfo.gunmat) {
-						mappedObj.materials.push({
-							icon: 75,
-							info: remodelInfo,
-							used: isUsed
-						});
-						mappedObj.materialsUsed += isUsed;
-					}
-					if(remodelInfo.airmat) {
-						mappedObj.materials.push({
-							icon: 77,
-							info: remodelInfo,
-							used: isUsed
-						});
-						mappedObj.materialsUsed += isUsed;
-					}
-					if(remodelInfo.armmat) {
-						mappedObj.materials.push({
-							icon: 94,
-							info: remodelInfo,
-							used: isUsed
-						});
-						mappedObj.materialsUsed += isUsed;
-					}
-					if(remodelInfo.techmat) {
-						mappedObj.materials.push({
-							icon: 100,
-							info: remodelInfo,
-							used: isUsed
-						});
-						mappedObj.materialsUsed += isUsed;
-					}
-					if(remodelInfo.boiler) {
-						mappedObj.materials.push({
-							icon: 701,
-							info: remodelInfo,
-							used: isUsed
-						});
-						mappedObj.materialsUsed += isUsed;
-					}
-					if(remodelInfo.arsenalmat) {
-						mappedObj.materials.push({
-							icon: 104,
-							info: remodelInfo,
-							used: isUsed
-						});
-						mappedObj.materialsUsed += isUsed;
-					}
-					if(remodelInfo.slosmax) {
-						mappedObj.materials.push({
-							icon: 702,
-							info: remodelInfo,
-							used: isUsed
-						});
-						mappedObj.materialsUsed += isUsed;
-					}
-					if(remodelInfo.t21radars4) {
-						mappedObj.materials.push({
-							icon: 703,
-							info: remodelInfo,
-							used: isUsed
-						});
-						mappedObj.materialsUsed += isUsed;
-					}
-					if(remodelInfo.t22radars4) {
-						mappedObj.materials.push({
-							icon: 704,
-							info: remodelInfo,
-							used: isUsed
-						});
-						mappedObj.materialsUsed += isUsed;
-					}
-				}
-			}
 			return mappedObj;
 		}
 
@@ -340,19 +231,7 @@
 			const countMaterials = (resultMap = ({}), filter = (m => true)) => {
 				[].concat(...shipList.map(ship => ship.materials
 					.filter(filter).map(
-					m => new Array(m.icon === 58 ? m.info.blueprint :
-									m.icon === 65 ? m.info.catapult :
-									m.icon === 78 ? m.info.report :
-									m.icon === 75 ? m.info.gunmat :
-									m.icon === 77 ? m.info.airmat :
-									m.icon === 94 ? m.info.armmat :
-									m.icon === 100 ? m.info.techmat :
-									m.icon === 104 ? m.info.arsenalmat :
-									m.icon === 701 ? m.info.boiler :
-									m.icon === 702 ? m.info.slosmax :
-									m.icon === 703 ? m.info.t21radars4 :
-									m.icon === 704 ? m.info.t22radars4 :
-									1).fill(m.icon)
+					m => new Array(Utils.materialAmount(m)).fill(m.icon)
 				))).map(iconArr => {
 					const icon = iconArr[0];
 					const count = iconArr.length;
@@ -384,48 +263,14 @@
 						materialCount[icon] - (usedCount[icon] || 0),
 						materialCount[icon]
 					)).appendTo(totalItemDiv);
-				switch(Number(icon)) {
-					case 58:
-						const medalIcon = iconImg.clone()
-							.attr("src", KC3Meta.useitemIcon(57))
-							.attr("title", KC3Meta.useItemName(57));
-						appendOwnedItem(medalIcon, PlayerManager.consumables.medals);
-						appendOwnedItem(iconImg, PlayerManager.consumables.blueprints);
-						break;
-					case 65:
-						appendOwnedItem(iconImg, PlayerManager.consumables.protoCatapult);
-						break;
-					case 75:
-						appendOwnedItem(iconImg, PlayerManager.consumables.newArtilleryMaterial);
-						break;
-					case 77:
-						appendOwnedItem(iconImg, PlayerManager.consumables.newAviationMaterial);
-						break;
-					case 94:
-						appendOwnedItem(iconImg, PlayerManager.consumables.newArmamentMaterial);
-						break;
-					case 100:
-						appendOwnedItem(iconImg, PlayerManager.consumables.overseaTechMaterial);
-						break;
-					case 104:
-						appendOwnedItem(iconImg, PlayerManager.consumables.arsenalMaterial);
-						break;
-					case 78:
-						appendOwnedItem(iconImg, PlayerManager.consumables.actionReport);
-						break;
-					case 701: // a slotitem mapped to 701 (former 899/902) as a special useitem
-						appendOwnedItem(iconImg, KC3GearManager.count(g => g.masterId === 87));
-						break;
-					case 702: // mapped skilled lookouts stars +10
-						appendOwnedItem(iconImg, KC3GearManager.count(g => g.masterId === 129 && g.stars >= 10));
-						break;
-					case 703: // mapped T21 air radar stars >=4
-						appendOwnedItem(iconImg, KC3GearManager.count(g => g.masterId === 30 && g.stars >= 4));
-						break;
-					case 704: // mapped T22 surface radar stars >=4
-						appendOwnedItem(iconImg, KC3GearManager.count(g => g.masterId === 28 && g.stars >= 4));
-						break;
+				// Blueprints also show the owned medals
+				if(Number(icon) === 58) {
+					const medalIcon = iconImg.clone()
+						.attr("src", KC3Meta.useitemIcon(57))
+						.attr("title", KC3Meta.useItemName(57));
+					appendOwnedItem(medalIcon, PlayerManager.consumables.medals);
 				}
+				appendOwnedItem(iconImg, Utils.ownedAmount(icon));
 			}
 			totalDiv.parent().show();
 			ownedDiv.parent().show();
@@ -482,156 +327,19 @@
 				.appendTo(line);
 			title.append(line);
 			
-			// Blueprints, catapults, screws, devmats and torches
+			// Blueprints, catapults, other materials, screws, devmats and torches
 			line = $("<div />");
-			if(remodelInfo.blueprint) {
+			for(const [icon, field] of TOOLTIP_ITEMS) {
+				if(!remodelInfo[field]) {
+					continue;
+				}
 				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(58))
+					.attr("src", typeof icon === "number" ? KC3Meta.useitemIcon(icon) : icon)
 					.width(15).height(15).css("margin-right", 2)
 					.css("vertical-align", "top")
 					.appendTo(line);
 				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.blueprint)
-					.appendTo(line);
-			}
-			if(remodelInfo.catapult) {
-				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(65))
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.catapult)
-					.appendTo(line);
-			}
-			if(remodelInfo.report) {
-				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(78))
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.report)
-					.appendTo(line);
-			}
-			if(remodelInfo.gunmat) {
-				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(75))
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.gunmat)
-					.appendTo(line);
-			}
-			if(remodelInfo.airmat) {
-				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(77))
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.airmat)
-					.appendTo(line);
-			}
-			if(remodelInfo.armmat) {
-				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(94))
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.armmat)
-					.appendTo(line);
-			}
-			if(remodelInfo.techmat) {
-				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(100))
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.techmat)
-					.appendTo(line);
-			}
-			if(remodelInfo.boiler) {
-				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(701))
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.boiler)
-					.appendTo(line);
-			}
-			if(remodelInfo.slosmax) {
-				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(702))
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.slosmax)
-					.appendTo(line);
-			}
-			if(remodelInfo.t21radars4) {
-				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(703))
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.t21radars4)
-					.appendTo(line);
-			}
-			if(remodelInfo.t22radars4) {
-				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(704))
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.t22radars4)
-					.appendTo(line);
-			}
-			if(remodelInfo.arsenalmat) {
-				$("<img />")
-					.attr("src", KC3Meta.useitemIcon(104))
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.arsenalmat)
-					.appendTo(line);
-			}
-			if(remodelInfo.screw) {
-				$("<img />")
-					.attr("src", "/assets/img/client/screws.png")
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.screw)
-					.appendTo(line);
-			}
-			if(remodelInfo.devmat) {
-				$("<img />")
-					.attr("src", "/assets/img/client/devmat.png")
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.devmat)
-					.appendTo(line);
-			}
-			if(remodelInfo.torch) {
-				$("<img />")
-					.attr("src", "/assets/img/client/ibuild.png")
-					.width(15).height(15).css("margin-right", 2)
-					.css("vertical-align", "top")
-					.appendTo(line);
-				$("<span></span>").css("margin-right", 10)
-					.text(remodelInfo.torch)
+					.text(remodelInfo[field])
 					.appendTo(line);
 			}
 			title.append(line);

@@ -26,10 +26,10 @@ See Manifest File [manifest.json] under "background" > "scripts"
 	switch (ConfigManager.updateNotification) {
 		case 2: // Open update status page
 			if (typeof localStorage.kc3version == "undefined"){
-				window.open("../../pages/update/update.html#installed", "kc3_update_page");
+				window.open("../../pages/update/index.html#installed", "kc3_update_page");
 			} else {
 				if (localStorage.kc3version != chrome.runtime.getManifest().version) {
-					window.open("../../pages/update/update.html#updated", "kc3_update_page");
+					window.open("../../pages/update/index.html#updated", "kc3_update_page");
 				}
 			}
 			break;
@@ -181,7 +181,9 @@ See Manifest File [manifest.json] under "background" > "scripts"
 					chrome.tabs.captureVisibleTab(tabDetails.windowId, {}, function(imgData) {
 						if(chrome.runtime.lastError) {
 							var errorMsg = chrome.runtime.lastError.message || "";
-							if(errorMsg.indexOf("'activeTab' permission") > -1) {
+							// Chrome: "Either the '<all_urls>' or 'activeTab' permission is required."
+							// Firefox: "Missing activeTab permission"
+							if(errorMsg.indexOf("activeTab") > -1) {
 								response({ value: false });
 							} else {
 								console.warn("Unchecked runtime.lastError:", errorMsg);
@@ -385,6 +387,7 @@ See Manifest File [manifest.json] under "background" > "scripts"
 			chrome.tabs.get(request.tabId, function(tabInfo){
 				response(tabInfo);
 			});
+			return true;
 		},
 		
 		/* IS MUTED
@@ -443,17 +446,21 @@ See Manifest File [manifest.json] under "background" > "scripts"
 			different with `request.path`, no prefix of Strategy Room path needed
 		------------------------------------------*/
 		"strategyRoomPage" :function(request, sender, response){
-			var sroomUrlPrefix = "pages/strategy/strategy.html";
+			// Open the SR version used last
+			var sroomPath = StrategyRoomHelper.resolvePath(request.tabPath, localStorage.srRecentVersion);
 			var tabId = 0;
-			// Find first existed SRoom page tab
-			chrome.tabs.query({
-				url: chrome.runtime.getURL(sroomUrlPrefix)
-			}, function(tabs){
-				if(!!tabs[0]){
-					tabId = tabs[0].id;
+			var sroomUrl = chrome.runtime.getURL(sroomPath.split("#")[0]);
+			// Find first existed SRoom page tab by URL prefix:
+			// Firefox refuses a moz-extension:// match pattern in tabs.query
+			chrome.tabs.query({}, function(tabs){
+				var sroomTab = tabs.find(function(tab){
+					return (tab.url || "").startsWith(sroomUrl);
+				});
+				if(sroomTab){
+					tabId = sroomTab.id;
 					// Found existed tab, update url and activate it
 					chrome.tabs.update(tabId, {
-						url: chrome.runtime.getURL(sroomUrlPrefix + "#" + request.tabPath),
+						url: chrome.runtime.getURL(sroomPath),
 						active: true
 					}, function(tab) {
 						tabId = tab.id;
@@ -461,7 +468,7 @@ See Manifest File [manifest.json] under "background" > "scripts"
 				} else {
 					// No existed tab, create new
 					chrome.tabs.create({
-						url: chrome.runtime.getURL(sroomUrlPrefix + "#" + request.tabPath)
+						url: chrome.runtime.getURL(sroomPath)
 					}, function(tab){
 						tabId = tab.id;
 					});
@@ -495,13 +502,10 @@ See Manifest File [manifest.json] under "background" > "scripts"
 			} else if(ConfigManager.dmm_customize && localStorage.extract_api != "true") {
 				var props = {
 					highlighted: true,
-					muted: !!ConfigManager.mute_game_tab
+					muted: !!ConfigManager.mute_game_tab,
+					// Prevent the browser from auto discarding the game tab (Chrome 54+, Firefox 106+)
+					autoDiscardable: false
 				};
-				// Prevent Chrome auto discard the game tab
-				// autoDiscardable since Chrome 54
-				if(navigator.chromeVersion >= 54) {
-					props.autoDiscardable = false;
-				}
 				// DMM CUSTOMIZATION
 				chrome.tabs.update(sender.tab.id, props, function(){
 					ConfigManager.load();
@@ -512,12 +516,16 @@ See Manifest File [manifest.json] under "background" > "scripts"
 					KC3QuestManager.load();
 					response({
 						mode: 'inject',
+						tabId: sender.tab.id,
 						config: ConfigManager,
 						master: KC3Master,
 						meta: KC3Meta,
 						remodel: RemodelDb,
 						quest: KC3QuestManager,
 					});
+					if(ConfigManager.pan_host === "popup") {
+						openPanelWindow(sender.tab.id);
+					}
 				});
 				return true;
 				
@@ -642,6 +650,7 @@ See Manifest File [manifest.json] under "background" > "scripts"
 				KC3QuestSync[method](...args)
 					.then((result) => { response({ success: result }); })
 					.catch((error) => { response({ error }); });
+				return true;
 			} else {
 				try {
 					response({ success: KC3QuestSync[method](...args) });
@@ -657,25 +666,49 @@ See Manifest File [manifest.json] under "background" > "scripts"
 	This script will wait for messages from other parts of the extension
 	and execute what they want if applicable
 	------------------------------------------*/
-	chrome.runtime.onMessage.addListener(function(request, sender, callback){
-		// Check if message is intended for this script
-		if( (request.identifier || false) == "kc3_service"){
-			// Log message contents and sender for debugging
-			//console.debug(request.action, { "Request": request, "Sender": sender });
-			
-			// Check requested action is supported
-			if(typeof window.KC3Service[ request.action ] != "undefined"){
-				// Execute and pass callback to function
-				window.KC3Service[ request.action ](request, sender, callback);
-				return true; // dual-async response
-			}else{
-				// Unknown action
-				callback({ success: false });
-			}
-		
+	chrome.runtime.onMessage.addListener(function (request, sender, callback) {
+		// Firefox does not give a content script message to the extension frames of the same tab,
+		// so pass the game frame messages on to the panel embedded in the game page (see KC3Network.isOwnTabMessage).
+		// A popup panel is in its own window, so it gets them directly.
+		const relayToEmbed = !!sender.tab
+			&& !!chrome.runtime.getBrowserInfo
+			&& ConfigManager.pan_host === "embed";
+		// kc3_devtools: the hotkeys pressed in the game page
+		if (relayToEmbed && (request.identifier === "kc3_panel" || request.identifier === "kc3_devtools")) {
+			chrome.tabs.sendMessage(sender.tab.id, Object.assign({}, request, { tabId: sender.tab.id }));
+			return false;
 		}
+
+		// Same for the request verifier, which also needs the panel reply sent back to the game frame
+		if (relayToEmbed && request.identifier === "kc3_kcsRequestVerifier") {
+			chrome.tabs.sendMessage(sender.tab.id, Object.assign({}, request, { tabId: sender.tab.id }), function (reply) {
+				// No panel to answer: the reply is empty, and the game frame lets the request go after its timeout
+				callback(chrome.runtime.lastError ? undefined : reply);
+			});
+			return true;
+		}
+
+		// Check if message is intended for this script
+		if (request.identifier !== "kc3_service") {
+			return false;
+		}
+
+		// Log message contents and sender for debugging
+		//console.debug(request.action, { "Request": request, "Sender": sender });
+
+		// Check requested action is supported
+		if (typeof window.KC3Service[request.action] == "undefined") {
+			// Unknown action
+			callback({ success: false });
+			return false;
+		}
+
+		// Execute and pass callback to function.
+		// An action returns true only when it calls the callback later (async response),
+		// else Firefox warns when the unused callback goes out of scope.
+		return window.KC3Service[request.action](request, sender, callback) === true;
 	});
-	
+
 	/* New cookie hack
 	Listen to change in cookies on the DMM website
 	Revert DMM cookies to ckcy=1 and cklg=welcome if changed
@@ -773,16 +806,102 @@ See Manifest File [manifest.json] under "background" > "scripts"
 			types: ["main_frame", "sub_frame", "font", "image", "script", "stylesheet"],
 		}, ["blocking"]);
 	}
-	
+
+	/**
+	 * Popup windows of the popup panel host: game tab id → window id.
+	 * @type {Map<number, number>}
+	 */
+	const panelWindows = new Map();
+	/**
+	 * Open the panel popup window of a game tab, or focus it when it is open.
+	 * @param {number} tabId - the game tab id
+	 */
+	const openPanelWindow = (tabId) => {
+		const createWindow = () => {
+			const theme = ConfigManager.pan_theme;
+			chrome.windows.create({
+				type: "popup",
+				url: chrome.runtime.getURL(
+					`pages/devtools/themes/${theme}/${theme}.html?host=popup&tabId=${tabId}`
+				),
+			}, (panelWindow) => {
+				panelWindows.set(tabId, panelWindow.id);
+			});
+		};
+		if(!panelWindows.has(tabId)) {
+			createWindow();
+			return;
+		}
+		// The game tab is reloaded: focus its open window, no second window
+		chrome.windows.update(panelWindows.get(tabId), { focused: true }, () => {
+			if(chrome.runtime.lastError) {
+				panelWindows.delete(tabId);
+				createWindow();
+			}
+		});
+	};
+	chrome.windows.onRemoved.addListener((windowId) => {
+		panelWindows.forEach((panelWindowId, tabId) => {
+			if(panelWindowId === windowId) {
+				panelWindows.delete(tabId);
+			}
+		});
+	});
+
+	/* Gadget server signal for a panel without DevTools
+	The game frame sends its own resource signals (kcs2_injectable.js),
+	but the gadget server request is not in the game frame: send it from here,
+	so KC3Network.received can detect a 403 block.
+	------------------------------------------*/
+	if (chrome.webRequest) {
+		/**
+		 * Send a gadget server request to the panels, when pan_host is not devtools.
+		 * @param {Object} details - chrome.webRequest onCompleted or onErrorOccurred details
+		 */
+		const panelGadgetListener = (details) => {
+			if ((ConfigManager.pan_host || "devtools") === "devtools") {
+				return;
+			}
+			(new RMsg("panel", "resource", {
+				tabId: details.tabId,
+				url: details.url,
+				status: details.statusCode || 0,
+				ip: details.ip || "",
+			})).execute();
+		};
+		const panelGadgetFilter = {
+			urls: [
+				"*://w00g.kancolle-server.com/gadget_html5/js/*",
+			],
+		};
+		chrome.webRequest.onCompleted.addListener(panelGadgetListener, panelGadgetFilter);
+		chrome.webRequest.onErrorOccurred.addListener(panelGadgetListener, panelGadgetFilter);
+	}
+
 	/* On Web Storage (localStorage here) Changed
 	Reload our ConfigManager as soon as possible on the key `config` changed,
 	Instead of explicitly invoking `load` method everywhere.
 	------------------------------------------*/
-	window.addEventListener("storage", function({type, key, timeStamp, url}) {
+	window.addEventListener("storage", function({type, key, timeStamp, url, oldValue}) {
 		//console.debug("storageEvent", {type, key, timeStamp, url});
 		if(key === ConfigManager.keyName()) {
+			const oldGameScale = JSON.parse(oldValue || "{}").api_gameScale;
 			ConfigManager.load();
 			console.debug("Reload ConfigManager caused by", (url || "").match(/\/\/[^\/]+\/([^\?]+)/)[1]);
+			// The game page cannot see this event, send it the new scale, see dmm_takeover.js
+			if(oldGameScale !== ConfigManager.api_gameScale) {
+				chrome.tabs.query({ url: "*://play.games.dmm.com/*" }, function(tabs){
+					tabs.forEach(tab => {
+						chrome.tabs.sendMessage(tab.id, {
+							action: "gameScale",
+							scale: ConfigManager.api_gameScale
+						}, () => {
+							// A DMM tab without the takeover script has no listener: ignore
+							void chrome.runtime.lastError;
+						});
+					});
+				});
+			}
 		}
 	});
 	
@@ -800,24 +919,31 @@ See Manifest File [manifest.json] under "background" > "scripts"
 				chrome.windows.getCurrent(null, function(cwindow){
 					chrome.tabs.create({
 						windowId: cwindow.id,
-						url: chrome.runtime.getURL("pages/update/update.html"),
+						url: chrome.runtime.getURL("pages/update/index.html"),
 						active: false
 					});
 				});
 				break;
 			case 3: // Just desktop notification
 				chrome.notifications.clear("kc3kai_update");
-				chrome.notifications.create("kc3kai_update", {
+				const notification = {
 					type: "basic",
 					iconUrl: chrome.runtime.getURL("assets/img/logo/128.png"),
 					title: KC3Meta.term("UpdateNotifTitle").format(details.version),
 					message: KC3Meta.term("UpdateNotifText"),
-					buttons: [
-						{ title: KC3Meta.term("PageUpdateRestartNow") },
-						{ title: KC3Meta.term("PageUpdateRestartLater") }
-					],
-					requireInteraction: true
-				});
+				};
+				try {
+					chrome.notifications.create("kc3kai_update", Object.assign({
+						buttons: [
+							{ title: KC3Meta.term("PageUpdateRestartNow") },
+							{ title: KC3Meta.term("PageUpdateRestartLater") }
+						],
+						requireInteraction: true
+					}, notification));
+				} catch (e) {
+					// Firefox throws on buttons and requireInteraction; a click still opens the update page
+					chrome.notifications.create("kc3kai_update", notification);
+				}
 				break;
 		}
 	});
@@ -825,7 +951,7 @@ See Manifest File [manifest.json] under "background" > "scripts"
 	// Chrome Desktop Notifications: Box Click
 	chrome.notifications.onClicked.addListener(function(notificationId){
 		if (notificationId == "kc3kai_update") {
-			window.open("../../pages/update/update.html", "kc3_update_page");
+			window.open("../../pages/update/index.html", "kc3_update_page");
 			chrome.notifications.clear("kc3kai_update");
 		}
 	});

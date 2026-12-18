@@ -55,8 +55,8 @@
 			});
 		$(".ship_img img", this.element).attr("src", this.shipData.shipIcon() );
 		$(".ship_name", this.element).text( this.shipData.name() );
-		$(".ship_type", this.element).text( this.shipData.stype() )
-			.attr("title", this.shipData.stype(true)).lazyInitTooltip();
+		$(".ship_type", this.element).text( this.shipData.stype(false, true) )
+			.attr("title", this.shipData.stypeTitle()).lazyInitTooltip();
 		
 		$(this.element)
 			.addClass((this.shipData.level >= 100) && 'sWife')

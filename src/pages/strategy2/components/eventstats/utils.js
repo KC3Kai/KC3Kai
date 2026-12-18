@@ -4,15 +4,10 @@ KC3Strategy2.eventStatsUtils = (() => {
   "use strict";
   /* global KC3Meta */
 
+  // #region WORLDS
+
   // Modern battle API from Fall 2017 (World 40) onwards.
   const HANDLABLE_WORLD = 40;
-
-  /**
-   * Format a number with locale separators.
-   * @param {number} value
-   * @returns {string}
-   */
-  const formatNumber = (value) => value.toLocaleString();
 
   /**
    * Build the event world dropdown options from saved map data.
@@ -37,6 +32,10 @@ KC3Strategy2.eventStatsUtils = (() => {
         title: world.tooltip ? KC3Meta.term(world.tooltip) : null,
       }));
   };
+
+  // #endregion
+
+  // #region STATS
 
   /**
    * Sum 8-material consumption rows into one total.
@@ -70,10 +69,12 @@ KC3Strategy2.eventStatsUtils = (() => {
     .sort((first, second) => second.value - first.value)
     .slice(0, 5);
 
+  // #endregion
+
   return {
     HANDLABLE_WORLD,
-    formatNumber,
     buildWorldOptions,
+
     consumptionTotal,
     topFive,
   };

@@ -1,0 +1,375 @@
+/* #region ROWS */
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--settings-line);
+  scroll-margin-top: calc(var(--settings-header) + 52px);
+}
+
+.settings-row:last-child {
+  border-bottom: 0;
+  border-radius: 0 0 10px 10px;
+}
+
+.settings-row:hover {
+  background: var(--settings-row);
+}
+
+/* A whole switch row is one click target */
+.settings-row.is-check {
+  cursor: pointer;
+  user-select: none;
+}
+
+.settings-row.is-check.is-disabled {
+  cursor: default;
+}
+
+.settings-row.is-top {
+  align-items: flex-start;
+}
+
+.settings-row.is-flash {
+  animation: settings-flash 1.6s;
+}
+
+@keyframes settings-flash {
+  0%,
+  40% {
+    background: #4db3ff40;
+    box-shadow: inset 3px 0 var(--settings-accent);
+  }
+
+  100% {
+    background: none;
+  }
+}
+
+.settings-dot {
+  flex: none;
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--settings-changed);
+  visibility: hidden;
+}
+
+.settings-row.is-changed .settings-dot {
+  visibility: visible;
+}
+
+/* Fixed label column; a long label wraps */
+.settings-label {
+  flex: 0 0 200px;
+  overflow-wrap: anywhere;
+}
+
+/* A label with a tooltip gets a small mark */
+.settings-row.is-tip .settings-label::after {
+  content: "ⓘ";
+  margin-left: 5px;
+  color: var(--settings-muted);
+  font-size: 11px;
+}
+
+.settings-row.is-danger .settings-label {
+  color: var(--settings-danger);
+}
+
+.settings-control {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.settings-note {
+  display: inline-block;
+  color: var(--settings-ok);
+  font-size: 14px;
+  font-weight: 700;
+  animation: settings-note-pop 1.5s ease-out forwards;
+}
+
+.settings-note.is-reset {
+  color: var(--settings-accent);
+  animation-name: settings-note-spin;
+}
+
+.settings-note.is-error {
+  color: var(--settings-danger);
+  font-size: 12px;
+  font-weight: 400;
+  animation: settings-note-in 0.2s ease-out;
+}
+
+/* The reset button fills the right end of the row, so it is easy to click */
+.settings-reset {
+  align-self: stretch;
+  flex: 0 0 40px;
+  margin: -8px -14px -8px 0;
+  border: 0;
+  border-left: 1px solid var(--settings-line);
+  background: none;
+  color: var(--settings-muted);
+  font-size: 15px;
+  cursor: pointer;
+  visibility: hidden;
+}
+
+.settings-row:last-child .settings-reset {
+  border-bottom-right-radius: 10px;
+}
+
+.settings-row.is-changed .settings-reset {
+  visibility: visible;
+}
+
+.settings-reset:hover {
+  background: var(--settings-line);
+  color: var(--settings-accent);
+}
+
+/* #endregion */
+
+/* #region NOTE EFFECTS */
+
+/* The pop and the spin last NOTE_OK_TIME of row.js. */
+@keyframes settings-note-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  15% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes settings-note-spin {
+  0% {
+    opacity: 0;
+    transform: rotate(0);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  40% {
+    transform: rotate(-360deg);
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes settings-note-in {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-note {
+    animation: none;
+  }
+}
+
+/* #endregion */
+
+/* #region CONTROLS */
+
+.settings-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #555;
+  cursor: pointer;
+}
+
+.settings-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.15s;
+}
+
+.settings-switch.is-on {
+  background: var(--settings-accent);
+}
+
+.settings-switch.is-on::after {
+  left: 18px;
+}
+
+.settings-switch:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Choice buttons: each one its own box, so a wrapped group still looks right */
+.settings-choices {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.settings-choices button {
+  min-width: 90px;
+  padding: 6px 14px;
+  border: 1px solid var(--settings-line);
+  border-radius: 6px;
+  background: var(--settings-bg);
+  color: var(--settings-text);
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.settings-choices button:hover {
+  border-color: var(--settings-accent);
+}
+
+.settings-choices button.is-on {
+  border-color: var(--settings-accent);
+  background: var(--settings-accent);
+  color: #fff;
+}
+
+.settings-choices button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.settings-control input,
+.settings-control select,
+.settings-control textarea {
+  padding: 4px 8px;
+  border: 1px solid var(--settings-line);
+  border-radius: 6px;
+  background: var(--settings-bg);
+  color: var(--settings-text);
+  font: inherit;
+}
+
+.settings-control input.is-short {
+  width: 90px;
+}
+
+.settings-control input.is-long {
+  flex: 1;
+  width: 100%;
+}
+
+.settings-control select {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+}
+
+.settings-control textarea {
+  width: 100%;
+  min-height: 90px;
+  font: 12px/1.4 Consolas, monospace;
+  resize: vertical;
+}
+
+.settings-control textarea.is-json {
+  min-height: 50px;
+}
+
+.settings-unit {
+  color: var(--settings-muted);
+}
+
+.settings-control input.settings-hotkey {
+  width: 160px;
+  border-bottom-width: 2px;
+  background: var(--settings-row);
+  font: 12px monospace;
+  text-align: center;
+  cursor: pointer;
+}
+
+.settings-control input.settings-hotkey.is-recording {
+  border-color: var(--settings-accent);
+}
+
+.settings-hotkey-clear,
+.settings-play {
+  border: 0;
+  background: none;
+  color: var(--settings-muted);
+  cursor: pointer;
+}
+
+.settings-play:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Keep the space of the button, so all hotkey fields have the same width */
+.settings-hotkey-clear.is-hidden {
+  visibility: hidden;
+}
+
+/* #endregion */
+
+/* #region SMALL SCREENS */
+
+/* The control goes under its label */
+@media (max-width: 600px) {
+  .settings-row {
+    flex-wrap: wrap;
+  }
+
+  .settings-label {
+    flex: 1 1 calc(100% - 60px);
+  }
+
+  .settings-control {
+    flex: 1 1 100%;
+    order: 5;
+  }
+}
+
+/* #endregion */

@@ -1,0 +1,89 @@
+/* #region CARDS */
+
+.settings-card {
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--settings-card);
+  scroll-margin-top: var(--settings-header);
+}
+
+.settings-anchor {
+  display: block;
+  scroll-margin-top: var(--settings-header);
+}
+
+/* The title stays below the sticky header while its card is on screen */
+.settings-card-head {
+  position: sticky;
+  top: var(--settings-header);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--settings-line);
+  border-radius: 10px 10px 0 0;
+  background: var(--settings-card);
+}
+
+.settings-card-head h2 {
+  flex: 1;
+  margin: 0;
+  color: var(--settings-accent);
+  font-size: 16px;
+}
+
+.settings-card-head h2 small {
+  display: block;
+  margin-top: 2px;
+  color: var(--settings-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.settings-reset-all {
+  padding: 3px 10px;
+  border: 1px solid var(--settings-line);
+  border-radius: 6px;
+  background: var(--settings-bg);
+  color: var(--settings-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.settings-help {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--settings-row);
+  color: var(--settings-muted);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.settings-help:hover {
+  background: var(--settings-accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+.settings-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 6px;
+  border-bottom: 1px solid var(--settings-line);
+  color: var(--settings-muted);
+  font-size: 12px;
+  font-weight: 600;
+  scroll-margin-top: calc(var(--settings-header) + 44px);
+}
+
+.settings-heading span {
+  flex: 1;
+}
+
+/* #endregion */
