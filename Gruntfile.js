@@ -268,6 +268,7 @@ module.exports = function(grunt) {
 								"library/modules/RemodelDb.js",
 								"library/modules/Meta.js",
 								"library/modules/Translation.js",
+								"library/helpers/StrategyRoomHelper.js",
 								"library/modules/Service.js"
 							]
 						},
