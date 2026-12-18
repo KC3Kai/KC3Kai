@@ -13,7 +13,7 @@
      * Extension path of an SR page for the given SR version.
      * @param {string} tabPath - SR1 hash, such as `mstship-5`
      * @param {string} version - `"2"` for SR2, else SR1
-     * @return {string} path such as `pages/strategy2/strategy2.html#mstship?id=5`
+     * @return {string} path such as `pages/strategy2/index.html#mstship?id=5`
      */
     resolvePath: (tabPath, version) => {
       if (version !== "2") {
@@ -27,7 +27,7 @@
         }
       });
       const search = query.toString();
-      return "pages/strategy2/strategy2.html#" + page + (search ? "?" + search : "");
+      return "pages/strategy2/index.html#" + page + (search ? "?" + search : "");
     },
   };
 })();

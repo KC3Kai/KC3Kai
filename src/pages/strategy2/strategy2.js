@@ -15,7 +15,11 @@
     );
   };
 
-  const mountApp = () => {
+  /**
+   * Mount the root app with its template.
+   * @param {string} template - the root template from strategy2.html
+   */
+  const mountApp = (template) => {
     const route = KC3Strategy2.utils.parseRoute();
     const initialTab = validTabId(route.tabId);
     if (route.tabId !== initialTab || !window.location.hash) {
@@ -24,11 +28,13 @@
     updateTitle(initialTab);
 
     const app = Vue.createApp({
+      template,
       data: () => ({
         masterAvailable: KC3Master.available,
         currentTab: initialTab,
         tabKey: 0,
         menuTop: ConfigManager.sr_menu_top,
+        widthMax: ConfigManager.sr_width_max,
       }),
       computed: {
         currentPage() {
@@ -114,7 +120,7 @@
       },
     });
     app.config.globalProperties.$t = (key) => KC3Meta.term(key);
-    const vm = app.mount("#wrapper");
+    const vm = app.mount("#app");
     // a hash change fires popstate too; a hashchange listener ran the route twice
     window.addEventListener("popstate", () => vm.applyRoute());
   };
@@ -143,13 +149,12 @@
     if (ConfigManager.sr_auto_width) {
       KC3Strategy2.utils.appendStyle("../strategy/themes/wider.css", "widerCSS");
     }
-    if (ConfigManager.sr_width_max > 0) {
-      $("#wrapper").css("max-width", ConfigManager.sr_width_max + "px");
-    }
     if (ConfigManager.sr_menu_top) {
       $("body").addClass("menu_top");
     }
 
-    mountApp();
+    fetch("strategy2.html")
+      .then((response) => response.text())
+      .then(mountApp);
   });
 })();
