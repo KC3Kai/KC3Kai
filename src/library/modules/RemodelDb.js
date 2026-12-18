@@ -8,6 +8,12 @@
 
     window.RemodelDb = {
         _db: null,
+        /**
+         * Version of the remodel material rules below. Bump it when they change,
+         * so a saved table is built again even if version and master counts stay.
+         * @type {number}
+         */
+        rulesVersion: 2,
         // NOTE: masterData on init is optional
         // as long as pre-processed data has been saved in localStorage
         init: function(masterData) {
@@ -44,7 +50,9 @@
             if (this._db.shipCount !== (isRaw ? Object.keys(masterData.ship).length : masterData.api_mst_ship.length) ||
                 this._db.upgradeCount !== (isRaw ? Object.keys(masterData.shipupgrade).length : masterData.api_mst_shipupgrade.length)
                 // new KC3 version may have new remodel material rules
-                || this._db.kc3Version !== this.currentVersion())
+                || this._db.kc3Version !== this.currentVersion()
+                // changed rules without a version change (dev builds)
+                || this._db.rulesVersion !== this.rulesVersion)
                 return true;
             return false;
         },
@@ -152,7 +160,13 @@
                 case 368: // Uranami
                 case 720: // Hayashio
                 case 973: // Thonburi
+                case 399: // I-58 Kai
                     return 20;
+                case 354: // Arashi Kai
+                case 355: // Hagikaze Kai
+                    return 32;
+                case 246: // Samidare Kai
+                    return 27;
                 case 545: // Saratoga Mk.2
                 case 550: // Saratoga Mk.2 Mod.2
                     return 20;
@@ -204,6 +218,7 @@
                 case 652: // Kuma Kai Ni
                 case 657: // Kuma Kai Ni D
                 case 734: // Phoenix Kai
+                case 322: // Tokitsukaze Kai
                     return 30;
                 case 215: // Kuma
                 case 119: // Kitakami Kai Ni
@@ -306,7 +321,13 @@
                 case 231: // Akebono
                 case 323: // Harusame
                 case 900: // Yamashiomaru
+                case 322: // Tokitsukaze Kai
                     return 15;
+                case 354: // Arashi Kai
+                case 355: // Hagikaze Kai
+                    return 16;
+                case 246: // Samidare Kai
+                    return 27;
                 case 488: // Yura Kai Ni
                 case 158: // Sendai Kai Ni
                 case 1003: // Shimanemaru
@@ -322,6 +343,7 @@
                 case 945: // No.101 Transport Ship
                     return 11;
                 case 313: // Tanikaze
+                case 399: // I-58 Kai
                     return 20;
                 case 651: // Tan Yang
                     return 30;
@@ -486,8 +508,13 @@
                 case 1028: // to Independence Flight2
                 case 391:  // to Sagiri K2
                 case 649:  // to Takanami K2Tei
+                case 399:  // to I-58 Kai Shou
+                case 354:  // to Arashi Kai Shuu
+                case 355:  // to Hagikaze Kai Tei
                     return 2;
                 case 1060: // to Bearn Amelioration
+                case 246:  // to Samidare Kai Ho
+                case 322:  // to Tokitsukaze K2
                     return 1;
                 default: return 0;
             }
@@ -518,6 +545,68 @@
             switch(ship_id_from) {
                 case 158: // to Sendai K2Tei
                 case 649: // to Takanami K2Tei
+                case 354: // to Arashi Kai Shuu
+                case 355: // to Hagikaze Kai Tei
+                    return 1;
+                default: return 0;
+            }
+        },
+        /**
+         * Submarine Radar & Waterproof Telescope count (main.js `radar_and_scope`, useitem 705).
+         * @param {number} ship_id_from - master id of the ship before the remodel
+         * @returns {number}
+         */
+        calcSubRadars: function(ship_id_from) {
+            switch(ship_id_from) {
+                case 399: // to I-58 Kai Shou 754
+                    return 2;
+                default: return 0;
+            }
+        },
+        /**
+         * Type 0 Small Recon Seaplane +4 count (main.js `reishiki_suijoki_lv_4`, useitem 706).
+         * @param {number} ship_id_from - master id of the ship before the remodel
+         * @returns {number}
+         */
+        calcType0SeaplaneStar4: function(ship_id_from) {
+            switch(ship_id_from) {
+                case 399: // to I-58 Kai Shou 754
+                    return 1;
+                default: return 0;
+            }
+        },
+        /**
+         * Type 13 Air Radar +8 count (main.js `taiku_dentan_lv_8`, useitem 707).
+         * @param {number} ship_id_from - master id of the ship before the remodel
+         * @returns {number}
+         */
+        calcType13RadarStar8: function(ship_id_from) {
+            switch(ship_id_from) {
+                case 355: // to Hagikaze Kai Tei 756
+                    return 1;
+                default: return 0;
+            }
+        },
+        /**
+         * 25mm Triple Autocannon Mount +2 count (main.js `sanrensokiju_lv_2`, useitem 708).
+         * @param {number} ship_id_from - master id of the ship before the remodel
+         * @returns {number}
+         */
+        calcTriple25mmStar2: function(ship_id_from) {
+            switch(ship_id_from) {
+                case 246: // to Samidare Kai Ho 757
+                    return 3;
+                default: return 0;
+            }
+        },
+        /**
+         * 12.7cm Twin Gun Mount Model C Kai Ni +4 count (main.js `rensouhou_type_c_kai2_lv_4`, useitem 709).
+         * @param {number} ship_id_from - master id of the ship before the remodel
+         * @returns {number}
+         */
+        calcGun127CK2Star4: function(ship_id_from) {
+            switch(ship_id_from) {
+                case 354: // to Arashi Kai Shuu 755
                     return 1;
                 default: return 0;
             }
@@ -542,6 +631,11 @@
                  , slosmax: Int
                  , t21radars4: Int
                  , t22radars4: Int
+                 , subradars: Int
+                 , t0seaplanes4: Int
+                 , t13radars8: Int
+                 , aa25triples2: Int
+                 , gun127ck2s4: Int
                  , techmat: Int
                  , arsenalmat: Int
                  , devmat: Int
@@ -584,6 +678,11 @@
                       slosmax: 0,
                       t21radars4: 0,
                       t22radars4: 0,
+                      subradars: 0,
+                      t0seaplanes4: 0,
+                      t13radars8: 0,
+                      aa25triples2: 0,
+                      gun127ck2s4: 0,
                       techmat: 0,
                       arsenalmat: 0,
                       devmat: 0,
@@ -599,6 +698,11 @@
                 remodel.slosmax = self.calcSkilledLookoutsMax(remodel.ship_id_from);
                 remodel.t21radars4 = self.calcType21RadarStar4(remodel.ship_id_from);
                 remodel.t22radars4 = self.calcType22RadarStar4(remodel.ship_id_from);
+                remodel.subradars = self.calcSubRadars(remodel.ship_id_from);
+                remodel.t0seaplanes4 = self.calcType0SeaplaneStar4(remodel.ship_id_from);
+                remodel.t13radars8 = self.calcType13RadarStar8(remodel.ship_id_from);
+                remodel.aa25triples2 = self.calcTriple25mmStar2(remodel.ship_id_from);
+                remodel.gun127ck2s4 = self.calcGun127CK2Star4(remodel.ship_id_from);
                 remodelInfo[x.api_id] = remodel;
 
             });
@@ -688,7 +792,8 @@
                      // on this 2 numbers, we don't recompute
                      shipCount: isRaw ? Object.keys(masterData.ship).length : masterData.api_mst_ship.length,
                      upgradeCount: isRaw ? Object.keys(masterData.shipupgrade).length : masterData.api_mst_shipupgrade.length,
-                     kc3Version: self.currentVersion()
+                     kc3Version: self.currentVersion(),
+                     rulesVersion: self.rulesVersion
                    };
         },
         // return root ship in this ship's remodel chain

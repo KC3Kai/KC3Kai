@@ -19,6 +19,11 @@
     [702, "slosmax"],
     [703, "t21radars4"],
     [704, "t22radars4"],
+    [705, "subradars"],
+    [706, "t0seaplanes4"],
+    [707, "t13radars8"],
+    [708, "aa25triples2"],
+    [709, "gun127ck2s4"],
   ];
   /** Tooltip order: the arsenal material after the radars, then screws, devmats and torches. */
   const TOOLTIP_ITEMS = [
@@ -33,6 +38,11 @@
     [702, "slosmax"],
     [703, "t21radars4"],
     [704, "t22radars4"],
+    [705, "subradars"],
+    [706, "t0seaplanes4"],
+    [707, "t13radars8"],
+    [708, "aa25triples2"],
+    [709, "gun127ck2s4"],
     [104, "arsenalmat"],
     ["/assets/img/client/screws.png", "screw"],
     ["/assets/img/client/devmat.png", "devmat"],
@@ -134,6 +144,16 @@
       case 703: return KC3GearManager.count((g) => g.masterId === 30 && g.stars >= 4);
       // mapped T22 surface radar stars >=4
       case 704: return KC3GearManager.count((g) => g.masterId === 28 && g.stars >= 4);
+      // mapped submarine radar & waterproof telescope
+      case 705: return KC3GearManager.count((g) => g.masterId === 210);
+      // mapped Type 0 small recon seaplane stars >=4
+      case 706: return KC3GearManager.count((g) => g.masterId === 522 && g.stars >= 4);
+      // mapped T13 air radar stars >=8
+      case 707: return KC3GearManager.count((g) => g.masterId === 27 && g.stars >= 8);
+      // mapped 25mm triple autocannon stars >=2
+      case 708: return KC3GearManager.count((g) => g.masterId === 40 && g.stars >= 2);
+      // mapped 12.7cm twin gun Model C Kai Ni stars >=4
+      case 709: return KC3GearManager.count((g) => g.masterId === 266 && g.stars >= 4);
       default: return 0;
     }
   };
