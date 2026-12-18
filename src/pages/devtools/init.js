@@ -5,7 +5,7 @@
 	// Document ready
 	$(document).on("ready", function() {
 		// Firefox shows the panel embedded in the game page, so no DevTools tabs
-		if (ConfigManager.isFirefox()) {
+		if (BrowserHelper.isFirefox()) {
 			return;
 		}
 

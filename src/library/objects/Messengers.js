@@ -33,7 +33,7 @@ Sample Usage:
 	];
 	// Firefox gives this when the listeners send no response (Chrome: "The message port closed...");
 	// on Chrome it means that nothing listens, so keep that warning there
-	if(typeof browser !== "undefined") {
+	if(BrowserHelper.isFirefox()) {
 		chromeWarningsToIgnore.push("Could not establish connection. Receiving end does not exist.");
 	}
 	const defaultCallback = function(response) {

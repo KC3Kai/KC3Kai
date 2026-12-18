@@ -50,11 +50,12 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        gh api "repos/$GITHUB_REPOSITORY/pulls?base=webstore&state=closed&sort=created&direction=desc&per_page=30" \
-          | node -e '
+        # A file, not a pipe: node crashed reading a pipe on stdin
+        gh api "repos/$GITHUB_REPOSITORY/pulls?base=webstore&state=closed&sort=created&direction=desc&per_page=30" > prs.json
+        node -e '
             const fs = require("fs");
             const ver = process.env.VER;
-            const prs = JSON.parse(fs.readFileSync(0, "utf8"));
+            const prs = JSON.parse(fs.readFileSync("prs.json", "utf8"));
             const pr = prs.find((pr) => pr.merged_at && (pr.body || "").trim()
               && pr.title.split(/\s+/).includes(ver));
             const part = (file) => fs.readFileSync(file, "utf8").replaceAll("{VER}", ver);

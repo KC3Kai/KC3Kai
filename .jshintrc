@@ -51,6 +51,7 @@
     "JSZip": true,
     "PS": true,
     "_gaq": true,
+    "bowser": true,
     "dateFormat": true,
     "markdown": true,
     "saveAs": true,
@@ -119,6 +120,7 @@
     "GoalTemplateManager": true,
     "PlayerManager": true,
 
+    "BrowserHelper": true,
     "ExpeditionHelper": true,
     "StrategyRoomHelper": true,
 

@@ -213,7 +213,7 @@
        * @returns {boolean} true for a choice that Firefox cannot use, from `options.disabled_firefox`
        */
       isChoiceOff(choice) {
-        return ConfigManager.isFirefox() && (this.options.disabled_firefox || []).includes(choice);
+        return BrowserHelper.isFirefox() && (this.options.disabled_firefox || []).includes(choice);
       },
 
       /** Save a radio choice; a new language reloads the page. */
