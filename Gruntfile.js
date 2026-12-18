@@ -563,7 +563,7 @@ module.exports = function(grunt) {
 		});
 		const manifestFile = release + 'manifest.json';
 		const manifest = grunt.file.readJSON(manifestFile);
-		manifest.content_security_policy = manifest.content_security_policy.replace(/ https:\/\/\S+/g, '');
+		manifest.content_security_policy = manifest.content_security_policy.replace(/ https:\/\/[^\s;]+/g, '');
 		grunt.file.write(manifestFile, JSON.stringify(manifest));
 		grunt.log.ok('PIXI.js bundled for ' + files.join(', ') + '; CSP: ' + manifest.content_security_policy);
 	});
