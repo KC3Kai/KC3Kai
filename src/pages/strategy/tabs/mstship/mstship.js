@@ -1,5 +1,6 @@
 (function(){
 	"use strict";
+	/* global KC3Strategy2 */
 	
 	KC3StrategyTabs.mstship = new KC3StrategyTab("mstship");
 	
@@ -769,25 +770,14 @@
 					$(".tab_mstship .shipInfo .remodel_blueprint .rsc_icon").attr("title",
 						((keys) => {
 							const tips = $("<div><p>" + KC3Meta.term("MasterShipRequiredLabel") + "</p></div>");
-							// update blueprint.js either if new material implemented in-game
-							const mapKeyToIconSrc = {
-								"blueprint": KC3Meta.useitemIcon(58),
-								"catapult": KC3Meta.useitemIcon(65),
-								"report": KC3Meta.useitemIcon(78),
-								"gunmat": KC3Meta.useitemIcon(75),
-								"airmat": KC3Meta.useitemIcon(77),
-								"armmat": KC3Meta.useitemIcon(94),
-								"techmat": KC3Meta.useitemIcon(100),
-								"arsenalmat": KC3Meta.useitemIcon(104),
-								"boiler": KC3Meta.useitemIcon(701),
-								"slosmax": KC3Meta.useitemIcon(702),
-								"t21radars4": KC3Meta.useitemIcon(703),
-								"t22radars4": KC3Meta.useitemIcon(704),
-								"bucket": "/assets/img/client/bucket.png",
-								"devmat": "/assets/img/client/devmat.png",
-								"screw": "/assets/img/client/screws.png",
-								"torch": "/assets/img/client/ibuild.png",
-							};
+							// materials come from SR2 constants, loaded by strategy.html
+							const mapKeyToIconSrc = Object.assign(
+								{ "bucket": "/assets/img/client/bucket.png" },
+								Object.fromEntries(KC3Strategy2.constants.REMODEL_TOOLTIP_ITEMS.map(([icon, field]) => [
+									field,
+									typeof icon === "number" ? KC3Meta.useitemIcon(icon) : icon,
+								]))
+							);
 							keys.forEach(key => {
 								if(remodelInfo[key] > 0) {
 									$("<img />").attr("src", mapKeyToIconSrc[key] || KC3Meta.useitemIcon(0))
