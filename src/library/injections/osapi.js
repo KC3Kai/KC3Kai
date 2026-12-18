@@ -2,6 +2,7 @@
 KC3改 API Link Extractor
 
 Injected on URLs matching pattern: "*://osapi.dmm.com/gadgets/*aid=854854*"
+(and the newer host "*://osapi.games.dmm.com/gadgets/*aid=854854*")
 See Manifest File [manifest.json] under "content_scripts"
 
 Starts a timer every half-second which checks if kancolle game client is present on the DMM webpage
