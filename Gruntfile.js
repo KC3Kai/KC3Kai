@@ -305,7 +305,10 @@ module.exports = function(grunt) {
 								"all_frames": true
 							},
 							{
-								"matches": ["*://osapi.dmm.com/gadgets/*aid=854854*"],
+								"matches": [
+									"*://osapi.dmm.com/gadgets/*aid=854854*",
+									"*://osapi.games.dmm.com/gadgets/*aid=854854*",
+								],
 								"js": [
 									"assets/js/global.js",
 									"library/objects.js",
