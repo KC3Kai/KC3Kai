@@ -123,30 +123,14 @@ KC3Strategy2.mstshipConstants = (() => {
       752,
       753,
     ],
-    // update blueprint.js either if new material implemented in-game
-    REMODEL_MAT_ICONS: {
-      blueprint: 58,
-      catapult: 65,
-      report: 78,
-      gunmat: 75,
-      airmat: 77,
-      armmat: 94,
-      techmat: 100,
-      arsenalmat: 104,
-      boiler: 701,
-      slosmax: 702,
-      t21radars4: 703,
-      t22radars4: 704,
-      subradars: 705,
-      t0seaplanes4: 706,
-      t13radars8: 707,
-      aa25triples2: 708,
-      gun127ck2s4: 709,
-      bucket: "/assets/img/client/bucket.png",
-      devmat: "/assets/img/client/devmat.png",
-      screw: "/assets/img/client/screws.png",
-      torch: "/assets/img/client/ibuild.png",
-    },
+    /**
+     * Remodel info field to icon (useitem id or image path), from the root REMODEL_TOOLTIP_ITEMS.
+     * @type {Object<string, number|string>}
+     */
+    REMODEL_MAT_ICONS: Object.assign(
+      { bucket: "/assets/img/client/bucket.png" },
+      Object.fromEntries(KC3Strategy2.constants.REMODEL_TOOLTIP_ITEMS.map(([icon, field]) => [field, icon]))
+    ),
     /** Remodel info keys that are not special materials, see RemodelDb.js. */
     REMODEL_BASE_KEYS: [
       "ship_id_from",

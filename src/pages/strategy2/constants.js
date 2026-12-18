@@ -10,6 +10,32 @@ KC3Strategy2.constants = (() => {
     constants: {},
   };
 
+  /**
+   * Special remodel materials: useitem icon id and RemodelDb remodel info field,
+   * in the order the classic blueprints tab lists them.
+   * Update RemodelDb.js and this list when a new material is implemented in-game.
+   * @type {Array<[number, string]>}
+   */
+  const REMODEL_MATERIALS = [
+    [58, "blueprint"],
+    [65, "catapult"],
+    [78, "report"],
+    [75, "gunmat"],
+    [77, "airmat"],
+    [94, "armmat"],
+    [100, "techmat"],
+    [701, "boiler"],
+    [104, "arsenalmat"],
+    [702, "slosmax"],
+    [703, "t21radars4"],
+    [704, "t22radars4"],
+    [705, "subradars"],
+    [706, "t0seaplanes4"],
+    [707, "t13radars8"],
+    [708, "aa25triples2"],
+    [709, "gun127ck2s4"],
+  ];
+
   return {
     DEBUG: {
       /** Ribbon type (1 or 2) to show on every ship; 0 shows the real ribbons */
@@ -163,6 +189,20 @@ KC3Strategy2.constants = (() => {
       5,
       6,
       0,
+    ],
+    /** @see REMODEL_MATERIALS */
+    REMODEL_MATERIALS,
+    /**
+     * Remodel cost tooltip items: the arsenal material after the radars,
+     * then screws, devmats and torches. Icon is a useitem id or an image path.
+     * @type {Array<[number|string, string]>}
+     */
+    REMODEL_TOOLTIP_ITEMS: [
+      ...REMODEL_MATERIALS.filter(([, field]) => field !== "arsenalmat"),
+      [104, "arsenalmat"],
+      ["/assets/img/client/screws.png", "screw"],
+      ["/assets/img/client/devmat.png", "devmat"],
+      ["/assets/img/client/ibuild.png", "torch"],
     ],
   };
 })();
