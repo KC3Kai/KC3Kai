@@ -26,6 +26,9 @@ QUnit.module("RemodelDb Module");
 
 	QUnit.test("Module > RemodelDb > rules change rebuilds", function(assert) {
 		assert.strictEqual(needsUpdate($.extend({ kc3Version: RemodelDb.currentVersion() }, same, { rulesVersion: 1 })), true);
-		assert.strictEqual(needsUpdate($.extend({ kc3Version: RemodelDb.currentVersion() }, same, { rulesVersion: undefined })), true);
+		// $.extend skips undefined values, so delete the key for a table from before rulesVersion
+		var noRules = $.extend({ kc3Version: RemodelDb.currentVersion() }, same);
+		delete noRules.rulesVersion;
+		assert.strictEqual(needsUpdate(noRules), true);
 	});
 })();
