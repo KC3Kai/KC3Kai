@@ -142,6 +142,7 @@ Listens to network history and triggers callback if game events happen
 			}
 			if(KC3GameTab.host === "embed") {
 				this.fitEmbedHeight();
+				this.followEmbedDock();
 			}
 			if(KC3GameTab.host === "popup" && ConfigManager.api_askExit) {
 				this.askBeforeClose();
@@ -153,18 +154,16 @@ Listens to network history and triggers callback if game events happen
 
 		/**
 		 * Listen to the game data without DevTools.
-		 * API replies come from the game frame (kcs2.js),
-		 * resource signals come from the background (Service.js).
+		 * API replies and resource signals come from the game frame (kcs2.js),
+		 * the gadget server signal comes from the background (Service.js).
 		 */
-		listenRuntimeMessages :function(){
+		listenRuntimeMessages: function () {
 			chrome.runtime.onMessage.addListener((message, sender) => {
-				if(!message || message.identifier !== "kc3_panel") {
+				if (!message || message.identifier !== "kc3_panel") {
 					return false;
 				}
-				const isOwnTab = message.action === "kcsapi"
-					? !!sender.tab && sender.tab.id === KC3GameTab.id
-					: message.action === "resource" && message.tabId === KC3GameTab.id;
-				if(isOwnTab) {
+				const isOwnTab = KC3Network.isOwnTabMessage(message, sender);
+				if (isOwnTab) {
 					KC3Network.received(KC3Network.toHar(message));
 				}
 				return false;
@@ -172,20 +171,67 @@ Listens to network history and triggers callback if game events happen
 		},
 
 		/**
+		 * Check that a "panel" runtime message comes from the game tab of this panel.
+		 * @param {Object} message - "kcsapi" or "resource" message
+		 * @param {Object} sender - runtime message sender
+		 * @returns {boolean} true if the message is for this panel
+		 */
+		isOwnTabMessage: function (message, sender) {
+			// On Firefox the embedded panel gets the game frame messages from the background, with tabId
+			const senderTabId = sender.tab ? sender.tab.id : message.tabId;
+			// API replies come only from the game frame (kcs2.js)
+			if (message.action === "kcsapi") {
+				return !!senderTabId && senderTabId === KC3GameTab.id;
+			}
+			if (message.action !== "resource") {
+				return false;
+			}
+			// From the background with tabId, or from the game frame (kcs2.js) with the sender tab
+			return (message.tabId || senderTabId) === KC3GameTab.id;
+		},
+
+		/**
 		 * Tell the game page the panel height, so the iframe fits the content.
 		 */
 		fitEmbedHeight :function(){
-			// The iframe follows the content height, so the panel never needs its own scroll bar
-			document.documentElement.style.overflow = "hidden";
 			const panelElement = document.querySelector(".wrapper") || document.body;
-			new ResizeObserver(() => {
+			const postHeight = () => {
 				window.parent.postMessage({
 					type: "KC3_PANEL:HEIGHT",
+					// The rect includes the pan_scale zoom, offsetHeight does not.
 					// ponytail: fixed 150px fits the theme loading screen while the wrapper is hidden,
 					// measure the loading elements if a theme needs more
-					height: Math.ceil(panelElement.offsetHeight) || 150,
+					height: Math.ceil(panelElement.getBoundingClientRect().height) || 150,
 				}, "https://play.games.dmm.com");
-			}).observe(panelElement);
+			};
+			new ResizeObserver(postHeight).observe(panelElement);
+			// A zoom change alone may not fire the observer, see KC3ThemeUtils.followPanelScale
+			window.addEventListener("kc3panelscale", postHeight);
+		},
+
+		/**
+		 * Tell the game page the dock side, now and on each config change,
+		 * so a new pan_embed_dock applies without a game page reload.
+		 */
+		followEmbedDock :function(){
+			const applyDock = () => {
+				const dock = ConfigManager.pan_embed_dock;
+				// At the bottom the iframe follows the content height, so the panel needs no scroll bar;
+				// beside the game the iframe is as tall as the window, and the panel scrolls
+				document.documentElement.style.overflow = ["left", "right"].includes(dock) ? "" : "hidden";
+				window.parent.postMessage({
+					type: "KC3_PANEL:DOCK",
+					dock: dock,
+				}, "https://play.games.dmm.com");
+			};
+			applyDock();
+			// The settings page saves into the same extension localStorage
+			window.addEventListener("storage", (event) => {
+				if(event.key === ConfigManager.keyName()) {
+					ConfigManager.load();
+					applyDock();
+				}
+			});
 		},
 
 		/**

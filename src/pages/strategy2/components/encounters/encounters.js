@@ -87,10 +87,7 @@
           if (this.map) query.map = this.map;
           if (this.cleared) query.clear = this.cleared;
           if (this.diff) query.diff = this.diff;
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute("encounters", query);
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("encounters", query);
           this.showMapEncounters();
         },
         isLbasSortieMap(world, map) {

@@ -4,8 +4,6 @@ KC3Strategy2.compareConstants = (() => {
   "use strict";
 
   return {
-    /** Options shown in the ship picker at most. */
-    PICKER_OPTIONS_MAX: 10,
     /** Compared stats: [code, master key, rank order, title term, fixed icon (else KC3Meta.statIcon), mono icon]. */
     STAT_LIST: [
       ["hp", "taik", "asc", "ShipHp", null, true],

@@ -52,106 +52,22 @@ KC3Strategy2.utils = (() => {
    */
   const openPage = (pageId, params) => {
     chrome.tabs.create({
-      url: chrome.runtime.getURL("/pages/strategy2/strategy2.html") + hashRoute(pageId, params),
+      url: chrome.runtime.getURL("/pages/strategy2/index.html") + hashRoute(pageId, params),
       active: true,
     });
   };
 
-  // #endregion
-
-  // #region FORMAT
-
-  const formatDate = (date, isoMask, locale, localeOptions) =>
-    ConfigManager.datetime_format === "iso"
-      ? date.format(isoMask)
-      : date.toLocaleString(locale, localeOptions);
-
   /**
-   * Improvement star label: `★1` .. `★9`, `★m` for 10 and more, empty for none.
-   * @param {number} stars
-   * @returns {string}
+   * Show in-page state in the URL without a remount or a scroll.
+   * @param {string} pageId - Registered page id.
+   * @param {Object} [params] - Query params of the page.
    */
-  const starLabel = (stars) => {
-    if (!stars || stars < 1) {
-      return "";
-    }
-    return "★" + (stars >= 10 ? "m" : stars);
+  const replaceRoute = (pageId, params) => {
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.hash = hashRoute(pageId, params);
+    window.history.replaceState(null, "", url.href);
   };
-
-  // #endregion
-
-  // #region HELPERS
-
-  const appendStyle = (href, id) => {
-    const link = document.createElement("link");
-    if (id) {
-      link.id = id;
-    }
-    link.rel = "stylesheet";
-    link.type = "text/css";
-    link.href = href;
-    $("head").append(link);
-  };
-
-  /**
-   * Open the dropdown of a `<select>`, like a user click. Needs a recent user action
-   * (call it from a change or click handler). Does nothing on Chrome before 121
-   * (no `HTMLSelectElement.showPicker`) or when the browser refuses.
-   * @param {?HTMLSelectElement} element
-   */
-  const openPicker = (element) => {
-    if (!element || typeof element.showPicker !== "function") return;
-    try {
-      element.showPicker();
-    } catch (error) {
-      // NotAllowedError without user activation, NotSupportedError when hidden or disabled
-    }
-  };
-
-  /**
-   * Chain named comparators: the first non-zero result wins.
-   * @param {Object} comparators - `{ name: (l, r) => number }`
-   * @param {string[]} names - keys in order; a repeated name is used once
-   * @param {boolean} reverse - reverse every key
-   * @returns {Function} `(l, r) => number`
-   */
-  const makeComparator = (comparators, names, reverse) => {
-    const keys = names.filter((name, index) => names.indexOf(name) === index);
-    const sign = reverse ? -1 : 1;
-    return (l, r) => {
-      for (const name of keys) {
-        const c = comparators[name](l, r);
-        if (c) {
-          return sign * c;
-        }
-      }
-      return 0;
-    };
-  };
-
-  /**
-   * Item of a list `step` places away from `current`, wrapping at both ends.
-   * An item not in the list (index -1) goes to the first or last one.
-   * @param {Array} list - Items in order.
-   * @param {*} current - Current item.
-   * @param {number} step - -1 for previous, 1 for next.
-   * @returns {*} The next item.
-   */
-  const stepIn = (list, current, step) => {
-    const index = list.indexOf(current);
-    const next = index < 0
-      ? (step > 0 ? 0 : list.length - 1)
-      : (index + step + list.length) % list.length;
-    return list[next];
-  };
-
-  /**
-   * Ship names show the full class name: the option is on and the auto-width page is wide enough.
-   * @returns {boolean}
-   */
-  const showsFullClassName = () => !!ConfigManager.info_ship_class_name
-    && !!ConfigManager.sr_auto_width
-    && $("#wrapper").width() >= 1000;
 
   // #endregion
 
@@ -257,34 +173,223 @@ KC3Strategy2.utils = (() => {
 
   // #endregion
 
+  // #region STORAGE
+
+  /**
+   * Saved settings over their defaults. A missing or bad value reads as the defaults.
+   * @param {string} key - localStorage key
+   * @param {Object} [defaults]
+   * @return {Object} a new object
+   */
+  const loadSettings = (key, defaults = {}) =>
+    Object.assign({}, defaults, localStorage.getObject(key) || {});
+
+  // #endregion
+
+  // #region TOOLTIP
+
+  /** Fetched component templates, by URL */
+  const templates = {};
+
+  /**
+   * Mount a component outside the page and return its HTML, for tooltip content.
+   * @param {Object} component - Vue options with a `templateUrl`
+   * @param {Object} props
+   * @returns {Promise<string>}
+   */
+  const renderHtml = (component, props) => {
+    const url = component.templateUrl;
+    templates[url] = templates[url] || fetch(url).then((response) => response.text());
+    return templates[url].then((template) => {
+      const element = document.createElement("div");
+      const app = Vue.createApp(Object.assign({}, component, { template }), props);
+      app.mount(element);
+      const html = element.innerHTML;
+      app.unmount();
+      return html;
+    });
+  };
+
+  /**
+   * Tooltips built on hover from a component, through `renderHtml`.
+   * @param {jQuery} $elements
+   * @param {Object} component - Vue options with a `templateUrl`
+   * @param {Function} props - `(element) => props`, or a falsy value for no tooltip
+   */
+  const componentTooltip = ($elements, component, props) => $elements.lazyTooltip(() => "", {
+    content(response) {
+      const value = props(this);
+      if (value) {
+        renderHtml(component, value).then(response);
+      }
+    },
+  });
+
+  /**
+   * Styled tooltips for the `[title]` elements under `root`, made on the first hover.
+   * Same look as `createChildrenTooltips`, but nothing is made before a hover.
+   * @param {Element} root - one listener here covers all children, also later ones
+   */
+  const lazyTooltips = (root) => {
+    root.addEventListener("mouseover", (event) => {
+      const target = event.target.closest("[title]:not([disabled])");
+      if (!target || !root.contains(target) || $(target).tooltip("instance")) {
+        return;
+      }
+      // The new widget did not see this mouseover: open it with this event
+      $(target).lazyInitTooltip().tooltip("open", $.event.fix(event));
+    });
+  };
+
+  // #endregion
+
+  // #region FORMAT
+
+  const formatDate = (date, isoMask, locale, localeOptions) =>
+    ConfigManager.datetime_format === "iso"
+      ? date.format(isoMask)
+      : date.toLocaleString(locale, localeOptions);
+
+  /**
+   * Improvement star label: `★1` .. `★9`, `★m` for 10 and more, empty for none.
+   * @param {number} stars
+   * @returns {string}
+   */
+  const starLabel = (stars) => {
+    if (!stars || stars < 1) {
+      return "";
+    }
+    return "★" + (stars >= 10 ? "m" : stars);
+  };
+
+  // #endregion
+
+  // #region HELPERS
+
+  const appendStyle = (href, id) => {
+    const link = document.createElement("link");
+    if (id) {
+      link.id = id;
+    }
+    link.rel = "stylesheet";
+    link.type = "text/css";
+    link.href = href;
+    $("head").append(link);
+  };
+
+  /**
+   * Open the dropdown of a `<select>`, like a user click. Needs a recent user action
+   * (call it from a change or click handler). Does nothing on Chrome before 121
+   * (no `HTMLSelectElement.showPicker`) or when the browser refuses.
+   * @param {?HTMLSelectElement} element
+   */
+  const openPicker = (element) => {
+    if (!element || typeof element.showPicker !== "function") return;
+    try {
+      element.showPicker();
+    } catch (error) {
+      // NotAllowedError without user activation, NotSupportedError when hidden or disabled
+    }
+  };
+
+  /**
+   * Chain named comparators: the first non-zero result wins.
+   * @param {Object} comparators - `{ name: (l, r) => number }`
+   * @param {string[]} names - keys in order; a repeated name is used once
+   * @param {boolean} reverse - reverse every key
+   * @returns {Function} `(l, r) => number`
+   */
+  const makeComparator = (comparators, names, reverse) => {
+    const keys = names.filter((name, index) => names.indexOf(name) === index);
+    const sign = reverse ? -1 : 1;
+    return (l, r) => {
+      for (const name of keys) {
+        const c = comparators[name](l, r);
+        if (c) {
+          return sign * c;
+        }
+      }
+      return 0;
+    };
+  };
+
+  /**
+   * Next sorter after a header click: the same column reverses, a new one sorts up.
+   * @param {{name: string, reverse: boolean}} sorter - current sorter
+   * @param {string} name - clicked column
+   * @returns {{name: string, reverse: boolean}} a new sorter
+   */
+  const toggleSorter = (sorter, name) => ({
+    name,
+    reverse: sorter.name === name && !sorter.reverse,
+  });
+
+  /**
+   * Item of a list `step` places away from `current`, wrapping at both ends.
+   * An item not in the list (index -1) goes to the first or last one.
+   * @param {Array} list - Items in order.
+   * @param {*} current - Current item.
+   * @param {number} step - -1 for previous, 1 for next.
+   * @returns {*} The next item.
+   */
+  const stepIn = (list, current, step) => {
+    const index = list.indexOf(current);
+    const next = index < 0
+      ? (step > 0 ? 0 : list.length - 1)
+      : (index + step + list.length) % list.length;
+    return list[next];
+  };
+
+  /**
+   * Ship names show the full class name: the option is on and the auto-width page is wide enough.
+   * @returns {boolean}
+   */
+  const showsFullClassName = () => !!ConfigManager.info_ship_class_name
+    && !!ConfigManager.sr_auto_width
+    && $("#wrapper").width() >= 1000;
+
+  // #endregion
+
   // #region MAP PICKERS
 
   /**
-   * Maps from `localStorage.maps` in the classic picker order: regular worlds
-   * (world 7 after world 3), then event worlds, newest first.
+   * Compare worlds in the classic picker order: regular worlds (world 7 after world 3),
+   * then event worlds, newest first.
+   * @param {number|string} world1
+   * @param {number|string} world2
+   * @returns {number} sort order, for `Array.sort`
+   */
+  const compareWorld = (world1, world2) => {
+    const isEvent1 = KC3Meta.isEventWorld(world1);
+    const isEvent2 = KC3Meta.isEventWorld(world2);
+    if (isEvent1 !== isEvent2) {
+      return isEvent1 ? 1 : -1;
+    }
+    if (isEvent1) {
+      return Number(world2) - Number(world1);
+    }
+    // world 7 goes between world 3 and world 4
+    const rank = (world) => (Number(world) === 7 ? 3.5 : Number(world));
+    return rank(world1) - rank(world2);
+  };
+
+  /** Map records from `localStorage.maps`, by `m<id>` key; empty when missing or bad. */
+  const loadMaps = () => localStorage.getObject("maps") || {};
+
+  /**
+   * Maps from `localStorage.maps` in the `compareWorld` order, then by map number.
    * @returns {Object} maps by `m<id>` key, in display order
    */
   const loadSortedMaps = () => {
-    const maps = localStorage.getObject("maps") || {};
-    const regularMaps = Object.keys(maps).filter((id) => !KC3Meta.isEventWorld(id.slice(1, -1)));
-    const eventMaps = Object.keys(maps).filter((id) => KC3Meta.isEventWorld(id.slice(1, -1)));
+    const maps = loadMaps();
     const result = {};
-    regularMaps.sort((id1, id2) => {
-      const m1 = id1.slice(-1), m2 = id2.slice(-1);
-      let w1 = id1.slice(1, -1), w2 = id2.slice(1, -1);
-      if (w1 === "7") w1 = "3.5";
-      if (w2 === "7") w2 = "3.5";
-      return Number(w1) - Number(w2) || Number(m1) - Number(m2);
-    }).forEach((id) => {
-      result[id] = maps[id];
-    });
-    eventMaps.sort((id1, id2) => {
-      const m1 = id1.slice(-1), m2 = id2.slice(-1);
-      const w1 = id1.slice(1, -1), w2 = id2.slice(1, -1);
-      return Number(w2) - Number(w1) || Number(m1) - Number(m2);
-    }).forEach((id) => {
-      result[id] = maps[id];
-    });
+    Object.keys(maps)
+      .sort((id1, id2) => compareWorld(id1.slice(1, -1), id2.slice(1, -1))
+        || Number(id1.slice(-1)) - Number(id2.slice(-1))
+      )
+      .forEach((id) => {
+        result[id] = maps[id];
+      });
     return result;
   };
 
@@ -364,63 +469,6 @@ KC3Strategy2.utils = (() => {
   const difficultyAbbr = (world, diff) => {
     const name = difficultyName(world, diff);
     return name ? KC3Meta.term("EventRank" + name.charAt(0).toUpperCase() + name.slice(1) + "Abbr") : "";
-  };
-
-  // #endregion
-
-  // #region TOOLTIP
-
-  /** Fetched component templates, by URL */
-  const templates = {};
-
-  /**
-   * Mount a component outside the page and return its HTML, for tooltip content.
-   * @param {Object} component - Vue options with a `templateUrl`
-   * @param {Object} props
-   * @returns {Promise<string>}
-   */
-  const renderHtml = (component, props) => {
-    const url = component.templateUrl;
-    templates[url] = templates[url] || fetch(url).then((response) => response.text());
-    return templates[url].then((template) => {
-      const element = document.createElement("div");
-      const app = Vue.createApp(Object.assign({}, component, { template }), props);
-      app.mount(element);
-      const html = element.innerHTML;
-      app.unmount();
-      return html;
-    });
-  };
-
-  /**
-   * Tooltips built on hover from a component, through `renderHtml`.
-   * @param {jQuery} $elements
-   * @param {Object} component - Vue options with a `templateUrl`
-   * @param {Function} props - `(element) => props`, or a falsy value for no tooltip
-   */
-  const componentTooltip = ($elements, component, props) => $elements.lazyTooltip(() => "", {
-    content(response) {
-      const value = props(this);
-      if (value) {
-        renderHtml(component, value).then(response);
-      }
-    },
-  });
-
-  /**
-   * Styled tooltips for the `[title]` elements under `root`, made on the first hover.
-   * Same look as `createChildrenTooltips`, but nothing is made before a hover.
-   * @param {Element} root - one listener here covers all children, also later ones
-   */
-  const lazyTooltips = (root) => {
-    root.addEventListener("mouseover", (event) => {
-      const target = event.target.closest("[title]:not([disabled])");
-      if (!target || !root.contains(target) || $(target).tooltip("instance")) {
-        return;
-      }
-      // The new widget did not see this mouseover: open it with this event
-      $(target).lazyInitTooltip().tooltip("open", $.event.fix(event));
-    });
   };
 
   // #endregion
@@ -523,15 +571,7 @@ KC3Strategy2.utils = (() => {
     hashRoute,
     gotoPage,
     openPage,
-
-    formatDate,
-    starLabel,
-
-    appendStyle,
-    openPicker,
-    makeComparator,
-    stepIn,
-    showsFullClassName,
+    replaceRoute,
 
     afterPaint,
     takeStartupData,
@@ -539,16 +579,30 @@ KC3Strategy2.utils = (() => {
     afterTheme,
     pinList,
 
+    loadSettings,
+
+    renderHtml,
+    componentTooltip,
+    lazyTooltips,
+
+    formatDate,
+    starLabel,
+
+    appendStyle,
+    openPicker,
+    makeComparator,
+    toggleSorter,
+    stepIn,
+    showsFullClassName,
+
+    compareWorld,
+    loadMaps,
     loadSortedMaps,
     mapPickerOptions,
 
     difficultyValue,
     difficultyName,
     difficultyAbbr,
-
-    renderHtml,
-    componentTooltip,
-    lazyTooltips,
 
     searchOption,
     shipOption,

@@ -1,140 +1,169 @@
-(function(){
-	"use strict";
-	
-	var myVersion = chrome.runtime.getManifest().version;
-	
-	/*
-	Starting v20, time indicators do not count down (kc3 update, pvp, quest resets).
-	No user keeps the popup menu open for a long time to even make use of a countdown.
-	Them knowing how many hours and minutes left at a glance is good enough.
-	*/
+(() => {
+  "use strict";
+  /* global Vue, KC3PopupStatus */
 
-	$(document).on("ready", function(){
-		// Load previously stored configs
-		ConfigManager.load();
-		KC3Meta.init("../../data/");
-		KC3Translation.execute();
-		
-		$(".myVersion").text(myVersion);
-		$(".gameVersion").text(localStorage.gameVersion || KC3Meta.term("Unknown"));
-		
-		// Show estimated time until next update
-		$.ajax({
-			dataType: "json",
-			async: true,
-			url: "https://raw.githubusercontent.com/KC3Kai/KC3Kai/develop/update?v="+(Date.now()),
-			success: function(data, textStatus, request){
-				// Check for available extension updates
-				if (typeof localStorage.updateAvailable != "undefined" && localStorage.updateAvailable != myVersion) {
-					// Update available, as notified by chrome itself
-					$(".nextVersion").html( localStorage.updateAvailable+" "+KC3Meta.term("UpdateAvailableNow"));
-					
-				} else {
-					// Check the GitHub JSON
-					if( myVersion != data.version ){
-						// If unknown time
-						if (data.time === "") {
-							$(".nextVersion").html( data.version+" "+KC3Meta.term("MenuScheduledSoon"));
-						
-						// If there is a fixed scheduled time
-						} else {
-							// If current installed version less than latest
-							var UpdateDiff = (new Date(data.time)).getTime() - Date.now();
-							
-							if(UpdateDiff > 0){
-								$(".nextVersion").html( data.version+" in <span class=\"timer\">"+String(UpdateDiff/1000).toHHMMSS()+"</span>");
-							}else{
-								$(".nextVersion").html( data.version+" "+KC3Meta.term("MenuScheduledNow"));
-							}
-						}
-					}else{
-						// Installed version is the same or greater than latest
-						$(".nextVersion").html( KC3Meta.term("MenuOnLatest") );
-					}
-				}
-				
-				// Next Maintenance time
-				if (data.maintenance_start) {
-					var nextMtDate = new Date(data.maintenance_start);
-					var remaining = nextMtDate - new Date();
-					$(".timeServerMaintenance").removeClass("maintTime");
-					if (remaining >= 0) {
-						$(".timeServerMaintenance").text(String(remaining/1000).toHHMMSS(true));
-					}  else {
-						var MtEnd = new Date(data.maintenance_end);
-						remaining = MtEnd - new Date();
-						if (remaining >= 0) {
-							$(".timeServerMaintenance").addClass("maintTime").text(String(remaining/1000).toHHMMSS());
-						} else {
-							$(".timeServerMaintenance").text(KC3Meta.term("MaintenanceComplete"));
-						}
-					}
-				} else {
-					$(".timeServerMaintenance").text(KC3Meta.term("MenuTimeUnknown"));
-				}
-				
-			}
-		});
-		
-		// Play DMM Website
-		$("#play_dmm").on('click', function(){
-			window.open("../game/direct.html", "kc3kai_game");
-		});
-		
-		// Strategy Room
-		$("#strategy").on('click', function(){
-			// To unify Strategy Room open method (always 1 tab), maybe a setting for it
-			//(new RMsg("service", "strategyRoomPage", { tabPath: "profile" })).execute();
-			//window.close();
-			// To allow multi Strategy Room tabs
-			window.open("../strategy/strategy.html", "kc3kai_strategy");
-		});
+  ConfigManager.load();
+  KC3Meta.init("../../data/");
+  KC3Translation.execute();
 
-		// Strategy Room 2
-		$("#strategy2").on('click', function(){
-			window.open("../strategy2/strategy2.html", "kc3kai_strategy2");
-		});
+  /** Installed extension version. */
+  const myVersion = chrome.runtime.getManifest().version;
 
-		// Settings
-		$("#settings").on('click', function(){
-			window.open("../settings/settings.html", "kc3kai_settings");
-		});
-		
-		// About
-		$("#about").on('click', function(){
-			window.open("../about/about.html", "kc3kai_about");
-		});
-		
-		// Calculate reset countdowns
-		var now = Date.now();
-		
-		var UTC8PM = new Date();
-		UTC8PM.setUTCHours(20, 0, 0, 0);
-		
-		while (UTC8PM.getTime() < now) {
-			UTC8PM.setUTCDate(UTC8PM.getUTCDate() + 1);
-		}
-		var remaining = UTC8PM.getTime() - now;
+  /**
+   * Menu entries; each opens its page in one named tab.
+   * Strategy Room does not go through the background `strategyRoomPage` message,
+   * to allow multiple Strategy Room tabs.
+   */
+  const MENU = [
+    {
+      icon: "../../assets/img/ui/menu/kancolle.png",
+      name: "MenuKancolleName",
+      desc: "MenuKancolleDesc",
+      url: "../game/direct.html",
+      target: "kc3kai_game",
+    },
+    {
+      icon: "../../assets/img/ui/menu/strategy.png",
+      name: "MenuStrategyName",
+      desc: "MenuStrategyDesc",
+      url: "../strategy/strategy.html",
+      target: "kc3kai_strategy",
+    },
+    {
+      icon: "../../assets/img/ui/menu/strategy.png",
+      name: "MenuStrategyName",
+      suffix: " NEXT",
+      desc: "MenuStrategyDesc",
+      url: "../strategy2/index.html",
+      target: "kc3kai_strategy2",
+    },
+    {
+      icon: "../../assets/img/ui/menu/settings.png",
+      name: "SettingsTitle",
+      desc: "MenuSettingsDesc",
+      url: "../settings/index.html",
+      target: "kc3kai_settings",
+    },
+    {
+      icon: "../../assets/img/logo/64.png",
+      name: "AboutTitle",
+      desc: "MenuAboutDesc",
+      url: "../about/about.html",
+      target: "kc3kai_about",
+    },
+  ];
 
-		$(".timeQuest").text( String(remaining/1000).toHHMMSS() );
-		
-		// PVP Reset Counter
-		var UTC6AM = new Date();
-		UTC6AM.setUTCHours(6, 0, 0, 0);
+  /**
+   * Format seconds as a time span.
+   * @param {number} seconds
+   * @param {boolean} [showDays] - prefix the number of days
+   * @returns {string} "HH:MM:SS", or "+D HH:MM:SS" with days
+   */
+  const timeSpan = (seconds, showDays) => String(seconds).toHHMMSS(showDays);
 
-		var UTC6PM = new Date();
-		UTC6PM.setUTCHours(18, 0, 0, 0);
+  const app = {
+    data() {
+      const pending = localStorage.updateAvailable;
+      return {
+        menu: MENU,
+        myVersion,
+        /** Version of an update Chrome has ready, see `onUpdateAvailable`. */
+        pendingVersion: pending !== undefined && pending !== myVersion ? pending : null,
+        /** Game client version from the last game start. */
+        gameVersion: localStorage.gameVersion || KC3Meta.term("Unknown"),
+        /** Current time in ms, ticks every second for the countdowns. */
+        now: Date.now(),
+        /** Update file from GitHub, null until it loads. */
+        updateFile: null,
+      };
+    },
 
-		while (UTC6AM.getTime() < now) {
-			UTC6AM.setUTCDate(UTC6AM.getUTCDate() + 1);
-		}
-		while (UTC6PM.getTime() < now) {
-			UTC6PM.setUTCDate(UTC6PM.getUTCDate() + 1);
-		}
-		remaining = Math.min(
-			UTC6AM.getTime() - now,
-			UTC6PM.getTime() - now);
-		$(".timePvP").text( String(remaining/1000).toHHMMSS() );
-	});
-	
+    computed: {
+      /** @returns {{quest: number, pvp: number}} seconds to the next resets */
+      resets() {
+        return KC3PopupStatus.resets(this.now);
+      },
+
+      /** @returns {?Object} next extension release, null before the update file loads */
+      release() {
+        return this.updateFile && KC3PopupStatus.nextRelease(this.updateFile, myVersion, this.now);
+      },
+
+      /** @returns {?Object} next server maintenance, null before the update file loads */
+      maintenance() {
+        return this.updateFile && KC3PopupStatus.maintenance(this.updateFile, this.now);
+      },
+
+      /** @returns {string} next extension release */
+      releaseText() {
+        if (this.pendingVersion) {
+          return `${this.pendingVersion} ${this.$t("UpdateAvailableNow")}`;
+        }
+        if (!this.release) {
+          return "...";
+        }
+        const { state, version, seconds } = this.release;
+        if (state === "latest") {
+          return this.$t("MenuOnLatest");
+        }
+        if (state === "soon") {
+          return `${version} ${this.$t("MenuScheduledSoon")}`;
+        }
+        if (state === "scheduled") {
+          return `${version} in ${timeSpan(seconds)}`;
+        }
+        return `${version} ${this.$t("MenuScheduledNow")}`;
+      },
+
+      /** @returns {string} time to or left of the server maintenance */
+      maintenanceText() {
+        if (!this.maintenance) {
+          return "...";
+        }
+        const { state, seconds } = this.maintenance;
+        if (state === "unknown") {
+          return this.$t("MenuTimeUnknown");
+        }
+        if (state === "done") {
+          return this.$t("MaintenanceComplete");
+        }
+        return timeSpan(seconds, state === "before");
+      },
+    },
+
+    mounted() {
+      this.clockTimer = setInterval(() => {
+        this.now = Date.now();
+      }, 1000);
+
+      KC3PopupStatus.fetchUpdateFile()
+        .then((data) => {
+          this.updateFile = data;
+        })
+        // ponytail: offline or GitHub down, the rows keep "..."
+        .catch((error) => console.warn("Update file not loaded", error));
+    },
+
+    unmounted() {
+      clearInterval(this.clockTimer);
+    },
+
+    methods: {
+      /** Open a menu page in its own named tab. */
+      open(item) {
+        window.open(item.url, item.target);
+      },
+
+      /** @returns {string} time span text */
+      timeSpan,
+    },
+  };
+
+  fetch("popup.html")
+    .then((response) => response.text())
+    .then((template) => {
+      const vueApp = Vue.createApp(Object.assign({ template }, app));
+      vueApp.config.globalProperties.$t = (key) => KC3Meta.term(key);
+      vueApp.mount("#app");
+    });
 })();

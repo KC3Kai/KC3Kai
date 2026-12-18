@@ -613,6 +613,7 @@
 		KC3ThemeUtils.addCommonControls();
 		KC3ThemeUtils.addToggleSounds();
 		KC3ThemeUtils.addFitScreen();
+		KC3ThemeUtils.followPanelScale();
 
 		// Button to pause the Taiha Alert sound
 		$(".module.controls .btn_alert_toggle").on("click", function () {
@@ -836,7 +837,7 @@
 							link: KC3Meta.term("PanelReloadReminderLink"),
 							onClick: function(e){
 								(new RMsg("service", "openExtensionPage", {
-									path: "pages/settings/settings.html#panel"
+									path: "pages/settings/index.html#panel"
 								})).execute();
 								return false;
 							}

@@ -59,17 +59,12 @@
     , fleetCount: 1/2/3
     }
    */
-  const loadUserSelections = () => {
-    if (!!localStorage.srExpedscorer && localStorage.srExpedscorer !== "{}") {
-      return JSON.parse(localStorage.srExpedscorer);
-    }
-    return {
-      candidates: Expedition.enumFromTo(1, 40),
-      priority: [5, 5, 5, 5],
-      afkTime: 0,
-      fleetCount: 3,
-    };
-  };
+  const loadUserSelections = () => KC3Strategy2.utils.loadSettings("srExpedscorer", {
+    candidates: Expedition.enumFromTo(1, 40),
+    priority: [5, 5, 5, 5],
+    afkTime: 0,
+    fleetCount: 3,
+  });
 
   KC3Strategy2.components.Expedscorer = KC3Strategy2.loadComponent(
     "components/expedscorer/expedscorer.html",
@@ -224,7 +219,7 @@
             // take only top 50
             .slice(0, 50);
           // now save user selections
-          localStorage.srExpedscorer = JSON.stringify({
+          localStorage.setObject("srExpedscorer", {
             candidates: candidateIds,
             priority: RESOURCES.map((resourceName) => resourceWeight[resourceName]),
             afkTime: afkTimeInMin,

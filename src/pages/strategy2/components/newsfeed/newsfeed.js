@@ -2,14 +2,7 @@
   "use strict";
   /* global KC3Strategy2 */
 
-  const parseNewsfeed = () => {
-    try {
-      return JSON.parse(localStorage.playerNewsFeed || "{}");
-    } catch (e) {
-      console.warn("Parsing newsfeed exception", e);
-      return {};
-    }
-  };
+  const parseNewsfeed = () => localStorage.getObject("playerNewsFeed") || {};
 
   KC3Strategy2.components.Newsfeed = KC3Strategy2.loadComponent(
     "components/newsfeed/newsfeed.html",

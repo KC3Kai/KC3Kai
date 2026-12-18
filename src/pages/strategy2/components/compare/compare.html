@@ -6,7 +6,7 @@
     <div class="compare_add">
       <div class="compare_add_col compare_add_label">Add Ship</div>
       <div class="compare_add_col compare_input">
-        <id-picker :options="options" :model-value="0" @update:model-value="addShip" :max-options="pickerOptionsMax" keep-focus keep-text placeholder="Ship id or name"></id-picker>
+        <ship-picker :ids="pickerIds" :model-value="0" @update:model-value="addShip" keep-focus keep-text placeholder="Ship id or name"></ship-picker>
       </div>
     </div>
 

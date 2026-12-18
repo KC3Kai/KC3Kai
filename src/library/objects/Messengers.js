@@ -31,6 +31,11 @@ Sample Usage:
 		"The message port closed before a response was received.",
 		"A listener indicated an asynchronous response by returning true, but the message channel closed before a response was received"
 	];
+	// Firefox gives this when the listeners send no response (Chrome: "The message port closed...");
+	// on Chrome it means that nothing listens, so keep that warning there
+	if(typeof browser !== "undefined") {
+		chromeWarningsToIgnore.push("Could not establish connection. Receiving end does not exist.");
+	}
 	const defaultCallback = function(response) {
 		const lastError = chrome.runtime.lastError;
 		const lastErrorMsg = (lastError || {}).message;
@@ -90,8 +95,9 @@ Sample Usage:
 	};
 	
 	TMsg.prototype.execute = function(){
-		// Execute required Chrome APIs
-		chrome.tabs.sendMessage(this.tabId, this.params, this.callback);
+		// Send plain data as Chrome does (JSON): Firefox clones the message
+		// and refuses functions, such as the methods of a sent ConfigManager
+		chrome.tabs.sendMessage(this.tabId, JSON.parse(JSON.stringify(this.params)), this.callback);
 		return true; // for async callbacks
 	};
 

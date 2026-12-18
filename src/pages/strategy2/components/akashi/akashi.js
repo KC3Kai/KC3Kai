@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global Vue, KC3Strategy2 */
+  /* global KC3Strategy2 */
 
   const Constants = KC3Strategy2.akashiConstants;
   const WEEKDAY_KEYS = KC3Strategy2.constants.WEEKDAY_KEYS;
@@ -18,7 +18,8 @@
     {
       components: {
         "page-title": KC3Strategy2.components.PageTitle,
-        "id-picker": KC3Strategy2.components.IdPicker,
+        "ship-picker": KC3Strategy2.components.ShipPicker,
+        "gear-picker": KC3Strategy2.components.GearPicker,
       },
       data: () => ({
         dayName: WEEKDAY_KEYS[Date.getJstDate().getDay()],
@@ -28,7 +29,6 @@
         showEquippedLocked: false,
         priorities: [],
         sortedIds: [],
-        pickerOptionsMax: Constants.PICKER_OPTIONS_MAX,
         loaded: false,
         version: 0,
         /** Picked helper ship master id, 0 = any. */
@@ -38,9 +38,9 @@
         /** The helper follows the 2nd ship of fleet 1 until the user picks one. */
         helperFollowsFleet: true,
         fleetHelperId: 0,
-        /** Autocomplete options, built once after akashi.json loads (non-reactive items). */
-        helperOptions: [],
-        gearOptions: [],
+        /** Picker master ids, built once after akashi.json loads. */
+        helperIds: [],
+        gearIds: [],
         /** Recent picked ids, newest first (`srAkashi`). */
         helperRecent: [],
         gearRecent: [],
@@ -98,9 +98,9 @@
               if (this.unmounted) return;
               this.upgrades = upgrades;
               this.reload();
-              this.buildOptions();
+              this.buildPickerIds();
               this.fleetHelperId = this.readFleetHelper();
-              this.gearId = this.gearOptions.some((option) => option.id === routeGearId) ? routeGearId : 0;
+              this.gearId = this.gearIds.includes(routeGearId) ? routeGearId : 0;
               // A known ship in the route wins over the fleet
               if (routeHelperId && KC3Master.ship(routeHelperId)) {
                 this.helperId = routeHelperId;
@@ -111,7 +111,7 @@
               } else {
                 this.helperId = this.fleetHelperId;
               }
-              this.addHelperOption(this.helperId);
+              this.addHelperId(this.helperId);
               this.sortDay();
               this.loaded = true;
               this.syncRoute();
@@ -163,6 +163,9 @@
             counts.star0_5 += (!gear.stars || gear.stars < 6) & 1;
             counts.star6_9 += (gear.stars >= 6 && gear.stars < 10) & 1;
             counts.starmax += (gear.stars == 10) & 1;
+            // amount of every single level, for costs different from others in the same range
+            counts.byLevel = counts.byLevel || {};
+            counts.byLevel[gear.stars || 0] = (counts.byLevel[gear.stars || 0] || 0) + 1;
             counts.unequipped += 1 & !held;
             counts.free += 1 & (!gear.lock && !held);
             counts.freestar0 += 1 & (!gear.stars && !gear.lock && !held);
@@ -197,10 +200,7 @@
           if (this.dayPicked) params.day = this.dayName;
           if (this.helperId && !this.helperFollowsFleet) params.helper_id = this.helperId;
           if (this.gearId) params.gear_id = this.gearId;
-          const url = new URL(window.location.href);
-          url.search = "";
-          url.hash = KC3Strategy2.utils.hashRoute("akashi", params);
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("akashi", params);
         },
         /** Filters stay on a day change; Alt-click also clears the gear filter. */
         showDay(day, event) {
@@ -228,29 +228,25 @@
         // #region FILTERS
 
         /**
-         * Options of every regular ship (any ship can be the 2nd one; a ship that is
+         * Ids of every regular ship (any ship can be the 2nd one; a ship that is
          * no helper finds no items) and every known gear in akashi.json, all days.
          */
-        buildOptions() {
+        buildPickerIds() {
           const gearIds = new Set();
           WEEKDAY_KEYS.forEach((day) => {
             Object.keys(this.upgrades[day] || {}).forEach((itemId) => gearIds.add(Number(itemId)));
           });
-          this.helperOptions = Vue.markRaw(Object.keys(KC3Master.all_ships(false, false))
+          this.helperIds = Object.keys(KC3Master.all_ships(false, false))
             .map(Number)
-            .filter((shipId) => KC3Master.isRegularShip(shipId))
-            .map(KC3Strategy2.utils.shipOption));
-          this.gearOptions = Vue.markRaw([...gearIds]
-            .filter((itemId) => KC3Master.slotitem(itemId))
-            .map(KC3Strategy2.utils.gearOption));
+            .filter((shipId) => KC3Master.isRegularShip(shipId));
+          this.gearIds = [...gearIds].filter((itemId) => KC3Master.slotitem(itemId));
         },
         /** Add a ship that is no helper in akashi.json, so the picker can show it. */
-        addHelperOption(shipId) {
-          if (!shipId || !KC3Master.ship(shipId)
-            || this.helperOptions.some((option) => option.id === shipId)) {
+        addHelperId(shipId) {
+          if (!shipId || !KC3Master.ship(shipId) || this.helperIds.includes(shipId)) {
             return;
           }
-          this.helperOptions = Vue.markRaw(this.helperOptions.concat(KC3Strategy2.utils.shipOption(shipId)));
+          this.helperIds = this.helperIds.concat(shipId);
         },
         /** Master id of the 2nd ship of fleet 1, or 0. */
         readFleetHelper() {
@@ -278,7 +274,7 @@
             return;
           }
           this.fleetHelperId = shipId;
-          this.addHelperOption(shipId);
+          this.addHelperId(shipId);
           this.helperId = shipId;
           this.syncRoute();
         },
@@ -286,14 +282,14 @@
         setHelper(shipId) {
           this.helperId = shipId;
           this.helperFollowsFleet = false;
-          this.helperRecent = KC3Strategy2.utils.pushRecent(this.helperRecent, shipId, Constants.PICKER_OPTIONS_MAX);
+          this.helperRecent = KC3Strategy2.utils.pushRecent(this.helperRecent, shipId, KC3Strategy2.constants.PICKER_OPTIONS_MAX);
           saveRecent(this.helperRecent, this.gearRecent);
           this.syncRoute();
         },
         /** Picker pick, clear (0) or Alt-click on a gear icon; a pick also goes to the recent list. */
         setGear(itemId) {
           this.gearId = itemId;
-          this.gearRecent = KC3Strategy2.utils.pushRecent(this.gearRecent, itemId, Constants.PICKER_OPTIONS_MAX);
+          this.gearRecent = KC3Strategy2.utils.pushRecent(this.gearRecent, itemId, KC3Strategy2.constants.PICKER_OPTIONS_MAX);
           saveRecent(this.helperRecent, this.gearRecent);
           this.syncRoute();
         },
@@ -303,7 +299,7 @@
         // #region PRIORITIES
 
         savePriorities() {
-          localStorage.srAkashiPriorities = JSON.stringify(this.priorities);
+          localStorage.setObject("srAkashiPriorities", this.priorities);
         },
         /** Item keeps its place until the list is sorted again. */
         togglePriority(itemId) {
@@ -359,7 +355,6 @@
           return {
             useitem: false,
             id: consumedItem.api_id,
-            type3: consumedItem.api_type[3],
             icon: KC3Meta.itemIcon(consumedItem.api_type[3]),
             name: KC3Meta.gearName(consumedItem.api_name),
             title: "[{0}] {1}".format(consumedItem.api_id, KC3Meta.gearName(consumedItem.api_name)),
@@ -399,6 +394,57 @@
           });
           return line;
         },
+        /**
+         * Costs of some levels are different from others in the same range, eg: extra items consumed since +7,
+         * they are shown in additional lines after the line of their range, grouped by the same costs.
+         */
+        levelLines(itemId, imp, resArr) {
+          const groups = [];
+          Object.keys(imp.levels || {}).map(Number).sort((a, b) => a - b).forEach((level) => {
+            const row = imp.levels[level];
+            const last = groups[groups.length - 1];
+            // null means extra items consumed but unknown yet
+            if (!(Array.isArray(row) || row === null) || level < 0 || level > 9) return;
+            if (last && last.to === level - 1 && (level < 6) === (last.from < 6)
+              && JSON.stringify(last.row) === JSON.stringify(row)) {
+              last.to = level;
+            } else {
+              groups.push({ from: level, to: level, row });
+            }
+          });
+          return groups.map((group) => {
+            const single = group.from === group.to;
+            const stars = single ? String(group.from) : "{0}_{1}".format(group.from, group.to);
+            const counts = this.instances[itemId];
+            if (counts) {
+              counts["star" + stars] = 0;
+              for (let level = group.from; level <= group.to; level++) {
+                counts["star" + stars] += (counts.byLevel || {})[level] || 0;
+              }
+            }
+            const label = "\u2605+" + (single ? group.from : "{0}~+{1}".format(group.from, group.to));
+            const rangeRow = resArr[group.from < 6 ? 1 : 2] || [];
+            const isUnknown = group.row === null;
+            if (isUnknown) group.row = rangeRow;
+            const line = this.starLine(itemId, stars, label, group.row);
+            line.range = group.from < 6 ? "0_5" : "6_9";
+            line.unknown = isUnknown;
+            // Only show what are different from the line of range, mostly extra consumed items
+            const toItems = (row) => (Array.isArray(row[4]) ? row[4] : [[row[4], row[5]]])
+              .filter((res) => destructConsumeResource(res[0], res[1])[0] !== null);
+            const rangeItems = toItems(rangeRow).map((res) => JSON.stringify(res));
+            const levelItems = toItems(group.row);
+            const isExtra = levelItems.map((res) => !rangeItems.includes(JSON.stringify(res)));
+            // those consuming extra items only will share one compact line
+            line.extraOnly = isExtra.filter(Boolean).length === levelItems.length - rangeItems.length
+              && [0, 1, 2, 3].every((index) => group.row[index] === rangeRow[index]);
+            if (line.extraOnly) {
+              line.consumed = line.consumed.filter((_, index) => isExtra[index]);
+              line.label = "\u2605+" + (single ? group.from : "{0}~{1}".format(group.from, group.to));
+            }
+            return line;
+          });
+        },
         /** One improvement way: materials, the star lines and the upgrade. */
         resourceBox(itemId, imp, dayIdx, improveCount) {
           const resArr = imp.resource || [[]];
@@ -422,30 +468,79 @@
             insufficient: [0, 1, 2, 3].some((index) => lastMaterial[index] < resArr[0][index]),
           };
           const hasUpgrade = imp.upgrade && imp.upgrade[0] > 0 && !!KC3Master.slotitem(imp.upgrade[0]);
+          // Costs unknown at all means improvement of these levels not opened by game yet
+          const isClosed = ([stars, label, index]) => stars === "6_9"
+            && !!resArr[index] && resArr[index][0] < 0 && resArr[index][2] < 0;
+          const closedLineCount = Constants.STAR_LINES.filter(isClosed).length;
           const lines = Constants.STAR_LINES
             .filter(([stars]) => stars !== "max" || hasUpgrade)
+            .filter((starLine) => !isClosed(starLine))
             .map(([stars, label, index]) => this.starLine(itemId, stars, label, resArr[index] || []));
+          // Only the first part of improvement opened by game, eg: up to +4
+          if (imp.maxLevel > 0 && imp.maxLevel < 6 && lines[0]) {
+            lines[0].label = "\u2605+0~+" + (imp.maxLevel - 1);
+            // Gears reached the max level can not be improved any more
+            const byLevel = (this.instances[itemId] || {}).byLevel || {};
+            const owned = Object.keys(byLevel)
+              .filter((level) => level < imp.maxLevel)
+              .reduce((sum, level) => sum + byLevel[level], 0);
+            lines[0].labelTitle = owned;
+            if (!owned) {
+              lines[0].labelInsufficient = true;
+              lines[0].insufficient = true;
+            }
+            lines.splice(1, 0, {
+              stars: "maxlevel",
+              extras: [],
+              note: "max \u2605+" + imp.maxLevel,
+              insufficient: false,
+              locked: false,
+            });
+          }
+          const rangeLineCount = lines.filter((line) => !line.extras).length;
+          this.levelLines(itemId, imp, resArr).forEach((levelLine) => {
+            // after the line of its range and lines of lower levels in the same range
+            let index = lines.findIndex((line) => line.stars === levelLine.range);
+            while (index + 1 < lines.length && lines[index + 1].range === levelLine.range) index++;
+            if (!levelLine.extraOnly) {
+              lines.splice(index + 1, 0, levelLine);
+            } else if (lines[index].extras) {
+              lines[index].extras.push(levelLine);
+            } else {
+              lines.splice(index + 1, 0, {
+                stars: "extras" + levelLine.range,
+                range: levelLine.range,
+                extras: [levelLine],
+                insufficient: false,
+                locked: false,
+              });
+            }
+          });
+          // compact lines of extra items never count
+          const fullLineCount = lines.filter((line) => !line.extras).length;
           let next = null;
           if (hasUpgrade) {
             const upgradedItem = KC3Master.slotitem(imp.upgrade[0]);
             const type3 = (upgradedItem.api_type || [])[3] || 0;
             next = {
               id: upgradedItem.api_id,
-              type3,
               icon: KC3Meta.itemIcon(type3),
               name: KC3Meta.gearName(upgradedItem.api_name),
               title: "[{0}] {1}".format(upgradedItem.api_id, KC3Meta.gearName(upgradedItem.api_name)),
               stars: imp.upgrade[1] ? (imp.upgrade[1] >= 10 ? "max" : "+" + imp.upgrade[1]) : "",
             };
           }
-          // The max line counts as insufficient when there is no upgrade
-          const insufficientLines = lines.filter((line) => line.insufficient).length + (hasUpgrade ? 0 : 1);
+          // The max line counts as insufficient when there is no upgrade, so do lines of levels not opened
+          const insufficientLines = lines.filter((line) => line.insufficient).length
+            + (hasUpgrade ? 0 : 1)
+            + closedLineCount;
           return {
             reqShips,
             material,
             lines,
             next,
-            insufficient: material.insufficient || insufficientLines >= Constants.STAR_LINES.length,
+            insufficient: material.insufficient
+              || insufficientLines >= Constants.STAR_LINES.length + fullLineCount - rangeLineCount,
           };
         },
         buildItem(itemId) {
@@ -464,7 +559,6 @@
             domId: `akashi-${dayName}-${itemId}`,
             favorite: this.priorities.includes(itemId),
             icon: KC3Meta.itemIcon(type3),
-            type3,
             name: itemName,
             title: "[{0}] {1}".format(itemId, itemName),
             ships: shipList.map((shipId) => ({
@@ -515,14 +609,14 @@
         },
         /** Alt-click filters the list to this gear, otherwise opens the gear library. */
         openGear(masterId, event) {
-          if (event.altKey && this.gearOptions.some((option) => option.id === masterId)) {
+          if (event.altKey && this.gearIds.includes(masterId)) {
             this.setGear(masterId);
           } else {
             KC3Strategy2.utils.gotoPage("mstgear", { id: masterId });
           }
         },
-        openGearList(type3, masterId) {
-          KC3Strategy2.utils.gotoPage("gears", { type: type3, id: masterId });
+        openGearList(masterId) {
+          KC3Strategy2.utils.gotoPage("gears", { id: masterId });
         },
 
         // #endregion

@@ -10,6 +10,8 @@
 			var loadAndParseDb = function(prefix, filename, expectedCount) {
 				var rawDb = $.ajax({
 					url : repo + 'data/' + filename,
+					// Firefox parses an unknown file type as XML and logs an error
+					mimeType: "text/plain",
 					async: false
 				}).responseText;
 

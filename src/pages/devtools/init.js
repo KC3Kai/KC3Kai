@@ -4,6 +4,11 @@
 	
 	// Document ready
 	$(document).on("ready", function() {
+		// Firefox shows the panel embedded in the game page, so no DevTools tabs
+		if (ConfigManager.isFirefox()) {
+			return;
+		}
+
 		// Load previously stored configs
 		try {
 			// Attempt to load config from localStorage

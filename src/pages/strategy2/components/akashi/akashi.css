@@ -342,3 +342,65 @@
 }
 
 /* #endregion */
+
+/* #region LEVEL EXTRAS */
+
+/* extra consumed items of single levels, in one compact line */
+.tab_akashi .eq_res .eq_res_line.level_extras {
+  box-sizing: border-box;
+  column-gap: 8px;
+  min-height: 22px;
+  padding-left: 20px;
+  overflow: hidden;
+}
+
+.tab_akashi .eq_res .eq_res_line.level_extras > .eq_res_label {
+  display: none;
+}
+
+.tab_akashi .eq_res .level_extra {
+  display: flex;
+  align-items: center;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.tab_akashi .eq_res .level_extra .level_label {
+  margin-right: 2px;
+  font-size: 11px;
+  color: #45a9a5;
+}
+
+.tab_akashi .eq_res .level_extra img {
+  width: 18px;
+  height: 18px;
+}
+
+.tab_akashi .eq_res .level_extra img.hover,
+.tab_akashi .eq_res .level_extra .name.hover {
+  cursor: pointer;
+}
+
+.tab_akashi .eq_res .level_extra .name.hover:hover {
+  text-decoration: underline;
+}
+
+.tab_akashi .eq_res .level_extra .name {
+  max-width: 150px;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tab_akashi .eq_res .level_extra .cnt {
+  margin: 0 3px 0 1px;
+  font-size: 12px;
+  color: #7bcb52;
+}
+
+.tab_akashi .eq_res .level_extra .cnt.locked {
+  color: #ec0;
+}
+
+/* #endregion */

@@ -1,0 +1,39 @@
+<div class="settings-search">
+  <span v-if="changedOnly" class="settings-search-chip">
+    ● {{ $t("SettingsNotDefault") }}
+    <button type="button" @click="changedOnly = false">✕</button>
+  </span>
+  <input
+    ref="input"
+    v-model="query"
+    class="settings-search-input"
+    :placeholder="$t('SettingsSearchPlaceholder')"
+    autocomplete="off"
+    @focus="open = true"
+    @mousedown="wasFocused = isFocused()"
+    @click="selectOnFirstClick"
+    @keydown="keydown"
+  />
+  <div v-if="open && searching" class="settings-results">
+    <button
+      v-for="(result, index) in results"
+      :key="result.id"
+      type="button"
+      class="settings-result"
+      :class="{ 'is-selected': index === selected }"
+      @mousedown.prevent="pick(result)"
+    >
+      <span v-html="highlight(result.name)"></span>
+      <small>{{ result.where }}</small>
+      <small v-if="result.why" class="settings-result-why" v-html="highlight(result.why)"></small>
+    </button>
+    <div v-if="!results.length" class="settings-result-none">{{ $t("SettingsSearchNone") }}</div>
+  </div>
+</div>
+<button
+  type="button"
+  class="settings-changed-button"
+  :class="{ 'is-on': changedOnly }"
+  :title="$t('SettingsNotDefaultTip')"
+  @click="toggleChangedOnly"
+>{{ changedCount }} {{ $t("SettingsNotDefault") }}</button>

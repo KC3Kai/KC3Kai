@@ -84,7 +84,7 @@
         "page-title": KC3Strategy2.components.PageTitle,
       },
       data: () => ({
-        settings: Object.assign({}, DEFAULT_SETTINGS, localStorage.getObject("srExpcalc") || {}),
+        settings: KC3Strategy2.utils.loadSettings("srExpcalc", DEFAULT_SETTINGS),
         orderTypes: ORDER_TYPES,
         rankOptions: RANK_OPTIONS,
         rankNames: RANK_NAMES,
@@ -214,7 +214,7 @@
           this.loaded = true;
         },
         save() {
-          localStorage.goals = JSON.stringify(this.goals);
+          localStorage.setObject("goals", this.goals);
           this.goalsVersion += 1;
         },
         boolText(value) {

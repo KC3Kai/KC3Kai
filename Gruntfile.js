@@ -240,93 +240,8 @@ module.exports = function(grunt) {
 						"name": "KanColle Command Center 改",
 						"browser_action": {
 							"default_icon": "assets/img/logo/19.png",
-							"default_popup": "pages/popup/popup.html"
+							"default_popup": "pages/popup/index.html"
 						}
-					}
-				},
-				files: {
-					'build/tmp/manifest.json': ['build/tmp/manifest.json'],
-				}
-			},
-			manifest_scripts: {
-				options: {
-					fields: {
-						"background": {
-							"scripts": [
-								"assets/js/global.js",
-								"assets/js/dexie.min.js",
-								"library/objects.js",
-								"library/managers.js",
-								"library/modules/ChromeSync.js",
-								"library/modules/QuestSync/Sync.js",
-								"library/modules/QuestSync/Background.js",
-								"library/modules/Database.js",
-								"library/modules/Log/Log.js",
-								"library/modules/Log/Background.js",
-								"library/modules/ImageExport.js",
-								"library/modules/Master.js",
-								"library/modules/RemodelDb.js",
-								"library/modules/Meta.js",
-								"library/modules/Translation.js",
-								"library/modules/Service.js"
-							]
-						},
-						"content_scripts": [
-							{
-								"matches": ["*://*.dmm.com/*"],
-								"js": ["library/injections/cookie.js"],
-								"run_at": "document_end",
-								"all_frames": true
-							},
-							{
-								"matches": ["*://play.games.dmm.com/game/kancolle*"],
-								"css": [
-									"library/injections/dmm.css"
-								],
-								"js": [
-									"assets/js/global.js",
-									"library/objects.js",
-									"library/managers.js",
-									"library/modules/Log/Log.js",
-									"library/modules/Log/Messaging.js",
-									"library/modules/Log/ContentScript.js",
-									"library/modules/ChromeSync.js",
-									"library/modules/QuestSync/Sync.js",
-									"library/modules/QuestSync/ContentScript.js",
-									"library/modules/Master.js",
-									"library/modules/Meta.js",
-									"library/modules/RemodelDb.js",
-									"library/modules/Translation.js",
-									"library/injections/hotkeys.js",
-									"library/injections/dmm_takeover.js",
-									"library/injections/dmm.js"
-								],
-								"run_at": "document_end",
-								"all_frames": true
-							},
-							{
-								"matches": ["*://osapi.dmm.com/gadgets/*aid=854854*"],
-								"js": [
-									"assets/js/global.js",
-									"library/objects.js",
-									"library/injections/osapi.js"
-								],
-								"run_at": "document_end",
-								"all_frames": true
-							},
-							{
-								"matches": ["*://*/kcs2/index.php?api_root=/kcsapi*"],
-								"include_globs": ["*://*.kancolle-server.com/*", "*://192.168.1.*/*", "*://127.0.0.1/*"],
-								"js": [
-									"assets/js/global.js",
-									"library/objects.js",
-									"library/injections/hotkeys.js",
-									"library/injections/kcs2.js"
-								],
-								"run_at": "document_end",
-								"all_frames": true
-							}
-						],
 					}
 				},
 				files: {
@@ -347,6 +262,10 @@ module.exports = function(grunt) {
 						'pages/**/*.html',
 						// Vue templates: the minifier cannot parse `@` attributes, and Vue keeps whitespace
 						'!pages/strategy2/**',
+						'!pages/update/update.html',
+						'!pages/popup/popup.html',
+						'!pages/settings/settings.html',
+						'!pages/settings/components/**',
 					],
 					dest: 'build/tmp/'
 				}]
@@ -421,6 +340,15 @@ module.exports = function(grunt) {
 			},
 		},
 		qunit: {
+			options: {
+				puppeteer: {
+					// some tests load JSON files of the source tree;
+					// these args replace the task defaults, so keep its CI flag:
+					// the Chrome sandbox does not work on the CI runners
+					args: ['--allow-file-access-from-files']
+						.concat((process.env.CHROMIUM_FLAGS || (process.env.CI ? '--no-sandbox' : '')).split(' ').filter(Boolean))
+				}
+			},
 			all: [
 				'build/testenv/tests/**/*.html'
 			]
@@ -444,6 +372,16 @@ module.exports = function(grunt) {
 				expand: true,
 				cwd: 'misc/',
 				src: [ 'update-kc3kai.py', 'start-chrome-win.bat' ],
+				dest: './'
+			},
+			firefox: {
+				options: {
+					archive: 'build/kc3kai-firefox.xpi',
+					mode: 'zip'
+				},
+				expand: true,
+				cwd: 'build/release/',
+				src: [ '**/*' ],
 				dest: './'
 			}
 		},
@@ -506,6 +444,40 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-contrib-compress');
 	grunt.loadNpmTasks('grunt-webstore-upload');
 	grunt.loadNpmTasks('grunt-modify-json');
+
+	/**
+	 * Script paths of src/manifest.json for the release build, where some sources are merged
+	 * (see concat:global_js and concat:library). The source manifest stays the only list.
+	 */
+	grunt.registerTask('manifest_scripts', () => {
+		const file = 'build/tmp/manifest.json';
+		const manifest = grunt.file.readJSON(file);
+		const releasePath = (path) => {
+			if (path === 'assets/js/jquery.min.js') {
+				return 'assets/js/global.js';
+			}
+			const merged = path.match(/^library\/(objects|managers)\/[^/]+\.js$/);
+			return merged ? `library/${merged[1]}.js` : path;
+		};
+		// Keep the first of the paths that become the same file
+		const releasePaths = (paths) => [...new Set(paths.map(releasePath))];
+		manifest.background.scripts = releasePaths(manifest.background.scripts);
+		manifest.content_scripts.forEach((script) => {
+			script.js = releasePaths(script.js);
+		});
+		grunt.file.write(file, JSON.stringify(manifest, null, '\t'));
+	});
+
+	// Firefox add-on id is for dev/local Firefox only; keep it out of the Chrome release
+	grunt.registerTask('manifest_no_gecko', () => {
+		if (grunt.option('firefox')) {
+			return;
+		}
+		const file = 'build/tmp/manifest.json';
+		const manifest = grunt.file.readJSON(file);
+		delete manifest.browser_specific_settings;
+		grunt.file.write(file, JSON.stringify(manifest, null, '\t'));
+	});
 	
 	grunt.registerTask('local', [
 		'clean:tmp',
@@ -516,7 +488,7 @@ module.exports = function(grunt) {
 		'cssmin',
 		'string-replace:allhtml',
 		'htmlmin',
-		'modify_json:manifest_scripts',
+		'manifest_scripts',
 		'jsonlint:build',
 		'json-minify',
 		'copy:processed',
@@ -529,7 +501,8 @@ module.exports = function(grunt) {
 		'clean:battlePrediction',
 	]);
 	
-	grunt.registerTask('build', [
+	/** Steps of the release build, shared by the Chrome and Firefox packages */
+	const buildTasks = [
 		'clean:tmp',
 		'clean:release',
 		'copy:tmpsrc',
@@ -542,8 +515,9 @@ module.exports = function(grunt) {
 		'uglify',
 		'string-replace:allhtml',
 		'htmlmin',
-		'modify_json:manifest_scripts',
+		'manifest_scripts',
 		'modify_json:manifest_info',
+		'manifest_no_gecko',
 		'jsonlint:build',
 		'json-minify',
 		'copy:processed',
@@ -553,7 +527,9 @@ module.exports = function(grunt) {
 		'concat:library',
 		'concat:strategy',
 		'clean:battlePrediction'
-	]);
+	];
+	
+	grunt.registerTask('build', buildTasks);
 	
 	grunt.registerTask('test-src', [
 		'jshint:src',
@@ -567,6 +543,37 @@ module.exports = function(grunt) {
 		'babel:testenv',
 		'qunit'
 	]);
+	
+	/** PIXI.js from cdnjs, which map markers (SR1 and SR2) loads at run time; same file as the pixi.js dev dependency */
+	const PIXI_CDN_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pixi.js/4.8.8/pixi.min.js';
+	
+	// AMO does not allow remote code: put the same PIXI.js file in the Firefox package,
+	// point map markers to it, and remove the remote script hosts from the CSP
+	grunt.registerTask('firefox_local_pixi', () => {
+		const release = 'build/release/';
+		grunt.file.copy('node_modules/pixi.js/dist/pixi.min.js', release + 'assets/js/pixi.min.js');
+		const files = grunt.file.expand({ cwd: release }, 'pages/**/*.js')
+			.filter(name => grunt.file.read(release + name).includes(PIXI_CDN_URL));
+		if (files.length === 0) {
+			grunt.fail.warn('No page loads ' + PIXI_CDN_URL + '; update PIXI_CDN_URL and the pixi.js version');
+		}
+		files.forEach(name => {
+			const code = grunt.file.read(release + name);
+			grunt.file.write(release + name, code.split(PIXI_CDN_URL).join('/assets/js/pixi.min.js'));
+		});
+		const manifestFile = release + 'manifest.json';
+		const manifest = grunt.file.readJSON(manifestFile);
+		manifest.content_security_policy = manifest.content_security_policy.replace(/ https:\/\/[^\s;]+/g, '');
+		grunt.file.write(manifestFile, JSON.stringify(manifest));
+		grunt.log.ok('PIXI.js bundled for ' + files.join(', ') + '; CSP: ' + manifest.content_security_policy);
+	});
+	
+	// Firefox package: the release build without JS minify (readable for review),
+	// with the add-on id kept, zipped as an .xpi
+	grunt.registerTask('firefox', () => {
+		grunt.option('firefox', true);
+		grunt.task.run(buildTasks.filter(task => task !== 'uglify').concat('firefox_local_pixi', 'compress:firefox'));
+	});
 	
 	grunt.registerTask('webstore', [
 		'compress:release',

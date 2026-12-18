@@ -353,6 +353,7 @@
 		});
 		
 		KC3ThemeUtils.addFitScreen();
+		KC3ThemeUtils.followPanelScale();
 		
 		// Mute button
 		$(".module.controls .btn_mute").on("click", function(){
@@ -502,11 +503,11 @@
 		if(!isRunning){ return false; }
 		
 		// Wide interface, switch to vertical if not yet
-		if( $(window).width() >= 800 && currentLayout != "vertical" ){
+		if( KC3ThemeUtils.panelWidth() >= 800 && currentLayout != "vertical" ){
 			$(".wrapper").removeClass("h").addClass("v");
-			
+
 		// Narrow interface, switch to horizontal if not yet
-		}else if( $(window).width() < 800 && currentLayout != "horizontal" ){
+		}else if( KC3ThemeUtils.panelWidth() < 800 && currentLayout != "horizontal" ){
 			$(".wrapper").removeClass("v").addClass("h");
 		}
 	}

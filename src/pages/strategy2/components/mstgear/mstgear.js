@@ -114,9 +114,7 @@
           if (id === this.gearId) {
             return;
           }
-          const url = new URL(window.location.href);
-          url.hash = KC3Strategy2.utils.hashRoute("mstgear", { id });
-          window.history.replaceState(null, "", url.href);
+          KC3Strategy2.utils.replaceRoute("mstgear", { id });
           this.gearId = id;
         },
 

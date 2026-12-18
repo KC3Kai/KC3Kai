@@ -10,25 +10,15 @@ KC3Strategy2.akashiUtils = (() => {
 
   /** Starred gear ids from `srAkashiPriorities` (shared with SR1), cleaned and written back. */
   const loadPriorities = () => {
-    let priorities = [];
-    try {
-      priorities = JSON.parse(localStorage.srAkashiPriorities || "[]");
-    } catch (error) {
-      priorities = [];
-    }
+    let priorities = localStorage.getObject("srAkashiPriorities");
     priorities = Array.isArray(priorities) ? priorities.map((v) => Number(v)).compact() : [];
-    localStorage.srAkashiPriorities = JSON.stringify(priorities);
+    localStorage.setObject("srAkashiPriorities", priorities);
     return priorities;
   };
 
   /** Recent picks from `srAkashi`; a bad value reads as empty lists. */
   const loadRecent = () => {
-    let saved = {};
-    try {
-      saved = JSON.parse(localStorage[Constants.SETTINGS_KEY] || "{}") || {};
-    } catch (error) {
-      saved = {};
-    }
+    const saved = KC3Strategy2.utils.loadSettings(Constants.SETTINGS_KEY);
     const ids = (list) => (Array.isArray(list) ? list.map(Number).filter((id) => id > 0) : []);
     return {
       helper: ids(saved.helper_recent),
@@ -42,7 +32,7 @@ KC3Strategy2.akashiUtils = (() => {
    * @param {number[]} gear - gear ids, newest first
    */
   const saveRecent = (helper, gear) => {
-    localStorage[Constants.SETTINGS_KEY] = JSON.stringify({
+    localStorage.setObject(Constants.SETTINGS_KEY, {
       helper_recent: helper,
       gear_recent: gear,
     });

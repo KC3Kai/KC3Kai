@@ -1,0 +1,25 @@
+<section :id="section.anchor" class="settings-card" :data-group="groupAnchor">
+  <span v-for="alias in section.aliases" :id="alias" :key="alias" class="settings-anchor"></span>
+  <div class="settings-card-head">
+    <h2 :class="{ 'is-deprecated': section.deprecated }">
+      {{ section.title }}
+      <small v-if="section.desc">{{ section.desc }}</small>
+    </h2>
+    <span v-if="noteId" :key="noteId" class="settings-note">✓</span>
+    <button
+      v-if="section.key === 'SettingsHotkeys'"
+      type="button"
+      class="settings-reset-all"
+      @click="resetAllHotkeys"
+    >↺ {{ $t("SettingsResetAll") }}</button>
+    <a v-if="section.help" class="settings-help" :href="section.help" target="_blank" :title="$t('LearnMore')">?</a>
+  </div>
+
+  <template v-for="item in section.items" :key="item.heading || item.id">
+    <div v-if="item.heading" :id="item.anchor" class="settings-heading">
+      <span :class="{ 'is-deprecated': item.deprecated }">{{ $t(item.heading) }}</span>
+      <a v-if="item.help" class="settings-help" :href="item.help" target="_blank" :title="$t('LearnMore')">?</a>
+    </div>
+    <settings-row v-else :setting="item" :flash="flashId === item.id"></settings-row>
+  </template>
+</section>

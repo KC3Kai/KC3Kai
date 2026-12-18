@@ -42,3 +42,27 @@ QUnit.test("pushRecent: newest first, no repeats, cut at max", function(assert) 
   assert.deepEqual(pushRecent(null, 4, 3), [4]);
   assert.deepEqual(pushRecent([1], 0, 3), [1]);
 });
+
+QUnit.test("compareWorld order", (assert) => {
+  const worlds = [62, 5, "7", 1, 4, 3, 61, 6, 2];
+  assert.deepEqual(worlds.sort(KC3Strategy2.utils.compareWorld), [1, 2, 3, "7", 4, 5, 6, 62, 61]);
+});
+
+QUnit.test("loadSettings merges saved over defaults", (assert) => {
+  // A property set on localStorage itself is stored as a string item, so stub the prototype
+  const getObject = Storage.prototype.getObject;
+  const saved = { k: { b: 3 } };
+  Storage.prototype.getObject = (key) => saved[key] || null;
+  const defaults = { a: 1, b: 2 };
+  assert.deepEqual(KC3Strategy2.utils.loadSettings("k", defaults), { a: 1, b: 3 });
+  assert.deepEqual(KC3Strategy2.utils.loadSettings("none", defaults), { a: 1, b: 2 });
+  assert.deepEqual(defaults, { a: 1, b: 2 });
+  Storage.prototype.getObject = getObject;
+});
+
+QUnit.test("toggleSorter reverses the same column", (assert) => {
+  const toggleSorter = KC3Strategy2.utils.toggleSorter;
+  assert.deepEqual(toggleSorter({ name: "a", reverse: false }, "a"), { name: "a", reverse: true });
+  assert.deepEqual(toggleSorter({ name: "a", reverse: true }, "a"), { name: "a", reverse: false });
+  assert.deepEqual(toggleSorter({ name: "a", reverse: true }, "b"), { name: "b", reverse: false });
+});

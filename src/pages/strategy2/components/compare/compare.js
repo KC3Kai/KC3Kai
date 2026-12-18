@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global Vue, KC3Strategy2 */
+  /* global KC3Strategy2 */
 
   const Constants = KC3Strategy2.compareConstants;
   const STAT_LIST = Constants.STAT_LIST;
@@ -14,11 +14,10 @@
     {
       components: {
         "page-title": KC3Strategy2.components.PageTitle,
-        "id-picker": KC3Strategy2.components.IdPicker,
+        "ship-picker": KC3Strategy2.components.ShipPicker,
       },
       data: () => ({
         ships: [],
-        pickerOptionsMax: Constants.PICKER_OPTIONS_MAX,
         // null: full view, else index of STAT_LIST
         selectedStat: null,
         /** Drag to reorder: the dragged ship id, the order before the drag, and a drop in the list. */
@@ -36,16 +35,15 @@
             mono: stat[5],
           }));
         },
-        /** Picker options of the regular ships, built once (non-reactive items). */
-        allShips() {
-          return Vue.markRaw(Object.keys(KC3Master.all_ships(false, false))
+        /** Master ids of the regular ships. */
+        allShipIds() {
+          return Object.keys(KC3Master.all_ships(false, false))
             .map(Number)
-            .filter((shipId) => KC3Master.isRegularShip(shipId))
-            .map(KC3Strategy2.utils.shipOption));
+            .filter((shipId) => KC3Master.isRegularShip(shipId));
         },
         /** Ships not compared yet. */
-        options() {
-          return this.allShips.filter((option) => !this.ships.includes(option.id));
+        pickerIds() {
+          return this.allShipIds.filter((shipId) => !this.ships.includes(shipId));
         },
         rows() {
           const highestStats = calculateHighestStats(this.ships);

@@ -1,84 +1,35 @@
-<!DOCTYPE html>
-<html>
-	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-		<!-- @nonbuildstart -->
-		<link href="../../assets/css/bootstrap.css" rel="stylesheet" type="text/css">
-		<!-- @nonbuildend -->
-		<link href="../../assets/css/global.css" rel="stylesheet" type="text/css">
-		<link href="../../assets/css/jquery-ui.min.css" rel="stylesheet" type="text/css">
-		<link href="settings.css" rel="stylesheet" type="text/css">
-		<title class="i18n">SettingsTitle</title>
-		<link rel="shortcut icon" href="../../assets/img/logo/48.png" type="image/x-icon" />
-	</head>
-	<body>
-		<!-- LEFT INDEX -->
-		<div id="left">
-			<div class="navigator">
-				<div class="expandButton"><img src="../../assets/img/ui/arrow.png"></div>
-				<div class="menu"></div>
-			</div>
-		</div>
-		<!-- CONTENTS -->
-		<div id="wrapper">
-			<!-- KC3改 Header -->
-			<div class="about">
-				<!-- KC3 Header -->
-				<div class="kc3">
-					<!-- Logo -->
-					<div class="logo"><img src="../../assets/img/logo/64.png" /></div>
-					<!-- Title and Version -->
-					<div class="title">
-						<div class="name i18n">SettingsTitle</div>
-					</div>
-				</div>
-			</div>
-			
-			<!-- List of Configurable Settings -->
-			<div class="settings">
-			</div>
-		</div>
-		
-		<!-- INVISIBLE CLONE MACHINE -->
-		<div id="factory">
-		
-			<!-- Section header -->
-			<div class="section">
-				<div class="title"><a href="#"></a></div>
-				<a class="more" target="_blank">
-					<div class="note i18n">LearnMore</div>
-					<div class="icon">?</div>
-				</a>
-			</div>
-			
-			<!-- Settings row -->
-			<div class="settingBox">
-				<div class="title"></div>
-				<div class="options"></div>
-				<div class="note i18n">SettingsErrorNG</div>
-				<div class="resetButton hover i18n">SettingsReset</div>
-			</div>
-			
-			<!-- Radio Choice -->
-			<div class="radioBox hover"></div>
-			
-			<!-- Menu item -->
-			<div class="menu-item"><a>&#9875; <span></span></a></div>
-		</div>
-		
-		<script type="text/javascript" src="../../assets/js/no_ga.js"></script>
-		<script type="text/javascript" src="../../assets/js/global.js"></script>
-		<!-- @nonbuildstart -->
-		<script type="text/javascript" src="../../assets/js/jquery.min.js"></script>
-		<script type="text/javascript" src="../../library/managers/ConfigManager.js"></script>
-		<script type="text/javascript" src="../../library/objects/SettingsBox.js"></script>
-		<!-- @nonbuildend -->
-		<script type="text/javascript" src="../../assets/js/jquery-ui.min.js"></script>
-		<!-- @buildimportjs ../../library/objects.js -->
-		<!-- @buildimportjs ../../library/managers.js -->
-		<script type="text/javascript" src="../../library/modules/Translation.js"></script>
-		<script type="text/javascript" src="../../library/modules/Meta.js"></script>
-		<script type="text/javascript" src="../../library/modules/Notification.js"></script>
-		<script type="text/javascript" src="settings.js"></script>
-	</body>
-</html>
+<div class="settings-page" :class="{ 'is-nav-open': navOpen }">
+  <settings-nav
+    :groups="shownGroups"
+    :active-group="activeGroup"
+    :active-section="activeSection"
+    @go="scrollTo"
+  ></settings-nav>
+
+  <div class="settings-main">
+    <header class="settings-header">
+      <button type="button" class="settings-menu-button" :title="$t('SettingsMenu')" @click="navOpen = !navOpen">☰</button>
+      <img class="settings-logo" src="../../assets/img/logo/64.png" />
+      <h1 class="settings-title">{{ $t("SettingsTitle") }}</h1>
+      <settings-search :index="index" :settings="settingsById" @pick="pick"></settings-search>
+    </header>
+
+    <template v-for="group in shownGroups" :key="group.anchor">
+      <div :id="group.anchor" class="settings-group-title">{{ group.icon }} {{ group.title }}</div>
+      <settings-card
+        v-for="section in group.sections"
+        :key="section.anchor"
+        :section="section"
+        :group-anchor="group.anchor"
+        :flash-id="flashId"
+      ></settings-card>
+    </template>
+  </div>
+
+  <div class="settings-shade" @click="navOpen = false"></div>
+
+  <div class="settings-scroll">
+    <button type="button" :title="$t('FloatToolbarBackToTop')" @click="scrollToEdge(false)">&#9650;</button>
+    <button type="button" @click="scrollToEdge(true)">&#9660;</button>
+  </div>
+</div>

@@ -7,4 +7,8 @@
     <option value="pre">{{ $t('BattleHistoryClearOption2') }}</option>
     <option value="post">{{ $t('BattleHistoryClearOption3') }}</option>
   </select>
+  <select v-if="gaugeCount > 1" class="gauge_select" :value="gaugeNum" @change="$emit('update:gaugeNum', Number($event.target.value))">
+    <option :value="0">{{ $t('BattleHistoryPhaseAll') }}</option>
+    <option v-for="gauge in gauges" :key="gauge" :value="gauge">{{ gauge }}</option>
+  </select>
 </div>

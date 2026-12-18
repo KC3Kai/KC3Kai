@@ -374,10 +374,7 @@
           }
         },
         isEventMapInfoMissing() {
-          if (!localStorage.maps) {
-            return true;
-          }
-          return !Object.keys(localStorage.getObject("maps"))
+          return !Object.keys(KC3Strategy2.utils.loadMaps())
             .map((v) => Number(v.substr(1, v.length > 3 ? 2 : 1))).some((v) => v >= 10);
         },
         /** Craft localStorage.maps for event maps if player loses his data for some reasons */
@@ -387,7 +384,7 @@
             "Continue to complete your missing data?")) {
             return;
           }
-          const maps = JSON.parse(localStorage.maps || "{}");
+          const maps = KC3Strategy2.utils.loadMaps();
           const fixed = [], cleared = {};
           KC3Database.con.sortie.where("world").above(9).reverse().each((r) => {
             const mapId = [r.world, r.mapnum].join(""), key = "m" + mapId;

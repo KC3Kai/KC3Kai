@@ -1,0 +1,21 @@
+<nav class="settings-nav">
+  <div v-for="group in groups" :key="group.anchor" class="settings-nav-group">
+    <a
+      class="settings-nav-head"
+      :class="{ 'is-on': activeGroup === group.anchor }"
+      :href="'#' + group.anchor"
+      @click.prevent="$emit('go', group.anchor)"
+    >{{ group.icon }} {{ group.title }}</a>
+    <template v-if="group.sections.length > 1">
+      <a
+        v-for="section in group.sections"
+        :key="section.anchor"
+        class="settings-nav-section"
+        :class="{ 'is-on': activeSection === section.anchor }"
+        :href="'#' + section.anchor"
+        :title="section.title"
+        @click.prevent="$emit('go', section.anchor)"
+      >{{ section.title }}</a>
+    </template>
+  </div>
+</nav>

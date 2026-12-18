@@ -10,7 +10,7 @@
   </page-title>
 
   <!-- SLOTITEM TYPES -->
-  <div class="page_panel item_types">
+  <div class="page_panel item_types sticky_top">
     <div v-for="item in typeIcons" :key="item.type" class="item_type hover" :class="{ active: item.type === typeId }"
       :title="item.title" @click="showType(item.type)"><img :src="item.icon"></div>
   </div>

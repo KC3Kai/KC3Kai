@@ -81,11 +81,20 @@ Center the letters, not the line box: fonts put the glyphs at different heights
   opacity: 0.6;
 }
 
-.id_picker_clear {
-  margin-left: auto;
-  padding: 0 4px;
+/* Full height click zone up to the right border; no text trim (the `> span` rule above) */
+.id_picker_picked > .id_picker_clear {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  margin: 0 -6px 0 auto;
+  text-box: normal;
+  overflow: visible;
   font-size: 14px;
   font-weight: bold;
+  cursor: pointer;
 }
 
 .id_picker_list {

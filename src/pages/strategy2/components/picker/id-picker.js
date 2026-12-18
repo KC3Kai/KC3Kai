@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global KC3Strategy2 */
+  /* global KC3Strategy2, KC3Meta */
 
   /**
    * Text input with a dropdown to pick one item by id or name.
@@ -9,7 +9,7 @@
    * Emits `update:modelValue` with the picked id, or 0 on clear.
    */
   KC3Strategy2.components.IdPicker = KC3Strategy2.loadComponent(
-    "components/id-picker/id-picker.html",
+    "components/picker/id-picker.html",
     {
       props: {
         /** Results of `utils.searchOption`; must hold the picked id to show it. */
@@ -29,12 +29,17 @@
         /** Options shown in the dropdown at most; the rest are cut. */
         maxOptions: {
           type: Number,
-          default: 5,
+          default: KC3Strategy2.constants.PICKER_OPTIONS_MAX,
         },
         /** Line shown when typed text matches nothing; empty = no line. */
         emptyText: {
           type: String,
-          default: "",
+          default: () => KC3Meta.term("AkashiNoMatches"),
+        },
+        /** No pick and no edit; the picked item, if any, still shows. */
+        disabled: {
+          type: Boolean,
+          default: false,
         },
         /** Ids shown first when the text is empty, newest first. */
         recent: {
@@ -82,6 +87,7 @@
       methods: {
         /** Click on the picked item: show the input, empty and focused. */
         edit() {
+          if (this.disabled) return;
           this.open = true;
           this.text = "";
           this.$nextTick(() => this.$refs.input && this.$refs.input.focus());
