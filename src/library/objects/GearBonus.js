@@ -9294,6 +9294,98 @@
 					},
 				],
 			},
+			// Late Model Bow Torpedo Mount (6 tubes)
+			"213": {
+				count: 0,
+				starsDist: [],
+				byShip: [
+					{
+						// I-13 Kai, I-14 Kai, I-36 Kai, I-41 Kai, I-47 Kai, I-58 Kai
+						ids: [374, 375, 976, 977, 607, 399],
+						multiple: { "raig": 1 },
+					},
+					{
+						ids: [374, 375, 976, 977, 607, 399],
+						minStars: 8,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [374, 375, 976, 977, 607, 399],
+						minStars: 10,
+						multiple: { "houm": 1 },
+					},
+					{
+						// I-58 Kai Shou
+						ids: [754],
+						single: { "houk": 1 },
+						multiple: { "raig": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 6,
+						multiple: { "raig": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 8,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 10,
+						multiple: { "houm": 1 },
+					},
+				],
+			},
+			// Skilled Sonar Personnel + Late Model Bow Torpedo Mount (6 tubes)
+			"214": {
+				count: 0,
+				starsDist: [],
+				byShip: [
+					{
+						// I-13 Kai, I-14 Kai, I-36 Kai, I-41 Kai, I-47 Kai, I-58 Kai, I-8 Kai
+						ids: [374, 375, 976, 977, 607, 399, 400],
+						single: { "houk": 1 },
+						multiple: { "raig": 1, "houm": 1 },
+					},
+					{
+						ids: [374, 375, 976, 977, 607, 399, 400],
+						minStars: 2,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [374, 375, 976, 977, 607, 399, 400],
+						minStars: 4,
+						multiple: { "raig": 1 },
+					},
+					{
+						// I-58 Kai Shou
+						ids: [754],
+						single: { "houk": 4 },
+						multiple: { "raig": 2, "houm": 2 },
+					},
+					{
+						ids: [754],
+						minStars: 1,
+						multiple: { "raig": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 2,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 3,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 4,
+						multiple: { "raig": 1 },
+					},
+				],
+			},
 			// Late Model 53cm Bow Torpedo Mount (8 tubes)
 			"383": {
 				count: 0,
