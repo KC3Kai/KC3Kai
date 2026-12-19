@@ -276,6 +276,8 @@ Provides access to data on built-in JSON files
 			"Sweden": "se",
 			"Germany": "de",
 			"France": "fr",
+			"Norway": "no",
+			"Thailand": "th",
 			"Russia": "ru",
 			"Japan": "jp",
 		},
