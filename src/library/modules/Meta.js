@@ -245,20 +245,6 @@ Provides access to data on built-in JSON files
 		queenElizabethClassCutinShips: [364, 733],
 		// getCountryName by ctype in `main.js#SlotItemEffectParamModel.SHIP_COUNTRY`
 		countryCtypeMap: {
-			"UnitedStates": [
-				65, 69, 83, 84, 87, 91, 93, 95, 99, 102, 105, 106, 107, 110,
-				114, 116, 118, 121, 122, 125
-			],
-			"UnitedKingdom": [67, 78, 82, 88, 108, 112, 134, 135],
-			"Italy": [58, 61, 64, 68, 80, 92, 113, 124],
-			"Netherlands": [98],
-			"Australia": [96],
-			"Sweden": [89, 140],
-			"Germany": [47, 48, 55, 57, 63],
-			"France": [70, 79, 128, 129, 138, 139, 141],
-			"Norway": [133],
-			"Thailand": [137],
-			"Russia": [73, 81, 131],
 			"Japan": [
 				1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
 				21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
@@ -266,6 +252,20 @@ Provides access to data on built-in JSON files
 				71, 72, 74, 75, 76, 77, 85, 86, 90, 94, 97, 100, 101, 103, 104, 109,
 				111, 115, 117, 119, 120, 123, 126, 127, 130, 132, 136
 			],
+			"Germany": [47, 48, 55, 57, 63],
+			"Italy": [58, 61, 64, 68, 80, 92, 113, 124],
+			"UnitedStates": [
+				65, 69, 83, 84, 87, 91, 93, 95, 99, 102, 105, 106, 107, 110,
+				114, 116, 118, 121, 122, 125
+			],
+			"UnitedKingdom": [67, 78, 82, 88, 108, 112, 134, 135],
+			"France": [70, 79, 128, 129, 138, 139, 141],
+			"Russia": [73, 81, 131],
+			"Thailand": [137],
+			"Norway": [133],
+			"Sweden": [89, 140],
+			"Netherlands": [98],
+			"Australia": [96],
 		},
 		// https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2
 		countryNameIsoCode: {
