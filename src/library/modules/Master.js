@@ -499,7 +499,9 @@ Saves and loads significant data for future use
 		 *   * [1071] Kitakami K3 can NOT equip small/medium/torpedo/seaplane [1, 2, 5, 10, 11, 45] in slot 4/5;
 		 *   * [748/749] Fusou-class K2Ho can equip only seaplane bomber/t3 shell/ap shell/aa gun/ration/tank [11, 18, 19, 21, 43, 46] in slot 4/5;
 		 *   * [753] Aoba Kai Tei can NOT equip small/medium/seaplane/large radar/minisub/daihtasu/tank [1, 2, 10, 11, 13, 22, 24, 45, 46] in slot 4/5;
-		 *   * [750/751/752] Yura/Sendai/Takanami K2Tei can NOT equip small/medium/torpedo/large radar/minisub/daihatsu/tank [1, 2, 5, 13, 22, 24, 46] in slot 4;
+		 *   * [750/751/752/756] Yura/Sendai/Takanami/Hagikaze K2Tei can NOT equip small/medium/torpedo/large radar/minisub/daihatsu/tank [1, 2, 5, 13, 22, 24, 46] in slot 4;
+		 *   * [755] Arashi Kai Shuu can NOT equip small/torpedo [1, 5] in slot 4;
+		 *   * [754] I-58 Kai Shou can NOT equip (sub)torpedo/seaplane bomber&fighter/minisub/tank [5, 11, 22, 32, 45, 46] in slot 3;
 		 *
 		 *   * Hard-coded exceptions are removed and defined in API since 2025-06-27, following notes deprecated:
 		 *   * [392/724] Richelieu-class Kai can equip seaplane bomber [194] Laté 298B only,

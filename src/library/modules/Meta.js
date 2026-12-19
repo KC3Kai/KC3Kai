@@ -225,6 +225,7 @@ Provides access to data on built-in JSON files
 			1035, // Fubuki K3 -> K3G(T6)
 			710, // Suzunami Kai -> K2
 			119, // Kitakami K2 -> K3
+			322, // Tokitsukaze Kai -> K2
 		],
 		// all ships for special cut-in attacks
 		specialCutinIds: [541, 571, 572, 573, 576, 577, 591, 592, 593, 954, 694, 601, 1496, 913, 918, 184, 634, 635, 639, 640, 944, 949, 911, 916, 546, 392, 969, 724, 364, 733, 1065, 1070],
@@ -337,6 +338,7 @@ Provides access to data on built-in JSON files
 			"1002":64, // Nosaki K: 給糧艦
 			// "1070",    Hiemaru K has 特運潜母艦 icon designation, but not listed here
 			"1071":65, // Kitakami K3: 改装多目的搭載母艦(icon designation is '多目的搭母艦')
+			"754": 66, // I-58 K Shou: 改装哨戒潜水艦(icon '潜改哨')
 		},
 		
 		/* Initialization
