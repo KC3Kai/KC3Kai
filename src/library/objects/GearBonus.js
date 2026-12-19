@@ -103,6 +103,9 @@
 				twin127SmallGunMountModelDK2Ids: [267],
 				twin127SmallGunMountModelDK3: 0,
 				twin127SmallGunMountModelDK3Ids: [366],
+				twin127SmallGunMountModelDKaiStars3: 0,
+				twin127SmallGunMountModelDKaiStars3Ids: [267, 366],
+				twin127SmallGunMountModelDKaiStars3MinStars: 3,
 				ru130mmB13SmallGunMount: 0,
 				ru130mmB13SmallGunMountIds: [282],
 				ru10cm56GreenSecGunMount: 0,
@@ -123,6 +126,9 @@
 				type42AirRadarK2Ids: [411],
 				type13AirRadarKaiLateModel: 0,
 				type13AirRadarKaiLateModelIds: [450],
+				type13AirRadarKaiLateModelStars4: 0,
+				type13AirRadarKaiLateModelStars4Ids: [450],
+				type13AirRadarKaiLateModelStars4MinStars: 4,
 				rangefinderAirRadar: 0,
 				rangefinderAirRadarIds: [142, 460],
 				rangefinderKaiAirRadar: 0,
@@ -159,6 +165,15 @@
 				norway15cmYellowSecGunMountIds: [565],
 				arcticGearDeckPersonnel: 0,
 				arcticGearDeckPersonnelIds: [402],
+				specialType4AmphibiousTankKaiStars2: 0,
+				specialType4AmphibiousTankKaiStars2Ids: [526],
+				specialType4AmphibiousTankKaiStars2MinStars: 2,
+				specialType4AmphibiousTankKaiStars4: 0,
+				specialType4AmphibiousTankKaiStars4Ids: [526],
+				specialType4AmphibiousTankKaiStars4MinStars: 4,
+				specialType4AmphibiousTankKaiStars8: 0,
+				specialType4AmphibiousTankKaiStars8Ids: [526],
+				specialType4AmphibiousTankKaiStars8MinStars: 8,
 			},
 			// Ryuusei
 			"18": {
@@ -14443,22 +14458,11 @@
 					// Yuugumo Class
 					"38": {
 						single: { "houg": 1, "houk": 1, "houm": 2, "saku": 1 },
-						synergy: [
-							{
-								flags: [ "twin127SmallGunMountModelDK2" ],
-								byStars: {
-									gearId: 267,
-									"3": { "houg": 1, "houm": 1 },
-								},
-							},
-							{
-								flags: [ "twin127SmallGunMountModelDK3", "twin127SmallGunMountModelDK2Nonexist" ],
-								byStars: {
-									gearId: 366,
-									"3": { "houg": 1, "houm": 1 },
-								},
-							},
-						],
+						synergy: {
+							// 12.7cm Model D K2 or K3 +3
+							flags: [ "twin127SmallGunMountModelDKaiStars3" ],
+							single: { "houg": 1, "houm": 1 },
+						},
 					},
 				},
 				byShip: [
@@ -14497,33 +14501,14 @@
 						// All ships can equip this radar synergy with guns/radar +stars
 						synergy: [
 							{
-								flags: [ "twin127SmallGunMountModelDK2" ],
-								byStars: {
-									gearId: 267,
-									"3": { "houg": 1, "houm": 1 },
-								},
+								// 12.7cm Model D K2 or K3 +3
+								flags: [ "twin127SmallGunMountModelDKaiStars3" ],
+								single: { "houg": 1, "houm": 1 },
 							},
 							{
-								flags: [ "twin127SmallGunMountModelDK3", "twin127SmallGunMountModelDK2Nonexist" ],
-								byStars: {
-									gearId: 366,
-									"3": { "houg": 1, "houm": 1 },
-								},
-							},
-							// 450 +4 only counts with 12.7cm Model D K2 or K3 +3 (not expressible: gun stars are not checked here)
-							{
-								flags: [ "twin127SmallGunMountModelDK2", "type13AirRadarKaiLateModel" ],
-								byStars: {
-									gearId: 450,
-									"4": { "houg": 1, "tyku": 4, "houk": 3, "houm": 1 },
-								},
-							},
-							{
-								flags: [ "twin127SmallGunMountModelDK3", "twin127SmallGunMountModelDK2Nonexist", "type13AirRadarKaiLateModel" ],
-								byStars: {
-									gearId: 450,
-									"4": { "houg": 1, "tyku": 4, "houk": 3, "houm": 1 },
-								},
+								// 12.7cm Model D K2 or K3 +3, and 450 +4
+								flags: [ "twin127SmallGunMountModelDKaiStars3", "type13AirRadarKaiLateModelStars4" ],
+								single: { "houg": 1, "tyku": 4, "houk": 3, "houm": 1 },
 							},
 						],
 					},
@@ -16358,11 +16343,14 @@
 						multiple: { "raig": 1 },
 					},
 					{
-						// The game needs 526 at these stars, then counts 525 too (here 525 counts also when 526 has less stars)
+						// Needs 526 at these stars, then counts 525 at these stars too
 						stypes: [13, 14],
 						minStars: 2,
 						distinctGears: [525, 526],
-						multiple: { "houg": 1 },
+						synergy: {
+							flags: [ "specialType4AmphibiousTankKaiStars2" ],
+							multiple: { "houg": 1 },
+						},
 					},
 					{
 						stypes: [13, 14],
@@ -16373,7 +16361,10 @@
 						stypes: [13, 14],
 						minStars: 4,
 						distinctGears: [525, 526],
-						multiple: { "raig": 1 },
+						synergy: {
+							flags: [ "specialType4AmphibiousTankKaiStars4" ],
+							multiple: { "raig": 1 },
+						},
 					},
 					{
 						stypes: [13, 14],
@@ -16384,7 +16375,10 @@
 						stypes: [13, 14],
 						minStars: 8,
 						distinctGears: [525, 526],
-						multiple: { "houg": 1 },
+						synergy: {
+							flags: [ "specialType4AmphibiousTankKaiStars8" ],
+							multiple: { "houg": 1 },
+						},
 					},
 					{
 						stypes: [13, 14],
