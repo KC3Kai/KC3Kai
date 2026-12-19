@@ -23,7 +23,10 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 
 - export list:
 
-	- allExpedIds: a list of [1..40] for doing maping or "forEach"-ing
+	- allExpedIds: a list of all expedition ids known by helpers library,
+		eg: [1..46, 100..105, 110..115, ..] for doing maping or "forEach"-ing
+	- getExpedInfo(eId): basic information of an expedition found by its id,
+		such as display name (eg: "A1"), world, time, cost percents and resource income.
 	- enumFromTo(from,to,step=1): generate a list: [from,from+step .. to]
 	- saturate(v,min,max): limit v in range of min..max
 	- generateRandomConfig(): generate random ExpedConfig,
@@ -127,6 +130,7 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 	let ExpedSType = PS["KanColle.Expedition.New.SType"];
 	let ExpedCostModel = PS["KanColle.Expedition.New.CostModel"];
 	let ExpedMinCompo = PS["KanColle.Expedition.New.MinCompo"];
+	let ExpedIncomeBase = PS["KanColle.Expedition.IncomeBase"];
 	let Maybe = PS["Data.Maybe"];
 	let PartialUnsafe = PS["Partial.Unsafe"];
 	// for reducing verbosity when using "fromJust"
@@ -152,7 +156,46 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 		return Math.max(Math.min(v,max),min);
 	}
 
-	let allExpedIds = Object.freeze( enumFromTo(1,40) );
+	// All expeditions known by helpers library, includes these added later, eg: 41~, 100~ (A1~), 110~ (B1~)
+	let expedInfoTable = {};
+	ExpedInfo.expedInfoTable.forEach( info => { expedInfoTable[info.id] = info; } );
+	let allExpedIds = Object.freeze( ExpedInfo.expedInfoTable.map( info => info.id ) );
+
+	// `ExpedInfo.getInformation` finds expedition by array index, which no longer works since id 41,
+	// and resources of that table are not updated, so IncomeBase is used instead, the same with panel's.
+	function getExpedInfo(eId) {
+		let info = expedInfoTable[eId];
+		if (!info)
+			throw "getExpedInfo: Unknown expedition: " + eId;
+		let rawInfo = ExpedInfo.findRawInfo(eId);
+		return {
+			id: info.id,
+			// no leading zero like "01", to be the same with expedition id shown before
+			name: info.displayName.replace(/^0+(?=\d)/, ""),
+			world: rawInfo.api_maparea_id,
+			monthly: rawInfo.api_reset_type === 1,
+			timeInMin: info.timeInMin,
+			fuelCostPercent: info.fuelCostPercent,
+			ammoCostPercent: info.ammoCostPercent,
+			sampleFleet: rawInfo.api_sample_fleet,
+			winItems: [rawInfo.api_win_item1, rawInfo.api_win_item2],
+			resource: ExpedIncomeBase.getExpeditionIncomeBase(eId)
+		};
+	}
+
+	// Minimal compositions and the cost model of helpers library only cover expeditions 1~40,
+	// for the others, sample fleet of master data is used as the composition.
+	let hasMinCompo = eId => eId >= 1 && eId <= 40;
+	// From ship type id of master data to ship type of cost model
+	let sampleFleetSTypes = {
+		1: "DE", 2: "DD", 3: "CL", 4: "CL", 5: "CA", 6: "CA", 7: "CVLike", 8: "BB", 9: "BB", 10: "BBV",
+		11: "CVLike", 13: "SSLike", 14: "SSLike", 16: "AV", 18: "CVLike", 20: "AS", 21: "CT"
+	};
+	// Max cost of ship types not supported by the cost model: common DE, Kongou-class
+	let extraMaxCosts = {
+		"DE": { fuel: 10, ammo: 10 },
+		"BB": { fuel: 80, ammo: 110 }
+	};
 
 	function genModStandard() {
 		return {
@@ -221,8 +264,7 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 	function generateRecommendedConfig() {
 		let config = {};
 		allExpedIds.map(function(eId) {
-			let resourceInfo = ExpedInfo.getInformation( eId ).resource;
-			let masterInfo = KC3Master._raw.mission[eId];
+			let resourceInfo = getExpedInfo( eId ).resource;
 			// allow bauxite to weight more
 			let score = resourceInfo.fuel +
 				resourceInfo.ammo +
@@ -251,9 +293,9 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 	function asyncGenerateConfigFromHistory( onSuccess, baseConfig ) {
 		let config = {};
 		let expedIds = allExpedIds;
-		// "completedFlag[eId-1] = true" means querying for "eId" is done.
+		// "completedFlag[idx] = true" means querying for "expedIds[idx]" is done.
 		let completedFlag = expedIds.map( () => false );
-		expedIds.map( function(eId) {
+		expedIds.map( function(eId, idx) {
 			// query for most recent 5 records of the current user.
 			KC3Database.con.expedition
 				.where("mission").equals(eId)
@@ -262,7 +304,7 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 				.limit(5)
 				.toArray(function(xs) {
 					if (xs.length === 0) {
-						completedFlag[eId-1] = true;
+						completedFlag[idx] = true;
 					} else {
 						let gsCount = xs.filter( x => x.data.api_clear_result === 2).length;
 						// require great success if over half of the past 5 expeds are GS
@@ -293,9 +335,8 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 
 						let shipCountsFromHist = xs.map( countShips );
 						let shipCount = saturate( Math.max.apply(undefined,shipCountsFromHist) , 1, 6);
-						let minCompo = ExpedMinCompo.getMinimumComposition(eId);
 						// we don't need to enforce ship count if it's already the minimal requirement
-						if (shipCount <= minCompo.length)
+						if (shipCount <= getMinimumShipCount(eId))
 							shipCount = false;
 
 						config[eId] = {
@@ -310,7 +351,7 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 								count: shipCount === false ? 0 : shipCount
 							}
 						};
-						completedFlag[eId-1] = true;
+						completedFlag[idx] = true;
 					}
 
 					if (completedFlag.some( x => x === false ))
@@ -325,7 +366,14 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 		if (!localStorage.expedConfig || localStorage.expedConfig === "{}")
 			return requireDefault ? generateNormalConfig() : false;
 		try {
-			return JSON.parse( localStorage.expedConfig );
+			let config = JSON.parse( localStorage.expedConfig );
+			// expeditions added later are not in the config saved by old versions
+			let normalConfig = generateNormalConfig();
+			allExpedIds.forEach( function(eId) {
+				if (!config[eId])
+					config[eId] = normalConfig[eId];
+			});
+			return config;
 		} catch (e) {
 			console.error("Error while parsing localStorage.expedConfig", e);
 			throw e;
@@ -372,8 +420,52 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 		}, {ammo: 0, fuel: 0});
 	}
 
+	function getMinimumShipCount(eId) {
+		return hasMinCompo(eId) ?
+			ExpedMinCompo.getMinimumComposition(eId).length :
+			getExpedInfo(eId).sampleFleet.filter( stype => stype > 0 ).length;
+	}
+
+	// like `ExpedCostModel.calcFleetMaxCost`, but composition is from the sample fleet,
+	// in which there are ship types not supported by the cost model.
+	function calcSampleFleetMaxCost(cost,eId) {
+		let compo = getExpedInfo(eId).sampleFleet
+			.filter( stype => stype > 0 )
+			.map( stype => sampleFleetSTypes[stype] || "DD" );
+		if (cost.wildcard !== false) {
+			let wildcard = cost.wildcard === "SS" ? "SSLike" : "DD";
+			while (compo.length < cost.count)
+				compo.push( wildcard );
+		}
+		let counts = {};
+		compo.forEach( stype => { counts[stype] = (counts[stype] || 0) + 1; } );
+		let fleetMaxCost = [];
+		Object.keys(counts).forEach( function(stype) {
+			if (extraMaxCosts[stype]) {
+				for (let i = 0; i < counts[stype]; i++)
+					fleetMaxCost.push( extraMaxCosts[stype] );
+				return;
+			}
+			let maxCost = ExpedCostModel.normalCostModel(ExpedSType[stype].value)(counts[stype]);
+			if (! Maybe.isJust(maxCost))
+				throw "Cost model fails to compute a cost for current fleet composition";
+			fleetMaxCost.push.apply( fleetMaxCost, fromJust(maxCost) );
+		});
+		return fleetMaxCost;
+	}
+
 	function computeActualCost(cost,eId) {
-		if (cost.type === "costmodel") {
+		if (cost.type === "costmodel" && !hasMinCompo(eId)) {
+			if (cost.wildcard !== false && cost.wildcard !== "DD" && cost.wildcard !== "SS")
+				throw "Invalid wildcard in cost";
+			let info = getExpedInfo(eId);
+			return mergeExpedCost( calcSampleFleetMaxCost(cost,eId).map( function(x) {
+				return {
+					fuel: Math.floor( info.fuelCostPercent * x.fuel ),
+					ammo: Math.floor( info.ammoCostPercent * x.ammo )
+				};
+			}) );
+		} else if (cost.type === "costmodel") {
 			let minCompo = ExpedMinCompo.getMinimumComposition(eId);
 			let stype =
 				/* when wildcard is not used, count must be 0 so
@@ -389,7 +481,7 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 				throw stype;
 			let actualCompo =
 				ExpedMinCompo.concretizeComposition(cost.count)(stype)(minCompo);
-			let info = ExpedInfo.getInformation(eId);
+			let info = getExpedInfo(eId);
 			let costModel = ExpedCostModel.normalCostModel;
 			let fleetMaxCost = ExpedCostModel.calcFleetMaxCost(costModel)(actualCompo);
 			if (! Maybe.isJust(fleetMaxCost)) {
@@ -424,7 +516,7 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 	function computeNetIncome(config, eId) {
 		let numModifier = modifierToNumber( config.modifier );
 		let actualCost = computeActualCost(config.cost, eId);
-		let basicIncome = ExpedInfo.getInformation( eId ).resource;
+		let basicIncome = getExpedInfo( eId ).resource;
 		let grossIncome = tranformIncome( v => Math.floor(v*numModifier) )(basicIncome);
 		return {
 			fuel: grossIncome.fuel - actualCost.fuel,
@@ -440,6 +532,7 @@ Expedition: Expedition information, income estimation, scoring and utils for Exp
 		enumFromTo,
 		saturate,
 		allExpedIds,
+		getExpedInfo,
 
 		generateRandomConfig,
 		generateNormalConfig,
