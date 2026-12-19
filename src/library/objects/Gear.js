@@ -93,27 +93,27 @@ KC3改 Equipment Object
 				}
 			});
 		}
-		const addupStarsDistribution = (bonusDefs) => {
-			if(Array.isArray(bonusDefs.starsDist)) {
-				bonusDefs.starsDist[gear.stars || 0] = 1 + (bonusDefs.starsDist[gear.stars || 0] || 0);
-			}
+		/**
+		 * Add this gear to the count and the stars distribution of a bonus definition.
+		 * The definitions have no count and starsDist, so they are created here.
+		 * @param {Object} bonusDefs - definition of a gear id, t2_ or t3_ key
+		 */
+		const addupGearCount = (bonusDefs) => {
+			bonusDefs.count = (bonusDefs.count || 0) + 1;
+			bonusDefs.starsDist = bonusDefs.starsDist || [];
+			bonusDefs.starsDist[gear.stars || 0] = 1 + (bonusDefs.starsDist[gear.stars || 0] || 0);
 		};
 		const bonusDefs = bonusGears[gear.masterId];
 		if(bonusDefs) {
-			if(bonusDefs.count >= 0) bonusDefs.count += 1;
-			addupStarsDistribution(bonusDefs);
+			addupGearCount(bonusDefs);
 		}
 		const type2Key = "t2_" + gearTypes[2];
 		const type3Key = "t3_" + gearTypes[3];
 		if(gearTypes.length && bonusGears[type2Key]) {
-			const bonusDefs = bonusGears[type2Key];
-			if(bonusDefs.count >= 0) bonusDefs.count += 1;
-			addupStarsDistribution(bonusDefs);
+			addupGearCount(bonusGears[type2Key]);
 		}
 		if(gearTypes.length && bonusGears[type3Key]) {
-			const bonusDefs = bonusGears[type3Key];
-			if(bonusDefs.count >= 0) bonusDefs.count += 1;
-			addupStarsDistribution(bonusDefs);
+			addupGearCount(bonusGears[type3Key]);
 		}
 	};
 
@@ -167,7 +167,7 @@ KC3改 Equipment Object
 				let reqMinCount = gearCount;
 				if(Array.isArray(bonusDef.distinctGears)) {
 					reqMinCount = bonusDef.distinctGears.reduce(
-						(acc, id) => (acc + (bonusGears[id] || {}).count || 0), 0
+						(acc, id) => acc + ((bonusGears[id] || {}).count || 0), 0
 					);
 				}
 				if(reqMinCount < bonusDef.minCount) { return; }
