@@ -142,7 +142,10 @@ KC3改 Equipment Object
 			if(Array.isArray(bonusDef.stypes) && !bonusDef.stypes.includes(shipTypeId)) { return; }
 			if(Array.isArray(bonusDef.excludeStypes) && bonusDef.excludeStypes.includes(shipTypeId)) { return; }
 			if(Array.isArray(bonusDef.distinctGears)) {
-				const flagsKey = "countOnceIds" + bonusDef.distinctGears.join("_");
+				// Star and count bonus entries count apart from the base entry of the same gears
+				const flagsKey = "countOnceIds" + bonusDef.distinctGears.join("_")
+					+ (bonusDef.minStars ? "Stars" + bonusDef.minStars : "")
+					+ (bonusDef.minCount ? "Count" + bonusDef.minCount : "");
 				synergyGears[flagsKey] = (synergyGears[flagsKey] || 0) + 1;
 				if(synergyGears[flagsKey] > 1) { return; }
 			}

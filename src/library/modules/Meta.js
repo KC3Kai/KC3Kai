@@ -257,6 +257,7 @@ Provides access to data on built-in JSON files
 			"Germany": [47, 48, 55, 57, 63],
 			"France": [70, 79, 128, 129, 138, 139, 141],
 			"Norway": [133],
+			"Thailand": [137],
 			"Russia": [73, 81, 131],
 			"Japan": [
 				1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,

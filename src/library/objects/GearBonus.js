@@ -226,7 +226,7 @@
 					{
 						// Shoukaku K2/K2A, Zuikaku K2/K2A
 						ids: [461, 466, 462, 467],
-						multiple: { "houg": 1, "houk": 2, "houm": 1 },
+						multiple: { "houg": 2, "houk": 2, "houm": 1 },
 					},
 					{
 						// Akagi K2/K2E, Kaga K2/K2Go/K2E, Hiryuu K2, Souryuu K2
@@ -473,7 +473,7 @@
 					// totally +4 fp for Shoukaku K2 and K2A
 					{
 						ids: [461, 466],
-						single: { "houg": 1 },
+						single: { "houg": 2 },
 					},
 					{
 						// Hiryuu Kai San
@@ -618,11 +618,7 @@
 				byNation: {
 					"France": [
 						{
-							multiple: { "raig": 2, "houk": 1, "houm": 2 },
-							synergy: {
-								flags: [ "surfaceRadar" ],
-								multiple: { "raig": 1, "houm": 1 },
-							},
+							multiple: { "raig": 2, "houm": 1 },
 						},
 						{
 							minStars: 7,
@@ -645,17 +641,29 @@
 				byClass: {
 					// La Galissonnière Class
 					"128": {
-						multiple: { "raig": 2, "houk": 1 },
+						multiple: { "raig": 2, "houk": 2, "houm": 1 },
+						synergy: {
+							flags: [ "surfaceRadar" ],
+							multiple: { "raig": 1, "houm": 1 },
+						},
 					},
 					// Algérie Class
 					"138": 128,
 					// Mogador Class
 					"129": {
-						multiple: { "raig": 1, "houk": 1 },
+						multiple: { "raig": 1, "houk": 2, "houm": 1 },
+						synergy: {
+							flags: [ "surfaceRadar" ],
+							multiple: { "raig": 1, "houm": 1 },
+						},
 					},
 					// Aigle Class
 					"139": {
-						multiple: { "raig": 3, "houk": 1 },
+						multiple: { "raig": 3, "houk": 2, "houm": 1 },
+						synergy: {
+							flags: [ "surfaceRadar" ],
+							multiple: { "raig": 1, "houm": 1 },
+						},
 					},
 				},
 			},
@@ -665,27 +673,35 @@
 				starsDist: [],
 				byNation: {
 					"France": {
-						multiple: { "raig": 3, "houm": 2 },
-						synergy: {
-							flags: [ "surfaceRadar" ],
-							multiple: { "raig": 1, "houm": 1 },
-						},
+						multiple: { "raig": 2, "houm": 1 },
 					},
 				},
 				byClass: {
 					// La Galissonnière Class
 					"128": {
-						multiple: { "raig": 2, "houk": 1 },
+						multiple: { "raig": 3, "houk": 1, "houm": 1 },
+						synergy: {
+							flags: [ "surfaceRadar" ],
+							multiple: { "raig": 1, "houm": 1 },
+						},
 					},
 					// Algérie Class
 					"138": 128,
 					// Mogador Class
 					"129": {
-						multiple: { "raig": 3, "houk": 1 },
+						multiple: { "raig": 4, "houk": 1, "houm": 1 },
+						synergy: {
+							flags: [ "surfaceRadar" ],
+							multiple: { "raig": 1, "houm": 1 },
+						},
 					},
 					// Aigle Class
 					"139": {
-						multiple: { "raig": 1, "houk": 1 },
+						multiple: { "raig": 2, "houk": 1, "houm": 1 },
+						synergy: {
+							flags: [ "surfaceRadar" ],
+							multiple: { "raig": 1, "houm": 1 },
+						},
 					},
 				},
 				byShip: {
@@ -1254,18 +1270,18 @@
 						minStars: 1,
 						multiple: { "houk": 1 },
 					},
-					{
-						origins: [521, 522, 534],
-						minStars: 2,
-						multiple: { "tais": 1 },
-					},
+
 					{
 						origins: [521, 522, 534],
 						minStars: 3,
 						multiple: { "houm": 1 },
 					},
+					// For all ships can equip it
 					{
-						origins: [521, 522, 534],
+						minStars: 2,
+						multiple: { "tais": 1 },
+					},
+					{
 						minStars: 4,
 						multiple: { "houk": 1 },
 					},
@@ -1274,7 +1290,6 @@
 			// Ju 87C Kai Ni (w/ KMX / Skilled)
 			"306": {
 				count: 0,
-				starsDist: [],
 				byClass: {
 					// Graf Zeppelin Class
 					"63": {
@@ -1293,27 +1308,7 @@
 						ids: [534, 381, 536],
 						multiple: { "tais": 2, "houk": 1 },
 					},
-					{
-						// Taiyou (incl Kasugamaru), Unyou (incl Yawatamaru), Shinyou
-						origins: [521, 522, 534],
-						minStars: 1,
-						multiple: { "houk": 1 },
-					},
-					{
-						origins: [521, 522, 534],
-						minStars: 2,
-						multiple: { "tais": 1 },
-					},
-					{
-						origins: [521, 522, 534],
-						minStars: 3,
-						multiple: { "houm": 1 },
-					},
-					{
-						origins: [521, 522, 534],
-						minStars: 4,
-						multiple: { "houk": 1 },
-					},
+					// No star bonuses: main.js counts only the stars of [305]
 				],
 			},
 			// Type 0 Fighter Model 64 (Two-seat w/ KMX)
@@ -1790,6 +1785,7 @@
 			// Type 0 Fighter Model 62 (Night Fighter-bomber)
 			"557": {
 				count: 0,
+				starsDist: [],
 				byShip: [
 					{
 						// Hiyou, Junyou, Chitose, Chiyoda, Zuihou
@@ -1847,6 +1843,7 @@
 			// Type 0 Fighter Model 62 (Skilled / Night Fighter-bomber)
 			"558": {
 				count: 0,
+				starsDist: [],
 				byShip: [
 					{
 						// Hiyou, Junyou, Chitose, Chiyoda, Zuihou
@@ -2264,48 +2261,12 @@
 				count: 0,
 				starsDist: [],
 				byNation: {
-					"UnitedStates": [
-						{
-							multiple: { "houg": 1, "saku": 1 },
-						},
-						{
-							minStars: 7,
-							multiple: { "houm": 1 },
-						},
-						{
-							minStars: 8,
-							multiple: { "tyku": 1 },
-						},
-						{
-							minStars: 9,
-							multiple: { "houk": 1 },
-						},
-						{
-							minStars: 10,
-							multiple: { "houg": 1 },
-						},
-					],
-					"UnitedKingdom": [
-						{
-							multiple: { "saku": 1 },
-						},
-						{
-							minStars: 7,
-							multiple: { "houm": 1 },
-						},
-						{
-							minStars: 8,
-							multiple: { "tyku": 1 },
-						},
-						{
-							minStars: 9,
-							multiple: { "houk": 1 },
-						},
-						{
-							minStars: 10,
-							multiple: { "houg": 1 },
-						},
-					],
+					"UnitedStates": {
+						multiple: { "houg": 1, "saku": 1 },
+					},
+					"UnitedKingdom": {
+						multiple: { "saku": 1 },
+					},
 				},
 				byShip: [
 					{
@@ -2317,6 +2278,23 @@
 						// Saratoga
 						origins: [433],
 						multiple: { "houk": 1, "houm": 1, "saku": 1 },
+					},
+					// For all ships can equip it
+					{
+						minStars: 7,
+						multiple: { "houm": 1 },
+					},
+					{
+						minStars: 8,
+						multiple: { "tyku": 1 },
+					},
+					{
+						minStars: 9,
+						multiple: { "houk": 1 },
+					},
+					{
+						minStars: 10,
+						multiple: { "houg": 1 },
 					},
 				],
 			},
@@ -2455,6 +2433,7 @@
 			// PL101 (Bomb-carrying)
 			"586": {
 				count: 0,
+				starsDist: [],
 				byNation: {
 					"France": [
 						{
@@ -2502,11 +2481,18 @@
 						},
 					],
 				},
-				byShip: {
-					// Béarn Kai+
-					ids: [1060, 1061],
-					multiple: { "houg": 1, "houk": 1, "houm": 1 },
-				},
+				byShip: [
+					{
+						// Béarn Kai+
+						ids: [1060, 1061],
+						multiple: { "houg": 1, "houk": 1, "houm": 1 },
+					},
+					{
+						// For all ships can equip it
+						minStars: 6,
+						multiple: { "houg": 1, "tyku": 1, "houk": 1, "houm": 1 },
+					},
+				],
 			},
 			// V-156F (SB2U Export Model)
 			"587": {
@@ -3127,7 +3113,7 @@
 				byClass: {
 					// Illustrious Class
 					"112": {
-						multiple: { "houg": 2, "tyku": 3, "houk": 5 },
+						multiple: { "houg": 1, "tyku": 1, "houk": 2 },
 					},
 				},
 				byNation: {
@@ -3145,7 +3131,7 @@
 				byClass: {
 					// Illustrious Class
 					"112": {
-						multiple: { "houg": 2, "tyku": 3, "houk": 5 },
+						multiple: { "houg": 1, "tyku": 1, "houk": 2 },
 					},
 				},
 				byNation: {
@@ -3250,7 +3236,7 @@
 						},
 						{
 							minStars: 10,
-							multiple: { "houg": 1, "tyku": 1, "houk": 1, "houm": 1 },
+							multiple: { "houg": 1, "tyku": 1, "houk": 2, "houm": 1 },
 						},
 					],
 				},
@@ -3881,17 +3867,17 @@
 					"70": {
 						multiple: { "houg": 3, "houk": 2, "saku": 2 },
 					},
-					// Richelieu Kai
-					"79": {
-						remodel: 1,
-						multiple: { "houg": 1, "houk": 2, "saku": 2 },
-					},
 					// Mizuho Class
 					"62": {
 						multiple: { "houk": 1, "saku": 2 },
 					},
 					// Kamoi Class
 					"72": "62",
+				},
+				byShip: {
+					// Richelieu Kai, Richelieu Deux
+					ids: [392, 969],
+					multiple: { "houg": 1, "houk": 2, "saku": 2 },
 				},
 			},
 			// Swordfish (Seaplane Model)
@@ -4297,7 +4283,7 @@
 					{
 						// Mikuma Kai Ni Toku
 						ids: [507],
-						multiple: { "houg": 3, "houk": 2, "saku": 2 },
+						multiple: { "houg": 3, "houk": 1, "saku": 2 },
 					},
 					{
 						// Mikuma Kai Ni Toku
@@ -4380,7 +4366,7 @@
 					{
 						// Mikuma Kai Ni Toku, stacked with [118] Shiun's bonuses
 						ids: [507],
-						multiple: { "houg": 6, "tyku": 1, "houk": 4, "saku": 4, "houm": 3 },
+						multiple: { "houg": 6, "tyku": 1, "houk": 3, "saku": 4, "houm": 3 },
 					},
 					{
 						ids: [507],
@@ -4476,7 +4462,7 @@
 					{
 						// Yura K2, Abukuma K2, Kinu K2, Mogami K2, Mikuma K2+
 						ids: [488, 200, 487, 501, 502, 507],
-						multiple: { "houg": 1, "houm": 1, "houk": 1 },
+						multiple: { "houg": 1, "houm": 1, "houk": 1, "saku": 1 },
 					},
 					{
 						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
@@ -4486,7 +4472,7 @@
 					{
 						// Nisshin, Chitose, Chiyoda, Akitsushima
 						origins: [581, 102, 103, 445],
-						multiple: { "houg": 1, "houm": 1,  "tyku": 2, "houk": 2, "saku": 1 },
+						multiple: { "houg": 1, "houm": 1,  "tyku": 2, "houk": 2, "saku": 2 },
 					},
 					{
 						// Mizuho, Kamoi
@@ -4545,7 +4531,7 @@
 					{
 						// All SSV
 						stypes: [14],
-						multiple: { "raig": 3, "baku": 2, "houk": 6, "houm": 2 },
+						multiple: { "raig": 3, "baku": 2, "houk": 6, "saku": 4, "houm": 2 },
 					},
 					{
 						stypes: [14],
@@ -4635,9 +4621,8 @@
 							multiple: { "houk": 1 },
 						},
 						{
-							// ev+1 from 536/537 gun
 							minStars: 7,
-							multiple: { "houm": 1, "houk": 1 },
+							multiple: { "houm": 1 },
 						},
 						{
 							minStars: 8,
@@ -4645,8 +4630,7 @@
 						},
 						{
 							minStars: 9,
-							// acc+1 from 536/537 gun
-							multiple: { "houk": 1, "houm": 1 },
+							multiple: { "houk": 1 },
 						},
 						{
 							minStars: 10,
@@ -4657,7 +4641,7 @@
 				byClass: {
 					// Richelieu Class
 					"79": {
-						multiple: { "houg": 2, "houm": 1 },
+						multiple: { "houg": 2 },
 					},
 					// Commandant Teste Class
 					"70": {
@@ -4681,7 +4665,8 @@
 				byClass: {
 					// Nelson Class
 					"88": {
-						single: { "houg": 4, "houk": 2, "saku": 3, "houm": 2 },
+						single: { "houg": 4, "houk": 2 },
+						multiple: { "saku": 3, "houm": 2 },
 					},
 				},
 			},
@@ -5164,8 +5149,8 @@
 						},
 					},
 					{
-						// extra +1 aa for Kongou K2
-						ids: [149],
+						// extra +1 aa for Kongou K2/K2C
+						ids: [149, 591],
 						multiple: { "tyku": 1 },
 					},
 					{
@@ -5274,8 +5259,8 @@
 						multiple: { "houg": 5, "tyku": 4 },
 					},
 					{
-						// total +2 aa for Haruna K2, +1 aa for Kirishima K2C
-						ids: [151, 694],
+						// total +2 aa for Haruna K2, +1 aa for Hiei K2C, Kirishima K2C
+						ids: [151, 592, 694],
 						multiple: { "tyku": 1 },
 					},
 					{
@@ -5362,7 +5347,7 @@
 					{
 						ids: [593, 954],
 						minStars: 10,
-						multiple: { "houk": 1 },
+						multiple: { "tyku": 1 },
 					},
 					{
 						// by stars for Haruna K2, Kongou K2C
@@ -5796,20 +5781,20 @@
 						},
 					},
 					{
-						// Hiei K2C
-						ids: [592],
+						// Hiei K2C, Kirishima K2C
+						ids: [592, 694],
 						minCount: 2,
 						single: { "houm": 2 },
 					},
 					{
-						// Hiei K2C
-						ids: [592],
+						// Hiei K2C, Kirishima K2C
+						ids: [592, 694],
 						minCount: 3,
 						single: { "houm": 2 },
 					},
 					{
-						// Hiei K2C
-						ids: [592],
+						// Hiei K2C, Kirishima K2C
+						ids: [592, 694],
 						minCount: 4,
 						single: { "houm": 2 },
 					},
@@ -5820,44 +5805,44 @@
 						single: { "houg": 3 },
 					},
 					{
-						// Hiei K2C
-						ids: [592],
+						// Hiei K2C, Kirishima K2C
+						ids: [592, 694],
 						minStars: 2,
 						multiple: { "houm": 1 },
 					},
 					{
-						// Hiei K2C
-						ids: [592],
+						// Hiei K2C, Kirishima K2C
+						ids: [592, 694],
 						minStars: 4,
 						multiple: { "houg": 1 },
 					},
 					{
-						// Hiei K2C
-						ids: [592],
+						// Hiei K2C, Kirishima K2C
+						ids: [592, 694],
 						minStars: 6,
 						multiple: { "souk": 1 },
 					},
 					{
-						// Hiei K2C
-						ids: [592],
+						// Hiei K2C, Kirishima K2C
+						ids: [592, 694],
 						minStars: 7,
 						multiple: { "houm": 1 },
 					},
 					{
-						// Hiei K2C
-						ids: [592],
+						// Hiei K2C, Kirishima K2C
+						ids: [592, 694],
 						minStars: 8,
 						multiple: { "houg": 1 },
 					},
 					{
-						// Hiei K2C
-						ids: [592],
+						// Hiei K2C, Kirishima K2C
+						ids: [592, 694],
 						minStars: 9,
 						multiple: { "souk": 1 },
 					},
 					{
-						// Hiei K2C
-						ids: [592],
+						// Hiei K2C, Kirishima K2C
+						ids: [592, 694],
 						minStars: 10,
 						multiple: { "houm": 1 },
 					},
@@ -5983,7 +5968,7 @@
 					},
 					{
 						// Kongou K2C, Hiei K2C, Haruna K2/K2B
-						ids: [591, 592, 593, 954],
+						ids: [591, 592, 593, 954, 694],
 						minCount: 2,
 						single: { "houm": 1 },
 					},
@@ -6169,6 +6154,7 @@
 								single: { "houg": 2, "houm": 2 },
 								byStars: {
 									gearId: 465,
+									multiple: true,
 									"4": { "houm": 1 },
 								},
 							},
@@ -6196,12 +6182,12 @@
 						synergy: {
 							flags: [ "rangefinderKaiAirRadar" ],
 							single: { "houk": 2, "houm": 1 },
+							byStars: {
+								gearId: 465,
+								multiple: true,
+								"5": { "houm": 1 },
+							},
 						},
-					},
-					{
-						ids: [916],
-						minStars: 5,
-						multiple: { "houm": 1 },
 					},
 				],
 			},
@@ -6269,6 +6255,7 @@
 			// 14inch/45 Triple Gun Mount
 			"508": {
 				count: 0,
+				starsDist: [],
 				byNation: {
 					"UnitedStates": {
 						stypes: [8, 9, 10],
@@ -6296,6 +6283,21 @@
 						multiple: { "houg": 1, "houk": 1, "houm": 1 },
 					},
 				},
+				byShip: [
+					// For any ship can equip it
+					{
+						minStars: 3,
+						multiple: { "houg": 1 },
+					},
+					{
+						minStars: 6,
+						multiple: { "souk": 1 },
+					},
+					{
+						minStars: 9,
+						multiple: { "houm": 1 },
+					},
+				],
 			},
 			// 16inch Mk.I Triple Gun Mount
 			"298": {
@@ -6352,8 +6354,8 @@
 				},
 				byShip: [
 					{
-						// Kongou K2C, Hiei K2C
-						ids: [591, 592],
+						// Kongou K2C, Hiei K2C, Kirishima K2C
+						ids: [591, 592, 694],
 						multiple: { "houg": 2, "souk": 1, "houk": -2 },
 					},
 					{
@@ -6385,8 +6387,8 @@
 				},
 				byShip: [
 					{
-						// Kongou K2C, Hiei K2C
-						ids: [591, 592],
+						// Kongou K2C, Hiei K2C, Kirishima K2C
+						ids: [591, 592, 694],
 						multiple: { "houg": 2, "souk": 1, "houk": -2 },
 					},
 					{
@@ -6410,7 +6412,8 @@
 							multiple: { "houg": 1 },
 						},
 						{
-							remodel: 1,
+							// Nelson Kai
+							ids: [576],
 							multiple: { "houg": 1 },
 						},
 					],
@@ -6447,7 +6450,8 @@
 							multiple: { "houg": 1 },
 						},
 						{
-							remodel: 1,
+							// Nelson Kai
+							ids: [576],
 							multiple: { "houg": 1 },
 						},
 					],
@@ -6484,7 +6488,8 @@
 							multiple: { "houg": 1 },
 						},
 						{
-							remodel: 1,
+							// Nelson Kai
+							ids: [576],
 							multiple: { "houg": 1 },
 						},
 					],
@@ -6663,11 +6668,12 @@
 							minStars: 9,
 							multiple: { "houm": 1 },
 						},
-						{
-							minStars: 10,
-							multiple: { "houg": 1 },
-						},
 					],
+				},
+				byShip: {
+					// For all ships can equip it
+					minStars: 10,
+					multiple: { "houg": 1 },
 				},
 			},
 			// 305mm/46 Twin Gun Mount
@@ -7170,13 +7176,15 @@
 							multiple: { "houg": 2, "houm": 1 },
 						},
 						{
+							// once for 536 and 537 at +1 or more
 							minStars: 1,
+							distinctGears: [536, 537],
 							synergy: {
 								flags: [ "frenchNightReconKai" ],
 								byStars: {
 									gearId: 538,
-									isMultiple: true,
-									"1": { "houk": 1 },
+									multiple: true,
+									"7": { "houk": 1 },
 									"9": { "houm": 1 },
 								},
 							},
@@ -7234,13 +7242,15 @@
 							multiple: { "houg": 2, "houm": 1 },
 						},
 						{
+							// once for 536 and 537 at +1 or more
 							minStars: 1,
+							distinctGears: [536, 537],
 							synergy: {
 								flags: [ "frenchNightReconKai" ],
 								byStars: {
 									gearId: 538,
-									isMultiple: true,
-									"1": { "houk": 1 },
+									multiple: true,
+									"7": { "houk": 1 },
 									"9": { "houm": 1 },
 								},
 							},
@@ -7384,7 +7394,7 @@
 					// Yuubari Class
 					"34": [
 						{
-							multiple: { "houg": 3, "tyku": 2, "tais": 1, "houk": 1 },
+							multiple: { "houg": 3, "tyku": 2, "tais": 1, "houk": 2 },
 						},
 						{
 							minStars: 10,
@@ -7409,7 +7419,7 @@
 					// Katori Class
 					"56": [
 						{
-							multiple: { "houg": 3, "tyku": 1, "tais": 1, "houk": 1 },
+							multiple: { "houg": 3, "tyku": 1, "tais": 1, "houk": 2 },
 						},
 						{
 							minStars: 10,
@@ -7852,6 +7862,7 @@
 			// 152mm/55 Triple Rapid Fire Gun Mount Kai
 			"341": {
 				count: 0,
+				starsDist: [],
 				byClass: {
 					// Duca degli Abruzzi Class
 					"92": {
@@ -7861,6 +7872,11 @@
 					"89": {
 						multiple: { "houg": 1, "tyku": 1, "houk": 1 },
 					},
+				},
+				byShip: {
+					// For all ships can equip it
+					minStars: 10,
+					multiple: { "houm": 1 },
 				},
 			},
 			// 65mm/64 Single Rapid Fire Gun Mount Kai
@@ -8358,21 +8374,21 @@
 			"584": {
 				count: 0,
 				starsDist: [],
-				byNation: [
-					{
-						"Sweden": {
+				byNation: {
+					"Sweden": [
+						{
 							multiple: { "houg": 1, "houk": 1, "houm": 1 },
 						},
-					},
-					{
-						minStars: 7,
-						multiple: { "houk": 1 },
-					},
-					{
-						minStars: 9,
-						multiple: { "tais": 1 },
-					},
-				],
+						{
+							minStars: 7,
+							multiple: { "houk": 1 },
+						},
+						{
+							minStars: 9,
+							multiple: { "tais": 1 },
+						},
+					],
+				},
 				byClass: {
 					// Visby Class
 					"140": {
@@ -8452,21 +8468,16 @@
 			// GFCS Mk.37 + 5inch Twin Dual-purpose Gun Mount (Concentrated Deployment)
 			"363": {
 				count: 0,
+				byNation: {
+					"UnitedStates": {
+						multiple: { "tyku": 1, "houk": 1 },
+					},
+				},
 				byClass: {
 					// Atlanta Class
 					"99": {
-						multiple: { "houg": 1, "tyku": 3, "houk": 2 },
+						multiple: { "houg": 1, "tyku": 2, "houk": 1 },
 					},
-					// Colorado Class
-					"93": {
-						multiple: { "tyku": 1, "houk": 1 },
-					},
-					// Northampton Class
-					"95": "93",
-					// St. Louis Class
-					"106": "93",
-					// Brooklyn Class
-					"110": "93",
 					// Agano Class
 					"41": {
 						multiple: { "tyku": -1, "houk": -2 },
@@ -8586,6 +8597,7 @@
 			// SK + SG Radar
 			"279": {
 				count: 0,
+				starsDist: [],
 				byNation: {
 					"UnitedStates": [
 						{
@@ -8726,7 +8738,7 @@
 					// Kagerou Class K2
 					"30": {
 						remodel: 2,
-						excludes: [556, 557, 558, 559],
+						excludes: [556, 557, 558, 559, 755, 756],
 						multiple: { "raig": 2 },
 						countCap: 2,
 					},
@@ -8785,8 +8797,8 @@
 						multiple: { "raig": -1, "houk": -1 },
 					},
 					{
-						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 753, 756],
 						multiple: { "houg": 2, "raig": 4, "houk": 5, "houm": 1 },
 					},
 				],
@@ -8819,7 +8831,7 @@
 					},
 					{
 						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						multiple: { "houg": 3, "raig": 8, "houk": 7, "houm": 3 },
 						synergy: {
 							flags: [ "surfaceRadar" ],
@@ -8845,8 +8857,9 @@
 						multiple: { "houm": 1 },
 					},
 					{
+						// main.js gives +6 ev for each gear at +9 or more
 						minStars: 9,
-						multiple: { "houk": 1 },
+						multiple: { "houk": 6 },
 					},
 					{
 						minStars: 10,
@@ -8990,8 +9003,25 @@
 							countCap: 2,
 						},
 					],
-					// Shiratsuyu Class K2
-					"23": "18",
+					// Shiratsuyu Class K2, except Samidare Kai Ni Ho
+					"23": [
+						{
+							remodel: 2,
+							excludes: [757],
+							multiple: { "raig": 2, "houk": 1 },
+							distinctGears: [286, 577],
+							countCap: 2,
+						},
+						{
+							// +1 fp if stars +max
+							minStars: 10,
+							remodel: 2,
+							excludes: [757],
+							multiple: { "houg": 1 },
+							distinctGears: [286, 577],
+							countCap: 2,
+						},
+					],
 					// Yuugumo Class K2
 					"38": "18",
 					// Kagerou Class K2
@@ -8999,7 +9029,7 @@
 					"30": [
 						{
 							remodel: 2,
-							excludes: [556, 557, 558, 559],
+							excludes: [556, 557, 558, 559, 755, 756],
 							multiple: { "raig": 2, "houk": 1 },
 							distinctGears: [286, 577],
 							countCap: 2,
@@ -9008,7 +9038,7 @@
 							// +1 tp if stars >= +5
 							minStars: 5,
 							remodel: 2,
-							excludes: [556, 557, 558, 559],
+							excludes: [556, 557, 558, 559, 755, 756],
 							multiple: { "raig": 1 },
 							distinctGears: [286, 577],
 							countCap: 2,
@@ -9017,7 +9047,7 @@
 							// +1 fp if stars +max
 							minStars: 10,
 							remodel: 2,
-							excludes: [556, 557, 558, 559],
+							excludes: [556, 557, 558, 559, 755, 756],
 							multiple: { "houg": 1 },
 							distinctGears: [286, 577],
 							countCap: 2,
@@ -9043,17 +9073,20 @@
 					{
 						// All remodels of Matsu Class Take
 						origins: [642],
+						distinctGears: [286, 577],
 						single: { "raig": 7, "houk": 2 },
 					},
 					{
 						// extra +2 tp if stars >= +7
 						origins: [642],
+						distinctGears: [286, 577],
 						minStars: 7,
 						single: { "raig": 2 },
 					},
 					{
 						// extra +2 tp if stars +max
 						origins: [642],
+						distinctGears: [286, 577],
 						minStars: 10,
 						single: { "raig": 2 },
 					},
@@ -9126,8 +9159,25 @@
 							countCap: 2,
 						},
 					],
-					// Shiratsuyu Class K2
-					"23": "18",
+					// Shiratsuyu Class K2, except Samidare Kai Ni Ho
+					"23": [
+						{
+							remodel: 2,
+							excludes: [757],
+							multiple: { "raig": 2, "houk": 1 },
+							distinctGears: [286, 577],
+							countCap: 2,
+						},
+						{
+							// +1 fp if stars +max
+							minStars: 10,
+							remodel: 2,
+							excludes: [757],
+							multiple: { "houg": 1 },
+							distinctGears: [286, 577],
+							countCap: 2,
+						},
+					],
 					// Yuugumo Class K2
 					"38": "18",
 					// Kagerou Class K2
@@ -9135,7 +9185,7 @@
 					"30": [
 						{
 							remodel: 2,
-							excludes: [556, 557, 558, 559],
+							excludes: [556, 557, 558, 559, 755, 756],
 							multiple: { "raig": 2, "houk": 1 },
 							distinctGears: [286, 577],
 							countCap: 2,
@@ -9144,7 +9194,7 @@
 							// +1 tp if stars >= +5
 							minStars: 5,
 							remodel: 2,
-							excludes: [556, 557, 558, 559],
+							excludes: [556, 557, 558, 559, 755, 756],
 							multiple: { "raig": 1 },
 							distinctGears: [286, 577],
 							countCap: 2,
@@ -9153,7 +9203,7 @@
 							// +1 fp if stars +max
 							minStars: 10,
 							remodel: 2,
-							excludes: [556, 557, 558, 559],
+							excludes: [556, 557, 558, 559, 755, 756],
 							multiple: { "houg": 1 },
 							distinctGears: [286, 577],
 							countCap: 2,
@@ -9191,6 +9241,7 @@
 					{
 						// All remodels of Matsu Class Take
 						origins: [642],
+						distinctGears: [286, 577],
 						single: { "raig": 7, "houk": 2 },
 					},
 					{
@@ -9214,6 +9265,37 @@
 						synergy: {
 							flags: [ "surfaceRadar" ],
 							single: { "raig": 3, "houk": 2 },
+						},
+					},
+					{
+						// Nagatsuki K2 ho, Arashi K, Tokitsukaze K2
+						ids: [743, 755, 980],
+						multiple: { "raig": 1 },
+					},
+					{
+						ids: [743, 755, 756, 980],
+						minStars: 2,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [743, 755, 756, 980],
+						minStars: 4,
+						multiple: { "houm": 1 },
+					},
+					{
+						// Arashi K
+						ids: [755],
+						synergy: {
+							flags: [ "surfaceRadar" ],
+							multiple: { "houk": 1 },
+						},
+					},
+					{
+						// Hagikaze K
+						ids: [756],
+						synergy: {
+							flags: [ "surfaceRadar" ],
+							multiple: { "houk": 3 },
 						},
 					},
 					{
@@ -9432,6 +9514,11 @@
 						ids: [607],
 						multiple: { "raig": 1 },
 					},
+					{
+						// I-58 Kai Shou
+						ids: [754],
+						multiple: { "raig": 5 },
+					},
 					// For any ship
 					{
 						minStars: 8,
@@ -9532,6 +9619,7 @@
 			// Late Model Bow Torpedo Mount (4 tubes)
 			"457": {
 				count: 0,
+				starsDist: [],
 				byClass: {
 					// I-400 Class
 					"44": {
@@ -9546,11 +9634,36 @@
 					// I-47 Class
 					"103": "71",
 					// I-201, I-203
-					"109": {
-						distinctGears: [457, 461],
-						single: { "raig": 3, "houk": 3 },
-					},
+					"109": [
+						{
+							distinctGears: [457, 461],
+							single: { "houk": 5 },
+						},
+						{
+							multiple: { "raig": 4 },
+						},
+						{
+							minStars: 8,
+							multiple: { "raig": 1 },
+						},
+						{
+							minStars: 10,
+							multiple: { "houm": 1 },
+						},
+					],
 				},
+				byShip: [
+					{
+						// I-58 Kai Shou
+						ids: [754],
+						distinctGears: [457, 461],
+						single: { "houk": 4 },
+					},
+					{
+						ids: [754],
+						multiple: { "raig": 2 },
+					},
+				],
 			},
 			// Skilled Sonar Personnel + Late Model Bow Torpedo Mount (4 tubes)
 			"461": {
@@ -9613,7 +9726,10 @@
 					"109": [
 						{
 							distinctGears: [457, 461],
-							single: { "raig": 3, "houk": 3 },
+							single: { "houk": 5 },
+						},
+						{
+							multiple: { "raig": 4 },
 						},
 						{
 							minStars: 2,
@@ -9645,6 +9761,63 @@
 						},
 					],
 				},
+				byShip: [
+					{
+						// I-58 Kai Shou
+						ids: [754],
+						distinctGears: [457, 461],
+						single: { "houk": 4 },
+					},
+					{
+						ids: [754],
+						multiple: { "raig": 2 },
+					},
+					{
+						ids: [754],
+						minStars: 2,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 3,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 4,
+						multiple: { "raig": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 5,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 6,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 7,
+						multiple: { "raig": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 8,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 9,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 10,
+						multiple: { "raig": 1 },
+					},
+				],
 			},
 			// Late Model Radar & Passive Radiolocator + Snorkel Equipment
 			"458": {
@@ -9667,6 +9840,41 @@
 					},
 				},
 				byShip: [
+					{
+						// I-58 Kai Shou
+						ids: [754],
+						single: { "raig": 3, "houk": 5 },
+					},
+					{
+						ids: [754],
+						minStars: 4,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 6,
+						multiple: { "raig": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 7,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 8,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 9,
+						multiple: { "raig": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 10,
+						multiple: { "houm": 1 },
+					},
 					{
 						classes: [44, 71, 103, 109],
 						minStars: 4,
@@ -9732,6 +9940,11 @@
 						// I-47 Kai
 						ids: [607],
 						multiple: { "houk": 1 },
+					},
+					{
+						// I-58 Kai Shou
+						ids: [754],
+						multiple: { "houk": 5 },
 					},
 					{
 						// Any ship who can equip it will get synergy +3 tp, +2 ev
@@ -9804,6 +10017,7 @@
 			// Type D Kai Kouhyouteki
 			"364": {
 				count: 0,
+				starsDist: [],
 				byShip: [
 					{
 						// Yuubari K2T, Kitakami K3
@@ -9826,9 +10040,34 @@
 						multiple: { "raig": 1, "houk": -2 },
 					},
 					{
+						// I-58 Kai Shou
+						ids: [754],
+						single: { "houk": 3 },
+						multiple: { "raig": 3, "houk": -2 },
+					},
+					{
+						ids: [754],
+						minStars: 7,
+						multiple: { "raig": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 8,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 9,
+						multiple: { "houm": 1 },
+					},
+					{
+						ids: [754],
+						minStars: 10,
+						multiple: { "raig": 1 },
+					},
+					{
 						// All other ships who can equip it
-						stypes: [3, 4, 13, 14, 16],
-						excludes: [118, 119, 506, 507, 586, 623, 657, 668, 1071],
+						excludes: [118, 119, 506, 507, 586, 623, 657, 668, 754, 1071],
 						multiple: { "houg": -1, "houk": -7 },
 					},
 				],
@@ -9999,22 +10238,22 @@
 					},
 					{
 						// Fubuki Kai Ni, Shirayuki Kai Ni, Hatsuyuki Kai Ni
-						ids: [426, 986, 987],
+						ids: [426, 986, 987, 1035, 1040],
 						minStars: 7,
 						multiple: { "tyku": 1 },
 					},
 					{
-						ids: [426, 986, 987],
+						ids: [426, 986, 987, 1035, 1040],
 						minStars: 8,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [426, 986, 987],
+						ids: [426, 986, 987, 1035, 1040],
 						minStars: 9,
 						multiple: { "houm": 1 },
 					},
 					{
-						ids: [426, 986, 987],
+						ids: [426, 986, 987, 1035, 1040],
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
@@ -10429,8 +10668,9 @@
 						],
 					},
 					{
-						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 753, 756],
+						minStars: 7,
 						multiple: { "tyku": 3, "houk": 1 },
 						synergy: {
 							flags: [ "surfaceRadar" ],
@@ -10482,8 +10722,8 @@
 						multiple: { "tyku": 1 },
 					},
 					{
-						// Naka Kai Ni, Kinu Kai Ni, Yura Kai Ni
-						ids: [160, 487, 488],
+						// Naka Kai Ni, Kinu Kai Ni
+						ids: [160, 487],
 						minStars: 7,
 						multiple: { "tyku": 2 },
 						synergy: {
@@ -10520,7 +10760,6 @@
 					"66": "28",
 					// Tenyuu Class
 					"21": {
-						multiple: { "houg": 1 },
 						synergy: {
 							flags: [ "surfaceRadar" ],
 							single: { "houg": 2, "houk": 3 },
@@ -10674,8 +10913,8 @@
 					},
 					{
 						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
-						multiple: { "tais": 1, "tyku": 1, "houk": 1, "houm": 1 },
+						ids: [750, 751, 752, 753, 756],
+						multiple: { "tais": 1, "tyku": 4, "houk": 1, "houm": 1 },
 						synergy: [
 							{
 								flags: [ "surfaceRadar" ],
@@ -10683,7 +10922,7 @@
 							},
 							{
 								flags: [ "airRadar" ],
-								single: { "houg": 2, "tyku": 3 },
+								single: { "tyku": 3, "houk": 2 },
 							},
 						],
 					},
@@ -10758,7 +10997,6 @@
 					"66": "28",
 					// Tenyuu Class
 					"21": {
-						multiple: { "houg": 1 },
 						synergy: {
 							flags: [ "surfaceRadar" ],
 							single: { "houg": 2, "houk": 3 },
@@ -10967,6 +11205,21 @@
 							},
 						},
 					},
+					{
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+						ids: [750, 751, 752, 753, 756],
+						multiple: { "tais": 1, "tyku": 4, "houk": 1, "houm": 1 },
+						synergy: [
+							{
+								flags: [ "surfaceRadar" ],
+								single: { "houg": 2, "houk": 3, "houm": 2 },
+							},
+							{
+								flags: [ "airRadar" ],
+								single: { "tyku": 3, "houk": 2 },
+							},
+						],
+					},
 				],
 			},
 			// 12.7cm Twin High-angle Gun Mount Kai Ni
@@ -10981,6 +11234,10 @@
 					// Yuubari Class
 					"34": {
 						multiple: { "houg": 1, "tais": 1 },
+					},
+					// Yuugumo Class
+					"38": {
+						multiple: { "tyku": 1 },
 					},
 					// Matsu Class
 					"101": [
@@ -11079,7 +11336,7 @@
 					},
 					{
 						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						multiple: { "tais": 1, "tyku": 4, "houm": 1 },
 						synergy: [
 							{
@@ -11190,14 +11447,19 @@
 						],
 					},
 					{
-						// Kitakami K3
-						ids: [1071],
+						// Ooi/Kitakami K2, Kitakami K3
+						ids: [118, 119, 1071],
 						single: { "houk": 1 },
 					},
 					{
 						// Fujinami/Tamanami K2, Shigure K3, Fubuki K3+
 						ids: [981, 1033,         961, 1035, 1040],
-						multiple: { "houg": 2, "houk": 1 },
+						multiple: { "houk": 1 },
+					},
+					{
+						// Fujinami/Tamanami K2
+						ids: [981, 1033],
+						multiple: { "houg": 2 },
 					},
 					{
 						// Fujinami/Tamanami K2, Shigure K3, Fubuki K3+
@@ -11265,8 +11527,8 @@
 						multiple: { "tyku": 1 },
 					},
 					{
-						// Yura Kai, Naka Kai, Kinu Kai, Yura Kai Ni Tei, Sendai Kai Ni Tei
-						ids: [220, 224, 289, 750, 751],
+						// Yura Kai, Naka Kai, Kinu Kai, Yura Kai Ni Tei, Sendai Kai Ni Tei, Hagikaze Kai Tei
+						ids: [220, 224, 289, 750, 751, 756],
 						multiple: { "houk": 1 },
 					},
 					{
@@ -11285,8 +11547,8 @@
 						],
 					},
 					{
-						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 753, 756],
 						multiple: { "tais": 1, "tyku": 1, "houk": 1 },
 						synergy: [
 							{
@@ -11394,7 +11656,7 @@
 					},
 					{
 						// Yura Kai, Naka Kai, Kinu Kai, Yura Kai Ni Tei, Sendai Kai Ni Tei
-						ids: [220, 224, 289, 750, 751],
+						ids: [220, 224, 289, 750, 751, 756],
 						multiple: { "houk": 1 },
 					},
 					{
@@ -11414,7 +11676,7 @@
 					},
 					{
 						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						multiple: { "tais": 1, "tyku": 1, "houk": 1 },
 						synergy: [
 							{
@@ -11549,35 +11811,35 @@
 					},
 					// All other ships can equip this except ships above
 					{
-						excludes: [488, 656, 145, 961],
+						excludes: [488, 656, 145, 961, 750],
 						excludeClasses: [28, 66, 101],
 						excludeStypes: [1],
 						minStars: 2,
 						multiple: { "tyku": 1 },
 					},
 					{
-						excludes: [488, 656, 145, 961],
+						excludes: [488, 656, 145, 961, 750],
 						excludeClasses: [28, 66, 101],
 						excludeStypes: [1],
 						minStars: 4,
 						multiple: { "houk": 2 },
 					},
 					{
-						excludes: [488, 656, 145, 961],
+						excludes: [488, 656, 145, 961, 750],
 						excludeClasses: [28, 66, 101],
 						excludeStypes: [1],
 						minStars: 6,
 						multiple: { "houg": 1 },
 					},
 					{
-						excludes: [488, 656, 145, 961],
+						excludes: [488, 656, 145, 961, 750],
 						excludeClasses: [28, 66, 101],
 						excludeStypes: [1],
 						minStars: 8,
 						multiple: { "tyku": 1 },
 					},
 					{
-						excludes: [488, 656, 145, 961],
+						excludes: [488, 656, 145, 961, 750],
 						excludeClasses: [28, 66, 101],
 						excludeStypes: [1],
 						minStars: 10,
@@ -11964,6 +12226,7 @@
 			// 12.7cm Twin Gun Mount Model B Kai Ni
 			"63": {
 				count: 0,
+				starsDist: [],
 				byClass: {
 					// Ayanami Class
 					"1": {
@@ -12054,13 +12317,13 @@
 						{
 							// Kagerou Class K2
 							remodel: 2,
-							excludes: [556, 557, 558, 559, 648, 651],
+							excludes: [556, 557, 558, 559, 648, 651, 755, 756],
 							single: { "houg": 1 },
 						},
 						{
 							// Kagerou Class K2
 							remodel: 2,
-							excludes: [556, 557, 558, 559, 648, 651],
+							excludes: [556, 557, 558, 559, 648, 651, 755, 756],
 							single: { "houg": 2 },
 							minCount: 2,
 						},
@@ -12116,32 +12379,32 @@
 					},
 					{
 						// Kagerou Class K2, Tan Yang, Shigure K2+, Amatsukaze K2
-						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951],
+						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951, 980],
 						distinctGears: [470, 529],
 						single: { "houg": 1, "houm": 2 },
 					},
 					{
 						// Kagerou Class K2, Tan Yang, Shigure K2+, Amatsukaze K2
-						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951],
+						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951, 980],
 						distinctGears: [470, 529],
 						minCount: 2,
 						single: { "houg": 2 },
 					},
 					{
 						// Kagerou Class K2, Tan Yang, Shigure K2+, Amatsukaze K2
-						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951],
+						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951, 980],
 						minStars: 5,
 						multiple: { "houm": 1 },
 					},
 					{
 						// Kagerou Class K2, Tan Yang, Shigure K2+, Amatsukaze K2
-						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951],
+						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951, 980],
 						minStars: 8,
 						multiple: { "houg": 1 },
 					},
 					{
 						// Kagerou Class K2, Tan Yang, Shigure K2+, Amatsukaze K2
-						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951],
+						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951, 980],
 						minStars: 10,
 						multiple: { "houm": 1 },
 					},
@@ -12178,31 +12441,31 @@
 						multiple: { "houk": 2 },
 					},
 					{
-						// Yuudachi K2, Shigure K2, Samidare K, Harusame, Shiratsuyu K2
-						ids: [144, 145, 246, 405, 497],
+						// Yuudachi K2, Shigure K2, Samidare K, Harusame, Shiratsuyu K2, Arashi/Hagikaze K, Samidare K2Ho
+						ids: [144, 145, 246, 405, 497, 755, 756, 757],
 						multiple: { "houg": 1, "tyku": 1, "houk": 1, "houm": 1 },
 					},
 					{
-						// Yuudachi K2, Shigure K2, Samidare K, Harusame, Shiratsuyu K2
-						ids: [144, 145, 246, 405, 497],
+						// Yuudachi K2, Shigure K2, Samidare K, Harusame, Shiratsuyu K2, Arashi/Hagikaze K, Samidare K2Ho
+						ids: [144, 145, 246, 405, 497, 755, 756, 757],
 						minCount: 2,
 						single: { "houg": 1 },
 					},
 					{
-						// Yuudachi K2, Shigure K2, Samidare K, Harusame, Shiratsuyu K2
-						ids: [144, 145, 246, 405, 497],
+						// Yuudachi K2, Shigure K2, Samidare K, Harusame, Shiratsuyu K2, Arashi/Hagikaze K, Samidare K2Ho
+						ids: [144, 145, 246, 405, 497, 755, 756, 757],
 						minCount: 3,
 						single: { "houg": 2 },
 					},
 					{
-						// Yuudachi K2, Shigure K2, Samidare K, Harusame, Shiratsuyu K2
-						ids: [144, 145, 246, 405, 497],
+						// Yuudachi K2, Shigure K2, Samidare K, Harusame, Shiratsuyu K2, Arashi/Hagikaze K, Samidare K2Ho
+						ids: [144, 145, 246, 405, 497, 755, 756, 757],
 						minStars: 8,
 						multiple: { "tyku": 1 },
 					},
 					{
-						// Yuudachi K2, Shigure K2, Samidare K, Harusame, Shiratsuyu K2
-						ids: [144, 145, 246, 405, 497],
+						// Yuudachi K2, Shigure K2, Samidare K, Harusame, Shiratsuyu K2, Arashi/Hagikaze K, Samidare K2Ho
+						ids: [144, 145, 246, 405, 497, 755, 756, 757],
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
@@ -12289,32 +12552,32 @@
 					},
 					{
 						// Kagerou Class K2, Tan Yang, Shigure K2+, Amatsukaze K2
-						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951],
+						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951, 980],
 						distinctGears: [470, 529],
 						single: { "houg": 1, "houm": 2 },
 					},
 					{
 						// Kagerou Class K2, Tan Yang, Shigure K2+, Amatsukaze K2
-						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951],
+						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951, 980],
 						distinctGears: [470, 529],
 						minCount: 2,
 						single: { "houg": 2 },
 					},
 					{
 						// Kagerou Class K2, Tan Yang, Shigure K2+, Amatsukaze K2
-						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951],
+						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951, 980],
 						minStars: 5,
 						multiple: { "houm": 1 },
 					},
 					{
 						// Kagerou Class K2, Tan Yang, Shigure K2+, Amatsukaze K2
-						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951],
+						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951, 980],
 						minStars: 8,
 						multiple: { "houg": 1 },
 					},
 					{
 						// Kagerou Class K2, Tan Yang, Shigure K2+, Amatsukaze K2
-						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951],
+						ids: [566, 567, 568, 656, 670, 915, 651, 145, 961, 951, 980],
 						minStars: 10,
 						multiple: { "houm": 1 },
 					},
@@ -12392,8 +12655,8 @@
 				},
 				byShip: [
 					{
-						// Kagerou K2, Shiranui K2, Kuroshio K2, Yukikaze K2, Oyashio K2, Hayashio K2, Amatsukaze K2
-						ids: [566, 567, 568, 656, 670, 915, 951],
+						// Kagerou K2, Shiranui K2, Kuroshio K2, Yukikaze K2, Oyashio K2, Hayashio K2, Amatsukaze K2, Tokitsukaze K2
+						ids: [566, 567, 568, 656, 670, 915, 951, 980],
 						single: { "houg": 1 },
 					},
 					{
@@ -12416,8 +12679,13 @@
 						],
 					},
 					{
-						// Takanami K2+
-						ids: [649, 752],
+						// Takanami K2+, Kiyoshimo K2/K2D, Hayashimo K2
+						ids: [649, 752, 955, 956, 960],
+						multiple: { "houg": 1 },
+					},
+					{
+						// Arashi Kai Shuu
+						ids: [755],
 						multiple: { "houg": 1 },
 					},
 					{
@@ -12447,18 +12715,6 @@
 					"22": [
 						{
 							multiple: { "houg": 2, "houk": 1 },
-						},
-						{
-							minStars: 5,
-							multiple: { "houm": 1 },
-						},
-						{
-							minStars: 8,
-							multiple: { "houg": 1 },
-						},
-						{
-							minStars: 10,
-							multiple: { "houm": 1 },
 						},
 						{
 							// Shimakaze Kai
@@ -12491,35 +12747,11 @@
 						{
 							multiple: { "houg": 1, "houk": 1 },
 						},
-						{
-							minStars: 5,
-							multiple: { "houm": 1 },
-						},
-						{
-							minStars: 8,
-							multiple: { "houg": 1 },
-						},
-						{
-							minStars: 10,
-							multiple: { "houm": 1 },
-						},
 					],
 					// Yuugumo Class
 					"38": [
 						{
 							multiple: { "houg": 2, "houk": 1 },
-						},
-						{
-							minStars: 5,
-							multiple: { "houm": 1 },
-						},
-						{
-							minStars: 8,
-							multiple: { "houg": 1 },
-						},
-						{
-							minStars: 10,
-							multiple: { "houm": 1 },
 						},
 						{
 							// Yuugumo Class K2
@@ -12552,7 +12784,7 @@
 				byShip: [
 					{
 						// Kagerou K2, Shiranui K2, Kuroshio K2, Yukikaze K2, Oyashio K2, Hayashio K2, Amatsukaze K2
-						ids: [566, 567, 568, 656, 670, 915, 951],
+						ids: [566, 567, 568, 656, 670, 915, 951, 980],
 						multiple: { "houg": 1, "tyku": 2 },
 						countCap: 2,
 					},
@@ -12563,18 +12795,18 @@
 					},
 					{
 						// Akigumo Kai Ni, one-time +3 AA
-						ids: [648],
+						ids: [648, 961],
 						single: { "houg": 1, "tyku": 3, "houm": 1 },
 					},
 					{
 						// Akigumo Kai Ni, one-time +5 AA for 2 guns
-						ids: [648],
+						ids: [648, 961],
 						single: { "houg": 2, "tyku": 2 },
 						minCount: 2,
 					},
 					{
 						// Akigumo Kai Ni
-						ids: [648],
+						ids: [648, 961],
 						multiple: { "houg": 2 },
 						synergy: [
 							{
@@ -12596,13 +12828,18 @@
 						],
 					},
 					{
-						// Takanami K2+
-						ids: [649, 752],
+						// Takanami K2+, Kiyoshimo K2+, Hayashimo K2
+						ids: [649, 752, 955, 956, 960],
 						multiple: { "houg": 1 },
 					},
 					{
+						// Arashi Kai Shuu
+						ids: [755],
+						multiple: { "houg": 1, "tyku": 1 },
+					},
+					{
 						// Kiyoshimo K2
-						ids: [650],
+						ids: [955],
 						single: { "houg": 1 },
 						minCount: 2,
 					},
@@ -12625,18 +12862,19 @@
 						minStars: 4,
 						multiple: { "houg": 1 },
 					},
+					// Improvement bonuses for the ships with the named bonus
 					{
-						ids: [743, 744, 745, 752],
+						ids: [229, 542, 543, 563, 564, 569, 578, 648, 649, 743, 744, 745, 752, 955, 956, 960, 961, 981, 982, 983, 1033, 1034],
 						minStars: 5,
 						multiple: { "houm": 1 },
 					},
 					{
-						ids: [743, 744, 745, 752],
+						ids: [229, 542, 543, 563, 564, 569, 578, 648, 649, 743, 744, 745, 752, 955, 956, 960, 961, 981, 982, 983, 1033, 1034],
 						minStars: 8,
 						multiple: { "houg": 1 },
 					},
 					{
-						ids: [743, 744, 745, 752],
+						ids: [229, 542, 543, 563, 564, 569, 578, 648, 649, 743, 744, 745, 752, 955, 956, 960, 961, 981, 982, 983, 1033, 1034],
 						minStars: 10,
 						multiple: { "houm": 1 },
 					},
@@ -13326,8 +13564,8 @@
 						single: { "tyku": 3, "houk": 2, "saku": 2 },
 					},
 					{
-						// Mogami Kai+
-						ids: [73, 501, 506],
+						// Mogami Kai+, Mikuma K2+
+						ids: [73, 501, 506, 502, 507],
 						single: { "houg": 1, "souk": 1, "tyku": 2, "houk": 2 },
 					},
 					{
@@ -13364,12 +13602,12 @@
 					},
 					{
 						// stars >= +4 on members below
-						ids: [151, 593, 954, 411, 412, 541, 573, 553, 554],
+						ids: [151, 593, 954, 411, 412, 541, 573, 553, 554, 748, 749],
 						minStars: 4,
 						single: { "houg": 1, "tyku": 1 },
 					},
 					{
-						ids: [151, 593, 954, 411, 412, 541, 573, 553, 554],
+						ids: [151, 593, 954, 411, 412, 541, 573, 553, 554, 748, 749],
 						minStars: 10,
 						single: { "houg": 1, "tyku": 1 },
 					},
@@ -13387,6 +13625,16 @@
 						// Kirishima K2C
 						ids: [694],
 						single: { "houg": 4, "tyku": 2 },
+					},
+					{
+						ids: [694],
+						minStars: 5,
+						single: { "houg": 1, "tyku": 1 },
+					},
+					{
+						ids: [694],
+						minStars: 10,
+						single: { "houg": 2, "tyku": 1 },
 					},
 					{
 						// Nagato K2, Mutsu K2, Ise K2, Hyuuga K2
@@ -13445,7 +13693,7 @@
 				byShip: {
 					// Fletcher Mk.II, Fubuki Kai San Go
 					ids: [629, 1040],
-					multiple: { "houk": 1, "houm": 1 },
+					multiple: { "houk": 1, "houm": 2 },
 				},
 			},
 			// SG Radar (Initial Model)
@@ -13524,7 +13772,7 @@
 					{
 						// Tang Yang/Yukikaze K2, Shigure K3, Fubuki K3Go, Inagi K2, Kitakami K3
 						ids: [651, 656, 961, 1035, 1040, 979, 1071],
-						single: { "houg": 2, "houm": 3 },
+						single: { "houg": 2, "houk": 3, "houm": 3 },
 					},
 					{
 						ids: [651, 656, 961, 1035, 1040, 979, 1071],
@@ -13548,36 +13796,36 @@
 					},
 					{
 						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						single: { "houg": 1, "houk": 3, "houm": 2 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 3,
 						single: { "houm": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 4,
 						single: { "houg": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 7,
 						single: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 8,
 						single: { "houm": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 9,
 						single: { "houg": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 10,
 						single: { "houm": 1 },
 					},
@@ -13709,8 +13957,8 @@
 				count: 0,
 				byShip: [
 					{
-						// Yura/Sendai/Takanami Kai Ni Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						// Yura/Sendai/Takanami Kai Ni Tei, Aoba Kai Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 753, 756],
 						multiple: { "houg": 1, "tyku": 3, "houk": 3, "houm": 1 },
 					},
 					{
@@ -13734,17 +13982,17 @@
 						multiple: { "tyku": 1, "houk": 3, "souk": 1 },
 					},
 					{
-						// Yahagi K2+
-						ids: [663, 668],
+						// Yahagi K2
+						ids: [663],
 						// can't stack when equip both Kai and Late Model
 						distinctGears: [106, 450],
 						single: { "houg": 1, "tyku": 1, "houk": 1, "souk": 1 },
 					},
 					{
-						// Yahagi K2B
+						// Yahagi K2B, one entry: entries with the same distinctGears apply only once
 						ids: [668],
 						distinctGears: [106, 450],
-						single: { "tyku": 1, "houk": 1 },
+						single: { "houg": 1, "tyku": 2, "houk": 2, "souk": 1 },
 					},
 				],
 			},
@@ -13766,13 +14014,18 @@
 					},
 					// Includes all bonuses from [106] T13 Kai either:
 					{
+						// Yura/Sendai/Takanami Kai Ni Tei, Aoba Kai Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 753, 756],
+						multiple: { "houg": 1, "tyku": 3, "houk": 3, "houm": 1 },
+					},
+					{
 						// Kitakami Kai San
 						ids: [1071],
 						multiple: { "houg": 2, "tyku": 6, "houk": 4, "houm": 2, "souk": 2 },
 					},
 					{
-						// Ushio K2, Shigure K2, Hatsushimo K2,   Haruna K2, Nagato K2
-						ids: [407,   145,        419,             151,       541],
+						// Ushio K2, Shigure K2+, Hatsushimo K2,   Haruna K2, Nagato K2, Yamato K2+, Haruna K2B+, Harusame K2
+						ids: [407,   145, 961,    419,             151,       541,       911, 916,   593, 954,    975],
 						multiple: { "houg": 1, "tyku": 2, "houk": 3, "souk": 1 },
 					},
 					{
@@ -13786,17 +14039,17 @@
 						multiple: { "tyku": 1, "houk": 3, "souk": 1 },
 					},
 					{
-						// Yahagi K2+
-						ids: [663, 668],
+						// Yahagi K2
+						ids: [663],
 						// can't stack when equip both Kai and Late Model
 						distinctGears: [106, 450],
 						single: { "houg": 1, "tyku": 1, "houk": 1, "souk": 1 },
 					},
 					{
-						// Yahagi K2B
+						// Yahagi K2B, one entry: entries with the same distinctGears apply only once
 						ids: [668],
 						distinctGears: [106, 450],
-						single: { "tyku": 1, "houk": 1 },
+						single: { "houg": 1, "tyku": 2, "houk": 2, "souk": 1 },
 					},
 					{
 						// Tang Yang, Yukikaze K2, Shigure K3, Fubuki K3/K3Go, Kitakami K3
@@ -13842,28 +14095,28 @@
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
-					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
 					{
-						ids: [750, 751, 752, 753],
-						multiple: { "houg": 1, "houk": 1, "houm": 1, "saku": 2 },
+						ids: [750, 751, 752, 753, 756],
+						multiple: { "houg": 1, "houk": 2, "houm": 1, "saku": 2 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 7,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 8,
 						multiple: { "houm": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 9,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
@@ -13890,28 +14143,28 @@
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
-					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
 					{
-						ids: [750, 751, 752, 753],
-						multiple: { "houg": 1, "houk": 1, "houm": 1, "saku": 2 },
+						ids: [750, 751, 752, 753, 756],
+						multiple: { "houg": 1, "houk": 2, "houm": 1, "saku": 2 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 7,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 8,
 						multiple: { "houm": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 9,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
@@ -13938,28 +14191,28 @@
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
-					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
 					{
-						ids: [750, 751, 752, 753],
-						multiple: { "houg": 1, "houk": 1, "houm": 1, "saku": 2 },
+						ids: [750, 751, 752, 753, 756],
+						multiple: { "houg": 1, "houk": 2, "houm": 1, "saku": 2 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 7,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 8,
 						multiple: { "houm": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 9,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
@@ -14001,28 +14254,28 @@
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
-					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
 					{
-						ids: [750, 751, 752, 753],
-						multiple: { "houg": 1, "houk": 1, "houm": 1, "saku": 2 },
+						ids: [750, 751, 752, 753, 756],
+						multiple: { "houg": 1, "houk": 2, "houm": 1, "saku": 2 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 7,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 8,
 						multiple: { "houm": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 9,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
@@ -14154,28 +14407,28 @@
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
-					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
+					// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
 					{
-						ids: [750, 751, 752, 753],
-						multiple: { "houg": 1, "houk": 1, "houm": 1, "saku": 2 },
+						ids: [750, 751, 752, 753, 756],
+						multiple: { "houg": 1, "houk": 2, "houm": 1, "saku": 2 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 7,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 8,
 						multiple: { "houm": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 9,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
@@ -14262,22 +14515,22 @@
 						},
 					},
 					{
-						ids: [986],
+						ids: [986, 987],
 						minStars: 7,
 						multiple: { "houg": 1 },
 					},
 					{
-						ids: [986],
+						ids: [986, 987],
 						minStars: 8,
 						multiple: { "tyku": 1 },
 					},
 					{
-						ids: [986],
+						ids: [986, 987],
 						minStars: 9,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [986],
+						ids: [986, 987],
 						minStars: 10,
 						multiple: { "houm": 1 },
 					},
@@ -14514,28 +14767,28 @@
 				starsDist: [],
 				byNation: {
 					"Japan": [
-						// All IJN DD
+						// All IJN DD/DE
 						{
-							stypes: [2],
+							stypes: [1, 2],
 							multiple: { "tyku": 1, "houk": 1 },
 						},
 						{
-							stypes: [2],
+							stypes: [1, 2],
 							minStars: 7,
 							multiple: { "tyku": 1 },
 						},
 						{
-							stypes: [2],
+							stypes: [1, 2],
 							minStars: 8,
 							multiple: { "houk": 1 },
 						},
 						{
-							stypes: [2],
+							stypes: [1, 2],
 							minStars: 9,
 							multiple: { "houm": 1 },
 						},
 						{
-							stypes: [2],
+							stypes: [1, 2],
 							minStars: 10,
 							multiple: { "houg": 1 },
 						},
@@ -14576,31 +14829,6 @@
 					},
 				},
 				byShip: [
-					// Any DE
-					{
-						stypes: [1],
-						multiple: { "tyku": 1, "houk": 1 },
-					},
-					{
-						stypes: [1],
-						minStars: 7,
-						multiple: { "tyku": 1 },
-					},
-					{
-						stypes: [1],
-						minStars: 8,
-						multiple: { "houk": 1 },
-					},
-					{
-						stypes: [1],
-						minStars: 9,
-						multiple: { "houm": 1 },
-					},
-					{
-						stypes: [1],
-						minStars: 10,
-						multiple: { "houg": 1 },
-					},
 					{
 						// Suzunami K2+, Tamanami K2, Fujinami K2, Hayanami K2, Hamanami K2
 						ids: [1034, 745, 1033, 981, 982, 983],
@@ -14616,6 +14844,11 @@
 						// Yahagi Kai Ni B
 						ids: [668],
 						multiple: { "tyku": 3, "houk": 2 },
+					},
+					{
+						// Kitakami K3, Fusou/Yamashiro K2Ho
+						ids: [1071, 748, 749],
+						multiple: { "tyku": 1, "houk": 1 },
 					},
 					{
 						// Inagi Kai Ni
@@ -14675,7 +14908,7 @@
 						},
 						{
 							minStars: 10,
-							multiple: { "houg": 1 },
+							single: { "houg": 1 },
 						},
 					],
 					"Germany": "Italy",
@@ -14736,7 +14969,7 @@
 					{
 						// Shigure K2, Shiratsuyu K2, Yukikaze K2, Yahagi K2B, Amatsukaze K2, Harusame K2
 						ids: [145, 497, 656, 668, 951, 975],
-						single: { "houg": 2, "tyku": 3, "houk": 4 },
+						single: { "houg": 1, "tyku": 2, "houk": 3 },
 					},
 					{
 						// Shiratsuyu Kai, Yuudachi K2, Shigure Kai, Tan Yang, Murasame K2, Yukikaze Kai
@@ -14788,7 +15021,7 @@
 						},
 					},
 					{
-						ids: [986],
+						ids: [986, 987],
 						minStars: 8,
 						multiple: { "houm": 1 },
 					},
@@ -14881,18 +15114,10 @@
 			// Type 3 Shell
 			"35": {
 				count: 0,
-				byClass: {
-					"6":
-						{
-							// Kongou Class Kai Ni C
-							remodel: 3,
-							single: { "houg": 1, "tyku": 1 },
-						},
-				},
 				byShip: [
 					{
-						// Kongou K2 +1 fp, +1 aa
-						ids: [149],
+						// Kongou K2/K2C, Hiei K2C, Kirishima K2C +1 fp, +1 aa
+						ids: [149, 591, 592, 694],
 						single: { "houg": 1, "tyku": 1 },
 					},
 					{
@@ -14920,7 +15145,7 @@
 					// Kongou Class
 					"6": [
 						{
-							multiple: { "houg": 2, "tyku": 1 },
+							single: { "houg": 2, "tyku": 1 },
 						},
 						{
 							minStars: 8,
@@ -14930,7 +15155,7 @@
 					// Ise Class
 					"2": [
 						{
-							multiple: { "houg": 1, "tyku": 1, "houk": 1 },
+							single: { "houg": 1, "tyku": 1, "houk": 1 },
 						},
 						{
 							minStars: 10,
@@ -14942,42 +15167,42 @@
 					{
 						// Kongou K2
 						ids: [149, 591, 592],
-						multiple: { "houg": 2, "tyku": 2 },
+						single: { "houg": 2, "tyku": 2 },
 					},
 					{
 						// Hiei K2
 						ids: [150],
-						multiple: { "houg": 1, "tyku": 1 },
+						single: { "houg": 1, "tyku": 1 },
 					},
 					{
 						// Haruna K2
 						ids: [151],
-						multiple: { "houg": 1, "tyku": 1, "houk": 1 },
+						single: { "houg": 1, "tyku": 1, "houk": 1 },
 					},
 					{
 						// Haruna K2B
 						ids: [593],
-						multiple: { "houg": 1, "tyku": 3, "houk": 2 },
+						single: { "houg": 1, "tyku": 3, "houk": 2 },
 					},
 					{
 						// Haruna K2C
 						ids: [954],
-						multiple: { "houg": 2, "tyku": 2, "houk": 1 },
+						single: { "houg": 2, "tyku": 2, "houk": 1 },
 					},
 					{
 						// Kirishima K2/C
 						ids: [152, 694],
-						multiple: { "houg": 2, "tyku": 1 },
+						single: { "houg": 2, "tyku": 1 },
 					},
 					{
 						// Nagato K2
 						ids: [541],
-						multiple: { "houg": 1, "tyku": 2 },
+						single: { "houg": 1, "tyku": 2 },
 					},
 					{
 						// Mutsu K2
 						ids: [573],
-						multiple: { "houg": 2, "tyku": 2, "houk": 1 },
+						single: { "houg": 2, "tyku": 2, "houk": 1 },
 					},
 				],
 			},
@@ -15278,8 +15503,8 @@
 						single: { "houk": 1, "tais": 1 },
 					},
 					{
-						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 753, 756],
 						single: { "houk": 3, "tais": 1, "saku": 2 },
 					},
 					{
@@ -15388,9 +15613,9 @@
 						single: { "tais": 2, "houk": 4 },
 					},
 					{
-						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
-						single: { "tais": 1, "houk": 1 },
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 753, 756],
+						single: { "tais": 1, "houk": 4 },
 					},
 				],
 			},
@@ -15431,8 +15656,8 @@
 						multiple: { "houk": 1, "tais": 1 },
 					},
 					{
-						// Yura K2Tei, Sendai K2Tei, Takanami K2Tei
-						ids: [750, 751, 752],
+						// Yura K2Tei, Sendai K2Tei, Takanami K2Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 756],
 						multiple: { "houk": 2, "tais": 2 },
 					},
 					{
@@ -15469,9 +15694,19 @@
 						multiple: { "tais": 1 },
 					},
 					{
-						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 753, 756],
 						multiple: { "houk": 2, "tais": 2 },
+					},
+					{
+						ids: [750, 751, 752, 753, 756],
+						minStars: 9,
+						multiple: { "houk": 1 },
+					},
+					{
+						ids: [750, 751, 752, 753, 756],
+						minStars: 10,
+						multiple: { "tais": 1 },
 					},
 					{
 						// Yuubari K2D
@@ -15524,23 +15759,9 @@
 						multiple: { "houk": 2, "tais": 3 },
 					},
 					// Matsu Class
-					"101": [
-						{
-							multiple: { "houm": 1 },
-						},
-						{
-							minStars: 6,
-							multiple: { "houk": 1 },
-						},
-						{
-							minStars: 8,
-							multiple: { "tais": 1 },
-						},
-						{
-							minStars: 10,
-							multiple: { "houm": 1 },
-						},
-					],
+					"101": {
+						multiple: { "houm": 1 },
+					},
 				},
 				byShip: [
 					{
@@ -15558,34 +15779,16 @@
 						stypes: [1],
 						multiple: { "houm": 1 },
 					},
-					// Improvement bonuses for all ships/types above
+					// For all ships can equip it
 					{
-						ids: [982, 648, 564],
 						minStars: 6,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [982, 648, 564],
 						minStars: 8,
 						multiple: { "tais": 1 },
 					},
 					{
-						ids: [982, 648, 564],
-						minStars: 10,
-						multiple: { "houm": 1 },
-					},
-					{
-						stypes: [1],
-						minStars: 6,
-						multiple: { "houk": 1 },
-					},
-					{
-						stypes: [1],
-						minStars: 8,
-						multiple: { "tais": 1 },
-					},
-					{
-						stypes: [1],
 						minStars: 10,
 						multiple: { "houm": 1 },
 					},
@@ -15711,6 +15914,12 @@
 						single: { "houk": 1, "tais": 2 },
 					},
 					"UnitedKingdom": {
+						single: { "houk": 1, "tais": 1 },
+					},
+				},
+				byClass: {
+					// Perth Class
+					"96": {
 						single: { "houk": 1, "tais": 1 },
 					},
 				},
@@ -15848,9 +16057,9 @@
 						single: { "souk": 2, "houk": 7 },
 					},
 					{
-						// Nachi, Tama, Kiso, Abukuma, Hibiki, Tashkent, Gotland, Gangut, Kirov
+						// Nachi, Ashigara, Tama, Kiso, Abukuma, Hibiki, Tashkent, Gotland, Gangut, Kirov
 						minStars: 7,
-						origins: [63, 100, 101, 114, 35, 516, 574, 511, 1001],
+						origins: [63, 64, 100, 101, 114, 35, 516, 574, 511, 1001],
 						multiple: { "tais": 1, "houk": 2, "houm": 1 },
 						synergy: {
 							flags: [ "arcticGearDeckPersonnel" ],
@@ -15977,7 +16186,8 @@
 					},
 					{
 						// I-36, I-41
-						origins: [971],
+						origins: [971, 972],
+						distinctGears: [525, 526],
 						single: { "houg": 2, "raig": 1, "houm": 2 },
 					},
 					{
@@ -16014,7 +16224,8 @@
 					},
 					{
 						// I-36, I-41
-						origins: [971],
+						origins: [971, 972],
+						distinctGears: [525, 526],
 						single: { "houg": 2, "raig": 1, "houm": 2 },
 					},
 					{
@@ -16236,17 +16447,17 @@
 						single: { "houm": 1 },
 					},
 					{
-						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 753, 756],
 						multiple: { "houg": 1, "tyku": 1, "tais": 1, "houk": 1, "houm": 1, "saku": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 8,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
@@ -16354,32 +16565,32 @@
 				},
 				byShip: [
 					{
-						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 753, 756],
 						multiple: { "houg": 1, "tyku": 1, "houk": 1, "houm": 1, "tais": 1, "saku": 2 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 2,
 						multiple: { "houg": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 4,
 						multiple: { "houm": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 6,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 8,
 						multiple: { "houk": 1 },
 					},
 					{
-						ids: [750, 751, 752, 753],
+						ids: [750, 751, 752, 753, 756],
 						minStars: 10,
 						multiple: { "houg": 1 },
 					},
@@ -16513,8 +16724,8 @@
 						multiple: { "houk": 4 },
 					},
 					{
-						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 753, 756],
 						multiple: { "houk": 2, "houm": 1 },
 					},
 					{
@@ -16539,8 +16750,8 @@
 						multiple: { "houk": 4 },
 					},
 					{
-						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei
-						ids: [750, 751, 752, 753],
+						// Yura K2Tei, Sendai K2Tei, Takanam K2Tei, Aoba Kai Tei, Hagikaze Kai Tei
+						ids: [750, 751, 752, 753, 756],
 						multiple: { "houk": 2, "houm": 1 },
 					},
 					{
@@ -16694,6 +16905,75 @@
 								byStars: {
 									gearId: 450,
 									"4": { "houg": 1, "tyku": 1, "houk": 2, "houm": 1 },
+								},
+							},
+						],
+					},
+					{
+						// Tokitsukaze K2, Arashi Kai Shuu, Samidare Kai Ho
+						ids: [980, 755, 757],
+						synergy: [
+							{
+								flags: [ "airRadar" ],
+								single: { "tyku": 2, "houk": 2 },
+							},
+							{
+								flags: [ "surfaceRadar" ],
+								single: { "houg": 1, "houk": 1, "houm": 1 },
+							},
+							{
+								flags: [ "surfaceRadar", "airRadar" ],
+								single: { "houk": 2 },
+							},
+						],
+					},
+					{
+						// Arashi Kai Shuu
+						ids: [755],
+						synergy: [
+							{
+								flags: [ "surfaceRadar" ],
+								single: { "houg": 3 },
+							},
+							{
+								flags: [ "surfaceRadar", "type13AirRadarKaiLateModel" ],
+								byStars: {
+									gearId: 450,
+									"4": { "houm": 2 },
+								},
+							},
+						],
+					},
+					{
+						// Samidare Kai Ho
+						ids: [757],
+						synergy: [
+							{
+								flags: [ "surfaceRadar" ],
+								single: { "houk": 2 },
+							},
+							{
+								flags: [ "surfaceRadar", "type13AirRadarKaiLateModel" ],
+								byStars: {
+									gearId: 450,
+									"4": { "tyku": 2 },
+								},
+							},
+						],
+					},
+					{
+						// Tokitsukaze K2
+						ids: [980],
+						synergy: [
+							{
+								flags: [ "surfaceRadar" ],
+								single: { "houm": 1 },
+							},
+							{
+								flags: [ "surfaceRadar", "type13AirRadarKaiLateModel" ],
+								byStars: {
+									gearId: 450,
+									"4": { "houk": 2 },
 								},
 							},
 						],
