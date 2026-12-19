@@ -1285,7 +1285,6 @@
 						minStars: 1,
 						multiple: { "houk": 1 },
 					},
-
 					{
 						origins: [521, 522, 534],
 						minStars: 3,
