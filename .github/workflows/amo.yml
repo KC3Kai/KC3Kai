@@ -1,0 +1,90 @@
+# SIGN THE FIREFOX XPI ON AMO (UNLISTED) AND ADD IT TO THE GITHUB RELEASE
+name: AMO Sign
+
+on:
+  workflow_run:
+    workflows:
+      - CI Build
+    types:
+      - completed
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag to sign, e.g. 35.9.2
+        required: true
+
+jobs:
+  sign:
+    name: Sign and upload
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+    # VERSION: THE INPUT, OR THE PACKAGE VERSION OF THE COMMIT THAT CI BUILD RELEASED
+    - name: Get version
+      env:
+        INPUT_VER: ${{ github.event.inputs.version }}
+        HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      run: |
+        VER="$INPUT_VER"
+        if [ -z "$VER" ]; then
+          VER=$(gh api "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$HEAD_SHA" -H "Accept: application/vnd.github.raw" | jq -r .version)
+        fi
+        echo "VER=$VER" >> "$GITHUB_ENV"
+    - name: Download the unsigned xpi
+      run: |
+        gh release download "$VER" -R "$GITHUB_REPOSITORY" -p "kc3kai-firefox-$VER.xpi"
+        unzip -q "kc3kai-firefox-$VER.xpi" -d addon
+    # SRC HAS UPDATE_URL SINCE 35.9.3; SET IT HERE TOO FOR OLDER RELEASES (35.9.2)
+    - name: Add the update URL
+      run: |
+        node -e '
+            const fs = require("fs");
+            const file = "addon/manifest.json";
+            const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+            manifest.browser_specific_settings.gecko.update_url =
+              `https://github.com/${process.env.GITHUB_REPOSITORY}/releases/latest/download/updates.json`;
+            fs.writeFileSync(file, JSON.stringify(manifest, null, "\t"));
+          '
+    - name: Sign on AMO
+      timeout-minutes: 30
+      env:
+        AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+        AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+      run: |
+        npx -y web-ext@10 sign \
+          --channel=unlisted \
+          --source-dir=addon \
+          --artifacts-dir=signed \
+          --api-key="$AMO_JWT_ISSUER" \
+          --api-secret="$AMO_JWT_SECRET"
+        mkdir dist
+        mv signed/*.xpi "dist/kc3kai-firefox-$VER.xpi"
+    # UPDATES.JSON: FIREFOX READS IT FROM THE LATEST RELEASE (UPDATE_URL ABOVE)
+    - name: Write updates.json
+      run: |
+        node -e '
+            const ver = process.env.VER;
+            const repo = process.env.GITHUB_REPOSITORY;
+            const manifest = JSON.parse(require("fs").readFileSync("addon/manifest.json", "utf8"));
+            const updates = {
+              addons: {
+                [manifest.browser_specific_settings.gecko.id]: {
+                  updates: [
+                    {
+                      version: ver,
+                      update_link: `https://github.com/${repo}/releases/download/${ver}/kc3kai-firefox-${ver}.xpi`,
+                    },
+                  ],
+                },
+              },
+            };
+            process.stdout.write(JSON.stringify(updates, null, 2) + "\n");
+          ' > dist/updates.json
+    # THE SIGNED XPI REPLACES THE UNSIGNED ONE (SAME NAME)
+    - name: Upload to the release
+      run: gh release upload "$VER" dist/* -R "$GITHUB_REPOSITORY" --clobber

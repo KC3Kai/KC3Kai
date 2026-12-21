@@ -157,6 +157,7 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "kc3kai@hitomaru.dev",
+      "update_url": "https://github.com/KC3Kai/KC3Kai/releases/latest/download/updates.json",
       "strict_min_version": "142.0",
       "data_collection_permissions": {
         "required": [
