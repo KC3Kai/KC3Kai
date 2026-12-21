@@ -95,10 +95,11 @@ Provides access to data on built-in JSON files
 			116,           // Zuihou (Poke dupe)
 			123, 142, 295, // Kinugasa
 			126, 398,      // I-168
-			127, 399,      // I-58
+			127, 399, 754, // I-58
 			135, 304, 543, 743, // Naganami
 			136,           // Yamato Kai (Poke dupe)
 			145, 961,      // Shigure Kai Ni(San) (Event/Equip2 reuse)
+			158,           // Sendai Kai Ni
 			196, 1031,     // Hiryuu Kai Ni(San)
 			321,           // Ooyodo Kai (Friend50 cut)
 			412,           // Yamashiro Kai Ni (Poke dupe)
@@ -121,6 +122,7 @@ Provides access to data on built-in JSON files
 			694,           // Kirishima K2C
 			748,           // Fusou Kai Ni Ho
 			749,           // Yamashiro Kai Ni Ho
+			756,           // Hagikaze Kai Tei
 			942, 737,      // Richard P.Leary
 			935, 724,      // Jean Bart (Equip2 dupe?)
 			945,           // No.101 Transport Ship
@@ -128,6 +130,7 @@ Provides access to data on built-in JSON files
 			955, 960,      // Kiyoshimo K2(D)
 			967,           // Mogador Kai
 			975,           // Harusame Kai Ni
+			980,           // Tokitsukaze Kai Ni
 			983,           // Hamanami Kai Ni
 			986,           // Shirayuki Kai Ni
 			997,           // Sugi Kai

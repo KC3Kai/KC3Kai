@@ -4526,7 +4526,7 @@
 	},
 	"5565": {
 		"api_id": 5565,
-		"api_name": "水着Honolulu ",
+		"api_name": "水着Honolulu",
 		"api_yomi": "ホノルル",
 		"api_stype": 3,
 		"api_soku": 10,
@@ -4686,7 +4686,7 @@
 	},
 	"5585": {
 		"api_id": 5585,
-		"api_name": "浴衣Honolulu ",
+		"api_name": "浴衣Honolulu",
 		"api_yomi": "ホノルル",
 		"api_stype": 3,
 		"api_soku": 10,
@@ -5638,7 +5638,7 @@
 	},
 	"5704": {
 		"api_id": 5704,
-		"api_name": "クリスマスHonolulu ",
+		"api_name": "クリスマスHonolulu",
 		"api_yomi": "ホノルル",
 		"api_stype": 3,
 		"api_soku": 10,
@@ -10694,19 +10694,19 @@
 	},
 	"6336": {
 		"api_id": 6336,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
+		"api_name": "浴衣Algérie",
+		"api_yomi": "アルジェリー",
+		"api_stype": 5,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6337": {
 		"api_id": 6337,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
+		"api_name": "浴衣Algérie改",
+		"api_yomi": "アルジェリー",
+		"api_stype": 5,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 4
 	},
 	"6338": {
 		"api_id": 6338,
@@ -10726,7 +10726,7 @@
 	},
 	"6340": {
 		"api_id": 6340,
-		"api_name": "浴衣Béarn amélioration ",
+		"api_name": "浴衣Béarn amélioration",
 		"api_yomi": "ベアルン",
 		"api_stype": 11,
 		"api_soku": 5,
@@ -10758,11 +10758,11 @@
 	},
 	"6344": {
 		"api_id": 6344,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
-		"api_slot_num": 2
+		"api_name": "浴衣陸奥改二",
+		"api_yomi": "むつ",
+		"api_stype": 9,
+		"api_soku": 5,
+		"api_slot_num": 4
 	},
 	"6345": {
 		"api_id": 6345,
@@ -10790,43 +10790,43 @@
 	},
 	"6348": {
 		"api_id": 6348,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "浴衣江風改二",
+		"api_yomi": "かわかぜ",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6349": {
 		"api_id": 6349,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "浴衣長波改二",
+		"api_yomi": "ながなみ",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6350": {
 		"api_id": 6350,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
-		"api_slot_num": 2
+		"api_name": "浴衣明石改",
+		"api_yomi": "あかし",
+		"api_stype": 19,
+		"api_soku": 5,
+		"api_slot_num": 4
 	},
 	"6351": {
 		"api_id": 6351,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
+		"api_name": "浴衣球磨改二",
+		"api_yomi": "くま",
+		"api_stype": 3,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6352": {
 		"api_id": 6352,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
+		"api_name": "浴衣球磨改二丁",
+		"api_yomi": "くま",
+		"api_stype": 3,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6353": {
 		"api_id": 6353,
@@ -10838,27 +10838,27 @@
 	},
 	"6354": {
 		"api_id": 6354,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
+		"api_name": "浴衣古鷹改二",
+		"api_yomi": "ふるたか",
+		"api_stype": 5,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 4
 	},
 	"6355": {
 		"api_id": 6355,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "浴衣浦風丁改",
+		"api_yomi": "うらかぜ",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6356": {
 		"api_id": 6356,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "浴衣浜風乙改",
+		"api_yomi": "はまかぜ",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6357": {
 		"api_id": 6357,
@@ -10878,11 +10878,11 @@
 	},
 	"6359": {
 		"api_id": 6359,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
-		"api_slot_num": 2
+		"api_name": "浴衣屋代改",
+		"api_yomi": "やしろ",
+		"api_stype": 1,
+		"api_soku": 5,
+		"api_slot_num": 3
 	},
 	"6360": {
 		"api_id": 6360,
@@ -10910,11 +10910,11 @@
 	},
 	"6363": {
 		"api_id": 6363,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
+		"api_name": "浴衣最上改",
+		"api_yomi": "もがみ",
+		"api_stype": 6,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 4
 	},
 	"6364": {
 		"api_id": 6364,
@@ -11115,5 +11115,413 @@
 		"api_stype": 2,
 		"api_soku": 10,
 		"api_slot_num": 3
+	},
+	"6389": {
+		"api_id": 6389,
+		"api_name": "秋刀魚狭霧改二",
+		"api_yomi": "さぎり",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6390": {
+		"api_id": 6390,
+		"api_name": "秋刀魚玉波改二",
+		"api_yomi": "たまなみ",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6391": {
+		"api_id": 6391,
+		"api_name": "北方秋刀魚大泊改",
+		"api_yomi": "おおとまり",
+		"api_stype": 22,
+		"api_soku": 5,
+		"api_slot_num": 2
+	},
+	"6392": {
+		"api_id": 6392,
+		"api_name": "秋刀魚Béarn",
+		"api_yomi": "ベアルン",
+		"api_stype": 11,
+		"api_soku": 5,
+		"api_slot_num": 3
+	},
+	"6393": {
+		"api_id": 6393,
+		"api_name": "秋刀魚Béarn改",
+		"api_yomi": "ベアルン",
+		"api_stype": 11,
+		"api_soku": 5,
+		"api_slot_num": 4
+	},
+	"6394": {
+		"api_id": 6394,
+		"api_name": "秋刀魚Béarn amélioration",
+		"api_yomi": "ベアルン",
+		"api_stype": 11,
+		"api_soku": 5,
+		"api_slot_num": 4
+	},
+	"6395": {
+		"api_id": 6395,
+		"api_name": "秋刀魚しまね丸",
+		"api_yomi": "しまねまる",
+		"api_stype": 22,
+		"api_soku": 5,
+		"api_slot_num": 2
+	},
+	"6396": {
+		"api_id": 6396,
+		"api_name": "秋刀魚Vautour",
+		"api_yomi": "ヴァトール",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 2
+	},
+	"6397": {
+		"api_id": 6397,
+		"api_name": "秋刀魚日枝丸",
+		"api_yomi": "ひえまる",
+		"api_stype": 20,
+		"api_soku": 5,
+		"api_slot_num": 2
+	},
+	"6398": {
+		"api_id": 6398,
+		"api_name": "秋刀魚日枝丸改",
+		"api_yomi": "ひえまる",
+		"api_stype": 20,
+		"api_soku": 5,
+		"api_slot_num": 3
+	},
+	"6399": {
+		"api_id": 6399,
+		"api_name": "秋刀魚Thonburi",
+		"api_yomi": "トンブリ",
+		"api_stype": 1,
+		"api_soku": 5,
+		"api_slot_num": 2
+	},
+	"6400": {
+		"api_id": 6400,
+		"api_name": "秋刀魚敷波",
+		"api_yomi": "しきなみ",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 2
+	},
+	"6401": {
+		"api_id": 6401,
+		"api_name": "秋刀魚敷波改二",
+		"api_yomi": "しきなみ",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6402": {
+		"api_id": 6402,
+		"api_name": "秋刀魚Independence",
+		"api_yomi": "インディペンデンス",
+		"api_stype": 7,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6403": {
+		"api_id": 6403,
+		"api_name": "秋刀魚Independence改",
+		"api_yomi": "インディペンデンス",
+		"api_stype": 7,
+		"api_soku": 10,
+		"api_slot_num": 4
+	},
+	"6404": {
+		"api_id": 6404,
+		"api_name": "秋刀魚Independence Flight II",
+		"api_yomi": "インディペンデンス",
+		"api_stype": 7,
+		"api_soku": 10,
+		"api_slot_num": 4
+	},
+	"6405": {
+		"api_id": 6405,
+		"api_name": "秋刀魚夕立改二",
+		"api_yomi": "ゆうだち",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6406": {
+		"api_id": 6406,
+		"api_name": "秋刀魚磯風乙改",
+		"api_yomi": "いそかぜ",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6407": {
+		"api_id": 6407,
+		"api_name": "秋刀魚龍鳳改",
+		"api_yomi": "たいげい・りゅうほう",
+		"api_stype": 7,
+		"api_soku": 5,
+		"api_slot_num": 4
+	},
+	"6408": {
+		"api_id": 6408,
+		"api_name": "秋刀魚龍鳳改二",
+		"api_yomi": "たいげい・りゅうほう",
+		"api_stype": 7,
+		"api_soku": 10,
+		"api_slot_num": 4
+	},
+	"6409": {
+		"api_id": 6409,
+		"api_name": "秋刀魚龍鳳改二戊",
+		"api_yomi": "たいげい・りゅうほう",
+		"api_stype": 7,
+		"api_soku": 5,
+		"api_slot_num": 4
+	},
+	"6410": {
+		"api_id": 6410,
+		"api_name": "秋刀魚Zara due",
+		"api_yomi": "ザラ",
+		"api_stype": 5,
+		"api_soku": 10,
+		"api_slot_num": 4
+	},
+	"6411": {
+		"api_id": 6411,
+		"api_name": "秋刀魚沖波改二",
+		"api_yomi": "おきなみ",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6412": {
+		"api_id": 6412,
+		"api_name": "秋刀魚Gambier Bay Mk.II",
+		"api_yomi": "ガンビア・ベイ",
+		"api_stype": 7,
+		"api_soku": 5,
+		"api_slot_num": 4
+	},
+	"6413": {
+		"api_id": 6413,
+		"api_name": "秋刀魚Gotland改",
+		"api_yomi": "ゴトランド",
+		"api_stype": 3,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6414": {
+		"api_id": 6414,
+		"api_name": "秋刀魚Gotland andra",
+		"api_yomi": "ゴトランド",
+		"api_stype": 3,
+		"api_soku": 10,
+		"api_slot_num": 4
+	},
+	"6415": {
+		"api_id": 6415,
+		"api_name": "秋刀魚多摩改二",
+		"api_yomi": "たま",
+		"api_stype": 3,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6416": {
+		"api_id": 6416,
+		"api_name": "秋刀魚あきつ丸改",
+		"api_yomi": "あきつまる",
+		"api_stype": 17,
+		"api_soku": 5,
+		"api_slot_num": 3
+	},
+	"6417": {
+		"api_id": 6417,
+		"api_name": "法被夕雲改二",
+		"api_yomi": "ゆうぐも",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6418": {
+		"api_id": 6418,
+		"api_name": "法被扶桑改二",
+		"api_yomi": "ふそう",
+		"api_stype": 10,
+		"api_soku": 5,
+		"api_slot_num": 4
+	},
+	"6419": {
+		"api_id": 6419,
+		"api_name": "秋刀魚初月改二",
+		"api_yomi": "はつづき",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6420": {
+		"api_id": 6420,
+		"api_name": "秋刀魚伊203改",
+		"api_yomi": "い203",
+		"api_stype": 13,
+		"api_soku": 10,
+		"api_slot_num": 2
+	},
+	"6421": {
+		"api_id": 6421,
+		"api_name": "秋刀魚熊野丸改",
+		"api_yomi": "くまのまる",
+		"api_stype": 17,
+		"api_soku": 5,
+		"api_slot_num": 3
+	},
+	"6422": {
+		"api_id": 6422,
+		"api_name": "秋刀魚Javelin改",
+		"api_yomi": "ジャヴェリン",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6423": {
+		"api_id": 6423,
+		"api_name": "秋刀魚Mogador改",
+		"api_yomi": "モガドール",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 4
+	},
+	"6424": {
+		"api_id": 6424,
+		"api_name": "秋刀魚伊41改",
+		"api_yomi": "い41",
+		"api_stype": 14,
+		"api_soku": 5,
+		"api_slot_num": 3
+	},
+	"6425": {
+		"api_id": 6425,
+		"api_name": "秋刀魚伊36改",
+		"api_yomi": "い36",
+		"api_stype": 14,
+		"api_soku": 5,
+		"api_slot_num": 3
+	},
+	"6426": {
+		"api_id": 6426,
+		"api_name": "秋刀魚Northampton改",
+		"api_yomi": "ノーザンプトン",
+		"api_stype": 5,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6427": {
+		"api_id": 6427,
+		"api_name": "秋刀魚秋月改二",
+		"api_yomi": "あきづき",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6428": {
+		"api_id": 6428,
+		"api_name": "秋刀魚しまね丸改",
+		"api_yomi": "しまねまる",
+		"api_stype": 22,
+		"api_soku": 5,
+		"api_slot_num": 3
+	},
+	"6429": {
+		"api_id": 6429,
+		"api_name": "秋刀魚Vautour改",
+		"api_yomi": "ヴァトール",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6430": {
+		"api_id": 6430,
+		"api_name": "秋刀魚Thonburi改",
+		"api_yomi": "トンブリ",
+		"api_stype": 1,
+		"api_soku": 5,
+		"api_slot_num": 3
+	},
+	"6431": {
+		"api_id": 6431,
+		"api_name": "秋刀魚満潮改二",
+		"api_yomi": "みちしお",
+		"api_stype": 2,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6432": {
+		"api_id": 6432,
+		"api_name": "秋の味覚千歳改",
+		"api_yomi": "ちとせ",
+		"api_stype": 16,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6433": {
+		"api_id": 6433,
+		"api_name": "秋の味覚千歳甲",
+		"api_yomi": "ちとせ",
+		"api_stype": 16,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6434": {
+		"api_id": 6434,
+		"api_name": "秋の味覚千歳航",
+		"api_yomi": "ちとせ",
+		"api_stype": 7,
+		"api_soku": 10,
+		"api_slot_num": 3
+	},
+	"6435": {
+		"api_id": 6435,
+		"api_name": "秋の味覚千歳航改二",
+		"api_yomi": "ちとせ",
+		"api_stype": 7,
+		"api_soku": 10,
+		"api_slot_num": 4
+	},
+	"6436": {
+		"api_id": 6436,
+		"api_name": "秋の味覚千代田改",
+		"api_yomi": "ちよだ",
+		"api_stype": 16,
+		"api_soku": 10,
+		"api_slot_num": 2
+	},
+	"6437": {
+		"api_id": 6437,
+		"api_name": "秋の味覚千代田甲",
+		"api_yomi": "ちよだ",
+		"api_stype": 16,
+		"api_soku": 10,
+		"api_slot_num": 2
+	},
+	"6438": {
+		"api_id": 6438,
+		"api_name": "秋の味覚千代田航",
+		"api_yomi": "ちよだ",
+		"api_stype": 7,
+		"api_soku": 10,
+		"api_slot_num": 2
+	},
+	"6439": {
+		"api_id": 6439,
+		"api_name": "秋の味覚千代田航改二",
+		"api_yomi": "ちよだ",
+		"api_stype": 7,
+		"api_soku": 10,
+		"api_slot_num": 4
 	}
 }
