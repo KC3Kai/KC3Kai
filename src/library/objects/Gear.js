@@ -93,27 +93,27 @@ KC3改 Equipment Object
 				}
 			});
 		}
-		const addupStarsDistribution = (bonusDefs) => {
-			if(Array.isArray(bonusDefs.starsDist)) {
-				bonusDefs.starsDist[gear.stars || 0] = 1 + (bonusDefs.starsDist[gear.stars || 0] || 0);
-			}
+		/**
+		 * Add this gear to the count and the stars distribution of a bonus definition.
+		 * The definitions have no count and starsDist, so they are created here.
+		 * @param {Object} bonusDefs - definition of a gear id, t2_ or t3_ key
+		 */
+		const addupGearCount = (bonusDefs) => {
+			bonusDefs.count = (bonusDefs.count || 0) + 1;
+			bonusDefs.starsDist = bonusDefs.starsDist || [];
+			bonusDefs.starsDist[gear.stars || 0] = 1 + (bonusDefs.starsDist[gear.stars || 0] || 0);
 		};
 		const bonusDefs = bonusGears[gear.masterId];
 		if(bonusDefs) {
-			if(bonusDefs.count >= 0) bonusDefs.count += 1;
-			addupStarsDistribution(bonusDefs);
+			addupGearCount(bonusDefs);
 		}
 		const type2Key = "t2_" + gearTypes[2];
 		const type3Key = "t3_" + gearTypes[3];
 		if(gearTypes.length && bonusGears[type2Key]) {
-			const bonusDefs = bonusGears[type2Key];
-			if(bonusDefs.count >= 0) bonusDefs.count += 1;
-			addupStarsDistribution(bonusDefs);
+			addupGearCount(bonusGears[type2Key]);
 		}
 		if(gearTypes.length && bonusGears[type3Key]) {
-			const bonusDefs = bonusGears[type3Key];
-			if(bonusDefs.count >= 0) bonusDefs.count += 1;
-			addupStarsDistribution(bonusDefs);
+			addupGearCount(bonusGears[type3Key]);
 		}
 	};
 
@@ -142,7 +142,10 @@ KC3改 Equipment Object
 			if(Array.isArray(bonusDef.stypes) && !bonusDef.stypes.includes(shipTypeId)) { return; }
 			if(Array.isArray(bonusDef.excludeStypes) && bonusDef.excludeStypes.includes(shipTypeId)) { return; }
 			if(Array.isArray(bonusDef.distinctGears)) {
-				const flagsKey = "countOnceIds" + bonusDef.distinctGears.join("_");
+				// The same bonus item copied into the entries of these gears counts once,
+				// different items (other values, stars, counts or synergy) count apart
+				const flagsKey = "countOnce" + Object.keys(bonusDef).sort()
+					.map(key => key + JSON.stringify(bonusDef[key])).join();
 				synergyGears[flagsKey] = (synergyGears[flagsKey] || 0) + 1;
 				if(synergyGears[flagsKey] > 1) { return; }
 			}
@@ -151,16 +154,20 @@ KC3改 Equipment Object
 				if(remodelGroup.indexOf(shipMasterId) < bonusDef.remodel) { return; }
 				if(remodelGroup.indexOf(shipMasterId) > bonusDef.remodelCap) { return; }
 			}
-			let gearCount = gearInfo.count;
+			// Bonus counted once for distinct gears multiplies by the total of all these gears
+			const countGears = Array.isArray(bonusDef.distinctGears)
+				? bonusDef.distinctGears.map(id => bonusGears[id]).filter(info => info && info.count > 0)
+				: [gearInfo];
+			let gearCount = countGears.reduce((acc, info) => acc + info.count, 0);
 			if(bonusDef.minStars && gearInfo.starsDist) {
-				gearCount = gearInfo.starsDist.slice(bonusDef.minStars).sumValues();
+				gearCount = countGears.reduce((acc, info) => acc + (info.starsDist || []).slice(bonusDef.minStars).sumValues(), 0);
 				if(!gearCount) { return; }
 			}
 			if(bonusDef.minCount) {
 				let reqMinCount = gearCount;
 				if(Array.isArray(bonusDef.distinctGears)) {
 					reqMinCount = bonusDef.distinctGears.reduce(
-						(acc, id) => (acc + (bonusGears[id] || {}).count || 0), 0
+						(acc, id) => acc + ((bonusGears[id] || {}).count || 0), 0
 					);
 				}
 				if(reqMinCount < bonusDef.minCount) { return; }
