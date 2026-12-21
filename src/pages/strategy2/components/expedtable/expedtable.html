@@ -137,7 +137,7 @@
         </div>
         <div class="exped_row" v-for="row in rows" :key="row.info.id" :class="{ active: expanded[row.info.id] }">
           <div class="exped_view">
-            <div class="info_col id">{{ row.info.id }}</div>
+            <div class="info_col id">{{ row.info.name }}</div>
             <div class="info_col time">{{ row.info.timeText }}</div>
             <div class="info_col resource" v-for="name in ['fuel', 'ammo', 'steel', 'bauxite']" :key="name" :class="name">{{ row.view.texts[name] }}</div>
             <div class="info_col item" v-for="item in ['item1', 'item2']" :key="item" :class="item">
