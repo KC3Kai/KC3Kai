@@ -24,6 +24,10 @@ jobs:
       GH_TOKEN: ${{ github.token }}
 
     steps:
+    # ONLY .GITHUB: THE AMO SCRIPT
+    - uses: actions/checkout@v7
+      with:
+        sparse-checkout: .github
     # VERSION: THE INPUT, OR THE PACKAGE VERSION OF THE COMMIT THAT CI BUILD RELEASED
     - name: Get version
       env:
@@ -50,20 +54,39 @@ jobs:
               `https://github.com/${process.env.GITHUB_REPOSITORY}/releases/latest/download/updates.json`;
             fs.writeFileSync(file, JSON.stringify(manifest, null, "\t"));
           '
-    - name: Sign on AMO
-      timeout-minutes: 30
+    # AMO_STATE: NEW (NOT UPLOADED), PUBLIC (SIGNED, DOWNLOADED TO DIST), UNREVIEWED, ...
+    # A RE-RUN AFTER A MANUAL REVIEW ONLY DOWNLOADS THE SIGNED XPI
+    - name: Check the version on AMO
       env:
         AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
         AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
       run: |
-        npx -y web-ext@10 sign \
+        mkdir dist
+        ADDON_ID=$(jq -r .browser_specific_settings.gecko.id addon/manifest.json)
+        node .github/amo-version.js "$ADDON_ID" "$VER" "dist/kc3kai-firefox-$VER.xpi"
+    - name: Sign on AMO
+      if: env.AMO_STATE == 'new'
+      timeout-minutes: 70
+      env:
+        AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+        AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+      run: |
+        if ! npx -y web-ext@10 sign \
           --channel=unlisted \
           --source-dir=addon \
           --artifacts-dir=signed \
+          --approval-timeout=3600000 \
           --api-key="$AMO_JWT_ISSUER" \
-          --api-secret="$AMO_JWT_SECRET"
-        mkdir dist
+          --api-secret="$AMO_JWT_SECRET"; then
+          echo "::error::$VER not signed. If AMO has it (awaiting review), run this workflow again with $VER after the approval"
+          exit 1
+        fi
         mv signed/*.xpi "dist/kc3kai-firefox-$VER.xpi"
+    - name: Still in review
+      if: env.AMO_STATE != 'new' && env.AMO_STATE != 'public'
+      run: |
+        echo "::error::$VER on AMO: $AMO_STATE. Run this workflow again with $VER after the approval"
+        exit 1
     # UPDATES.JSON: FIREFOX READS IT FROM THE LATEST RELEASE (UPDATE_URL ABOVE)
     - name: Write updates.json
       run: |
