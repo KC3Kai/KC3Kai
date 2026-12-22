@@ -6731,7 +6731,7 @@
 									flags: [ "frenchNightReconBase" ],
 									byStars: {
 										gearId: 471,
-										isMultiple: true,
+										multiple: true,
 										"7": { "houm": 1 },
 										"9": { "houk": 1 },
 									},
@@ -6740,7 +6740,7 @@
 									flags: [ "frenchNightReconKai" ],
 									byStars: {
 										gearId: 538,
-										isMultiple: true,
+										multiple: true,
 										"7": { "houm": 1 },
 										"8": { "houk": 1 },
 										"9": { "houm": 1 },
@@ -7776,7 +7776,7 @@
 								flags: [ "germanLargeRadar" ],
 								byStars: {
 									gearId: 124,
-									isMultiple: true,
+									multiple: true,
 									 "8": { "houk": 1 },
 									"10": { "houm": 1 },
 								},

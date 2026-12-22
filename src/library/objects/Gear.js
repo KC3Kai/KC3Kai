@@ -158,19 +158,13 @@ KC3改 Equipment Object
 			const countGears = Array.isArray(bonusDef.distinctGears)
 				? bonusDef.distinctGears.map(id => bonusGears[id]).filter(info => info && info.count > 0)
 				: [gearInfo];
-			let gearCount = countGears.reduce((acc, info) => acc + info.count, 0);
-			if(bonusDef.minStars && gearInfo.starsDist) {
-				gearCount = countGears.reduce((acc, info) => acc + (info.starsDist || []).slice(bonusDef.minStars).sumValues(), 0);
+			let gearCount = countGears.map(info => info.count).sumValues();
+			if(bonusDef.minStars) {
+				gearCount = countGears.map(info => (info.starsDist || []).slice(bonusDef.minStars).sumValues()).sumValues();
 				if(!gearCount) { return; }
 			}
 			if(bonusDef.minCount) {
-				let reqMinCount = gearCount;
-				if(Array.isArray(bonusDef.distinctGears)) {
-					reqMinCount = bonusDef.distinctGears.reduce(
-						(acc, id) => acc + ((bonusGears[id] || {}).count || 0), 0
-					);
-				}
-				if(reqMinCount < bonusDef.minCount) { return; }
+				if(gearCount < bonusDef.minCount) { return; }
 			}
 			// Additive bonus actions
 			if(bonusDef.single) { total += bonusDef.single[apiName] || 0; }

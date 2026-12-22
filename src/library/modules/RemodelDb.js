@@ -519,6 +519,14 @@
                 default: return 0;
             }
         },
+        // boiler
+        calcBoiler: function(ship_id_from) {
+            switch(ship_id_from) {
+                case 136: // Yamato Kai to K2 911
+                    return 2;
+                default: return 0;
+            }
+        },
         // watchmanLvMax
         calcSkilledLookoutsMax: function(ship_id_from) {
             switch(ship_id_from) {
@@ -695,6 +703,7 @@
                 remodel.torch = self.calcTorch(remodel.ship_id_from);
                 remodel.gunmat = self.calcGunMat(remodel.ship_id_from);
                 remodel.arsenalmat = self.calcArsenalMat(remodel.ship_id_from);
+                remodel.boiler = self.calcBoiler(remodel.ship_id_from);
                 remodel.slosmax = self.calcSkilledLookoutsMax(remodel.ship_id_from);
                 remodel.t21radars4 = self.calcType21RadarStar4(remodel.ship_id_from);
                 remodel.t22radars4 = self.calcType22RadarStar4(remodel.ship_id_from);
@@ -734,7 +743,8 @@
                 remodel.report = x.api_report_count;
                 remodel.airmat = x.api_aviation_mat_count;
                 remodel.armmat = x.api_arms_mat_count;
-                remodel.boiler = x.api_boiler_count;
+                // api property removed since 2026-12-18, see #calcBoiler
+                //remodel.boiler = x.api_boiler_count;
                 remodel.techmat = x.api_tech_count;
                 // recalc devmat according blueprint
                 remodel.devmat = self.calcDevMat(remodel.steel, remodel.ship_id_from, remodel.blueprint);
