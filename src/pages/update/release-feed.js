@@ -4,6 +4,8 @@
 
   /** GitHub API for release pull requests; 60 requests/hour per IP without a login. */
   const RELEASE_API_URL = "https://api.github.com/repos/KC3Kai/KC3Kai/pulls?state=all&base=webstore";
+  /** Media type that adds `body_html`: the release notes as safe HTML, made by GitHub. */
+  const RELEASE_API_ACCEPT = "application/vnd.github.full+json";
   /** Cache API store name for the release list. */
   const RELEASE_CACHE_NAME = "updatePage";
   /** Response header that keeps the time the list was cached. */
@@ -44,7 +46,10 @@
    * Fetch the release list from GitHub.
    * @returns {Promise<Object[]>} rejects with a readable error message
    */
-  const fetchList = () => fetch(RELEASE_API_URL, { signal: AbortSignal.timeout(15000) })
+  const fetchList = () => fetch(RELEASE_API_URL, {
+    headers: { Accept: RELEASE_API_ACCEPT },
+    signal: AbortSignal.timeout(15000),
+  })
     .catch((error) => {
       throw new Error(error.message || "error");
     })
@@ -86,7 +91,7 @@
         number: pull.number,
         title: pull.title,
         link: pull.html_url,
-        body: pull.body || "",
+        bodyHtml: pull.body_html || "",
         mergedAt: pull.merged_at,
         installed,
         // the installed release and all older ones
