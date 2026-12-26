@@ -1,4 +1,4 @@
-/* jshint undef: false, unused: false */
+/* eslint-disable no-undef */
 (function(){
 	"use strict";
 	_gaq.push(['_trackEvent', "Panel: Default Theme", 'clicked']);

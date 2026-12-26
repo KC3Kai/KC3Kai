@@ -101,7 +101,7 @@
           if (!this.loaded) {
             return { goals: [], recommend: [], other: [] };
           }
-          this.goalsVersion; // jshint ignore:line
+          this.goalsVersion; // eslint-disable-line no-unused-expressions
           const sections = { goals: [], recommend: [], other: [] };
           this.lockedShips.forEach((ship) => {
             const row = {

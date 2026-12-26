@@ -114,11 +114,8 @@ module.exports = function(grunt) {
 				dest: 'build/tmp/'
 			}
 		},
-		jshint: {
+		eslint: {
 			build : {
-				options: {
-					jshintrc: true
-				},
 				src: [
 					'build/tmp/assets/js/global.js',
 					'build/tmp/library/**/*.js',
@@ -126,9 +123,6 @@ module.exports = function(grunt) {
 				]
 			},
 			src : {
-				options: {
-					jshintrc: true
-				},
 				src: [
 					'src/assets/js/global.js',
 					'src/library/**/*.js',
@@ -136,9 +130,6 @@ module.exports = function(grunt) {
 				]
 			},
 			test : {
-				options: {
-					jshintrc: true
-				},
 				src: [
 					'tests/library/**/*.js',
 				]
@@ -410,7 +401,7 @@ module.exports = function(grunt) {
 		babel: {
 			options: {
 				sourceMap: true,
-				presets: ['babel-preset-es2015']
+				presets: ['@babel/preset-env']
 			},
 			testenv: {
 				files: [
@@ -432,7 +423,7 @@ module.exports = function(grunt) {
 		}
 	});
 	
-	grunt.loadNpmTasks('grunt-contrib-jshint');
+	grunt.loadNpmTasks('grunt-eslint');
 	grunt.loadNpmTasks('grunt-contrib-concat');
 	grunt.loadNpmTasks('grunt-contrib-uglify');
 	grunt.loadNpmTasks('grunt-contrib-cssmin');
@@ -493,7 +484,7 @@ module.exports = function(grunt) {
 		'clean:release',
 		'copy:tmpsrc',
 		'copy:statics',
-		'jshint:build',
+		'eslint:build',
 		'cssmin',
 		'string-replace:allhtml',
 		'htmlmin',
@@ -519,7 +510,7 @@ module.exports = function(grunt) {
 		'copy:seasonal',
 		'removelogging',
 		'string-replace:devtooltitle',
-		'jshint:build',
+		'eslint:build',
 		'cssmin',
 		'uglify',
 		'string-replace:allhtml',
@@ -541,8 +532,8 @@ module.exports = function(grunt) {
 	grunt.registerTask('build', buildTasks);
 	
 	grunt.registerTask('test-src', [
-		'jshint:src',
-		'jshint:test',
+		'eslint:src',
+		'eslint:test',
 		'jsonlint:src'
 	]);
 	

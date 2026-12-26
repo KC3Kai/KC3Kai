@@ -5772,7 +5772,6 @@ KC3改 Ship Object
 	};
 
 	function consumePending(index,mapping,clear,args) {
-		/*jshint validthis: true */
 		if(!(this instanceof KC3Ship)) {
 			throw new Error("Cannot modify non-KC3Ship instance!");
 		}

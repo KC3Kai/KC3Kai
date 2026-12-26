@@ -835,7 +835,6 @@ Saves and loads significant data for future use
 			};
 
 			function fnLoad(){
-				/*jshint validthis:true*/
 				this.available = false;
 				for(var storType in keyStor) {
 					if(this.available) continue;
