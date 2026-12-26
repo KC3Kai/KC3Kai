@@ -144,13 +144,16 @@
 				type: 'line',
 				data: data,
 				options: {
-					legend: { display: false },
-					tooltips: {
-						enabled: $("#showTooltips").prop("checked"),
-						mode: "index",
-						intersect: false
+					animation: { duration: 300 },
+					plugins: {
+						legend: { display: false },
+						tooltip: {
+							enabled: $("#showTooltips").prop("checked"),
+							mode: "index",
+							intersect: false
+						}
 					},
-					scales: { yAxes: [{ ticks: { beginAtZero: $("#startZero").prop("checked") } }] }
+					scales: { y: { beginAtZero: $("#startZero").prop("checked") } }
 				}
 			});
 			

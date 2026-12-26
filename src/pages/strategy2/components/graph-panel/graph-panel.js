@@ -131,18 +131,19 @@
               datasets,
             },
             options: {
-              legend: { display: false },
-              tooltips: {
-                enabled: this.showTooltips,
-                mode: "index",
-                intersect: false,
+              animation: { duration: 300 },
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  enabled: this.showTooltips,
+                  mode: "index",
+                  intersect: false,
+                },
               },
               scales: {
-                yAxes: [{
-                  ticks: {
-                    beginAtZero: this.startZero,
-                  },
-                }],
+                y: {
+                  beginAtZero: this.startZero,
+                },
               },
             },
           }));
