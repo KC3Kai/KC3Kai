@@ -248,7 +248,7 @@
 		}
 	}
 
-	$(document).on("ready", function(){
+	$(document).ready(function(){
 		// Check localStorage
 		if(!window.localStorage){
 			$("#wait").hide();
@@ -2036,13 +2036,13 @@
 								let eqImgSrc = "/assets/img/planes/" + paddedId + ".png";
 								// show local plane image first
 								$(".base_plane_img img", planeBox).attr("alt", itemObj.masterId)
-									.attr("src", eqImgSrc).error(function() {
+									.attr("src", eqImgSrc).on("error", function() {
 										// fall-back to fetch image from online kcs resources
 										eqImgSrc = myKcServerHost + "/kcs2/resources"
 											+ KC3Master.png_file($(this).attr("alt"), "item_up", "slot");
 										$(this).off("error").attr("src", eqImgSrc)
 											// fail-safe to show a placeholder icon
-											.error(function() {
+											.on("error", function() {
 												eqImgSrc = "/assets/img/ui/empty.png";
 												$(this).off("error").attr("src", eqImgSrc);
 											});
@@ -2055,7 +2055,7 @@
 								
 								const eqIconSrc = KC3Meta.itemIcon(itemObj.master().api_type[3]);
 								$(".base_plane_icon img", planeBox).attr("src", eqIconSrc)
-									.error(function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); });
+									.on("error", function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); });
 								$(".base_plane_icon", planeBox)
 									.lazyTooltip(() => itemObj.htmlTooltip(planeInfo.api_count, baseInfo))
 									.data("masterId", itemObj.masterId)
@@ -2982,7 +2982,7 @@
 				if(ConfigManager.info_drop) {
 					$(".module.activity .battle_fish img")
 						.attr("src", KC3Meta.useitemIcon(thisNode.dropUseitem, 1)).addClass("rounded")
-						.error(function() {
+						.on("error", function() {
 							$(this).off("error").removeClass("rounded")
 								.attr("src", "/assets/img/ui/map_drop.png");
 						});
@@ -3104,7 +3104,7 @@
 						const masterItem = KC3Master.slotitem(masterId);
 						const icon = KC3Meta.itemIcon(masterItem.api_type[3]);
 						$(".equipIcon img", itemDiv).attr("src", icon)
-							.error(function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); });
+							.on("error", function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); });
 						$(".equipName", itemDiv).text(playerItem.name());
 						// Show extra item info
 						const existedCount = KC3GearManager.countByMasterId(masterId);
@@ -4665,7 +4665,7 @@
 			$(".remodel_slot_itemon img", itemBox)
 				.attr("src", `${myKcServerHost}/kcs2/resources${gearPng}`)
 				.attr("alt", "[{0}]".format(gearMst.api_id))
-				.error(function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); })
+				.on("error", function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); })
 				.attr("title", gearMst.api_info || "")
 				.data("masterId", gearMst.api_id)
 				.on("click", self.gearDoubleClickFunction);

@@ -46,7 +46,7 @@
     "grunt-string-replace": "~1.2.0",
     "grunt-usemin": "~3.1.1",
     "grunt-webstore-upload": "git+https://github.com/KC3Kai/grunt-webstore-upload.git#master",
-    "jquery": "^2.2.1",
+    "jquery": "^4.1.0",
     "load-grunt-tasks": "^3.5.2",
     "pixi.js": "4.8.8",
     "qunit": "^2.24.1"

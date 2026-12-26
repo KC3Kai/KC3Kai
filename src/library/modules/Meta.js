@@ -1571,7 +1571,7 @@ Provides access to data on built-in JSON files
 		},
 		
 		formatNumber :function(number, locale, options){
-			return !ConfigManager.info_format_numbers || $.type(number) !== "number" ?
+			return !ConfigManager.info_format_numbers || typeof number !== "number" ?
 				number : number.toLocaleString(locale, options);
 		},
 		

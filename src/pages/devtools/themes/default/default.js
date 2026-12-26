@@ -76,7 +76,7 @@
 	
 	/* PAGE READY
 	-----------------------------------*/
-	$(document).on("ready", function(){
+	$(document).ready(function(){
 		// Validate storage and initialize data managers
 		KC3Panel.init(function(success, message){
 			if(success){

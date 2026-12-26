@@ -45,7 +45,7 @@
 						gearName = KC3Meta.gearName(gearData.api_name);
 					const gearBox = gearBoxTemplate.clone();
 					gearBox.attr("data-id", id);
-					$(".gearIcon img", gearBox).attr("src", KC3Meta.itemIcon(iconType)).error(iconFailsafeHandler);
+					$(".gearIcon img", gearBox).attr("src", KC3Meta.itemIcon(iconType)).on("error", iconFailsafeHandler);
 					$(".gearName", gearBox).text(`[${id}] ${gearName}`).attr("title", gearName);
 					if(!!ConfigManager.sr_dexmark && !KC3Master.isAbyssalGear(id)) {
 						const isOwned = PictureBook.isEverOwnedGear(id);

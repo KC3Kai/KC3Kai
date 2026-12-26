@@ -488,7 +488,7 @@
 				const merge = obj => {
 					for(const prop in obj) {
 						if(obj.hasOwnProperty(prop)) {
-							if($.type(obj[prop]) === "object"
+							if($.isPlainObject(obj[prop])
 								// workaround for PR #2299:
 								// prevent recursively merging for objects start with key "0",
 								// which are used by timing-split quote lines.

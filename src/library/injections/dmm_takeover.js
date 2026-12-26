@@ -224,7 +224,7 @@
 			$("#root > .gamesResetStyle").css({ "background-color": 'unset' });
 			$("#root > div > header, #root > div > footer, #root > div > aside").hide();
 			$("#root > div > footer + div, #root > div > footer + * + ul").hide();
-			$(document).on("ready", this.resizeGameFrameFinal);
+			$(document).ready(this.resizeGameFrameFinal);
 			$(window).on("load", this.resizeGameFrameFinal);
 
 			var self = this;
@@ -311,7 +311,7 @@
 			if(config.api_subtitles){
 				// Subtitle font customizations
 				$(".overlay_subtitles").css("font-family", KC3Translation.getSubtitleFontFamily(config));
-				$(".overlay_subtitles").css("font-size", config.subtitle_size);
+				$(".overlay_subtitles").css("font-size", config.subtitle_size + "px");
 				if(config.subtitle_bold){
 					$(".overlay_subtitles").css("font-weight", "bold");
 				}
@@ -444,7 +444,7 @@
 				// Display subtitle and set its removal timer
 				const showSubtitle = (subtitleText, quoteIdentifier) => {
 					// Simple one line quote
-					if($.type(subtitleText) === "string") {
+					if(typeof subtitleText === "string") {
 						showSubtitleLine(subtitleText, quoteIdentifier);
 						const millis = quoteVoiceDuration || (self.subtitleVanishBaseMillis +
 							self.subtitleVanishExtraMillisPerChar * $(".overlay_subtitles").text().length);
@@ -763,7 +763,7 @@
 							var letterDiv = $('<div class="letter"></div>').text(l)
 								.css("left", letters[l][0] + "px")
 								.css("top", letters[l][1] + "px");
-							if(l.length > 1) letterDiv.css("font-size", 34 - 6 * l.length);
+							if(l.length > 1) letterDiv.css("font-size", (34 - 6 * l.length) + "px");
 							$(".overlay_markers").append(letterDiv);
 						}
 					}

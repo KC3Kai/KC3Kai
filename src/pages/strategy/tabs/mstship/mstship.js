@@ -196,7 +196,7 @@
 					console.debug("Playing subtitle: shipId, vnum, voiceLine, voiceFile, voiceSize:",
 						shipGirl, vnum, voiceLine, voiceFile, voiceSize);
 					if(quote){
-						var quoteText = $.type(quote) === "string" ? quote
+						var quoteText = typeof quote === "string" ? quote
 							: Object.keys(quote).map(k => quote[k]).join("</br>");
 						$(".tab_mstship .shipInfo .subtitles").html(quoteText);
 					} else {
@@ -583,7 +583,7 @@
 						+ (this.currentCardVersion ? `?version=${this.currentCardVersion}` : "");
 					img.attr("src", url).attr("alt", imgUri).attr("title", type)
 						.css("max-width", "100%")
-						.error(imageErrorHandler)
+						.on("error", imageErrorHandler)
 						.appendTo(cgList);
 					cgList.append('<div class="clear"></div>');
 				});
@@ -859,7 +859,8 @@
 				var lowestLevel = RemodelDb.lowestLevel( self.currentShipId );
 				// it seems "ticks" cannot be reset, so we have to
 				// destroy the slider and build a fresh one.
-				self.atLvlSlider.slider('destroy');
+				// The plugin does not clear its data key when jQuery UI has a slider too
+				self.atLvlSlider.slider('destroy').removeData('bootstrapSlider');
 				self.atLvlSlider.slider({
 					tooltip: 'hide',
 					ticks: [lowestLevel, KC3Ship.getMarriedLevel() - 1, KC3Ship.getMaxLevel()]

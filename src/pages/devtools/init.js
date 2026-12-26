@@ -3,7 +3,7 @@
 	_gaq.push(['_trackEvent', "DevTools Opened", 'clicked']);
 	
 	// Document ready
-	$(document).on("ready", function() {
+	$(document).ready(function() {
 		// Firefox shows the panel embedded in the game page, so no DevTools tabs
 		if (BrowserHelper.isFirefox()) {
 			return;

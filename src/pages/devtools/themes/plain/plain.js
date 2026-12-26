@@ -134,7 +134,7 @@
 		}
 	}
 	
-	$(document).on("ready", function(){
+	$(document).ready(function(){
 		// Check localStorage
 		if(!window.localStorage){
 			$("#wait").hide();

@@ -1570,7 +1570,7 @@
 								if(battle.useitem > 0){
 									$(".node_drop img", nodeBox)
 										.attr("src", KC3Meta.useitemIcon(battle.useitem))
-										.error(function(){$(this).off("error").attr("src", "/assets/img/ui/map_drop.png");})
+										.on("error", function(){$(this).off("error").attr("src", "/assets/img/ui/map_drop.png");})
 										.attr("title", [$(".node_drop img", nodeBox).attr("title"),
 											KC3Meta.useItemName(battle.useitem)].compact().join(" + "));
 								}

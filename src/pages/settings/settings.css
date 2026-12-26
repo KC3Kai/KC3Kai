@@ -156,6 +156,11 @@ body {
   pointer-events: none;
 }
 
+/* Stronger than the ui-widget-shadow rule in global.css */
+.ui-tooltip.ui-widget-shadow {
+  border-radius: 6px;
+}
+
 /* #endregion */
 
 /* #region SMALL SCREENS */

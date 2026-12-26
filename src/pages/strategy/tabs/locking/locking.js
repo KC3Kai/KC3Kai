@@ -490,7 +490,7 @@
                     img.attr("src", KC3Meta.itemIcon(gear.master().api_type[3]))
                         .attr("alt", gear.master().api_id)
                         .click(this.gearClickFunc)
-                        .error(function() {
+                        .on("error", function() {
                             $(this).unbind("error").attr("src", "/assets/img/ui/empty.png");
                         });
                     const ship = shipId > 0 ? KC3ShipManager.get(shipId) : undefined;
