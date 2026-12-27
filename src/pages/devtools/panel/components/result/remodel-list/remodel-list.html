@@ -1,0 +1,10 @@
+<div class="activity_remodel">
+  <div class="remodelList">
+    <remodel-header :view="view"><div class="recipe_title" v-html="view.title"></div></remodel-header>
+    <div class="remodel_slotlist">
+      <remodel-item v-for="(item, index) in view.items" :key="index" :item="item"></remodel-item>
+    </div>
+    <div class="clear"></div>
+    <remodel-footer :view="view"></remodel-footer>
+  </div>
+</div>

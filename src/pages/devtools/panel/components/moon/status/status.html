@@ -1,0 +1,12 @@
+<div v-if="status" class="module status border_radius_5 quest_extendable" :class="{ squish: store.isQuestExtended }">
+  <fleet-status-box class="status_supply hover border_radius_5" :title="status.supply.title" :icon="status.supply.icon" :text="status.supply.text" :state="status.supply.state"></fleet-status-box>
+  <fleet-status-box class="status_morale hover border_radius_5" :icon="status.morale.icon" :text="morale" :state="status.morale.state" @click="$panel.timers.restart()"></fleet-status-box>
+  <fleet-status-box class="status_repair hover border_radius_5" :icon="status.repair.icon" :is-enclosed="status.repair.isEnclosed" :text="status.repair.text" :state="status.repair.state" :tip="status.repair.tip ? () => status.repair.tip : null"></fleet-status-box>
+  <fleet-status-box v-if="status.type" class="status_butai hover border_radius_5" :icon="status.type.icon" :text="status.type.text"></fleet-status-box>
+  <fleet-status-box v-else class="status_support hover border_radius_5" icon="/assets/img/stats/dv.png" :is-enclosed="true" :text="status.support.text" :tip="$panel.fleetStatus.supportOnlyTip"></fleet-status-box>
+  <fleet-status-box class="status_docking hover border_radius_5" icon="/assets/img/ui/timer.png" :icon-title="$t('PanelHighestDocking')" :text="store.repairTimers.docking.text" :state="store.repairTimers.docking.state" :text-title="store.repairTimers.docking.title" @click="nextTimerType"></fleet-status-box>
+  <fleet-status-box class="status_akashi hover border_radius_5" icon="/assets/img/items/26.png" :icon-title="$t('PanelHighestAkashi')" :is-enclosed="true" :text="store.repairTimers.akashi.text" :state="store.repairTimers.akashi.state" :tip="akashiTip" @click="nextTimerType"></fleet-status-box>
+  <fleet-status-box class="status-speed border_radius_5" icon="/assets/img/stats_p2/sp.png" :is-enclosed="true" :text="store.summary.speed" :tip="$panel.fleetSummary.tips.speed"></fleet-status-box>
+  <fleet-status-box class="status_nosaki border_radius_5" :icon="sparkle.icon" :icon-title="$t('PanelSparkleTimer')" :text="sparkle.text" :color="sparkle.color"></fleet-status-box>
+  <div class="clear"></div>
+</div>

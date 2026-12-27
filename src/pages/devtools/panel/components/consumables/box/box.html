@@ -1,0 +1,9 @@
+<div class="consumable" :title="view.title">
+  <div class="consumable_icon"><template v-if="box.isSum">=</template><img v-else :src="icon"></div>
+  <template v-if="slots">
+    <div class="consumable_text" :class="['count_' + box.name, { danger: slots.isDanger, fulled: slots.isFull }]">{{ slots.count }}</div>
+    <div class="consumable_max" :class="'max_' + box.name">/{{ slots.max }}</div>
+  </template>
+  <div v-else class="consumable_ltext" :class="['count_' + box.name, { regenCap: view.isRegenCap, hardCap: view.isHardCap }]">{{ view.text }}</div>
+  <div class="clear"></div>
+</div>

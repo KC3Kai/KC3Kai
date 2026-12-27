@@ -1,0 +1,4 @@
+<div class="ship_gears">
+  <ship-gear v-for="gear in ship.gears.slice(0, 5)" :key="gear.slot" :gear="gear" :roster-id="ship.rosterId" :is-ace-last="isAceLast"></ship-gear>
+  <div class="clear"></div>
+</div>

@@ -1,0 +1,8 @@
+<div v-tip="{ options: { position: { at: 'left+25 bottom+5' } } }" class="ship_hp_box" :title="hp.boxTitle">
+  <div class="ship_hp_bar" :class="[hp.state, { hp_sunk: hp.isPredicted }]" :style="{ width: width(hp.ratio, '%') }">
+    <div v-show="store.options.hasHpMetrics" class="ship_hp_bar_metrics" :style="{ width: length ? length + 'px' : null }"></div>
+    <div class="ship_hp_prediction" :class="hp.afterState" :style="{ width: hp.isPredicted ? width(hp.afterRatio, 'cqw') : null }"></div>
+    <div v-if="hp.differenceText" class="ship_hp_pred_value"><span class="ship_hp_diff">{{ hp.differenceText }}</span></div>
+  </div>
+  <ship-repair v-if="repairId" :roster-id="repairId"></ship-repair>
+</div>

@@ -1,0 +1,22 @@
+<div class="activity_crafting activity_dismissable" @click="$panel.activity.showTab('basic')">
+  <moon-crafting v-if="theme.isMoon" :view="view"></moon-crafting>
+  <template v-else>
+    <div class="equipItems">
+      <crafting-item v-for="(item, index) in view.items" :key="index" :item="item" :has-stats="!view.isMultiple" :class="{ first: index === 0 }"></crafting-item>
+    </div>
+    <div class="equipResources">
+      <crafting-resource name="fuel" :number="1" :count="view.resources[0]"></crafting-resource>
+      <crafting-resource name="steel" :number="3" :count="view.resources[2]"></crafting-resource>
+      <crafting-resource name="ammo" :number="2" :count="view.resources[1]"></crafting-resource>
+      <crafting-resource name="bauxite" :number="4" :count="view.resources[3]"></crafting-resource>
+      <div class="clear"></div>
+    </div>
+    <div class="equipFooter">
+      <span v-if="view.count" class="multiCount">x{{ view.count }}<template v-if="!theme.isFluid">&emsp;</template></span>
+      <img src="/assets/img/client/devmat.png">
+      <span class="devmatsBefore">{{ view.devmats[0] }}</span>
+      <img src="/assets/img/ui/arrow.png">
+      <span class="devmatsAfter">{{ view.devmats[1] }}</span>
+    </div>
+  </template>
+</div>

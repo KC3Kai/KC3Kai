@@ -1,0 +1,479 @@
+/* Rules for all themes, after the theme file. The #app id wins over the theme files.
+   panel.js sets the classes of #app: `float` for Natsuiro and Moonlight, `fluid` for Murasaki,
+   and also `moon` for Moonlight. */
+
+/* #region SETTINGS */
+
+/* Colors from the settings: see STYLE_KEYS in themes.js */
+
+#app .wrapper_bg {
+  opacity: var(--pan-opacity);
+}
+
+#app:not(.moon) .module.fleet {
+  background: var(--pan-shiplist-bg);
+}
+
+#app:not(.moon) .activity_tab,
+#app .activity_body {
+  background: var(--pan-box-bg);
+}
+
+#app:not(.moon) :is(
+  .ship_img,
+  .timer-img img,
+  .shipIcon img,
+  .pvp_fleet_ship_icon img,
+  .pvp_enemy_pic img,
+  .mod_ship_pic img,
+  .expres_ship_img img,
+  .fit_ship_pic img,
+  .assistant_ship img
+) {
+  background: var(--pan-ship-icon-bg);
+}
+
+#app:not(.moon) .ship_img,
+#app .timer-img img {
+  border: 1px solid var(--pan-ship-icon-border);
+}
+
+#app .locktag {
+  border-color: var(--pan-ship-icon-border);
+}
+
+#app :is(
+  .module.activity,
+  .airbase,
+  .base_plane_col,
+  .module.admiral,
+  .status_text,
+  .summary_box,
+  .quest,
+  .ship_name,
+  .ship_type,
+  .ship_level,
+  .ship_hp_text,
+  .ship_exp_label,
+  .ship_exp_next,
+  .ship_gear_slot
+) {
+  text-shadow:
+    -1px -1px 1px var(--pan-drop-shadow),
+    0 -1px 1px var(--pan-drop-shadow),
+    1px -1px 1px var(--pan-drop-shadow),
+    -1px 0 1px var(--pan-drop-shadow),
+    1px 0 1px var(--pan-drop-shadow),
+    -1px 1px 1px var(--pan-drop-shadow),
+    0 1px 1px var(--pan-drop-shadow),
+    1px 1px 1px var(--pan-drop-shadow);
+}
+
+#app :is(
+  .quest_color,
+  .ship_exp_bar,
+  .ship_gear_icon
+) {
+  box-shadow:
+    -1px -1px 1px var(--pan-drop-shadow),
+    0 -1px 1px var(--pan-drop-shadow),
+    1px -1px 1px var(--pan-drop-shadow),
+    -1px 0 1px var(--pan-drop-shadow),
+    1px 0 1px var(--pan-drop-shadow),
+    -1px 1px 1px var(--pan-drop-shadow),
+    0 1px 1px var(--pan-drop-shadow),
+    1px 1px 1px var(--pan-drop-shadow);
+}
+
+/* #endregion */
+
+/* #region DISPLAY */
+
+/* The theme files hide these elements until the old pages show them.
+   Vue only renders an element that must show, so it always gets its normal display here. */
+
+#app .timer-img img {
+  display: inline;
+}
+
+#app.float :is(
+  .wrapper,
+  .activity_box,
+  .consumable,
+  .modalBox,
+  .gear_star,
+  .mvp_icon,
+  .locktag,
+  .ribbon,
+  .ship_hp_pred_value,
+  .ship_gear_star,
+  .ship_gear_ace,
+  .ship_gear.is_open,
+  .status_support,
+  .summary_sub,
+  .airbase_list,
+  .base_plane_star,
+  .boss_node,
+  .abyss_combined,
+  .support_exped,
+  .support_lbas,
+  .support_balloon,
+  .battle_cond_extra,
+  .expres_noget,
+  .expres_ship,
+  .fit_unknown,
+  .remodel_slot_star,
+  .remodel_slot_success,
+  .owned_item
+) {
+  display: block;
+}
+
+#app.fluid :is(
+  .activity_box,
+  .gear_star,
+  .mvp_icon,
+  .locktag,
+  .ribbon,
+  .ship_hp_pred_value,
+  .ship_gear_star,
+  .ship_gear_ace,
+  .summary_sub,
+  .base_plane_star,
+  .abyss_combined,
+  .support_exped,
+  .support_lbas,
+  .support_balloon,
+  .battle_cond_extra,
+  .expres_noget,
+  .remodel_slot_star,
+  .remodel_slot_success,
+  .owned_item
+) {
+  display: block;
+}
+
+#app.fluid :is(
+  .activity_crafting,
+  .activity_modernization,
+  .activity_gunfit,
+  .expres_ship,
+  .fit_unknown,
+  .fit_day,
+  .fit_night,
+  .fit_value,
+  .fit_gear_level,
+  .owned_star0_item,
+  .modalBox,
+  .shiplist,
+  .ship_gear.is_open,
+  .status_butai,
+  .status_support
+) {
+  display: flex;
+}
+
+/* In the place of the formation icon of the other encounters */
+#app.float .encounter_ships.is_preview {
+  margin-left: 26px;
+}
+
+#app.fluid .encounter_ships.is_preview {
+  margin-left: 35px;
+}
+
+/* Murasaki has these group boxes, the float layouts do not */
+#app.float :is(
+  .pvp_enemy_texts,
+  .pvp_fleet_ship_texts,
+  .mod_ship_details,
+  .fit_current_value,
+  .remodel_slot_desc,
+  .remodel_slot_imgname,
+  .remodel_owned_items
+) {
+  display: contents;
+}
+
+#app.moon :is(.rotated, .rotated2, .consumable.itemPage) {
+  display: block;
+}
+
+#app.moon .sship .ship_gear_star {
+  display: none;
+}
+
+#app.fluid .abyss_combined .abyss_ships {
+  display: contents;
+}
+
+/* Only the float layouts need it */
+#app.fluid .clear {
+  display: none;
+}
+
+#app.fluid .activity_gunfit .landing {
+  display: flex;
+}
+
+#app.fluid .activity_expedition .expres_divHF .clear {
+  display: block;
+}
+
+/* #endregion */
+
+/* #region MOONLIGHT */
+
+/* Colors from the settings */
+
+#app.moon :is(.sship_background, .lship_background) {
+  background: var(--pan-shiplist-bg);
+}
+
+#app.moon :is(
+  .module.summary,
+  .module.admiral,
+  .module.status,
+  .expeditions2,
+  .expeditions3,
+  .sumstats,
+  .layouts,
+  .consumableList
+) {
+  background: var(--pan-misc-bg);
+}
+
+#app.moon :is(.ship_img, .expeditions .timer-img img) {
+  background: var(--pan-ship-icon-bg);
+}
+
+#app.moon .ship_img img {
+  border: 1px solid var(--pan-ship-icon-border);
+}
+
+#app.moon :is(
+  .module.admiral,
+  .module.admiral .admiral_lvbox,
+  .module.summary,
+  .module.status,
+  .module.sumstats,
+  .module.expeditions2,
+  .module.expeditions3,
+  .module.layouts,
+  .module.consumableList,
+  .module.activity .activity_tab,
+  .module.activity .activity_body,
+  .module.activity .map_gauge,
+  .module.controls .control_btn,
+  .module.controls .fleet_num,
+  .module.controls .fleet_rengo,
+  .module.controls .fleet_lbas,
+  .sship,
+  .lship,
+  .pvp_enemy_comment,
+  .pvp_fleet_name,
+  .pvp_admiral_comment
+) {
+  border: 1px solid var(--pan-outline);
+}
+
+#app.moon :is(.pvpFleetShip, .sortie_node) {
+  border: 1px solid var(--pan-outline-bright);
+}
+
+#app.moon :is(.rotation, .rotation2, .fleet_num) {
+  text-shadow:
+    -1px -1px 1px var(--pan-drop-shadow),
+    0 -1px 1px var(--pan-drop-shadow),
+    1px -1px 1px var(--pan-drop-shadow),
+    -1px 0 1px var(--pan-drop-shadow),
+    1px 0 1px var(--pan-drop-shadow),
+    -1px 1px 1px var(--pan-drop-shadow),
+    0 1px 1px var(--pan-drop-shadow),
+    1px 1px 1px var(--pan-drop-shadow);
+}
+
+/* Corners */
+
+#app.moon .border_radius_5 {
+  border-radius: var(--pan-corner-large);
+}
+
+#app.moon .border_radius_3 {
+  border-radius: var(--pan-corner-small);
+}
+
+#app.moon .expeditions2 .timer-time {
+  border-radius: 0 0 var(--pan-corner-large) var(--pan-corner-large);
+}
+
+#app.moon .bar_border_radius4 {
+  border-radius: var(--pan-corner-frame);
+}
+
+#app.moon .bar_border_radius3 {
+  border-radius: var(--pan-corner-bar);
+}
+
+#app.moon .conbut_radius_5 {
+  border-radius: var(--pan-corner-button);
+}
+
+#app.moon .conbut_radius_5500 {
+  border-radius: var(--pan-corner-button) var(--pan-corner-button) 0 0;
+}
+
+/* Lighting effect */
+
+#app.moon:not(.has_lighting) :is(.lship, .sship) {
+  background-image: none;
+}
+
+#app.moon.has_lighting :is(
+  .module.admiral,
+  .module.summary,
+  .module.status,
+  .expeditions2,
+  .expeditions3,
+  .layouts,
+  .sumstats,
+  .consumableList
+) {
+  background-image: radial-gradient(rgb(200 200 255 / 3%) 75%, rgb(200 200 255 / 12%) 98%);
+}
+
+#app.moon.has_lighting .activity_body {
+  background-image: radial-gradient(rgb(200 200 255 / 7%) 60%, rgb(200 200 255 / 3%) 80%, rgb(200 200 255 / 12%) 98%);
+}
+
+/* Small font: also for the tooltips, which are outside of #app */
+
+.moon_small_font :is(
+  #app .base_plane_count,
+  #app .airbase .base_action,
+  #app .airbase .base_name,
+  #app .airbase .base_stat_value,
+  #app .sship .ship_type,
+  #app .sship .ship_name,
+  #app .fit_gear_name,
+  #app .admiral_lvnext,
+  #app .base_plane_name
+),
+.moon_small_font .ship_face_tooltip :is(
+  .ship_exp_next,
+  .ship_morale,
+  .stat_value,
+  .stat_name,
+  .aa_col,
+  .ship_yomi,
+  .ship_masterId
+) {
+  font-size: 11px;
+}
+
+.moon_small_font #app :is(.admiral_lvtxt, .admiral_points) {
+  font-size: 12px;
+}
+
+.moon_small_font #app .sship :is(.ship_supply_text, .ship_morale) {
+  font-size: 10px;
+}
+
+/* Korean texts are longer */
+
+#app.moon:lang(kr) .lship .ship_level {
+  text-align: left;
+}
+
+#app.moon:lang(kr) .h .lship .ship_level {
+  left: 65px;
+}
+
+#app.moon:lang(kr) .h .lship .ship_exp_label {
+  text-align: right;
+}
+
+#app.moon:lang(kr) .v .lship .ship_level {
+  left: 0;
+}
+
+#app.moon:lang(kr) .v .lship .ship_exp_label {
+  text-align: left;
+}
+
+#app.moon:lang(kr) .expres_ships {
+  font-size: 10px;
+}
+
+#app.moon:lang(kr) .map_hp {
+  font-size: 9px;
+}
+
+/* #endregion */
+
+/* #region MOTION */
+
+/* The border of the taiha alert grows and shrinks; `anim2` of the theme is the large one */
+#critical {
+  display: block;
+}
+
+#critical.is_animated {
+  animation: panel_alert 0.5s infinite alternate;
+}
+
+@keyframes panel_alert {
+  to {
+    box-shadow: inset 0 0 60px rgb(255 0 0 / 80%);
+  }
+}
+
+.result_box {
+  animation: panel_fade_in 0.5s;
+}
+
+@keyframes panel_fade_in {
+  from {
+    opacity: 0;
+  }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* #endregion */
+
+/* #region NOTICE */
+
+.panel_notice {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  z-index: 10000;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  transform: translate(-50%, 0);
+}
+
+/* Comes in from above the panel, and goes back */
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.25s ease;
+}
+
+.slide-enter-from,
+.slide-leave-to {
+  transform: translate(-50%, -150%);
+}
+
+/* #endregion */

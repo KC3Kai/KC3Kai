@@ -818,11 +818,10 @@ See Manifest File [manifest.json] under "background" > "scripts"
 	 */
 	const openPanelWindow = (tabId) => {
 		const createWindow = () => {
-			const theme = ConfigManager.pan_theme;
 			chrome.windows.create({
 				type: "popup",
 				url: chrome.runtime.getURL(
-					`pages/devtools/themes/${theme}/${theme}.html?host=popup&tabId=${tabId}`
+					`${ConfigManager.panelPath()}?host=popup&tabId=${tabId}`
 				),
 			}, (panelWindow) => {
 				panelWindows.set(tabId, panelWindow.id);
@@ -978,7 +977,7 @@ See Manifest File [manifest.json] under "background" > "scripts"
 	}
 	
 	function isDevtools(url){
-		return url.indexOf("/pages/devtools/themes/") > -1;
+		return url.indexOf("/pages/devtools/") > -1;
 	}
 	
 	function screenshotSpecialMode(tabId, response){

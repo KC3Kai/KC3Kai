@@ -1,0 +1,36 @@
+<div class="expPlanner_requirements">
+  <div v-if="plan.isGreatSuccess" class="expPlanner_checker_criterias row_gsrate">
+    <div class="requirements_textbox expPlanner_text gsrate_description">{{ $t("ExpedGSRate") }}</div>
+    <div class="requirements_textbox expPlanner_text gsrate_content" :data-gsState="plan.greatSuccess.state" :title="plan.greatSuccess.title">{{ plan.greatSuccess.text }}</div>
+  </div>
+  <div class="expPlanner_checker_criterias">
+    <div class="requirements" :title="plan.sampleTitle">
+      <div class="requirements_textbox expPlanner_text">{{ $t("ExpedFleet") }}</div>
+      <planner-check class="shipNum" :check="plan.shipCount"></planner-check>
+      <div class="requirements_textbox expPlanner_text">{{ $t("ExpedShips") }}</div>
+    </div>
+    <div class="requirements">
+      <div class="requirements_textbox expPlanner_text">{{ $t("ExpedFSLv") }}</div>
+      <planner-check class="flagshipLv" :check="plan.flagshipLevel"></planner-check>
+      <planner-check class="flagshipType" :check="plan.flagshipType"></planner-check>
+    </div>
+  </div>
+  <div class="expPlanner_checker_criterias">
+    <template v-for="{ name, term, check } in plan.stats" :key="name">
+      <div class="requirements">
+        <div v-if="check" class="requirements_textbox expPlanner_text">{{ $t(term) }}</div>
+        <planner-check :class="name" :check="check"></planner-check>
+      </div>
+      {{ " " }}
+    </template>
+    <div class="expPlanner_req_fleetComposition">
+      <planner-check v-for="(check, index) in plan.composition" :key="index" class="expPlanner_shipReqBox" :check="check"></planner-check>
+    </div>
+  </div>
+  <div v-if="plan.drums || plan.drumShips" class="expPlanner_checker_criterias canister_criterias">
+    <planner-check class="canisterNum" :check="plan.drums"></planner-check>
+    <div class="expPlanner_text requirements_textbox">{{ $t("ExpedCanister") }}</div>
+    <planner-check class="canisterShipNum" :check="plan.drumShips"></planner-check>
+    <div class="expPlanner_text requirements_textbox">{{ $t("ExpedShips") }}</div>
+  </div>
+</div>

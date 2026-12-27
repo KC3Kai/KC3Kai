@@ -1,0 +1,12 @@
+<div class="aaci">
+  <div class="aaciList">
+    <div v-for="(cutin, index) in cutins" :key="cutin.id" class="aaciPattern border_radius_5" :class="{ triggerable: index === 0 }">
+      <div class="apiId">{{ cutin.id }}</div>
+      <div class="shipIcon shipiconbox"><img v-if="cutin.shipIcon" :src="cutin.shipIcon" :title="cutin.shipTitle"></div>
+      <div class="equipIcons"><img v-for="(gear, gearIndex) in cutin.gears" :key="gearIndex" :src="gear.icon" :title="gear.title" :class="gear.kind"></div>
+      <div class="fixed">{{ cutin.fixed }}</div>
+      <div class="modifier">{{ cutin.modifier }}</div>
+    </div>
+  </div>
+  <div class="clear"></div>
+</div>

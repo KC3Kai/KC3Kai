@@ -108,8 +108,6 @@ const globals = {
   KC3GameConfig: "writable",
   KC3Hotkeys: "writable",
 
-  KC3MurasakiShipbox: "writable",
-  KC3NatsuiroShipbox: "writable",
   KC3PlainShipbox: "writable",
   KC3ThemeUtils: "writable",
 

@@ -1,0 +1,7 @@
+<div class="admiral_level">
+  <div class="admiral_lvtxt"><span>{{ $t("HQAdmiralLv") }}</span> <span class="admiral_lvval">{{ store.hq.level }}</span></div>
+  <div class="admiral_lvbox bar_border_radius4" :class="store.options.barClasses">
+    <div class="admiral_lvbar bar_border_radius3" :class="store.options.barClasses" :style="{ width: Math.round(store.hq.expRatio * 58) + 'px' }"></div>
+  </div>
+  <div class="admiral_lvnext hover" :data-exp="store.hq.expLabel" :data-exp-gain="store.hq.expGain" @click="nextMode">{{ store.hq.expText }}</div>
+</div>

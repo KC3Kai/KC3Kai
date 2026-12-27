@@ -479,6 +479,8 @@ module.exports = (grunt) => {
               '!pages/popup/popup.html',
               '!pages/settings/settings.html',
               '!pages/settings/components/**',
+              '!pages/devtools/panel/panel.html',
+              '!pages/devtools/panel/components/**',
             ],
             dest: 'build/tmp/',
           },

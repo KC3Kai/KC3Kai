@@ -656,6 +656,15 @@ Retrieves when needed to apply on components
 			return result || "en";
 		},
 
+		/**
+		 * Page of the game panel. All themes are styles of one page, only `plain` has its own.
+		 * @returns {string} extension path
+		 */
+		panelPath :function(){
+			const page = this.pan_theme === "plain" ? "themes/plain/plain" : "panel/index";
+			return `pages/devtools/${page}.html`;
+		},
+
 		// Current maximum pages of HQ info
 		getMaxHqInfoPage :function(){
 			return 4;

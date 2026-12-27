@@ -1,0 +1,25 @@
+<div class="lship" :class="ship.classes" :title="ship.stampTitle">
+  <ship-exslot :ship="ship"></ship-exslot>
+  <ship-mvp :mvp="ship.mvp"></ship-mvp>
+  <ship-locktag :tag="ship.lockTag"></ship-locktag>
+  <ship-ribbon :type="ship.ribbon"></ship-ribbon>
+  <ship-image :ship="ship"></ship-image>
+  <div class="ship_col1">
+    <div class="ship_name">{{ ship.name }}</div>
+    <div class="ship_type" :title="ship.typeTitle">{{ ship.type }}</div>
+    <ship-level :level="ship.level"></ship-level>
+    <ship-hp-text :hp="ship.hp"></ship-hp-text>
+    <ship-hp-box :hp="ship.hp" :length="118" :repair-id="ship.hasAkashiRepair ? ship.rosterId : 0"></ship-hp-box>
+    <div class="clear"></div>
+  </div>
+  <div class="ship_col2">
+    <ship-morale :morale="ship.morale"></ship-morale>
+    <ship-exp-label :roster-id="ship.rosterId"></ship-exp-label>
+    <div class="ship_exp_next">{{ ship.expNext }}</div>
+  </div>
+  <ship-gears :ship="ship"></ship-gears>
+  <ship-supplies :ship="ship" :length="38"></ship-supplies>
+  <div class="clear"></div>
+  <ship-exp-bar :ratio="ship.expRatio" :length="290"></ship-exp-bar>
+  <ship-no-lock></ship-no-lock>
+</div>

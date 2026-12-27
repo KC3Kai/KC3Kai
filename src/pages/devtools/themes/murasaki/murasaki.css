@@ -6,33 +6,13 @@
   --maxOverflow: 0;
 }
 
-#factory {
-  display: none;
+#critical.anim1 {
+  box-shadow: inset 0 0 20px rgb(255 0 0 / 50%);
+  transition: all 0.4s;
 }
 
-html,
-body {
-  height: 100%;
-}
-
-#critical {
-  width: 100%;
-  height: 100%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 90;
-  pointer-events: none;
-  display: none;
-
-  &.anim1 {
-    box-shadow: inset 0 0 20px rgb(255 0 0 / 50%);
-    transition: all 0.4s;
-  }
-
-  &.anim2 {
-    box-shadow: inset 0 0 60px rgb(255 0 0 / 80%);
-  }
+#critical.anim2 {
+  box-shadow: inset 0 0 60px rgb(255 0 0 / 80%);
 }
 
 .jp_fonts {
@@ -56,15 +36,6 @@ body {
 }
 
 /* WAITING SCREEN */
-
-.waitingForActions.logo {
-  width: 100%;
-  height: 70px;
-  top: 16px;
-  position: absolute;
-  margin: 0 auto;
-  text-align: center;
-}
 
 .waitingForActions.text {
   width: 300px;
@@ -409,13 +380,7 @@ body {
       }
     }
   }
-}
 
-#atab_activity {
-  cursor: default;
-}
-
-.module.activity {
   & .activity_body {
     border-radius: 0 0 5px 5px;
     padding: 5px;
@@ -646,10 +611,6 @@ body {
 /* #endregion */
 
 /* #region ACTIVITY: BATTLE */
-
-.module.activity .activity_battle {
-  white-space: nowrap;
-}
 
 /* Map info */
 
@@ -1759,12 +1720,6 @@ body {
 
   & .expres_img {
     text-align: center;
-
-    & img {
-      width: 170px;
-      height: 30px;
-      vertical-align: top;
-    }
   }
 
   & .expres_status {
@@ -2028,10 +1983,6 @@ body {
   position: relative;
   z-index: 11;
 
-  &::-webkit-scrollbar {
-    width: 5px;
-  }
-
   & .dropdown_title.expPlanner_text_passed {
     color: #060;
     text-shadow: none;
@@ -2169,13 +2120,9 @@ body {
     }
   }
 
-  & .requirements {
+  & .requirements .requirements_textbox {
     display: inline-block;
-
-    & .requirements_textbox {
-      display: inline-block;
-      margin-left: 2px;
-    }
+    margin-left: 2px;
   }
 
   & .expPlanner_text {
@@ -2198,10 +2145,6 @@ body {
     &.gsrate_content[data-gsState="guaranteed"] {
       color: #0C0;
     }
-  }
-
-  & .expPlanner_requirements {
-    margin-bottom: 4px;
   }
 
   & .expPlanner_checker_criterias {
@@ -2739,11 +2682,6 @@ body {
         font-size: 11px;
         color: #3ec0bf;
       }
-
-      & .value {
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
     }
 
     & .pvp_admiral_level {
@@ -2931,14 +2869,6 @@ body {
       font-weight: bold;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    & .recipe_title span {
-      color: #3ec0bf;
-    }
-
-    & .result_title.failure {
-      color: #f00;
     }
 
     & .assistant_ship {
@@ -4966,10 +4896,6 @@ body {
 
 /* #region ANIMATIONS */
 
-.pinkglowanim {
-  animation: glowa10 1s infinite alternate;
-}
-
 @keyframes glowa10 {
   from {
     filter: drop-shadow(0 0 5px rgb(255 87 112 / 50%))
@@ -5017,11 +4943,6 @@ body {
 /* #endregion */
 
 /* #region SCROLLBAR */
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
 
 ::-webkit-scrollbar-track {
   box-shadow: inset 0 0 6px rgb(0 0 0 / 30%);

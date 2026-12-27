@@ -1,0 +1,4 @@
+<modal id="catBomb" image="/assets/img/ui/catbomb.png" :title="store.errorModal.title" :content-class="{ withDownload: store.errorModal.canDownload }" @close="store.errorModal = null">
+  <div class="description" v-html="store.errorModal.message"></div>
+  <div v-if="store.errorModal.canDownload" class="download hover" @click="$panel.saveErrorReport()">{{ $t("DownloadErrorReport") }}</div>
+</modal>

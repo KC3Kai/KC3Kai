@@ -1,0 +1,8 @@
+<div class="control hover scroll_btn scroll_left" :class="{ disabled: isAtStart }" @click="move(-1)"></div>
+<div ref="strip" class="control control_btns scrollable" @scroll.passive="updateEnds" @wheel.stop.passive="move($event.deltaY > 0 ? 1 : -1)">
+  <controls-button v-for="button in rows[0]" :key="button.name" :button="button"></controls-button>
+  <div v-if="rows[1]" class="control_new_line">
+    <controls-button v-for="button in rows[1]" :key="button.name" :button="button"></controls-button>
+  </div>
+</div>
+<div class="control hover scroll_btn scroll_right" :class="{ disabled: isAtEnd }" @click="move(1)"></div>

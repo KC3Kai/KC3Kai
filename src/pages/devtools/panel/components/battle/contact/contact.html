@@ -1,0 +1,1 @@
+<div class="battle_cond_value battle_contact"><template v-for="(side, index) in sides" :key="index"><template v-if="index">{{ $t("BattleContactVs") }}</template><img v-if="side.icon" :src="side.icon" :title="side.title" :alt="side.gearId"><template v-else>{{ side.text }}</template></template></div>

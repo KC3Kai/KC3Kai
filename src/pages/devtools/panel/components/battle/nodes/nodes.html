@@ -1,0 +1,13 @@
+<div class="sortie_nodes" :style="{ left: nodes.length > NODES_SHOWN ? -20 * (nodes.length - NODES_SHOWN) + 'px' : '' }">
+  <template v-if="!isHidden">
+    <div v-if="!theme.isFluid && bossIndex >= 0" class="boss_node" :style="{ left: 20 * bossIndex + 'px' }">
+      <img src="/assets/img/client/boss.png">
+      <div class="sortie_node boss_circle" :class="{ long_name: nodes[bossIndex].isLong }">{{ nodes[bossIndex].letter }}</div>
+    </div>
+    <div
+      v-for="number in Math.max(NODES_SHOWN, nodes.length)" :key="number"
+      class="sortie_node" :class="['sortie_node_' + number, nodeClasses(nodes[number - 1])]" :title="(nodes[number - 1] || {}).title"
+    >{{ (nodes[number - 1] || {}).letter }}</div>
+  </template>
+  <div class="clear"></div>
+</div>

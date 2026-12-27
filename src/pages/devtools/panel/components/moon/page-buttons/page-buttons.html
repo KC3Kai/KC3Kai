@@ -1,0 +1,4 @@
+<div class="rotarButtons">
+  <div class="rotarZairo rotarSquish border_radius_5 quest_extendable" :class="{ squish: store.isQuestExtended }" @click="$panel.moon.extendQuests()"><img src="/assets/img/ui/arrow.png"></div>
+  <div v-for="{ name, icon, page } in buttons" :key="name" class="rotarZairo border_radius_5" :class="'rotar' + name" @click="$emit('select', page)"><img :src="'/assets/img/ui/' + icon + '.png'"></div>
+</div>

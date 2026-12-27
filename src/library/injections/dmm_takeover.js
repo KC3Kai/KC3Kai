@@ -127,9 +127,8 @@
 			if(config.pan_host !== "embed"){
 				return;
 			}
-			const theme = config.pan_theme;
 			const panelUrl = chrome.runtime.getURL(
-				`pages/devtools/themes/${theme}/${theme}.html?host=embed&tabId=${tabId}`
+				`${ConfigManager.panelPath()}?host=embed&tabId=${tabId}`
 			);
 			$("body").addClass("kc3_panel_embed");
 			DMMCustomizations.setPanelDock(config.pan_embed_dock);

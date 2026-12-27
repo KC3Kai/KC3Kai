@@ -1,0 +1,11 @@
+<div class="landing">
+  <div class="landingList">
+    <div v-for="enemy in enemies" :key="enemy.enemy" class="landingInfo border_radius_5">
+      <div class="shipIcon shipiconbox"><img :src="enemy.icon" :alt="enemy.enemy" :title="enemy.name"></div>
+      <div class="power dayPower"><img src="/assets/img/ui/dark_day.png"><span class="value">{{ enemy.dayPower }}</span></div>
+      <div class="power nightPower"><img src="/assets/img/ui/dark_yasen.png"><span class="value">{{ enemy.nightPower }}</span></div>
+      <div class="power modifiers" :title="enemy.title"><img src="/assets/img/ui/export.png"></div>
+    </div>
+  </div>
+  <div class="clear"></div>
+</div>

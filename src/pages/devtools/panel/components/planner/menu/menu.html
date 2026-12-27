@@ -1,0 +1,12 @@
+<div class="expPlan_dropdown_menu">
+  <li class="expPlan_dropdown_title border_radius_5">
+    <div class="dropdown_title border_radius_3" :class="store.planner.isReady ? 'expPlanner_text_passed' : 'expPlanner_text_failed'">{{ store.planner.title }}</div>
+    <ul class="expPlan_dropdown_topEntry">
+      <li v-for="{ term, entries } in $panel.planner.MENU" :key="term"><span>{{ $t(term) }}</span>
+        <ul>
+          <li v-for="{ id, label } in entries" :key="id" class="expedition_entry border_radius_3" :class="store.planner.available.includes(id) ? 'cond_passed' : 'cond_failed'" @click="$panel.planner.selectExpedition(id)">{{ label }}</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</div>

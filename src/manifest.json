@@ -152,6 +152,7 @@
     "library/injections/dmm_injectable.js",
     "library/injections/axios_injectable.js",
     "library/injections/kcs2_injectable.js",
+    "pages/devtools/panel/*",
     "pages/devtools/themes/*"
   ],
   "browser_specific_settings": {
