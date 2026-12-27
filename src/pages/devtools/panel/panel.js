@@ -65,7 +65,11 @@
    */
   const mountApp = (template) => {
     const root = document.getElementById("app");
-    const app = Vue.createApp({ template });
+    const app = Vue.createApp({
+      template,
+      // Vue DevTools shows the data of a component, but not `globalProperties`
+      data: () => ({ store }),
+    });
     // As the browser does: a line break between two inline elements is a space
     app.config.compilerOptions.whitespace = "preserve";
     const properties = app.config.globalProperties;
