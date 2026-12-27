@@ -234,7 +234,8 @@ Stores and manages states and functions during sortie of fleets (including PvP b
 				return PlayerManager.hq.lastSortie[x];
 			}).every(function(ships){
 				return ships.every(function(ship){
-					return ship.isSupplied();
+					// Ships of a sortie loaded from localStorage are plain objects
+					return Object.assign(new KC3Ship(), ship).isSupplied();
 				});
 			});
 		},
