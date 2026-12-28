@@ -36,3 +36,35 @@
 .tab_consumables .item:hover {
   background: rgba(128, 128, 128, 0.2);
 }
+
+/* TOOLTIP: jQuery UI puts it on the body */
+
+.consumable_tip {
+  max-width: 180px;
+  text-align: center;
+}
+
+/* Grows out of the icon of the row */
+.consumable_tip_open {
+  transform-origin: right center;
+  animation: consumable-tip-open 0.18s ease-out;
+}
+
+.consumable_tip img {
+  height: 75px;
+  min-width: 75px;
+  margin: 3px 0;
+}
+
+@keyframes consumable-tip-open {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consumable_tip_open {
+    animation: none;
+  }
+}
