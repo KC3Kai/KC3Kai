@@ -2664,7 +2664,7 @@
 		"unlock": [1029, 1041, 1047]
 	},
 	"1024": {
-		"hash": 1532908049
+		"hash": -1218519704
 	},
 	"1025": {
 		"unlock": [1045]
@@ -2986,7 +2986,10 @@
 	"1171": {
 		"hash": -2068761457
 	},
-	"1172": {},
+	"1172": {
+		"unlock": [1173]
+	},
+	"1173": {},
 	"EoF&RemarksOfDataFormat": {
 		"unlock": ["ID list of quests can be unlocked by this"],
 		"tracking": ["arrays of progress requirements:", ["current progress counter, always 0-started", "counter max value for repeating times of one requirement condition"]],
