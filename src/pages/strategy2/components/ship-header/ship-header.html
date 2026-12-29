@@ -1,0 +1,43 @@
+<div
+  class="ship_item"
+  :class="{ dragging: dragColumn }"
+  @dragstart="onDragStart"
+  @dragenter="onDragOver"
+  @dragover="onDragOver"
+  @dragleave="onDragLeave"
+  @drop="onDrop"
+  @dragend="onDragEnd"
+>
+  <div class="ship_field hover ship_id" data-type="id" :style="cellStyle('id')" :class="[cellClass('id'), { sorted: isSorted('id') }]" @click="$emit('sort', 'id')">{{ $t('ShipListGridTitleId') }}</div>
+  <div class="ship_field ship_img" :style="cellStyle('img')" :class="cellClass('img')"></div>
+  <div class="ship_field hover ship_class" data-type="ctype" v-bind="columnAttrs('class')" :style="cellStyle('class')" :class="[cellClass('class'), dropClass('class'), { sorted: isSorted('ctype') }]" @click="$emit('sort', 'ctype')">{{ $t('ShipListGridTitleSClass') }}</div>
+  <div class="ship_field hover ship_name" data-type="name" v-bind="columnAttrs('name')" :style="cellStyle('name')" :class="[cellClass('name'), dropClass('name'), { sorted: isSorted('name') }]" @click="$emit('sort', 'name')">{{ $t('ShipListGridTitleName') }}</div>
+  <div class="ship_field hover ship_sortno" data-type="sortno" :title="$t('ShipListGridTitleSClassTip')" v-bind="columnAttrs('sortno')" :style="cellStyle('sortno')" :class="[cellClass('sortno'), dropClass('sortno'), { sorted: isSorted('sortno') }]" @click="$emit('sort', 'sortno')">{{ $t('ShipListGridTitleSClassShort') }}</div>
+  <div class="ship_field hover ship_sally" data-type="sally" v-bind="columnAttrs('sally')" :style="cellStyle('sally')" :class="[cellClass('sally'), dropClass('sally'), { sorted: isSorted('sally') }]" @click="$emit('sort', 'sally')">{{ $t('ShipListGridTitleTag') }}</div>
+  <div class="ship_field hover ship_type" data-type="type" v-bind="columnAttrs('type')" :style="cellStyle('type')" :class="[cellClass('type'), dropClass('type'), { sorted: isSorted('type') }]" @click="$emit('sort', 'type')">{{ $t('ShipListGridTitleSType') }}</div>
+  <div class="ship_field hover ship_lv" data-type="lv" :title="$t('ShipListGridTitleLevel')" v-bind="columnAttrs('lv')" :style="cellStyle('lv')" :class="[cellClass('lv'), dropClass('lv'), { sorted: isSorted('lv') }]" @click="$emit('sort', 'lv')">
+    <span class="level_long">{{ $t('ShipListGridTitleLevel') }}</span>
+    <span class="level_short">{{ $t('ShipListGridTitleLevelShort') }}</span>
+  </div>
+  <div class="ship_field hover ship_morale" data-type="morale" :title="$t('ShipMorale')" v-bind="columnAttrs('morale')" :style="cellStyle('morale')" :class="[cellClass('morale'), dropClass('morale'), { sorted: isSorted('morale') }]" @click="$emit('sort', 'morale')"><img src="/assets/img/client/morale/3.png" /></div>
+
+  <div class="ship_field hover ship_stat ship_hp" data-type="hp" :title="$t('ShipHp')" v-bind="columnAttrs('hp')" :style="cellStyle('hp')" :class="[cellClass('hp'), dropClass('hp'), { sorted: isSorted('hp') }]" @click="$emit('sort', 'hp')"><img :src="statIcon('hp')" /></div>
+  <div class="ship_field hover ship_stat ship_stat_mod ship_fp" data-type="fp" :title="$t('ShipFire')" v-bind="columnAttrs('fp')" :style="cellStyle('fp')" :class="[cellClass('fp'), dropClass('fp'), { sorted: isSorted('fp') }]" @click="$emit('sort', 'fp')"><img :src="statIcon('fp')" /></div>
+  <div class="ship_field hover ship_stat ship_stat_mod ship_tp" data-type="tp" :title="$t('ShipTorpedo')" v-bind="columnAttrs('tp')" :style="cellStyle('tp')" :class="[cellClass('tp'), dropClass('tp'), { sorted: isSorted('tp') }]" @click="$emit('sort', 'tp')"><img :src="statIcon('tp')" /></div>
+  <div class="ship_field hover ship_stat ship_stat_mod ship_aa" data-type="aa" :title="$t('ShipAntiAir')" v-bind="columnAttrs('aa')" :style="cellStyle('aa')" :class="[cellClass('aa'), dropClass('aa'), { sorted: isSorted('aa') }]" @click="$emit('sort', 'aa')"><img :src="statIcon('aa')" /></div>
+  <div class="ship_field hover ship_stat ship_stat_mod ship_ar" data-type="ar" :title="$t('ShipArmor')" v-bind="columnAttrs('ar')" :style="cellStyle('ar')" :class="[cellClass('ar'), dropClass('ar'), { sorted: isSorted('ar') }]" @click="$emit('sort', 'ar')"><img :src="statIcon('ar')" /></div>
+  <div class="ship_field hover ship_stat ship_as" data-type="as" :title="$t('ShipAsw')" v-bind="columnAttrs('as')" :style="cellStyle('as')" :class="[cellClass('as'), dropClass('as'), { sorted: isSorted('as') }]" @click="$emit('sort', 'as')"><img :src="statIcon('as')" /></div>
+  <div class="ship_field hover ship_stat ship_ev" data-type="ev" :title="$t('ShipEvasion')" v-bind="columnAttrs('ev')" :style="cellStyle('ev')" :class="[cellClass('ev'), dropClass('ev'), { sorted: isSorted('ev') }]" @click="$emit('sort', 'ev')"><img :src="statIcon('ev')" /></div>
+  <div class="ship_field hover ship_stat ship_ls" data-type="ls" :title="$t('ShipLos')" v-bind="columnAttrs('ls')" :style="cellStyle('ls')" :class="[cellClass('ls'), dropClass('ls'), { sorted: isSorted('ls') }]" @click="$emit('sort', 'ls')"><img :src="statIcon('ls')" /></div>
+  <div class="ship_field hover ship_stat ship_lk" data-type="lk" :title="$t('ShipLuck')" v-bind="columnAttrs('lk')" :style="cellStyle('lk')" :class="[cellClass('lk'), dropClass('lk'), { sorted: isSorted('lk') }]" @click="$emit('sort', 'lk')"><img :src="statIcon('lk')" /></div>
+  <div class="ship_field hover ship_stat ship_stat_mod ship_yasen" data-type="yasen" :title="$t('ShipYasenFp')" v-bind="columnAttrs('yasen')" :style="cellStyle('yasen')" :class="[cellClass('yasen'), dropClass('yasen'), { sorted: isSorted('yasen') }]" @click="$emit('sort', 'yasen')"><img :src="statIcon('yasen')" /></div>
+
+  <div class="ship_field hover ship_stat ship_fuel not_stat" data-type="fuel" :title="$t('ShipFuel')" v-bind="columnAttrs('fuel')" :style="cellStyle('fuel')" :class="[cellClass('fuel'), dropClass('fuel'), { sorted: isSorted('fuel') }]" @click="$emit('sort', 'fuel')"><img src="/assets/img/client/fuel.png" /></div>
+  <div class="ship_field hover ship_stat ship_ammo not_stat" data-type="ammo" :title="$t('ShipAmmo')" v-bind="columnAttrs('ammo')" :style="cellStyle('ammo')" :class="[cellClass('ammo'), dropClass('ammo'), { sorted: isSorted('ammo') }]" @click="$emit('sort', 'ammo')"><img src="/assets/img/client/ammo.png" /></div>
+  <div class="ship_field hover ship_stat ship_cost not_stat" data-type="cost" :title="$t('ShipCost')" v-bind="columnAttrs('cost')" :style="cellStyle('cost')" :class="[cellClass('cost'), dropClass('cost'), { sorted: isSorted('cost') }]" @click="$emit('sort', 'cost')"><img src="/assets/img/ui/dark_day.png" /></div>
+  <div class="ship_field hover ship_stat ship_sp" data-type="sp" :title="$t('ShipSpeed')" v-bind="columnAttrs('sp')" :style="cellStyle('sp')" :class="[cellClass('sp'), dropClass('sp'), { sorted: isSorted('sp') }]" @click="$emit('sort', 'sp')"><img :src="statIcon('sp')" /></div>
+  <div class="ship_field hover ship_stat ship_rn" data-type="rn" :title="$t('ShipLength')" v-bind="columnAttrs('rn')" :style="cellStyle('rn')" :class="[cellClass('rn'), dropClass('rn'), { sorted: isSorted('rn') }]" @click="$emit('sort', 'rn')"><img :src="statIcon('rn')" /></div>
+  <div class="ship_field hover ship_stat ship_ac" data-type="ac" :title="$t('ShipCarry')" v-bind="columnAttrs('ac')" :style="cellStyle('ac')" :class="[cellClass('ac'), dropClass('ac'), { sorted: isSorted('ac') }]" @click="$emit('sort', 'ac')"><img :src="statIcon('ac')" /></div>
+
+  <div class="ship_field ship_equip" v-bind="columnAttrs('equip')" :style="cellStyle('equip')" :class="[cellClass('equip'), dropClass('equip')]">{{ $t('ShipListGridTitleEquipment') }}</div>
+</div>

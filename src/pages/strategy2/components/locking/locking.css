@@ -307,6 +307,20 @@
   width: calc(100% - 5px);
 }
 
+/* The class column does not fit in the default page width: the list scrolls sideways, as in Ships */
+.tab_locking .class_column .ship_header {
+  overflow-x: clip;
+}
+
+.tab_locking .class_column .ship_list {
+  overflow-x: auto;
+}
+
+.tab_locking .class_column .ship_header .ship_item,
+.tab_locking .class_column .ship_list .ship_item {
+  min-width: 767px;
+}
+
 .tab_locking .ship_header .ship_item .ship_sally {
   font-weight: normal;
 }

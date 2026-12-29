@@ -134,6 +134,7 @@
           filters: Utils.normalizeFilters(settings.filters),
           view: Utils.normalizeView(settings.views),
           sorters,
+          columnsOrder: Utils.mergeColumnsOrder(this.columns.order, settings.columnsOrder),
           multiKey: sorters.length > 1,
           showHiddenColumns: false,
           ready: false,
@@ -153,6 +154,20 @@
           return Object.assign({}, this.columns, {
             order: this.columns.order.filter((name) => name !== "class"),
           });
+        },
+        /**
+         * The place of each column, for `cellStyle` of the grid.
+         * @returns {object} CSS variables
+         */
+        columnsStyle() {
+          const style = {};
+          Utils.fullColumnsOrder(this.columns.order, this.columnsOrder).forEach((name, index) => {
+            style[`--column-${name}`] = index;
+          });
+          return style;
+        },
+        isColumnsOrderChanged() {
+          return this.columnsOrder.join() !== Utils.movableColumns(this.columns.order).join();
         },
         activeFilterNames() {
           const names = [
@@ -288,6 +303,9 @@
             this.emitChange();
           },
         },
+        columnsOrder() {
+          this.emitChange();
+        },
         "view.tooltip"() {
           this.$nextTick(this.refreshRows);
         },
@@ -364,7 +382,7 @@
           }, 0);
         },
         getSettings() {
-          return {
+          const settings = {
             sorters: this.sorters.map((sorter) => ({
               name: sorter.name,
               reverse: sorter.reverse,
@@ -372,6 +390,11 @@
             filters: JSON.parse(JSON.stringify(this.filters)),
             views: Object.assign({}, this.view),
           };
+          // No default order in the storage: a new version can change it
+          if (this.isColumnsOrderChanged) {
+            settings.columnsOrder = this.columnsOrder.slice();
+          }
+          return settings;
         },
         emitChange() {
           if (!this.ready) {
@@ -393,6 +416,16 @@
           ];
           this.multiKey = false;
           this.view = Object.assign({}, Constants.DEFAULT_VIEW);
+        },
+        /** @param {{name: string, target: string, isAfter: boolean}} move - see `Utils.moveColumn` */
+        moveColumn({ name, target, isAfter }) {
+          const order = Utils.moveColumn(this.columnsOrder, name, target, isAfter);
+          if (order.join() !== this.columnsOrder.join()) {
+            this.columnsOrder = order;
+          }
+        },
+        resetColumns() {
+          this.columnsOrder = Utils.movableColumns(this.columns.order);
         },
         toggleMultiKey() {
           this.multiKey = !this.multiKey;

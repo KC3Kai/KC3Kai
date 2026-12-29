@@ -207,10 +207,6 @@
   text-align: center;
 }
 
-.tab_ships .ship_header .ship_item .ship_img {
-  display: none;
-}
-
 .tab_ships .ship_header .ship_item .ship_name {
   text-align: center;
   min-width: 37px;

@@ -1,0 +1,79 @@
+/* The whole header cell is the grab area: the stat cells are only 25px wide.
+   Only the grip shows the grab cursor, because a click on the cell sorts. */
+.ship_header .ship_field[data-column] {
+  position: relative;
+}
+
+/* Drag the cell, not the image */
+.ship_header .ship_field[data-column] img {
+  pointer-events: none;
+}
+
+/* The header has an icon cell in both tabs, so the class needs no space for it */
+:is(.tab_ships, .tab_locking) .ship_header .ship_item .ship_class {
+  margin-left: 0;
+}
+
+/* Space for the 16px grip button: padding, so it is there when the header sticks to the top */
+:is(.tab_ships, .tab_locking) .page_padding .ship_header {
+  box-sizing: content-box;
+  height: 28px;
+  padding-top: 18px;
+}
+
+/* Taller than the 20px list rows: easier to click and to grab */
+:is(.tab_ships, .tab_locking) .page_padding .ship_header :is(.ship_item, .ship_field) {
+  height: 26px;
+  line-height: 26px;
+}
+
+:is(.tab_ships, .tab_locking) .page_padding .ship_header .ship_field img {
+  margin-top: 5px;
+}
+
+/* Grip button on hover, above the cell: it covers nothing in the header and moves nothing.
+   It is a part of the cell, so the user can grab it too; `:active` keeps it when a fast drag leaves the cell. */
+.ship_header .ship_field[data-column]:is(:hover, :active)::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: calc(50% - 12px);
+  box-sizing: border-box;
+  width: 24px;
+  height: 16px;
+  padding: 2px 3px;
+  border-radius: 4px 4px 0 0;
+  cursor: grab;
+  background: radial-gradient(circle, #ffffff 1.5px, transparent 2px) 0 0 / 6px 6px content-box, #555555;
+}
+
+/* Transparent, not removed: Chrome ends a drag when its start element goes away */
+.ship_header .dragging .ship_field[data-column]:is(:hover, :active)::before {
+  opacity: 0;
+}
+
+/* These cells cut long texts: cut only at the sides, the grip is above */
+.ship_header .ship_item :is(.ship_name, .ship_class, .ship_lv)[data-column] {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* The new place of the dragged column */
+.ship_header .ship_field.drop_before::after,
+.ship_header .ship_field.drop_after::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #ffcc00;
+  pointer-events: none;
+}
+
+.ship_header .ship_field.drop_before::after {
+  left: 0;
+}
+
+.ship_header .ship_field.drop_after::after {
+  right: 0;
+}

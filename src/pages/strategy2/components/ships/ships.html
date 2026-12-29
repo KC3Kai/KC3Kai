@@ -22,7 +22,7 @@
     :initial-settings="settings"
     @change="saveSettings"
   >
-    <template #toolbar="{ ships, total, multiKey, sorterDescription }">
+    <template #toolbar="{ ships, total, multiKey, sorterDescription, isColumnsOrderChanged }">
       <div class="ship_list_toolbar page_panel">
         <div class="fleet_stats_label hover" @click="toggleStats">
           <span>{{ $t('ShipListStatisticsLabel') }}</span>
@@ -64,7 +64,8 @@
             <div class="export_to_kcweb hover" @click="openShowcase">{{ $t('ShipListExportAirCalcLink') }}</div>
           </div>
           <div class="control_buttons">
-            <div class="reset_default hover" @click="resetAll">{{ $t('ShipListResetAll') }}</div>
+            <div class="reset_default reset_columns hover" v-show="isColumnsOrderChanged" @click="$refs.list.resetColumns()">{{ $t('ShipListResetColumns') }}</div>
+            <div class="reset_default reset_filters hover" @click="resetAll">{{ $t('LockingPlannerResetFilterButton') }}</div>
           </div>
         </div>
 
