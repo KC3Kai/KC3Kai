@@ -27,6 +27,9 @@ module.exports = (grunt) => {
   /** Number of processes that the uglify_parallel step starts */
   const UGLIFY_PARTS = 4;
 
+  /** Number of images that the compress_images step compresses at the same time: Node has 4 threads for this */
+  const COMPRESS_IMAGES_PARTS = 4;
+
   /** Steps of the release build, shared by the Chrome and Firefox packages */
   const BUILD_TASKS = [
     // Start from a clean copy of the source
@@ -60,6 +63,7 @@ module.exports = (grunt) => {
     'concat:library',
     'concat:strategy',
     'clean:battlePrediction',
+    'compress_images',
   ];
 
   /**
@@ -79,6 +83,8 @@ module.exports = (grunt) => {
     'modify_json:manifest_info',
     // Keep the add-on id, for local Firefox
     'manifest_no_gecko',
+    // Only the package size matters
+    'compress_images',
   ];
 
   /**
@@ -674,6 +680,42 @@ module.exports = (grunt) => {
     });
     const parts = Array.from({ length: UGLIFY_PARTS }, (_, part) => runPart(part));
     Promise.all(parts).then((results) => done(results.every(Boolean)));
+  });
+
+  /**
+   * Make the PNG files of the release smaller without a change of the pixels.
+   * A file that does not become smaller, or that is not a real PNG, stays as it is.
+   */
+  grunt.registerTask('compress_images', function() {
+    const done = this.async();
+    // Here, because no other step needs this package
+    const { losslessCompressPng } = require('@napi-rs/image');
+    const files = grunt.file.expand('build/release/**/*.png');
+    const sizes = { before: 0, after: 0 };
+    const compressFile = async (file) => {
+      const image = fs.readFileSync(file);
+      const compressed = await losslessCompressPng(image).catch((error) => {
+        grunt.log.writeln(`Not compressed: ${file} (${error.message})`);
+        return image;
+      });
+      const isSmaller = compressed.length < image.length;
+      sizes.before += image.length;
+      sizes.after += isSmaller ? compressed.length : image.length;
+      if (isSmaller) {
+        fs.writeFileSync(file, compressed);
+      }
+    };
+    const queue = files.values();
+    const runPart = async () => {
+      for (const file of queue) {
+        await compressFile(file);
+      }
+    };
+    Promise.all(Array.from({ length: COMPRESS_IMAGES_PARTS }, runPart)).then(() => {
+      const [before, after] = [sizes.before, sizes.after].map((size) => (size / 1e6).toFixed(1));
+      grunt.log.ok(`${files.length} images compressed: ${before} MB to ${after} MB.`);
+      done();
+    }).catch(done);
   });
 
   /**
