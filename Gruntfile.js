@@ -30,6 +30,9 @@ module.exports = (grunt) => {
   /** Number of images that the compress_images step compresses at the same time: Node has 4 threads for this */
   const COMPRESS_IMAGES_PARTS = 4;
 
+  /** Oldest browser that must read the styles of the release: the cssmin step makes newer CSS, such as nested rules, older */
+  const CSS_TARGET = 'chrome107';
+
   /** Steps of the release build, shared by the Chrome and Firefox packages */
   const BUILD_TASKS = [
     // Start from a clean copy of the source
@@ -408,7 +411,7 @@ module.exports = (grunt) => {
       },
     },
 
-    /** Minify the styles */
+    /** Minify the styles, see the cssmin step in CUSTOM STEPS */
     cssmin: {
       all: {
         files: [
@@ -418,9 +421,8 @@ module.exports = (grunt) => {
             src: [
               'assets/css/global.css',
               'assets/css/keys.css',
+              'library/**/*.css',
               'pages/**/*.css',
-              // because nesting unsupported by cssmin
-              '!pages/devtools/themes/murasaki/murasaki.css',
             ],
             dest: 'build/tmp/',
           },
@@ -661,6 +663,24 @@ module.exports = (grunt) => {
       fs.copyFileSync(file.src[0], file.dest);
     });
     grunt.log.ok(`${files.length} files copied.`);
+  });
+
+  /** Minify the files of the cssmin settings, and make nested rules flat */
+  grunt.registerMultiTask('cssmin', function() {
+    // Here, because no other step needs this package
+    const { transformSync } = require('esbuild');
+    this.files.forEach((file) => {
+      const { code, warnings } = transformSync(grunt.file.read(file.src[0]), {
+        loader: 'css',
+        minify: true,
+        target: CSS_TARGET,
+      });
+      warnings.forEach((warning) => {
+        grunt.log.writeln(`${file.src[0]}:${warning.location?.line}: ${warning.text}`);
+      });
+      grunt.file.write(file.dest, code);
+    });
+    grunt.log.ok(`${this.files.length} files minified.`);
   });
 
   /** Run uglify in some processes at the same time, each with its own part of the files */
