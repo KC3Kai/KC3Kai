@@ -557,7 +557,10 @@
                 ["natsuiro", "Natsuiro"],
                 ["murasaki", "Murasaki"],
                 ["plain", "Plain"]
-              ]
+              ],
+              "deprecated": {
+                "plain": "SettingsThemeDeprecated"
+              }
             }
           },
           {
