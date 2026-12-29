@@ -10,16 +10,22 @@
  * - `grunt webstore`: zip the release build and upload it to the Chrome Web Store
  *
  * Folders:
- * - `build/tmp/`: copy of `src/` that the build steps change
+ * - `build/tmp/`: copy of `src/`, without images and sounds, that the build steps change
  * - `build/release/`: result of the build
  * - `build/testenv/`: copy of `src/` and `tests/` for the unit tests
  */
+const fs = require('fs');
+const path = require('path');
+
 module.exports = (grunt) => {
   // Loads every grunt-* package of package.json
   require('load-grunt-tasks')(grunt);
 
   /** PIXI.js from cdnjs, which map markers (SR1 and SR2) loads at run time; same file as the pixi.js dev dependency */
   const PIXI_CDN_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pixi.js/4.8.8/pixi.min.js';
+
+  /** Number of processes that the uglify_parallel step starts */
+  const UGLIFY_PARTS = 4;
 
   /** Steps of the release build, shared by the Chrome and Firefox packages */
   const BUILD_TASKS = [
@@ -35,7 +41,7 @@ module.exports = (grunt) => {
     'string-replace:devtooltitle',
     'eslint:build',
     'cssmin',
-    'uglify',
+    'uglify_parallel',
     'string-replace:allhtml',
     'htmlmin',
 
@@ -68,7 +74,7 @@ module.exports = (grunt) => {
     // Keep the development name of the devtools tab
     'string-replace:devtooltitle',
     // Keep the scripts readable
-    'uglify',
+    'uglify_parallel',
     // Keep the name and icon of the source manifest
     'modify_json:manifest_info',
     // Keep the add-on id, for local Firefox
@@ -81,7 +87,7 @@ module.exports = (grunt) => {
    */
   const BUILD_TASKS_FIREFOX_IGNORE = [
     // Keep the scripts readable for the AMO review
-    'uglify',
+    'uglify_parallel',
     // Keep the add-on id in the manifest
     'manifest_no_gecko',
   ];
@@ -122,13 +128,19 @@ module.exports = (grunt) => {
       tmpsrc: {
         expand: true,
         cwd: 'src/',
-        src: '**/*',
+        src: [
+          '**/*',
+          // copy:statics and copy:seasonal take these from src/
+          '!assets/img/**',
+          '!assets/snd/**',
+          '!assets/swf/**',
+        ],
         dest: 'build/tmp/',
       },
       // Files that no build step changes
       statics: {
         expand: true,
-        cwd: 'build/tmp/',
+        cwd: 'src/',
         src: [
           'assets/img/**',
           '!assets/img/payitems/**',
@@ -146,7 +158,7 @@ module.exports = (grunt) => {
       // Only the seasonal ship icons in seasonal_icons.json
       seasonal: {
         expand: true,
-        cwd: 'build/tmp/assets/img/shipseasonal/',
+        cwd: 'src/assets/img/shipseasonal/',
         src: '*.png',
         dest: 'build/release/assets/img/shipseasonal/',
         filter: (file) => {
@@ -410,7 +422,7 @@ module.exports = (grunt) => {
       },
     },
 
-    /** Minify the scripts */
+    /** Minify the scripts; the uglify_parallel step runs this with the `uglify-part` option */
     uglify: {
       all: {
         options: {
@@ -430,6 +442,11 @@ module.exports = (grunt) => {
               'pages/**/*.js',
             ],
             dest: 'build/tmp/',
+            // Without the option, all files. The path selects the part, because it never changes
+            filter: (file) => {
+              const part = grunt.option('uglify-part');
+              return part === undefined || file.length % UGLIFY_PARTS === Number(part);
+            },
           },
         ],
       },
@@ -624,6 +641,40 @@ module.exports = (grunt) => {
   });
 
   // #region CUSTOM STEPS
+
+  /**
+   * Copy the files of the copy settings.
+   * Much faster than grunt-contrib-copy, which reads each file again after the copy.
+   */
+  grunt.registerMultiTask('copy', function() {
+    const files = this.files.filter((file) => !grunt.file.isDir(file.src[0]));
+    new Set(files.map((file) => path.dirname(file.dest))).forEach((dir) => {
+      fs.mkdirSync(dir, { recursive: true });
+    });
+    files.forEach((file) => {
+      fs.copyFileSync(file.src[0], file.dest);
+    });
+    grunt.log.ok(`${files.length} files copied.`);
+  });
+
+  /** Run uglify in some processes at the same time, each with its own part of the files */
+  grunt.registerTask('uglify_parallel', function() {
+    const done = this.async();
+    const runPart = (part) => new Promise((resolve) => {
+      grunt.util.spawn({
+        grunt: true,
+        args: [
+          'uglify',
+          `--uglify-part=${part}`,
+        ],
+      }, (error, result) => {
+        grunt.log.writeln(result.stdout);
+        resolve(!error);
+      });
+    });
+    const parts = Array.from({ length: UGLIFY_PARTS }, (_, part) => runPart(part));
+    Promise.all(parts).then((results) => done(results.every(Boolean)));
+  });
 
   /**
    * Script paths of src/manifest.json for the release build, where some sources are merged
