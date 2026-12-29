@@ -439,10 +439,11 @@ Retrieves when needed to apply on components
 				wish_list               : new KC3ShipMasterList(),
 				lock_list               : new KC3ShipRosterList(),
 				lock_prep               : [],
+				pan_layout              : 1,
 				pan_size                : "big",
 				pan_gear_holder         : "black",
+				pan_lbas_long_name      : false,
 				pan_moon_consumables    : [false,false,true,false,true,true,false,false,false],
-				pan_layout              : 1,
 				pan_moon_quest_extend   : false,
 				RotationPage            : 1,
 				Rotation2Page           : 4,
@@ -703,6 +704,13 @@ Retrieves when needed to apply on components
 		isQuestExtended :function(trigger){
 			this.loadIfNecessary();
 			this.pan_moon_quest_extend = trigger;
+			this.save();
+		},
+
+		// Toggle the full plane names of the land bases
+		toggleLbasLongName :function(){
+			this.loadIfNecessary();
+			this.pan_lbas_long_name = !this.pan_lbas_long_name;
 			this.save();
 		},
 

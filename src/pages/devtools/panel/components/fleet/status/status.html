@@ -1,8 +1,8 @@
 <div v-if="status" class="module status">
-  <fleet-status-box class="status_supply" :title="status.supply.title" :icon="status.supply.icon" :text="status.supply.text" :state="status.supply.state"></fleet-status-box>
+  <fleet-status-box v-tip="$panel.fleetStatus.supplyTip" class="status_supply" :icon="status.supply.icon" :text="status.supply.text" :state="status.supply.state"></fleet-status-box>
   <fleet-status-box class="status_morale" :icon="status.morale.icon" :text="morale" :state="status.morale.state" @click="$panel.timers.restart()"></fleet-status-box>
   <fleet-status-box class="status_repair" :icon="status.repair.icon" :is-enclosed="status.repair.isEnclosed" :text="status.repair.text" :state="status.repair.state" :tip="status.repair.tip ? () => status.repair.tip : null"></fleet-status-box>
-  <fleet-status-box v-if="status.type" class="status_butai" :icon="status.type.icon" :text="status.type.text" :text-title="status.type.title"></fleet-status-box>
+  <fleet-status-box v-if="status.type" class="status_butai" :icon="status.type.icon" :text="status.type.text" :tip="status.type.hasTip ? $panel.fleetStatus.transportTip : null"></fleet-status-box>
   <fleet-status-box v-else class="status_support" icon="/assets/img/stats/dv.png" :icon-title="$t('PanelSupportPower')" :is-enclosed="true" :text="status.support.text" :tip="$panel.fleetStatus.supportTip"></fleet-status-box>
   <fleet-status-box v-if="!sparkle" class="status_docking hover" icon="/assets/img/ui/timer.png" :icon-title="$t('PanelHighestDocking')" :text="store.repairTimers.docking.text" :state="store.repairTimers.docking.state" :text-title="store.repairTimers.docking.title" @click="nextTimerType"></fleet-status-box>
   <fleet-status-box v-else class="status_nosaki" :icon="sparkle.icon" :icon-title="$t('PanelSparkleTimer')" :is-enclosed="true" :text="sparkle.text" :color="sparkle.color"></fleet-status-box>

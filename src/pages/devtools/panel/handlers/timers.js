@@ -71,7 +71,7 @@ KC3PanelApp.timers = (() => {
       faceTitle: hasFace ? KC3Meta.shipName(faceId) : null,
       isLargeBuild: hasFace && !!timer.lsc,
       isNewShip: hasFace && !!timer.newShip,
-      isLocked: !hasFace && !isFaceHidden && isLocked,
+      isLocked: !hasFace && isLocked,
     };
   };
 

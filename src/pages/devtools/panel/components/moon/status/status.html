@@ -1,5 +1,5 @@
 <div v-if="status" class="module status border_radius_5 quest_extendable" :class="{ squish: store.isQuestExtended }">
-  <fleet-status-box class="status_supply hover border_radius_5" :title="status.supply.title" :icon="status.supply.icon" :text="status.supply.text" :state="status.supply.state"></fleet-status-box>
+  <fleet-status-box v-tip="$panel.fleetStatus.supplyTip" class="status_supply hover border_radius_5" :icon="status.supply.icon" :text="status.supply.text" :state="status.supply.state"></fleet-status-box>
   <fleet-status-box class="status_morale hover border_radius_5" :icon="status.morale.icon" :text="morale" :state="status.morale.state" @click="$panel.timers.restart()"></fleet-status-box>
   <fleet-status-box class="status_repair hover border_radius_5" :icon="status.repair.icon" :is-enclosed="status.repair.isEnclosed" :text="status.repair.text" :state="status.repair.state" :tip="status.repair.tip ? () => status.repair.tip : null"></fleet-status-box>
   <fleet-status-box v-if="status.type" class="status_butai hover border_radius_5" :icon="status.type.icon" :text="status.type.text"></fleet-status-box>

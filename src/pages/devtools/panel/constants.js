@@ -3,6 +3,11 @@
 KC3PanelApp.constants = (() => {
   "use strict";
 
+  const DEBUG = {
+    /** Ribbon type (1 or 2) to show on every ship; 0 shows the real ribbons */
+    ribbon: 0,
+  };
+
   /**
    * Themes of this page. `plain` is a different page, so it is not here.
    * - css: theme style files in load order. `classic.css` has the same rules of Natsuiro and
@@ -57,7 +62,17 @@ KC3PanelApp.constants = (() => {
     theme.isMoon = id === "moonlight";
   });
 
+  /** Columns of the cost tooltips */
+  const ICONS_RESOURCE = [
+    "/assets/img/client/fuel.png",
+    "/assets/img/client/ammo.png",
+    "/assets/img/client/steel.png",
+    "/assets/img/client/bauxite.png",
+  ];
+
   return {
+    DEBUG,
     THEMES,
+    ICONS_RESOURCE,
   };
 })();

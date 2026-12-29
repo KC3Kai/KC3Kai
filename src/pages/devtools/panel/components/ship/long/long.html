@@ -15,7 +15,7 @@
   <div class="ship_col2">
     <ship-morale :morale="ship.morale"></ship-morale>
     <ship-exp-label :roster-id="ship.rosterId"></ship-exp-label>
-    <div class="ship_exp_next">{{ ship.expNext }}</div>
+    <div v-tip="() => ship.expTip" class="ship_exp_next">{{ ship.expNext }}</div>
   </div>
   <ship-gears :ship="ship"></ship-gears>
   <ship-supplies :ship="ship" :length="38"></ship-supplies>

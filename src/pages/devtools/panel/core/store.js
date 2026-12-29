@@ -46,6 +46,7 @@ KC3PanelApp.store = Vue.shallowReactive({
     expLabel: "",
     expGain: "",
     expText: "",
+    expTitle: "",
     rank: "",
     rankTitle: "",
     points: "",

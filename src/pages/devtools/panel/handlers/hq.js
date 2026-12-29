@@ -3,7 +3,7 @@
 (() => {
   "use strict";
 
-  const store = KC3PanelApp.store;
+  const { store, tooltips } = KC3PanelApp;
 
   const timeText = (time) => (time ? new Date(time).format("mm-dd HH:MM:ss") : "?");
 
@@ -29,36 +29,54 @@
   const rankView = () => {
     const hq = PlayerManager.hq;
     const remaining = KC3Calc.remainingTimeUntilNextResets(undefined, hq.monthlyExpedResetTime * 1000);
-    const homePortTip = "{0}: {1}".format(
-      KC3Meta.term("PanelLastHomePort"), timeText(hq.lastPortTime * 1000)
-    );
-    const resetTip = [
+    const homePortRow = [KC3Meta.term("PanelLastHomePort"), timeText(hq.lastPortTime * 1000)];
+    const resetRows = [
       ["MenuPvPReset", remaining.pvp],
       ["MenuQuestReset", remaining.quest],
       ["MenuQuarterlyReset", remaining.quarterly],
       ["MenuMonthlyExpedReset", remaining.exped],
-    ].map(([term, time]) => "{0}: {1}".format(KC3Meta.term(term), time)).join("\n");
+    ].map(([term, time]) => [KC3Meta.term(term), time]);
 
     return {
       hasPoints: ConfigManager.rankPtsMode === 2,
       rank: String(hq.rank),
-      rankTitle: [friendFleetTip(), homePortTip, resetTip].compact().join("\n"),
+      rankTitle: [
+        friendFleetTip(),
+        tooltips.tableHtml([
+          homePortRow,
+          ...resetRows,
+        ]),
+      ].compact().join("\n"),
       points: hq.getRankPoints()
         .toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
         + KC3Meta.term("HQRankPoints"),
       pointsTitle: [
         KC3Meta.term("HQRankPointsTip").format(timeText(hq.rankPtLastTimestamp)) + "\n",
         friendFleetTip(),
-        homePortTip,
-        "{0}: {1}".format(KC3Meta.term("MenuRankPtsCutoff"), remaining.rank),
-        resetTip,
+        tooltips.tableHtml([
+          homePortRow,
+          [KC3Meta.term("MenuRankPtsCutoff"), remaining.rank],
+          ...resetRows,
+        ]),
       ].compact().join("\n"),
     };
   };
 
   /**
+   * Tooltip of the HQ exp: the value of each display mode.
+   * @returns {string}
+   */
+  const expTip = () => [
+    KC3Meta.term("SettingsHQExpDetail"),
+    tooltips.tableHtml([1, 2, 3].map((mode) => [
+      KC3Meta.term("HQExpAbbrev" + mode),
+      KC3Meta.formatNumber(PlayerManager.hq.exp[mode]),
+    ])),
+  ].join("\n");
+
+  /**
    * HQ exp in the selected display mode, from the settings.
-   * @returns {{expLabel: string, expGain: (string|number), expText: string}}
+   * @returns {{expLabel: string, expGain: (string|number), expText: string, expTitle: string}}
    */
   const expView = () => {
     const hq = PlayerManager.hq;
@@ -68,11 +86,12 @@
       expLabel: KC3Meta.term("HQExpAbbrev" + mode),
       expGain: store.hq.expGain === "" ? "" : KC3SortieManager.hqExpGained,
       expText: String(KC3Meta.formatNumber(hq.exp[mode])),
+      expTitle: expTip(),
     };
   };
 
   KC3PanelApp.handlers.HQ = () => {
-    KC3PanelApp.tooltips.close(".module.admiral");
+    tooltips.close(".module.admiral");
     const hq = PlayerManager.hq;
     store.hq = Object.assign({}, store.hq, {
       name: hq.name,

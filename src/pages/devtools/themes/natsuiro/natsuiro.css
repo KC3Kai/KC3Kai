@@ -1162,6 +1162,11 @@
   text-shadow: none;
 }
 
+/* No box behind the empty cells of the second column */
+.module.activity .activity_expeditionPlanner .expPlan_dropdown_title .expPlan_entries {
+  background: none;
+}
+
 .module.activity .activity_expeditionPlanner .expres_resos {
   height: 40px;
   margin-bottom: 3px;

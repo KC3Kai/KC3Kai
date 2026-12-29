@@ -19,6 +19,12 @@
 
   // #endregion CONSTANTS
 
+  /**
+   * The saved theme, or the default one if this page does not have it.
+   * @returns {string} theme id
+   */
+  const savedTheme = () => (themes.isSupported(ConfigManager.pan_theme) ? ConfigManager.pan_theme : THEME_DEFAULT);
+
   // #region LISTENERS
 
   const listenGame = () => {
@@ -42,7 +48,10 @@
       KC3PanelApp.layout.applyScale();
       KC3PanelApp.layout.update();
       themes.applyAppearance();
-      themes.change(ConfigManager.pan_theme);
+      // `plain` is a different page: keep the active theme until the panel opens again
+      if (ConfigManager.pan_theme !== "plain") {
+        themes.change(savedTheme());
+      }
       KC3PanelApp.hotkeys.notifyToggle(event);
       if (store.isRunning) {
         handlers.Fleet({ quickStatus: true });
@@ -110,11 +119,10 @@
     KC3PanelApp.layout.init();
     followTheme();
 
-    const themeId = themes.isSupported(ConfigManager.pan_theme) ? ConfigManager.pan_theme : THEME_DEFAULT;
     Promise.all([
       fetch("panel.html").then((response) => response.text()),
       KC3PanelApp.loadComponents(),
-      themes.change(themeId),
+      themes.change(savedTheme()),
     ]).then(([template]) => {
       mountApp(template);
       KC3PanelApp.timers.init();

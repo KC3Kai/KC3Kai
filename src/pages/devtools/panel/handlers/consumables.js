@@ -7,6 +7,9 @@
 
   // #region CONSTANTS
 
+  /** Milliseconds to wait for the next page change before the page is saved */
+  const PAGE_SAVE_DELAY = 500;
+
   /** Use items that are gears in the game data: gear master id by use item id */
   const GEAR_ITEMS = {
     50: 42,
@@ -74,6 +77,8 @@
   };
 
   // #endregion CONSTANTS
+
+  let saveTimer = 0;
 
   // #region VALUES
 
@@ -245,10 +250,25 @@
     title: KC3Meta.useItemName(id),
   });
 
-  /** The next page of the consumables box. */
-  KC3PanelApp.nextConsumablesPage = () => {
-    ConfigManager.scrollHqInfoPage();
-    KC3PanelApp.handlers.Consumables();
+  /** Save the shown page. Other pages can change the config, so load it first. */
+  const savePage = () => {
+    ConfigManager.loadIfNecessary();
+    ConfigManager.hqInfoPage = store.consumables.page;
+    ConfigManager.save();
+  };
+
+  /**
+   * Go to the next or the previous page of the consumables box. Only the page changes, not the counts.
+   * @param {number} direction - 1 or -1
+   */
+  KC3PanelApp.stepConsumablesPage = (direction) => {
+    const pageCount = ConfigManager.getMaxHqInfoPage() + (KC3Meta.isDuringFoodEvent() ? 1 : 0);
+    const page = ((store.consumables.page || 1) + direction).wrap(1, pageCount);
+    KC3PanelApp.tooltips.close(".consumables");
+    ConfigManager.hqInfoPage = page;
+    store.consumables = Object.assign({}, store.consumables, { page });
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePage, PAGE_SAVE_DELAY);
   };
 
   KC3PanelApp.handlers.ShipSlots = () => {

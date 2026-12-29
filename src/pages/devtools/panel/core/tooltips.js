@@ -92,6 +92,38 @@ KC3PanelApp.tooltips = (() => {
   // #region CONTENT
 
   /**
+   * A text that a player wrote, for example a name or a comment.
+   * @param {string} text
+   * @returns {string} HTML
+   */
+  const textHtml = (text) => String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  /**
+   * Lines with a name and a value, the values aligned in their own column.
+   * @param {Array<[string, (string|number)]>} rows - name and value
+   * @returns {string} HTML
+   */
+  const tableHtml = (rows) => {
+    const rowsHtml = rows.map(([name, value]) => `<tr><td>${name}:</td><td>${value}</td></tr>`);
+    return `<table class="tooltip_table">${rowsHtml.join("")}</table>`;
+  };
+
+  /**
+   * Numbers in columns, with an icon above each column.
+   * @param {string} heading - text above the names, can be empty
+   * @param {string[]} icons - image paths, one for each column of numbers
+   * @param {Array<Array<string|number>>} rows - name and values; a row with only a name uses all columns
+   * @returns {string} HTML
+   */
+  const iconTableHtml = (heading, icons, rows) => {
+    const iconsHtml = icons.map((icon) => `<th><img src="${icon}"></th>`).join("");
+    const rowsHtml = rows.map(([name, ...values]) => (values.length
+      ? `<tr><td>${name}</td>${values.map((value) => `<td>${value}</td>`).join("")}</tr>`
+      : `<tr><td colspan="${icons.length + 2}">${name}</td></tr>`));
+    return `<table class="tooltip_table tooltip_icon_table"><tr><td>${heading}</td>${iconsHtml}</tr>${rowsHtml.join("")}</table>`;
+  };
+
+  /**
    * The stats tooltip of a ship, as in the game.
    * @param {number} rosterId
    * @returns {string} HTML
@@ -124,6 +156,9 @@ KC3PanelApp.tooltips = (() => {
     lazyTooltips,
     close,
     cleanRemoved,
+    textHtml,
+    tableHtml,
+    iconTableHtml,
     shipHtml,
     gearHtml,
   };

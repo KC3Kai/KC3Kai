@@ -43,7 +43,6 @@ KC3PanelApp.moonSummary = (() => {
       formationText: KC3Meta.formationText(ConfigManager.aaFormation),
       transportRankA: `A: ${rankA}`,
       transportRankS: `S: ${rankS}`,
-      transportTitle: KC3PanelApp.fleetStatus.transportTitle(fleets),
       stats: STATS.map((name) => ({
         name,
         value: stats[name],

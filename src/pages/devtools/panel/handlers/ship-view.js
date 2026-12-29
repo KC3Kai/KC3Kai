@@ -17,24 +17,24 @@ KC3PanelApp.shipView = (() => {
     [Infinity, "hp_normal"],
   ];
 
-  /** Morale circle by the lower limit of the morale, first match wins */
+  /** Morale circle by the lower limit of the morale, first match wins; the colors are in css/vars.css */
   const MORALE_STATES = [
     // 2 more sparkles in game
-    [71, "#FFFF00", "morale_sparkle glowing strongplus"],
+    [71, "var(--theme-morale-sparkle)", "morale_sparkle glowing strongplus"],
     // 1 more sparkle in game
-    [58, "#FFFF00", "morale_sparkle glowing strong"],
+    [58, "var(--theme-morale-sparkle)", "morale_sparkle glowing strong"],
     // Sparkle, gets a buff
-    [53, "#FFFF00", "morale_sparkle glowing"],
+    [53, "var(--theme-morale-sparkle)", "morale_sparkle glowing"],
     // Sparkle in game
-    [50, "#FFFF00", "morale_sparkle"],
+    [50, "var(--theme-morale-sparkle)", "morale_sparkle"],
     // Regular state
-    [40, "#FFFFFF", "morale_normal"],
+    [40, "var(--theme-morale-normal)", "morale_normal"],
     // Mamiya or Irako usable, debuff below 33
-    [30, "#FFDDBB", "morale_mamiya"],
+    [30, "var(--theme-morale-mamiya)", "morale_mamiya"],
     // Orange face, debuff
-    [20, "#FFB74A", "morale_orange"],
+    [20, "var(--theme-morale-orange)", "morale_orange"],
     // Red face, heavy debuff
-    [-Infinity, "#FFA6A6", "morale_red"],
+    [-Infinity, "var(--theme-morale-red)", "morale_red"],
   ];
 
   /** MVP icon: a capable prediction, an incapable prediction, or a real result */
@@ -69,6 +69,9 @@ KC3PanelApp.shipView = (() => {
 
   /** Gear boxes that a ship box always has */
   const GEAR_BOXES_MIN = 4;
+
+  /** Icons in the tooltip of the fuel and ammo bars */
+  const SUPPLY_ICON_STYLE = "width: 15px; height: 15px; margin-top: -3px; margin-right: 4px";
 
   // #endregion CONSTANTS
 
@@ -351,9 +354,38 @@ KC3PanelApp.shipView = (() => {
   };
 
   /**
+   * The tooltip of the fuel and ammo bars: one line with an icon for each resource.
+   * @param {{fuel: number, ammo: number, bauxite: number}} cost - to resupply the ship
+   * @param {number} fuelMax
+   * @param {number} ammoMax
+   * @param {boolean} isMarried
+   * @returns {string} HTML
+   */
+  const supplyTip = (cost, fuelMax, ammoMax, isMarried) => {
+    const line = (name, text) => `<img src="/assets/img/client/${name}.png" style="${SUPPLY_ICON_STYLE}">${text}`;
+    const costText = (value, max) => (value > 0 ? `+${value} ➤${max}` : max);
+    return [
+      line("fuel", costText(cost.fuel, fuelMax)),
+      line("ammo", costText(cost.ammo, ammoMax)),
+      cost.bauxite > 0 ? line("bauxite", `+${cost.bauxite}`) : "",
+      isMarried && (cost.fuel > 0 || cost.ammo > 0) ? KC3Meta.term("PanelResupplyMarriedHint").trim() : "",
+    ].filter(Boolean).join("\n");
+  };
+
+  /**
+   * Tooltip of the remaining exp: what the number is, and the total exp.
+   * @param {Object} ship
+   * @returns {string}
+   */
+  const expTip = (ship) => [
+    ["SettingsHQExpLeft", ship.exp[1]],
+    ["SettingsHQExpTotal", ship.exp[0]],
+  ].map(([term, value]) => `${KC3Meta.term(term)}: ${KC3Meta.formatNumber(value)}`).join("\n");
+
+  /**
    * Fuel and ammo, and the resupply cost.
    * @param {Object} ship
-   * @returns {{fuel: number, ammo: number, title: string, barsTitle: string}} fuel and ammo are ratios
+   * @returns {{fuel: number, ammo: number, tip: string, barsTitle: string}} fuel and ammo are ratios
    */
   const supplyView = (ship) => {
     const { api_fuel_max: fuelMax, api_bull_max: ammoMax } = ship.master();
@@ -369,7 +401,7 @@ KC3PanelApp.shipView = (() => {
     return {
       fuel,
       ammo,
-      title: fuel < 1 || ammo < 1 ? costText : "➤{0}\n➤{1}".format(fuelMax, ammoMax),
+      tip: supplyTip(cost, fuelMax, ammoMax, ship.isMarried()),
       barsTitle: KC3Meta.term("PanelCombinedShipBarsHint")
         .format(ship.exp[1], Math.ceil(fuel * 100), Math.ceil(ammo * 100))
         + "\n" + costText,
@@ -436,13 +468,14 @@ KC3PanelApp.shipView = (() => {
       level: levelView(ship),
       expRatio: ship.exp[2] / 100,
       expNext: String(KC3Meta.formatNumber(ship.exp[1])),
+      expTip: expTip(ship),
       supply: supplyView(ship),
       slotCount: ship.slotnum,
       gears: Array.from({ length: gearCount }, (_, slot) => gearView(ship, slot, isUsed)),
       exSlot: exSlotView(ship, isUsed),
       mvp: mvpView(ship),
       lockTag: lockTagView(ship),
-      ribbon: ship.ribbonType(),
+      ribbon: KC3PanelApp.constants.DEBUG.ribbon || ship.ribbonType(),
     };
   };
 })();

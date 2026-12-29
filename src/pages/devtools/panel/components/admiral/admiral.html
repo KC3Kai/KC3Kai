@@ -1,6 +1,6 @@
 <div class="module admiral">
   <admiral-level></admiral-level>
   <admiral-name></admiral-name>
-  <div class="admiral_comm">{{ store.hq.comment }}</div>
+  <div v-tip="() => $panel.tooltips.textHtml(store.hq.comment)" class="admiral_comm">{{ store.hq.comment }}</div>
   <admiral-rank></admiral-rank>
 </div>

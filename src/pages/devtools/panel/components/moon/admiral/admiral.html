@@ -1,5 +1,5 @@
 <div class="module admiral border_radius_5 quest_extendable" :class="{ squish: store.isQuestExtended }">
   <admiral-level></admiral-level>
   <div v-tip="$panel.fleetSummary.tips.level" class="admiral_rank hover">{{ store.hq.rank }}</div>
-  <div class="admiral_points hover" :title="store.hq.pointsTitle">{{ store.hq.points }}</div>
+  <div class="admiral_points hover" v-tip="() => store.hq.pointsTitle">{{ store.hq.points }}</div>
 </div>

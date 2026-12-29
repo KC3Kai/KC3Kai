@@ -213,7 +213,7 @@ KC3PanelApp.battle = (() => {
     update(Object.assign(
       {
         contact: battleView.contactView(node),
-        night: Object.assign({}, store.battle.night, battleView.nightView(node)),
+        night: Object.assign({}, store.battle.night, battleView.nightView(node, store.battle.night.title)),
       },
       // Only one enemy fleet fights at night
       ConfigManager.info_battle

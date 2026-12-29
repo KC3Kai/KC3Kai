@@ -76,7 +76,11 @@ KC3PanelApp.startup = (() => {
    * @returns {Promise} the response
    */
   const callService = (action, params) => new Promise((resolve) => {
-    (new RMsg("service", action, Object.assign({ tabId: KC3GameTab.id }, params), resolve)).execute();
+    (new RMsg("service", action, Object.assign({ tabId: KC3GameTab.id }, params), (response) => {
+      // Not all actions answer: read the error, or Chrome prints it as "Unchecked"
+      void chrome.runtime.lastError;
+      resolve(response);
+    })).execute();
   });
 
   const toggleSounds = () => callService("toggleSounds").then((isMuted) => {

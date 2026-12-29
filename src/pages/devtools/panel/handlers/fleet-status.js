@@ -29,10 +29,21 @@ KC3PanelApp.fleetStatus = (() => {
 
   const ICON_DAMECON = "/assets/img/ui/damecon.png";
 
+  const ICON_NIGHT = "/assets/img/ui/yasen.png";
+
+  /** Columns of the transport points tooltip */
+  const ICONS_RANK = [
+    "/assets/img/client/ratings/A.png",
+    "/assets/img/client/ratings/S.png",
+  ];
+
   /** Fleet Command Facility */
   const GEAR_TYPE_FCF = 28;
 
   const TIP_ICON_STYLE = "width: 15px; height: 15px; margin-top: -3px; margin-right: 3px";
+
+  /** Before the name of a tooltip row that goes with the row above */
+  const INDENT = "\u2003";
 
   // #endregion CONSTANTS
 
@@ -58,36 +69,50 @@ KC3PanelApp.fleetStatus = (() => {
     return !isSent && store.selectedFleet > (PlayerManager.combinedFleet ? 2 : 1);
   };
 
-  const supplyTitle = (fleets) => {
+  /**
+   * Resupply, repair and battle costs. The columns are fuel, ammo, steel, bauxite and a note.
+   * @param {Object[]} fleets
+   * @returns {string} HTML
+   */
+  const costHtml = (fleets) => {
     const sum = (method) => Object.sumValuesByKey(...fleets.map((fleet) => fleet[method]()));
     const supply = sum("calcResupplyCost");
     const battle = sum("calcBattleCost");
     const repair = sum("calcRepairCost");
-    const lines = [
-      KC3Meta.term("PanelResupplyCosts").format(
-        supply.fuel, supply.ammo, supply.bauxite,
-        supply.hasMarried ? KC3Meta.term("PanelResupplyMarriedHint") : ""
-      ),
-      KC3Meta.term("PanelBattleConsumes").format(
-        battle.fuel, battle.dayOnlyAmmo, battle.nightBattleAmmo,
-        battle.airRaidFuel, battle.airRaidAmmo,
-        battle.nightStartFuel, battle.nightStartAmmo,
-        battle.aswFuel, battle.aswAmmo,
-        battle.ambushFuel, battle.ambushAmmo,
-        battle.aswAirFuel, battle.aswAirAmmo
-      ),
+    const term = (key) => KC3Meta.term(key);
+    const nodeRow = (name, fuel, ammo, note = "") => [
+      INDENT + term("PanelCostNode" + name), fuel, ammo, "", "", note,
     ];
-    if (supply.steel) {
-      lines.push(KC3Meta.term("PanelConsumedSteel").format(supply.steel));
+    const rows = [
+      [term("PanelCostResupply"), supply.fuel, supply.ammo, "", supply.bauxite],
+    ];
+    if (supply.hasMarried) {
+      rows.push([INDENT + term("PanelResupplyMarriedHint")]);
     }
     if (repair.fuel || repair.steel) {
-      lines.push(KC3Meta.term("PanelRepairCost").format(repair.fuel, repair.steel));
+      rows.push([term("PanelCostRepair"), repair.fuel, "", repair.steel]);
     }
-    return lines.join("\n");
+    rows.push(
+      [term("PanelCostBattle")],
+      nodeRow("Regular", battle.fuel, battle.dayOnlyAmmo, `<img src="${ICON_NIGHT}">${battle.nightBattleAmmo}`),
+      nodeRow("NightStart", battle.nightStartFuel, battle.nightStartAmmo),
+      nodeRow("Submarine", battle.aswFuel, battle.aswAmmo),
+      nodeRow("AirRaid", battle.airRaidFuel, battle.airRaidAmmo),
+      nodeRow("PtImps", battle.ambushFuel, battle.ambushAmmo, term("PanelCostPtAmbush")),
+      nodeRow("AirSupport", battle.aswAirFuel, battle.aswAirAmmo)
+    );
+    if (supply.steel) {
+      rows.push([INDENT + term("PanelCostJet"), "", "", supply.steel]);
+    }
+    return KC3PanelApp.tooltips.iconTableHtml("", KC3PanelApp.constants.ICONS_RESOURCE, rows);
   };
 
+  /** Tooltip of the supply reminder, calculated when it opens. */
+  const supplyTip = () => (store.selectedFleet === fleetSelect.LBAS
+    ? KC3PanelApp.landBases.costHtml()
+    : costHtml(fleetSelect.fleets()));
+
   const supplyView = (fleets) => {
-    const title = supplyTitle(fleets);
     const isNeeded = fleets.some((fleet) => fleet.needsSupply(false)) || isExpeditionUnsupplied(fleets);
     const isSent = isSelectedSent();
     const isSupplied = fleets.every((fleet) => fleet.isSupplied())
@@ -98,7 +123,6 @@ KC3PanelApp.fleetStatus = (() => {
         text: KC3Meta.term("PanelSupplied"),
         state: isPlaneMissing ? "slotsWarn" : "good",
         icon: ICON_CHECK,
-        title,
       };
     }
     const isEmpty = fleets.some((fleet) => fleet.needsSupply(true));
@@ -107,7 +131,6 @@ KC3PanelApp.fleetStatus = (() => {
       text: KC3Meta.term(isEmpty ? "PanelEmptySupply" : neededTerm),
       state: "bad",
       icon: ICON_BAD,
-      title,
     };
   };
 
@@ -255,12 +278,16 @@ KC3PanelApp.fleetStatus = (() => {
     return value.isNaN() ? ["?", "?"] : [value.valueOfRankA(), value.valueOf()];
   };
 
-  const transportTitle = (fleets) => {
-    const points = (type) => transportPoints(fleets, type);
-    return [
-      KC3Meta.term("PanelTransportPoints").format(...points(), KC3Calc.getFleetsIngameTpText(fleets[0])),
-      KC3Meta.term("PanelTransportPointsTank").format(...points("type1"), ...points("type2")),
-    ].join("\n");
+  /** Tooltip of the transport points for the A rank and the S rank, calculated when it opens. */
+  const transportTip = () => {
+    const fleets = fleetSelect.fleets();
+    const term = (key) => KC3Meta.term(key);
+    return KC3PanelApp.tooltips.iconTableHtml(term("PanelTpMap"), ICONS_RANK, [
+      [INDENT + term("PanelTpBoss"), ...transportPoints(fleets)],
+      [INDENT + term("PanelTpPresortie"), "", KC3Calc.getFleetsIngameTpText(fleets[0])],
+      [INDENT + term("PanelTpTank1"), ...transportPoints(fleets, "type1")],
+      [INDENT + term("PanelTpTank2"), ...transportPoints(fleets, "type2")],
+    ]);
   };
 
   const typeView = (fleets) => {
@@ -268,13 +295,13 @@ KC3PanelApp.fleetStatus = (() => {
       return null;
     }
     const { term, icon } = TYPES[Number(PlayerManager.combinedFleet)] || TYPES[0];
-    return { text: KC3Meta.term(term), icon, title: transportTitle(fleets) };
+    return { text: KC3Meta.term(term), icon, hasTip: true };
   };
 
   /** Tooltip of the support power, calculated when it opens. */
   const supportOnlyTip = () => KC3Calc.buildFleetExpedSupportText(fleetSelect.fleets()[0]);
 
-  const supportTip = () => [transportTitle(fleetSelect.fleets()), supportOnlyTip()].join("\n");
+  const supportTip = () => transportTip() + supportOnlyTip();
 
   // #endregion TYPE
 
@@ -296,7 +323,8 @@ KC3PanelApp.fleetStatus = (() => {
   return {
     view,
     transportPoints,
-    transportTitle,
+    supplyTip,
+    transportTip,
     supportTip,
     supportOnlyTip,
   };

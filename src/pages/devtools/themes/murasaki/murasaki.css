@@ -2011,11 +2011,6 @@ body {
 
     &:hover {
       background: #fff;
-
-      & > ul,
-      & > ul li {
-        display: block;
-      }
     }
 
     & ul {
@@ -2031,18 +2026,12 @@ body {
       line-height: 17px;
 
       & li {
-        display: none;
         background: #fff;
         border: 1px solid #000;
         line-height: 15px;
 
         &:hover {
           background-color: #DED;
-
-          & > ul,
-          & > ul li {
-            display: block;
-          }
         }
 
         & ul {
@@ -2053,6 +2042,11 @@ body {
           line-height: 13px;
         }
       }
+    }
+
+    /* No box behind the empty cells of the second column */
+    & .expPlan_entries {
+      background: none;
     }
   }
 

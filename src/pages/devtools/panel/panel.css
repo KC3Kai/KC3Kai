@@ -428,8 +428,12 @@
   }
 }
 
-.result_box {
-  animation: panel_fade_in 0.5s;
+/* A new tab, fleet or land base list: its boxes are new elements, so the animation starts */
+.activity_box,
+.shiplist .lship,
+.shiplist .sship,
+.airbase_list {
+  animation: panel_fade_in 120ms ease-out;
 }
 
 @keyframes panel_fade_in {

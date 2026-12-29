@@ -25,10 +25,11 @@ KC3PanelApp.battleView = (() => {
   /** Damage kind of an air raid without a loss */
   const LOST_KIND_NONE = 4;
 
+  /** Color of the enemy HP bar by the upper limit of the HP ratio; the colors are in css/vars.css */
   const HP_COLORS = [
-    [0.25, "#FF0000"],
-    [0.5, "#FF9900"],
-    [0.75, "#FFFF00"],
+    [0.25, "var(--theme-hp-red)"],
+    [0.5, "var(--theme-hp-orange)"],
+    [0.75, "var(--theme-hp-yellow)"],
   ];
 
   // #endregion CONSTANTS
@@ -86,7 +87,7 @@ KC3PanelApp.battleView = (() => {
     if (ratio === undefined) {
       return { ratio: 1, color: "#999999", isSunk: false };
     }
-    const [, color] = HP_COLORS.find(([limit]) => ratio <= limit) || [0, "#00FF00"];
+    const [, color] = HP_COLORS.find(([limit]) => ratio <= limit) || [0, "var(--theme-hp-green)"];
     return { ratio, color, isSunk: ratio <= 0 };
   };
 
@@ -216,9 +217,13 @@ KC3PanelApp.battleView = (() => {
     );
   };
 
-  /** During a night battle. */
-  const nightView = (node) => Object.assign(
-    { icon: flagIcon("yasen", true), title: KC3Meta.term("BattleNightNeeded") },
+  /**
+   * During a night battle.
+   * @param {KC3Node} node
+   * @param {string} [title] - tooltip of the day battle before it, which can name the enemy fleet
+   */
+  const nightView = (node, title = KC3Meta.term("BattleNightNeeded")) => Object.assign(
+    { icon: flagIcon("yasen", true), title },
     node.friendlySupportFlag ? friendlyView(node) : {}
   );
 

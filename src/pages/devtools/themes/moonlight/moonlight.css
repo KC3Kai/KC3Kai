@@ -5704,6 +5704,11 @@
   color: #9aabff;
 }
 
+/* The default blue is for white tooltips */
+.ui-tooltip-content {
+  --theme-quest-memo: #9cdcf0;
+}
+
 .ui-tooltip-content .ship_face_tooltip {
   width: 250px;
   height: auto;

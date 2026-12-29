@@ -68,16 +68,16 @@
     4: [
       { name: "skilledCrew", itemId: 70 },
       { name: "protoCatapult", itemId: 65 },
-      { name: "neEngines", itemId: 71 },
-      { name: "overseasMats", itemId: 100 },
-      { name: "arsenalResources", itemId: 104 },
+      { name: "neEngines", itemId: 71, hasCountInTitle: true },
+      { name: "overseasMats", itemId: 100, hasCountInTitle: true },
+      { name: "arsenalResources", itemId: 104, hasCountInTitle: true },
       { name: "newArtilleryMaterial", itemId: 75 },
       { name: "newAviationMaterial", itemId: 77 },
       { name: "newRocketDevMaterial", itemId: 92 },
       { name: "newArmamentMaterial", itemId: 94 },
       { name: "actionReport", itemId: 78 },
-      { name: "shipBlueprints", itemId: 58 },
-      { name: "aircraftBlueprints", itemId: 74 },
+      { name: "shipBlueprints", itemId: 58, hasCountInTitle: true },
+      { name: "aircraftBlueprints", itemId: 74, hasCountInTitle: true },
     ],
   });
 
@@ -86,7 +86,17 @@
     .filter(({ name }) => name !== "devmats")
     .map(({ name, icon }) => ({ name, icon }));
 
+  /** Milliseconds between two pages with the wheel, as long as the slide in common.css */
+  const WHEEL_DELAY = 120;
+
   KC3PanelApp.define("consumables", {
+    data: () => ({
+      // Empty until the first page change, so a tab change does not start the slide
+      slideClass: "",
+    }),
+    created() {
+      this.lastWheelTime = 0;
+    },
     computed: {
       hasPages() {
         return !this.theme.isMoon;
@@ -99,6 +109,30 @@
           return PAGE_MOONLIGHT;
         }
         return (this.theme.isFluid ? PAGES_MURASAKI : PAGES)[this.page] || [];
+      },
+    },
+    methods: {
+      /**
+       * @param {number} direction - 1 or -1
+       */
+      step(direction) {
+        if (!this.hasPages) {
+          return;
+        }
+        this.slideClass = direction > 0 ? "slide_next" : "slide_previous";
+        KC3PanelApp.stepConsumablesPage(direction);
+      },
+
+      /**
+       * One page for each wheel step, but not faster than the slide.
+       * @param {WheelEvent} event
+       */
+      onWheel(event) {
+        if (!event.deltaY || event.timeStamp - this.lastWheelTime < WHEEL_DELAY) {
+          return;
+        }
+        this.lastWheelTime = event.timeStamp;
+        this.step(event.deltaY > 0 ? 1 : -1);
       },
     },
   });

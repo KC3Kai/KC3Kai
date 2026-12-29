@@ -1147,10 +1147,6 @@
   width: 180px;
 }
 
-.module.activity .activity_expeditionPlanner li:hover > ul {
-  display: block;
-}
-
 .module.activity .activity_expeditionPlanner .expPlan_dropdown_menu {
   height: 28px;
 }

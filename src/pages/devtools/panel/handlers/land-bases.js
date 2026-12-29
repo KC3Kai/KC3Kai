@@ -31,14 +31,22 @@ KC3PanelApp.landBases = (() => {
 
   // #region STATUS
 
-  const supplyTitle = () => {
+  /**
+   * Resupply and sortie costs. The columns are fuel, ammo, steel and bauxite.
+   * @returns {string} HTML
+   */
+  const costHtml = () => {
     const supply = KC3Calc.getLandBasesResupplyCost();
     const sortie = KC3Calc.getLandBasesSortieCost();
-    return [
-      KC3Meta.term("PanelResupplyCosts").format(supply.fuel, supply.ammo, supply.bauxite, ""),
-      KC3Meta.term("PanelLbasSortieCosts").format(sortie.fuel, sortie.ammo),
-      sortie.steel ? KC3Meta.term("PanelConsumedSteel").format(sortie.steel) : "",
-    ].filter((line) => !!line).join("\n");
+    const term = (key) => KC3Meta.term(key);
+    const rows = [
+      [term("PanelCostResupply"), supply.fuel, supply.ammo, "", supply.bauxite],
+      [term("PanelCostLbasSortie"), sortie.fuel, sortie.ammo],
+    ];
+    if (sortie.steel) {
+      rows.push(["\u2003" + term("PanelCostJet"), "", "", sortie.steel]);
+    }
+    return KC3PanelApp.tooltips.iconTableHtml("", KC3PanelApp.constants.ICONS_RESOURCE, rows);
   };
 
   /** The reminders while the panel shows the land bases. */
@@ -49,7 +57,6 @@ KC3PanelApp.landBases = (() => {
         text: KC3Meta.term(isSupplied ? "PanelSupplied" : "PanelNotSupplied"),
         state: isSupplied ? "good" : "bad",
         icon: isSupplied ? "/assets/img/ui/check.png" : "/assets/img/ui/sunk.png",
-        title: supplyTitle(),
       },
       morale: {
         text: KC3Meta.term(isTired ? "PanelLbasCondBad" : "PanelGoodMorale"),
@@ -64,7 +71,7 @@ KC3PanelApp.landBases = (() => {
         isEnclosed: false,
         tip: "",
       },
-      type: { text: KC3Meta.term("CombinedLbas"), icon: "/assets/img/ui/fleet_single.png", title: "" },
+      type: { text: KC3Meta.term("CombinedLbas"), icon: "/assets/img/ui/fleet_single.png", hasTip: false },
       support: null,
     };
   };
@@ -187,6 +194,7 @@ KC3PanelApp.landBases = (() => {
 
   return {
     updateStatus,
+    costHtml,
     planeTip,
   };
 })();

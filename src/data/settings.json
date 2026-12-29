@@ -553,8 +553,8 @@
             "type": "radio",
             "options": {
               "choices": [
-                ["moonlight", "Moonlight"],
                 ["natsuiro", "Natsuiro"],
+                ["moonlight", "Moonlight"],
                 ["murasaki", "Murasaki"],
                 ["plain", "Plain"]
               ],

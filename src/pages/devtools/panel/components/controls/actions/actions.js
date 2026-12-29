@@ -13,8 +13,8 @@
     { name: "alert_toggle", term: "PanelToggleAlert", image: "alert", action: controls.toggleAlert, hotkey: "hotkey_alert" },
     { name: "resize", term: "PanelFitWindow", image: "fit", action: controls.fitScreen },
     { name: "export", term: "PanelExportToKCDB", image: "exportdeck", action: controls.exportFleets, hotkey: "hotkey_export" },
-    { name: "reload_quotes", term: "PanelReloadQuotes", image: "reload_quotes", action: controls.reloadQuotes },
     { name: "reload_quests", term: "PanelReloadQuests", image: "reload_quests", action: controls.reloadQuests },
+    { name: "reload_quotes", term: "PanelReloadQuotes", image: "reload_quotes", action: controls.reloadQuotes },
   ];
 
   /**
@@ -36,13 +36,13 @@
     moonButtons([
       "alert_toggle",
       "export",
-      "reload_quotes",
       "reload_quests",
+      "reload_quotes",
     ], {
       alert_toggle: { image: "alertfairytea", imageActive: "alertfairy" },
       export: { image: "exportdeck2" },
-      reload_quotes: { image: "reload_quotes2" },
       reload_quests: { image: "reload_quests2" },
+      reload_quotes: { image: "reload_quotes2" },
     }),
   ];
 
@@ -52,45 +52,14 @@
 
   /** The strip has less room than its buttons, so the arrows and the wheel move it. */
   KC3PanelApp.define("controls-actions", {
-    data: () => ({
-      isAtStart: true,
-      isAtEnd: false,
-    }),
+    mixins: [
+      KC3PanelApp.strip,
+    ],
+    stripItems: ".control_btn",
+    stripTime: 120,
     computed: {
       rows() {
         return this.theme.isMoon ? ROWS_MOONLIGHT : ROWS;
-      },
-    },
-    mounted() {
-      const { strip } = this.$refs;
-      this.observer = new ResizeObserver(() => this.updateEnds());
-      [strip, ...strip.querySelectorAll(".control_btn")].forEach((element) => this.observer.observe(element));
-    },
-    unmounted() {
-      this.observer.disconnect();
-    },
-    methods: {
-      /** Read the ends from the real position: custom CSS can hide buttons or change their size. */
-      updateEnds() {
-        const { strip } = this.$refs;
-        this.isAtStart = strip.scrollLeft < 1;
-        this.isAtEnd = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 1;
-      },
-
-      /**
-       * Move the strip by one button.
-       * @param {number} direction - 1 or -1
-       */
-      move(direction) {
-        const { strip } = this.$refs;
-        const [first, second] = [...strip.querySelectorAll(".control_btn")].filter((button) => button.offsetWidth);
-        if (!second) {
-          return;
-        }
-        // From button to button, with the space between them
-        const size = second.offsetLeft - first.offsetLeft;
-        const index = Math.round(strip.scrollLeft / size) + direction;
-        strip.scroll({ left: index * size, behavior: "smooth" });
       },
     },
   });
