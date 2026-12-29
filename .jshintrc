@@ -121,6 +121,7 @@
 
     "BrowserHelper": true,
     "ExpeditionHelper": true,
+    "HoverMenu": true,
     "StrategyRoomHelper": true,
 
     "RemodelDb": true,
