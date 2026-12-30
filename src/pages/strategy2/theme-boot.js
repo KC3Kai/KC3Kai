@@ -1,4 +1,3 @@
-/* jshint evil: true */
 /**
  * Load the SR theme stylesheet from the head, before the first paint, so a dark theme
  * does not flash a white page. The CSP blocks inline scripts, so this is a file.

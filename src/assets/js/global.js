@@ -13,7 +13,7 @@ if (!window.NO_GA) {
 		if(s && s.parentNode) s.parentNode.insertBefore(ga, s);
 	})();
 } else {
-	var _gaq = [];
+	var _gaq = []; // eslint-disable-line no-redeclare
 	_gaq.push = function() {};
 }
 

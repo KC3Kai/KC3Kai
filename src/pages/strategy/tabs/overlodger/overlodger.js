@@ -1,6 +1,5 @@
 ﻿(function(){
 	"use strict";
-	/*jshint: validthis true*/
 
 	const formatNumber = value => value.toLocaleString();
 
@@ -1468,7 +1467,6 @@
 	var
 		KC3LedgerBuffer = (function(){
 			function KC3LedgerBuffer(id,hour,matr,kind,mult,optional) {
-				/*jshint: validthis true*/
 				if(this instanceof KC3LedgerBuffer){
 					if(!Range(4,6).inside(arguments.length)){
 						var
@@ -1590,7 +1588,6 @@
 
 	// Rebuild the in-memory buffers from a freshly fetched ledger window
 	function loadLedgerBuffer(newBuffer){
-		/*jshint validthis: true*/
 		const
 			self = this,
 			newTotalBuffer = [],
@@ -1628,7 +1625,6 @@
 
 	function refreshCurrentBuffer(){
 		// This is a private function for the lodger tab itself though.
-		/*jshint validthis: true*/
 		if(this !== activeTab.definition) {
 			return false;
 		}

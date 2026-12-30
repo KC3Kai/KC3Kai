@@ -1249,7 +1249,8 @@ Provides access to data on built-in JSON files
 						tprs   = $.extend({}, tpBase);
 					switch(typeof data) {
 						case 'number':
-							tprs.value = (tprs.clear = isFinite(data) && !isNaN(data)) ? data * mod : tprs.value;
+							tprs.clear = isFinite(data) && !isNaN(data);
+							tprs.value = tprs.clear ? data * mod : tprs.value;
 						break;
 						default:
 							tprs.clear = false;
@@ -1270,7 +1271,8 @@ Provides access to data on built-in JSON files
 						tprs   = $.extend({}, tpBase);
 					switch(typeof data) {
 						case 'number':
-							tprs.value = (tprs.clear = isFinite(data) && !isNaN(data)) ? data * mod : tprs.value;
+							tprs.clear = isFinite(data) && !isNaN(data);
+							tprs.value = tprs.clear ? data * mod : tprs.value;
 						break;
 					}
 					return tprs;
@@ -1287,7 +1289,8 @@ Provides access to data on built-in JSON files
 						tprs   = $.extend({}, tpBase);
 					switch(typeof data) {
 						case 'number':
-							tprs.value = (tprs.clear = isFinite(data) && !isNaN(data)) ? data : tprs.value;
+							tprs.clear = isFinite(data) && !isNaN(data);
+							tprs.value = tprs.clear ? data : tprs.value;
 						break;
 					}
 					return tprs;
@@ -1568,7 +1571,7 @@ Provides access to data on built-in JSON files
 		},
 		
 		formatNumber :function(number, locale, options){
-			return !ConfigManager.info_format_numbers || $.type(number) !== "number" ?
+			return !ConfigManager.info_format_numbers || typeof number !== "number" ?
 				number : number.toLocaleString(locale, options);
 		},
 		

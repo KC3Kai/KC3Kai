@@ -256,7 +256,7 @@
 		return $(".quest_extendable").removeClass("squish");
 	}
 
-	$(document).on("ready", function(){
+	$(document).ready(function(){
 		// Check localStorage
 		if(!window.localStorage){
 			$("#wait").hide();
@@ -318,9 +318,9 @@
 		$(".quest_color,.ship_exp_bar,.ship_gear_icon").css("box-shadow", "-1px -1px 1px "+ConfigManager.pan_drop_shadow_moon+", 0px -1px 1px "+ConfigManager.pan_drop_shadow_moon+", 1px -1px 1px "+ConfigManager.pan_drop_shadow_moon+", -1px 0px 1px "+ConfigManager.pan_drop_shadow_moon+", 1px 0px 1px "+ConfigManager.pan_drop_shadow_moon+", -1px 1px 1px "+ConfigManager.pan_drop_shadow_moon+", 0px 1px 1px "+ConfigManager.pan_drop_shadow_moon+", 1px 1px 1px "+ConfigManager.pan_drop_shadow_moon);
 
 		if(ConfigManager.moon_small_font == true) {
-			$(".base_plane_count,.airbase .base_action,.airbase .base_name,.airbase .base_stats .base_stat_value,.sship .ship_type,.sship .ship_name,.fit_gear_name, .admiral_lvnext, .base_plane_name, .ship_face_tooltip .ship_exp_next, .ship_face_tooltip .ship_morale, .ship_face_tooltip .stat_value, .ship_face_tooltip .aa_col, .ship_face_tooltip .stat_name, .ship_full_name span.ship_yomi, .ship_full_name span.ship_masterId").css("font-size", 11);
-			$(".admiral_lvtxt,.admiral_points").css("font-size", 12);
-			$(".sship .ship_supply_text,.sship .ship_morale").css("font-size", 10);
+			$(".base_plane_count,.airbase .base_action,.airbase .base_name,.airbase .base_stats .base_stat_value,.sship .ship_type,.sship .ship_name,.fit_gear_name, .admiral_lvnext, .base_plane_name, .ship_face_tooltip .ship_exp_next, .ship_face_tooltip .ship_morale, .ship_face_tooltip .stat_value, .ship_face_tooltip .aa_col, .ship_face_tooltip .stat_name, .ship_full_name span.ship_yomi, .ship_full_name span.ship_masterId").css("font-size", "11px");
+			$(".admiral_lvtxt,.admiral_points").css("font-size", "12px");
+			$(".sship .ship_supply_text,.sship .ship_morale").css("font-size", "10px");
 		}
 		if(ConfigManager.moon_lighting_effect == false) {
 			$(".admiral,.expeditions3,.expeditions2,.summary,.status,.lship,.sship,.activity_body,.layouts,.sumstats,.consumableList").css("background-image", "none", "important");
@@ -2168,13 +2168,13 @@
 								let eqImgSrc = "/assets/img/planes/" + paddedId + ".png";
 								// show local plane image first
 								$(".base_plane_img img", planeBox).attr("alt", itemObj.masterId)
-									.attr("src", eqImgSrc).error(function() {
+									.attr("src", eqImgSrc).on("error", function() {
 										// fall-back to fetch image from online kcs resources
 										eqImgSrc = myKcServerHost + "/kcs2/resources"
 											+ KC3Master.png_file($(this).attr("alt"), "item_up", "slot");
 										$(this).off("error").attr("src", eqImgSrc)
 											// fail-safe to show a placeholder icon
-											.error(function() {
+											.on("error", function() {
 												eqImgSrc = "/assets/img/ui/empty.png";
 												$(this).off("error").attr("src", eqImgSrc);
 											});
@@ -2186,7 +2186,7 @@
 								
 								const eqIconSrc = KC3Meta.itemIcon(itemObj.master().api_type[3]);
 								$(".base_plane_icon img", planeBox).attr("src", eqIconSrc)
-									.error(function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); });
+									.on("error", function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); });
 								$(".base_plane_icon", planeBox)
 									.lazyTooltip(() => itemObj.htmlTooltip(planeInfo.api_count, baseInfo))
 									.data("masterId", itemObj.masterId)
@@ -3133,7 +3133,7 @@
 				if(ConfigManager.info_drop) {
 					$(".module.activity .battle_fish img")
 						.attr("src", KC3Meta.useitemIcon(thisNode.dropUseitem)).addClass("rounded")
-						.error(function() {
+						.on("error", function() {
 							$(this).off("error").removeClass("rounded")
 								.attr("src", "/assets/img/ui/map_drop.png");
 						});
@@ -3257,7 +3257,7 @@
 						const masterItem = KC3Master.slotitem(masterId);
 						const icon = KC3Meta.itemIcon(masterItem.api_type[3]);
 						$(".equipIcon img", itemDiv).attr("src", icon)
-							.error(function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); });
+							.on("error", function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); });
 						$(".equipName", itemDiv).text(playerItem.name());
 						// Show extra item info
 						const existedCount = KC3GearManager.countByMasterId(masterId);
@@ -4796,7 +4796,7 @@
 			$(".remodel_slot_itemon img", itemBox)
 				.attr("src", `${myKcServerHost}/kcs2/resources${gearPng}`)
 				.attr("alt", "[{0}]".format(gearMst.api_id))
-				.error(function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); })
+				.on("error", function() { $(this).off("error").attr("src", "/assets/img/ui/empty.png"); })
 				.attr("title", gearMst.api_info)
 				.data("masterId", gearMst.api_id)
 				.on("click", self.gearDoubleClickFunction);

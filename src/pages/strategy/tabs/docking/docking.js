@@ -183,7 +183,7 @@
 					.attr("title", gear.htmlTooltip(slotSize, ship))
 					.attr("alt", gear.master().api_id)
 					.click(this.gearClickFunc)
-					.error(function() {
+					.on("error", function() {
 						$(this).unbind("error").attr("src", "/assets/img/ui/empty.png");
 					});
 				$("span", equipDiv).css("visibility", "hidden");

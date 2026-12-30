@@ -67,7 +67,7 @@
           if (!this.loaded) {
             return [];
           }
-          this.version; // jshint ignore:line
+          this.version; // eslint-disable-line no-unused-expressions
           return this.filteredIds.map((itemId) => this.buildItem(itemId));
         },
         /** Rows left after the filters and Improvable only. */

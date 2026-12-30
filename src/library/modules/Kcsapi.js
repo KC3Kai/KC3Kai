@@ -1251,7 +1251,8 @@ Previously known as "Reactor"
 				shipToSupply.ammo  = ship.api_bull;
 				shipToSupply.slots = ship.api_onslot;
 				
-				shipDf.then(shipFn);
+				// not `then`: async since jQuery 3, would run after the save below
+				shipDf.done(shipFn);
 			});
 			KC3ShipManager.save();
 			
@@ -2286,7 +2287,7 @@ Previously known as "Reactor"
 					],[0,0,0]];
 					//console.debug("Offering a preparation of async to", rosterId, shipData.name());
 					var df = shipData.checkDefer();
-					df[0].then(function(expedId,supplyData){
+					df[0].done(function(expedId,supplyData){
 						if(typeof expedId !== 'undefined' && expedId !== null) {
 							var
 								kan = KC3ShipManager.get(rosterId), // retrieve latest ship data

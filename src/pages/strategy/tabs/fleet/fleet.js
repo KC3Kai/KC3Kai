@@ -652,7 +652,7 @@
 				$(".slot_capacity", gearBox).addClass("unused");
 			}
 			$(".gear_icon img", gearBox).attr("src", KC3Meta.itemIcon(masterData.api_type[3]))
-				.error(function() { $(this).unbind("error").attr("src", "/assets/img/ui/empty.png"); })
+				.on("error", function() { $(this).unbind("error").attr("src", "/assets/img/ui/empty.png"); })
 				.attr("alt", masterData.api_id)
 				.click(function(e){
 					if(e.altKey) {
