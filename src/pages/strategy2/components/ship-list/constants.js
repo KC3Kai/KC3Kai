@@ -27,7 +27,6 @@ KC3Strategy2.shipListConstants = (() => {
           "class",
           "name",
           "ribbon",
-          "sortno",
           "type",
           "lv",
           "morale",
@@ -66,7 +65,6 @@ KC3Strategy2.shipListConstants = (() => {
           "class",
           "name",
           "ribbon",
-          "sortno",
           "sally",
           "type",
           "lv",
@@ -85,18 +83,17 @@ KC3Strategy2.shipListConstants = (() => {
         ],
       },
     },
-    /** Columns that stay first: the ship icon has no header cell. */
+    /** Columns that stay first. */
     COLUMNS_FIXED: [
       "id",
       "img",
       "lock",
       "marry",
     ],
-    /** Columns that move together with the name: the rows have no `sortno` cell. */
+    /** Columns that move together with the name: the header has no `ribbon` cell. */
     COLUMNS_NAME: [
       "name",
       "ribbon",
-      "sortno",
     ],
     FILTER_LAYOUTS: {
       ships: [

@@ -325,13 +325,6 @@
   font-weight: normal;
 }
 
-/* The header keeps a sortno cell the rows do not have; let the name column
-   absorb its width, or every column after it shifts when the name hits its
-   min-width. */
-.tab_locking .ship_header .ship_item .ship_name {
-  min-width: 0;
-}
-
 .tab_locking .ship_header .ship_stat img {
   margin-top: 2px;
 }

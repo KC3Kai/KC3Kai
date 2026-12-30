@@ -9,6 +9,11 @@
   pointer-events: none;
 }
 
+/* The icon cell sorts by the class order in the game */
+.ship_header .ship_item .ship_img {
+  text-align: center;
+}
+
 /* The header has an icon cell in both tabs, so the class needs no space for it */
 :is(.tab_ships, .tab_locking) .ship_header .ship_item .ship_class {
   margin-left: 0;

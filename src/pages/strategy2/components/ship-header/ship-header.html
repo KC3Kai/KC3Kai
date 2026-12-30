@@ -1,6 +1,7 @@
 <div
   class="ship_item"
   :class="{ dragging: dragColumn }"
+  @mousedown="clearSelection"
   @dragstart="onDragStart"
   @dragenter="onDragOver"
   @dragover="onDragOver"
@@ -9,10 +10,9 @@
   @dragend="onDragEnd"
 >
   <div class="ship_field hover ship_id" data-type="id" :style="cellStyle('id')" :class="[cellClass('id'), { sorted: isSorted('id') }]" @click="$emit('sort', 'id')">{{ $t('ShipListGridTitleId') }}</div>
-  <div class="ship_field ship_img" :style="cellStyle('img')" :class="cellClass('img')"></div>
+  <div class="ship_field hover ship_img" data-type="sortno" :title="$t('ShipListGridTitleSClassTip')" :style="cellStyle('img')" :class="[cellClass('img'), { sorted: isSorted('sortno') }]" @click="$emit('sort', 'sortno')">{{ $t('ShipListGridTitleSClassShort') }}</div>
   <div class="ship_field hover ship_class" data-type="ctype" v-bind="columnAttrs('class')" :style="cellStyle('class')" :class="[cellClass('class'), dropClass('class'), { sorted: isSorted('ctype') }]" @click="$emit('sort', 'ctype')">{{ $t('ShipListGridTitleSClass') }}</div>
   <div class="ship_field hover ship_name" data-type="name" v-bind="columnAttrs('name')" :style="cellStyle('name')" :class="[cellClass('name'), dropClass('name'), { sorted: isSorted('name') }]" @click="$emit('sort', 'name')">{{ $t('ShipListGridTitleName') }}</div>
-  <div class="ship_field hover ship_sortno" data-type="sortno" :title="$t('ShipListGridTitleSClassTip')" v-bind="columnAttrs('sortno')" :style="cellStyle('sortno')" :class="[cellClass('sortno'), dropClass('sortno'), { sorted: isSorted('sortno') }]" @click="$emit('sort', 'sortno')">{{ $t('ShipListGridTitleSClassShort') }}</div>
   <div class="ship_field hover ship_sally" data-type="sally" v-bind="columnAttrs('sally')" :style="cellStyle('sally')" :class="[cellClass('sally'), dropClass('sally'), { sorted: isSorted('sally') }]" @click="$emit('sort', 'sally')">{{ $t('ShipListGridTitleTag') }}</div>
   <div class="ship_field hover ship_type" data-type="type" v-bind="columnAttrs('type')" :style="cellStyle('type')" :class="[cellClass('type'), dropClass('type'), { sorted: isSorted('type') }]" @click="$emit('sort', 'type')">{{ $t('ShipListGridTitleSType') }}</div>
   <div class="ship_field hover ship_lv" data-type="lv" :title="$t('ShipListGridTitleLevel')" v-bind="columnAttrs('lv')" :style="cellStyle('lv')" :class="[cellClass('lv'), dropClass('lv'), { sorted: isSorted('lv') }]" @click="$emit('sort', 'lv')">

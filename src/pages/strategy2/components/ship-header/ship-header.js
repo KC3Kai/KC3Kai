@@ -42,22 +42,24 @@
         columnAttrs(name) {
           return {
             draggable: true,
-            "data-column": name === "sortno" ? "name" : name,
+            "data-column": name,
           };
         },
         /**
-         * The line at the new place. The name block has 2 header cells: the line is
-         * before the name or after `sortno`.
+         * The line at the new place.
          * @param {string} name - column name
          * @returns {object} classes of a header cell
          */
         dropClass(name) {
-          const column = name === "sortno" ? "name" : name;
-          const isTarget = this.dropColumn === column && this.dragColumn !== column;
+          const isTarget = this.dropColumn === name && this.dragColumn !== name;
           return {
-            drop_before: isTarget && !this.isDropAfter && name !== "sortno",
-            drop_after: isTarget && this.isDropAfter && name !== "name",
+            drop_before: isTarget && !this.isDropAfter,
+            drop_after: isTarget && this.isDropAfter,
           };
+        },
+        /** Chrome drags selected text instead of the cell: remove the selection before a drag. */
+        clearSelection() {
+          window.getSelection().removeAllRanges();
         },
         onDragStart(event) {
           const cell = event.target.closest("[data-column]");
@@ -74,12 +76,9 @@
           }
           const cell = event.target.closest("[data-column]");
           if (cell) {
-            const column = cell.dataset.column;
-            const rects = [...event.currentTarget.querySelectorAll(`[data-column="${column}"]`)]
-              .map((element) => element.getBoundingClientRect());
-            const middle = (rects[0].left + rects[rects.length - 1].right) / 2;
-            this.dropColumn = column;
-            this.isDropAfter = event.clientX > middle;
+            const rect = cell.getBoundingClientRect();
+            this.dropColumn = cell.dataset.column;
+            this.isDropAfter = event.clientX > rect.left + rect.width / 2;
           }
           if (!this.dropColumn) {
             return;
