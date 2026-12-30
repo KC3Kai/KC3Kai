@@ -107,6 +107,32 @@
     assert.deepEqual(large.opened, ["a"], "larger margin");
   });
 
+  QUnit.test("another item does not open on the way to a submenu below", (assert) => {
+    const getSubmenuRect = () => ({ left: 0, top: 60, right: 200, bottom: 200 });
+
+    const down = createMenu({ getSubmenuRect });
+    move(down.menu, "a", [[30, 15], [35, 25]]);
+    move(down.menu, "b", [[45, 40], [50, 50]], 20);
+    down.menu.hold();
+    runTimer();
+    assert.deepEqual(down.opened, ["a"], "down");
+
+    const side = createMenu({ getSubmenuRect });
+    move(side.menu, "a", [[30, 15], [60, 15]]);
+    move(side.menu, "b", [[80, 15]], 20);
+    assert.deepEqual(side.opened, ["a", "b"], "to the side");
+
+    const up = createMenu({ getSubmenuRect });
+    move(up.menu, "a", [[30, 50], [30, 40]]);
+    move(up.menu, "b", [[30, 20]], 20);
+    assert.deepEqual(up.opened, ["a", "b"], "up");
+
+    const outside = createMenu({ getSubmenuRect });
+    move(outside.menu, "a", [[150, 15], [180, 18]]);
+    move(outside.menu, "b", [[210, 21]], 20);
+    assert.deepEqual(outside.opened, ["a", "b"], "past the end of the submenu");
+  });
+
   QUnit.test("an item opens at once if there is no submenu", (assert) => {
     const { menu, opened } = createMenu({ getSubmenuRect: () => null });
     move(menu, "a", [[20, 15], [30, 25]]);

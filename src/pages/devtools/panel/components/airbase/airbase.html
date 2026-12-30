@@ -9,7 +9,7 @@
       <airbase-stat class="base_ifp" icon="ib" :text="base.interception" :title="$t('LandBaseTipAirDefensePower')" :text-title="base.interceptionTitle"></airbase-stat>
       <div class="clear"></div>
     </div>
-    <div class="airbase_info base_action" :title="base.actionTitle">{{ base.action }}</div>
+    <div class="airbase_info base_action" :data-action="base.actionKey" :title="base.actionTitle">{{ base.action }}</div>
   </div>
   <div class="base_planes">
     <airbase-plane v-for="(plane, index) in base.planes" :key="index" :plane="plane" :base-id="base.id"></airbase-plane>

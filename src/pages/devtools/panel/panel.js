@@ -98,6 +98,7 @@
   /** Theme values on the root element, used by panel.css. */
   const followTheme = () => {
     const root = document.getElementById("app");
+    root.dataset.host = KC3GameTab.host;
     Vue.watchEffect(() => {
       const { isFluid, isMoon } = themes.current();
       const { hasSmallFont, hasLighting } = store.options;

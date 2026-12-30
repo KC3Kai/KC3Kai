@@ -238,6 +238,12 @@ Retrieves when needed to apply on components
 
 				// #endregion
 
+				// #region Theme: Yozora
+
+				pan_custom_css_yozora : "",
+
+				// #endregion
+
 				// #region Hotkeys
 
 				/** Master switch for all hotkeys, toggled by `hotkey_toggle`. */

@@ -1,4 +1,5 @@
-<div class="sortie_nodes" :style="{ left: nodes.length > NODES_SHOWN ? -20 * (nodes.length - NODES_SHOWN) + 'px' : '' }">
+<div ref="strip" class="sortie_nodes" @scroll.passive="updateEnds" @wheel.passive="hasArrows && onWheel($event)" :style="{ left: nodes.length > NODES_SHOWN ? -20 * (nodes.length - NODES_SHOWN) + 'px' : '' }">
+  <div v-if="hasArrows" class="node_arrow node_arrow_left" :class="{ disabled: isAtStart }" @click="move(-1)"></div>
   <template v-if="!isHidden">
     <div v-if="!theme.isFluid && bossIndex >= 0" class="boss_node" :style="{ left: 20 * bossIndex + 'px' }">
       <img src="/assets/img/client/boss.png">
@@ -9,5 +10,6 @@
       class="sortie_node" :class="['sortie_node_' + number, nodeClasses(nodes[number - 1])]" :title="(nodes[number - 1] || {}).title"
     >{{ (nodes[number - 1] || {}).letter }}</div>
   </template>
+  <div v-if="hasArrows" class="node_arrow node_arrow_right" :class="{ disabled: isAtEnd }" @click="move(1)"></div>
   <div class="clear"></div>
 </div>

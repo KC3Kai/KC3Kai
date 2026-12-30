@@ -108,7 +108,7 @@
         if (!this.hasPages) {
           return PAGE_MOONLIGHT;
         }
-        return (this.theme.isFluid ? PAGES_MURASAKI : PAGES)[this.page] || [];
+        return (this.theme.isMurasaki ? PAGES_MURASAKI : PAGES)[this.page] || [];
       },
     },
     methods: {

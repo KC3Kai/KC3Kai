@@ -87,7 +87,10 @@ KC3PanelApp.themes = (() => {
    * @returns {Object} CSS variables
    */
   const styleVars = (id, config) => {
-    const { suffix, isMoon } = list[id];
+    const { suffix, isMoon, colors: fixedColors } = list[id];
+    if (fixedColors) {
+      return Object.assign({}, fixedColors);
+    }
     const keys = Object.assign({}, STYLE_KEYS, isMoon ? STYLE_KEYS_MOON : {});
     const colors = Object.fromEntries(
       Object.entries(keys).map(([name, key]) => [name, config[key + suffix]])
@@ -110,8 +113,11 @@ KC3PanelApp.themes = (() => {
    * @returns {Object} body style; empty values remove the old ones
    */
   const bodyStyle = (id, config) => {
-    const hasImage = !!config.pan_bg_image;
-    const isThemeDefault = id === "murasaki" && !hasImage && config.pan_bg_color === BG_COLOR_DEFAULT;
+    const { isMurasaki, colors: fixedColors } = list[id];
+    const hasFixedColors = !!fixedColors;
+    const hasImage = !hasFixedColors && !!config.pan_bg_image;
+    const isThemeDefault = hasFixedColors
+      || isMurasaki && !hasImage && config.pan_bg_color === BG_COLOR_DEFAULT;
     return {
       backgroundColor: isThemeDefault ? "" : config.pan_bg_color,
       backgroundImage: hasImage ? `url(${config.pan_bg_image})` : "",

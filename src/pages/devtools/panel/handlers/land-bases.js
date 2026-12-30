@@ -156,6 +156,7 @@ KC3PanelApp.landBases = (() => {
       range: base.range,
       rangeTitle: `${base.rangeBase} + ${base.rangeBonus}`,
       action: KC3Meta.term("LandBaseAction" + action),
+      actionKey: action,
       actionTitle: actionTitle(base, action),
       air: airMin ? `${airMin}~${airMax}` : KC3Meta.term("None"),
       interception: interception ? `≈${interception}` : KC3Meta.term("None"),

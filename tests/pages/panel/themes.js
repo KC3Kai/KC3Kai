@@ -23,12 +23,16 @@
         "data:text/css,.classic{}",
         "data:text/css,.moonlight{}",
       ];
+      themes.list.yozora.css = [
+        "data:text/css,.yozora{}",
+      ];
       Object.assign(window.ConfigManager, {
         pan_opacity: 50,
         pan_shiplist_bg: "red",
         pan_shiplist_bg_murasaki: "blue",
         pan_custom_css: ".a{}",
         pan_custom_css_murasaki: ".b{}",
+        pan_custom_css_yozora: ".d{}",
         pan_bg_color: "#def",
         pan_bg_image: "",
         pan_shiplist_bg_moon: "green",
@@ -65,6 +69,30 @@
     assert.equal(themes.customCss("natsuiro", window.ConfigManager), ".a{}");
     assert.equal(themes.customCss("murasaki", window.ConfigManager), ".b{}");
     assert.equal(themes.customCss("moonlight", window.ConfigManager), ".c{}");
+  });
+
+  QUnit.test("yozora has fixed colors and its own custom css", async (assert) => {
+    const config = window.ConfigManager;
+    assert.ok(themes.isSupported("yozora"));
+    assert.equal(Object.keys(themes.list).pop(), "yozora");
+    assert.deepEqual(themes.styleVars("yozora", config), themes.list.yozora.colors);
+    // Every color that Natsuiro sets has a new value, so none of the old ones stays
+    Object.keys(themes.styleVars("natsuiro", config)).forEach((name) => {
+      assert.ok(themes.list.yozora.colors[name], name);
+    });
+    const withImage = Object.assign({}, config, { pan_bg_image: "x.png" });
+    assert.equal(themes.bodyStyle("yozora", withImage).backgroundImage, "");
+    assert.equal(themes.bodyStyle("yozora", config).backgroundColor, "");
+    await themes.change("natsuiro");
+    assert.ok(await themes.change("yozora"));
+    assert.equal(document.getElementById("pan_custom_css").textContent, ".d{}");
+    await themes.change("natsuiro");
+    assert.equal(document.getElementById("pan_custom_css").textContent, ".a{}");
+  });
+
+  QUnit.test("only murasaki has its own item pages", (assert) => {
+    const ids = Object.keys(themes.list).filter((id) => themes.list[id].isMurasaki);
+    assert.deepEqual(ids, ["murasaki"]);
   });
 
   QUnit.test("corners come from the shape settings, only in moonlight", (assert) => {

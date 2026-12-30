@@ -61,17 +61,20 @@ KC3PanelApp.timers = (() => {
         ? KC3ShipManager.get(timer.rosterId).shipIcon()
         : KC3Meta.shipIcon(faceId, "/assets/img/ui/empty.png");
     }
+    // Also gives the alert when the time is over, and sets `alerted`
+    const text = timer.text();
     return {
-      // `text` also gives the alert when the time is over
-      text: timer.text(),
+      text,
       timeTitle: endText(timer),
       expedNumber: timer.active && timer.expedNum > 0 ? String(KC3Master.missionDispNo(timer.expedNum)) : "",
       faceId,
-      icon,
       faceTitle: hasFace ? KC3Meta.shipName(faceId) : null,
+      icon,
+      isLocked: !hasFace && isLocked,
+      isRunning: timer.active && !timer.alerted,
+      isDone: timer.active && timer.alerted,
       isLargeBuild: hasFace && !!timer.lsc,
       isNewShip: hasFace && !!timer.newShip,
-      isLocked: !hasFace && isLocked,
     };
   };
 

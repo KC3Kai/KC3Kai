@@ -8,7 +8,7 @@
     <div v-if="!theme.isFluid && plane.stars > 0" class="base_plane_col base_plane_star">{{ plane.starText }}</div>
     <div class="base_plane_col base_plane_chevs"><img v-if="plane.ace > -1" :src="'/assets/img/client/achev/' + plane.ace + '.png'"></div>
     <div class="base_plane_col base_plane_name" :title="plane.name">{{ plane.name }}</div>
-    <div class="base_plane_col base_plane_count name_toggle_group" :class="{ unsupplied: plane.isReady && plane.isUnsupplied }" :title="plane.supplyTitle">{{ plane.isReady ? plane.count + ' / ' + plane.countMax : '' }}</div>
+    <div class="base_plane_col base_plane_count name_toggle_group" :class="{ unsupplied: plane.isReady && plane.isUnsupplied }" :title="plane.supplyTitle"><template v-if="plane.isReady"><span class="base_plane_count_now">{{ plane.count }}</span> / {{ plane.countMax }}</template></div>
     <div class="base_plane_col base_plane_cond name_toggle_group"><img v-if="plane.isReady" :src="plane.moraleIcon"></div>
   </template>
 </div>

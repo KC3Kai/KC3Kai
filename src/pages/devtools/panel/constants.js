@@ -18,7 +18,10 @@ KC3PanelApp.constants = (() => {
    * - termPrefix: start of the tab terms
    * - hasLayout: the wrapper has a layout class, see layout.js
    * - isFluid: grid and flex style, so no float `clear` elements, and bars in %
+   * - hasNodeArrows: arrows move the nodes of a long sortie; without them, the first nodes go out
+   * - colors: fixed CSS variables; the color and background settings do not apply then
    * - isMoon: set below, only for `moonlight`, which has the components of `components/moon`
+   * - isMurasaki: set below, only for `murasaki`, which has its own item pages
    */
   const THEMES = {
     natsuiro: {
@@ -32,6 +35,7 @@ KC3PanelApp.constants = (() => {
       termPrefix: "Natsuiro",
       hasLayout: true,
       isFluid: false,
+      hasNodeArrows: false,
     },
     moonlight: {
       css: [
@@ -44,6 +48,7 @@ KC3PanelApp.constants = (() => {
       termPrefix: "Natsuiro",
       hasLayout: true,
       isFluid: false,
+      hasNodeArrows: false,
     },
     murasaki: {
       css: [
@@ -55,11 +60,32 @@ KC3PanelApp.constants = (() => {
       termPrefix: "Murasaki",
       hasLayout: false,
       isFluid: true,
+      hasNodeArrows: false,
+    },
+    yozora: {
+      css: [
+        "../themes/yozora/yozora.css",
+      ],
+      suffix: "_yozora",
+      shipLongComponent: "ship-card",
+      shipShortComponent: "ship-card",
+      termPrefix: "Natsuiro",
+      hasLayout: false,
+      isFluid: true,
+      hasNodeArrows: true,
+      colors: {
+        "--pan-box-bg": "#2b2d31",
+        "--pan-shiplist-bg": "transparent",
+        "--pan-ship-icon-bg": "#1e1f22",
+        "--pan-ship-icon-border": "transparent",
+        "--pan-drop-shadow": "transparent",
+      },
     },
   };
 
   Object.entries(THEMES).forEach(([id, theme]) => {
     theme.isMoon = id === "moonlight";
+    theme.isMurasaki = id === "murasaki";
   });
 
   /** Columns of the cost tooltips */
