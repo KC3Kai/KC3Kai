@@ -135,7 +135,8 @@
 			DMMCustomizations.setPanelDock(config.pan_embed_dock);
 			// Full page width, or the free width beside the game (see dmm.css):
 			// the theme switches layout by the window width, as in DevTools
-			const panelFrame = $("<iframe>").attr({ id: "kc3-panel", src: panelUrl })
+			// Without `allow`, Chrome blocks the alert sounds until a click in the panel itself
+			const panelFrame = $("<iframe>").attr({ id: "kc3-panel", src: panelUrl, allow: "autoplay" })
 				.insertAfter("#root");
 			// The panel page posts its content height, see KC3Network.listen
 			window.addEventListener("message", (event) => {
