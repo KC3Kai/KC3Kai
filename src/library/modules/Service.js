@@ -58,6 +58,25 @@ See Manifest File [manifest.json] under "background" > "scripts"
 	
 	localStorage.kc3version = chrome.runtime.getManifest().version;
 	
+	let alertSound = null;
+	
+	/**
+	 * Play a sound in this page, extension pages need no click before it.
+	 * @param {string} src
+	 * @param {Object} props - properties of the audio element
+	 * @returns {HTMLAudioElement}
+	 */
+	const startSound = (src, props) => {
+		const audio = Object.assign(new Audio(src), props);
+		audio.play().catch((error) => {
+			// A new sound or the end of the alarm stopped this one; that is no error
+			if(error.name !== "AbortError"){
+				console.warn("Sound cannot play", src, error);
+			}
+		});
+		return audio;
+	};
+	
 	window.KC3Service = {
 		
 		/* SET API LINK
@@ -137,6 +156,17 @@ See Manifest File [manifest.json] under "background" > "scripts"
 					})
 				});
 			}
+		},
+		
+		/* PLAY SOUND
+		Play an alert sound once, a new one stops the old one.
+		Here and not in the panel, since a muted game tab also mutes the embedded panel
+		------------------------------------------*/
+		"playSound" :function(request, sender, callback){
+			if(alertSound){
+				alertSound.pause();
+			}
+			alertSound = startSound(request.src, { volume: request.volume });
 		},
 		
 		/* SCREENSHOT
@@ -707,6 +737,24 @@ See Manifest File [manifest.json] under "background" > "scripts"
 		// An action returns true only when it calls the callback later (async response),
 		// else Firefox warns when the unused callback goes out of scope.
 		return window.KC3Service[request.action](request, sender, callback) === true;
+	});
+
+	/* Repeated sound of a page, see KC3Notification.playSoundLoop
+	Its port closes when the page stops the sound, or when the page itself closes
+	------------------------------------------*/
+	chrome.runtime.onConnect.addListener((port) => {
+		if (port.name !== "kc3_sound_loop") {
+			return;
+		}
+		let audio = null;
+		port.onMessage.addListener(({ src }) => {
+			audio = startSound(src, { loop: true });
+		});
+		port.onDisconnect.addListener(() => {
+			if (audio) {
+				audio.pause();
+			}
+		});
 	});
 
 	/* New cookie hack

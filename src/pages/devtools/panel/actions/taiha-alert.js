@@ -8,7 +8,8 @@ KC3PanelApp.taihaAlert = (() => {
 
   const SOUND_DEFAULT = "/assets/snd/heart.mp3";
 
-  let sound = null;
+  /** Stops the repeated sound; null when no sound plays */
+  let endSound = null;
 
   // #region CHECK
 
@@ -45,21 +46,18 @@ KC3PanelApp.taihaAlert = (() => {
   // #region ALERT
 
   const playSound = () => {
-    const url = new URL(ConfigManager.alert_taiha_sound_src.trim() || SOUND_DEFAULT, window.location.href).href;
-    if (!sound || sound.src !== url) {
-      stopSound();
-      sound = new Audio(url);
-      sound.loop = true;
+    if (endSound) {
+      return;
     }
-    if (sound.paused) {
-      sound.play().catch((error) => console.warn("Taiha alert sound", error));
-    }
+    endSound = KC3Notification.playSoundLoop(ConfigManager.alert_taiha_sound_src.trim() || SOUND_DEFAULT);
   };
 
   const stopSound = () => {
-    if (sound) {
-      sound.pause();
+    if (!endSound) {
+      return;
     }
+    endSound();
+    endSound = null;
   };
 
   const start = () => {
@@ -89,7 +87,7 @@ KC3PanelApp.taihaAlert = (() => {
 
   /** Stop the sound, or check again. */
   const toggle = () => {
-    if (sound && !sound.paused) {
+    if (endSound) {
       stopSound();
       store.isAlertActive = false;
       return;
