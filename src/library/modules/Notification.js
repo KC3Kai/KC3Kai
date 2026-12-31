@@ -6,17 +6,6 @@
 (() => {
   'use strict';
 
-  var audio = null;
-
-  function clearSound() {
-    if (!audio) {
-      return;
-    }
-
-    audio.pause();
-    audio = null;
-  }
-
   function getSoundSrc(alertType, alertCustomSrc) {
     switch (alertType) {
       case 1:
@@ -33,19 +22,28 @@
     return;
   }
 
+  /** Play an alert sound once, in the background page: it also plays when the game tab is muted. */
   function playSound(alertType, alertCustomSrc) {
     const src = getSoundSrc(alertType, alertCustomSrc);
     if (!src) {
       return;
     }
 
-    clearSound();
-    audio = new Audio(src);
-    audio.volume = ConfigManager.alert_volume / 100;
-    const p = audio.play();
-    if (p instanceof Promise) p.catch(e => {
-      console.debug('Audio play', e);
-    });
+    (new RMsg('service', 'playSound', {
+      src,
+      volume: ConfigManager.alert_volume / 100
+    })).execute();
+  }
+
+  /**
+   * Repeat a sound in the background page, until the returned function is called or this page closes.
+   * @param {string} src
+   * @returns {function(): void}
+   */
+  function playSoundLoop(src) {
+    const port = chrome.runtime.connect({ name: 'kc3_sound_loop' });
+    port.postMessage({ src });
+    return () => port.disconnect();
   }
 
   function focusTab() {
@@ -107,6 +105,7 @@
 
   window.KC3Notification = {
     playSound,
+    playSoundLoop,
     focusTab,
     notifyDesktop,
     notifyMorale,

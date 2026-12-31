@@ -1,0 +1,7 @@
+<div v-tip="{ options: { position: { at: 'left+25 bottom+5' } } }" class="ship_hp_box bar_border_radius4" :class="bars" :title="hp.boxTitle">
+  <div class="ship_hp_bar bar_border_radius3" :class="[bars, hp.state, { hp_sunk: hp.isPredicted }]" :style="{ '--hpPercent': hp.ratio }"></div>
+  <div class="ship_hp_prediction bar_border_radius3" :class="[bars, predictionState]" :style="{ '--afterHpPercent': hp.isPredicted ? hp.afterRatio : hp.ratio }"></div>
+  <div class="ship_hp_bar_cover" :class="[bars, { indicator_on: store.options.hasBarIndicators }]"></div>
+  <div v-if="hp.differenceText" class="ship_hp_pred_value"><span class="ship_hp_diff">{{ hp.differenceText }}</span></div>
+  <ship-repair v-if="repairId" :roster-id="repairId"></ship-repair>
+</div>

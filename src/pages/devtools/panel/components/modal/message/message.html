@@ -1,0 +1,6 @@
+<modal id="gameUpdate" image="/assets/img/ui/update.png" :title="store.messageModal.title" @close="store.messageModal = null">
+  <div class="description">
+    <div class="message" v-html="store.messageModal.message"></div>
+    <a v-if="store.messageModal.link" href="#" @click.prevent="store.messageModal.onClick()" v-html="store.messageModal.link"></a>
+  </div>
+</modal>

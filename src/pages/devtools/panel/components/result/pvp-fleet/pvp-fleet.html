@@ -1,0 +1,16 @@
+<div class="activity_pvp">
+  <div class="pvpFleet">
+    <pvp-admiral :admiral="view"></pvp-admiral>
+    <div class="clear"></div>
+    <div class="pvp_fleet_name border_radius_5 jp_fonts">{{ view.fleetName }}</div>
+    <div class="pvp_fleet_list">
+      <pvp-ship v-for="ship in view.ships" :key="ship.id" :ship="ship"></pvp-ship>
+    </div>
+    <div class="clear"></div>
+    <div class="pvp_prediction">
+      <div class="pvp_base_exp" :title="view.expTitle"><div class="l10n">{{ $t("PvpBaseExpSrank") }}</div><div class="value">{{ view.expText }}</div></div>
+      <div class="pvp_formation"><div class="l10n">{{ $t("PvpFormationPred") }}</div><img :src="view.formationIcon" :title="view.formationText"></div>
+      <div class="clear"></div>
+    </div>
+  </div>
+</div>

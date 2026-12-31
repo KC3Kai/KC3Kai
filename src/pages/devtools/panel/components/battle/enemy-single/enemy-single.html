@@ -1,0 +1,18 @@
+<div class="abyss_single">
+  <div v-if="!theme.isFluid" class="sink_icons">
+    <battle-sunk-icon v-for="(ship, index) in ships" :key="index" :ship="ship" :number="index + 1"></battle-sunk-icon>
+    <div class="clear"></div>
+  </div>
+  <div class="abyss_ships">
+    <template v-for="(ship, index) in ships" :key="index">
+      <battle-enemy-ship v-if="ship" :ship="ship" :index="index"></battle-enemy-ship>
+    </template>
+    <div class="clear"></div>
+  </div>
+  <div v-if="!theme.isFluid" class="abyss_hps">
+    <template v-for="(ship, index) in ships" :key="index">
+      <battle-enemy-hp v-if="ship && ship.hp" :hp="ship.hp" :number="index + 1"></battle-enemy-hp>
+    </template>
+    <div class="clear"></div>
+  </div>
+</div>

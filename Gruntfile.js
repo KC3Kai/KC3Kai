@@ -161,6 +161,9 @@ module.exports = (grunt) => {
           '!assets/js/jquery.min.js',
           '!assets/js/bowser.min.js',
           '!assets/js/KanColleHelpers.js',
+          // Vue DevTools, only for a page loaded from src/
+          '!assets/js/vue-devtools.js',
+          '!assets/js/vue.global.min.js',
         ],
         dest: 'build/release/',
       },
@@ -479,6 +482,8 @@ module.exports = (grunt) => {
               '!pages/popup/popup.html',
               '!pages/settings/settings.html',
               '!pages/settings/components/**',
+              '!pages/devtools/panel/panel.html',
+              '!pages/devtools/panel/components/**',
             ],
             dest: 'build/tmp/',
           },

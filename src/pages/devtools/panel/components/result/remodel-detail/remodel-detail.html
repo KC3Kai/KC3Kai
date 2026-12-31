@@ -1,0 +1,17 @@
+<div class="activity_remodel">
+  <div class="remodelDetail">
+    <remodel-header :view="view"><div class="recipe_title" v-html="$t('RemodelItemDetail')"></div></remodel-header>
+    <div class="remodel_to_improve"><remodel-item :item="view.item"></remodel-item></div>
+    <div class="clear"></div>
+    <div class="remodel_scrollable">
+      <remodel-consumption v-if="view.consumption" :consumption="view.consumption"></remodel-consumption>
+      <div class="clear"></div>
+      <template v-if="view.hasUpgrade">
+        <div class="remodel_upgrade_title">{{ $t("RemodelItemUpgradeTo") }}</div>
+        <div class="remodel_upgrade_to"><remodel-item v-if="view.upgrade" :item="view.upgrade"></remodel-item><template v-else>???</template></div>
+      </template>
+    </div>
+    <div class="clear"></div>
+    <remodel-footer :view="view"></remodel-footer>
+  </div>
+</div>

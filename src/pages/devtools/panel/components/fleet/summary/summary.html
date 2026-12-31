@@ -1,0 +1,9 @@
+<div class="module summary" :class="{ disabled: store.selectedFleet === $panel.fleetSelect.LBAS }">
+  <fleet-summary-box class="summary-level" icon="/assets/img/stats/lv.png" :text="store.summary.level" :tip="tips.level"></fleet-summary-box>
+  <fleet-summary-box class="summary-eqlos" :icon="store.summary.lineOfSightIcon" :text="store.summary.lineOfSight" :tip="tips.lineOfSight" :action="$panel.fleetSummary.nextLineOfSight"></fleet-summary-box>
+  <fleet-summary-box class="summary-airfp" icon="/assets/img/stats/ac.png" :text="store.summary.air" :tip="tips.air" :action="$panel.fleetSummary.nextAir">
+    <div v-if="store.summary.isCombinedAir" class="summary_sub">12</div>
+  </fleet-summary-box>
+  <fleet-summary-box class="summary-antiair" :icon="formationIcon" :icon-title="store.summary.formationTitle" :text="store.summary.antiAir" :tip="tips.antiAir" :action="$panel.fleetSummary.nextFormation"></fleet-summary-box>
+  <fleet-summary-box class="summary-speed" icon="/assets/img/stats/sp.png" :text="store.summary.speed" :tip="tips.speed"></fleet-summary-box>
+</div>

@@ -1,0 +1,9 @@
+<div class="rotation2">
+  <moon-page-buttons :buttons="buttons" @select="$panel.moon.showPageSecond"></moon-page-buttons>
+  <div class="rotated2" :class="'page' + store.rotation2">
+    <moon-status v-if="store.rotation2 === PAGES.MAIN"></moon-status>
+    <moon-timers v-else-if="store.rotation2 === PAGES.TIMERS" class="expeditions2" :hides-locked="true"></moon-timers>
+    <moon-layouts v-else-if="store.rotation2 === PAGES.LAYOUTS"></moon-layouts>
+    <moon-consumable-list v-else-if="store.rotation2 === PAGES.CONSUMABLES"></moon-consumable-list>
+  </div>
+</div>

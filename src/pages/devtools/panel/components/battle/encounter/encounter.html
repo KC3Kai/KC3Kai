@@ -1,0 +1,7 @@
+<div class="encounter_record border_radius_5" :class="{ matched: encounter.isMatched }">
+  <div v-if="encounter.formation" class="encounter_formation" :title="encounter.title"><img class="hover" :src="encounter.formationIcon" @dblclick="$panel.encounters.simulate(encounter, $event.altKey)"></div>
+  <div class="encounter_ships" :class="{ combined: encounter.isCombined, is_preview: !encounter.formation }">
+    <div v-for="(ship, index) in encounter.ships" :key="index" class="encounter_ship hover" :class="ship.borderClass" :title="ship.title"><img :src="ship.icon" :alt="ship.masterId" @dblclick="$panel.services.openShip(ship.masterId)"></div>
+  </div>
+  <div class="clear"></div>
+</div>

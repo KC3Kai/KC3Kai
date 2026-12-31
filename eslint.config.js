@@ -29,6 +29,7 @@ const globals = {
   Worker: "writable",
   XMLHttpRequest: "writable",
   alert: "writable",
+  cancelAnimationFrame: "writable",
   clearInterval: "writable",
   clearTimeout: "writable",
   confirm: "writable",
@@ -40,6 +41,7 @@ const globals = {
   localStorage: "writable",
   navigator: "writable",
   onmessage: "writable",
+  performance: "writable",
   postMessage: "writable",
   prompt: "writable",
   requestAnimationFrame: "writable",
@@ -108,8 +110,6 @@ const globals = {
   KC3GameConfig: "writable",
   KC3Hotkeys: "writable",
 
-  KC3MurasakiShipbox: "writable",
-  KC3NatsuiroShipbox: "writable",
   KC3PlainShipbox: "writable",
   KC3ThemeUtils: "writable",
 

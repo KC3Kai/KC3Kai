@@ -1,0 +1,15 @@
+<div class="equipItem">
+  <div class="equipIcon"><fallback-img :sources="[item.icon]"></fallback-img></div>
+  <div class="equipName">{{ item.name }}</div>
+  <div class="clear"></div>
+  <div class="equipNote" v-html="item.note"></div>
+  <div v-if="hasStats && (item.stats.length || !theme.isFluid)" class="equipStats">
+    <div v-for="stat in item.stats" :key="stat.code" class="equipStat">
+      <div class="equipStatIcon"><img :src="stat.icon"></div>
+      <div class="equipStatText">{{ stat.value }}</div>
+      <div class="clear"></div>
+    </div>
+    <div class="clear"></div>
+  </div>
+  <div class="clear"></div>
+</div>

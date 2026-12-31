@@ -1,0 +1,3 @@
+<div class="shiplist shiplist_single">
+  <component :is="theme.shipLongComponent" v-for="ship in ships" :key="ship.rosterId" :ship="ship" :class="{ seven: ships.length >= 7 }"></component>
+</div>

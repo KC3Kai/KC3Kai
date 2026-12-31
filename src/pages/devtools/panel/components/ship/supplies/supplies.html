@@ -1,0 +1,4 @@
+<div v-tip="() => ship.supply.tip" class="ship_supplies" :class="ship.slotCount > 4 && !theme.isMoon ? 'slot' + ship.slotCount : null">
+  <ship-supply class="ship_fuel" :ratio="ship.supply.fuel" :length="length"></ship-supply>
+  <ship-supply class="ship_ammo" :ratio="ship.supply.ammo" :length="length"></ship-supply>
+</div>

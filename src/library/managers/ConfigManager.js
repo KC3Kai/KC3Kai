@@ -238,6 +238,12 @@ Retrieves when needed to apply on components
 
 				// #endregion
 
+				// #region Theme: Yozora
+
+				pan_custom_css_yozora : "",
+
+				// #endregion
+
 				// #region Hotkeys
 
 				/** Master switch for all hotkeys, toggled by `hotkey_toggle`. */
@@ -439,10 +445,11 @@ Retrieves when needed to apply on components
 				wish_list               : new KC3ShipMasterList(),
 				lock_list               : new KC3ShipRosterList(),
 				lock_prep               : [],
+				pan_layout              : 1,
 				pan_size                : "big",
 				pan_gear_holder         : "black",
+				pan_lbas_long_name      : false,
 				pan_moon_consumables    : [false,false,true,false,true,true,false,false,false],
-				pan_layout              : 1,
 				pan_moon_quest_extend   : false,
 				RotationPage            : 1,
 				Rotation2Page           : 4,
@@ -656,6 +663,15 @@ Retrieves when needed to apply on components
 			return result || "en";
 		},
 
+		/**
+		 * Page of the game panel. All themes are styles of one page, only `plain` has its own.
+		 * @returns {string} extension path
+		 */
+		panelPath :function(){
+			const page = this.pan_theme === "plain" ? "themes/plain/plain" : "panel/index";
+			return `pages/devtools/${page}.html`;
+		},
+
 		// Current maximum pages of HQ info
 		getMaxHqInfoPage :function(){
 			return 4;
@@ -694,6 +710,13 @@ Retrieves when needed to apply on components
 		isQuestExtended :function(trigger){
 			this.loadIfNecessary();
 			this.pan_moon_quest_extend = trigger;
+			this.save();
+		},
+
+		// Toggle the full plane names of the land bases
+		toggleLbasLongName :function(){
+			this.loadIfNecessary();
+			this.pan_lbas_long_name = !this.pan_lbas_long_name;
 			this.save();
 		},
 

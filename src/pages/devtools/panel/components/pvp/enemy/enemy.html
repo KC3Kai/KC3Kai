@@ -1,0 +1,12 @@
+<div class="pvpEnemyInfo" :class="{ friend: enemy.isFriend }">
+  <div class="pvp_enemy_pic shipiconbox" :title="enemy.shipName" @click="$panel.pvp.toggleFriend(enemy.name)"><img class="border_radius_3" :src="enemy.shipIcon"></div>
+  <div class="pvp_enemy_texts" :class="{ friend: enemy.isFriend }">
+    <div v-tip="() => $panel.tooltips.textHtml(enemy.name)" class="pvp_enemy_name jp_fonts" @click="$panel.pvp.toggleFriend(enemy.name)">{{ enemy.name }}</div>
+    <div class="pvp_enemy_level">{{ enemy.level }}</div>
+    <div class="pvp_enemy_rank" :title="enemy.rank">{{ enemy.rank }}</div>
+    <div v-tip="() => $panel.tooltips.textHtml(enemy.comment)" class="pvp_enemy_comment border_radius_3 jp_fonts">{{ enemy.comment }}</div>
+    <div v-if="enemy.medals > 0" class="pvp_enemy_medals"><img src="/assets/img/client/medal.png"><span>{{ enemy.medals }}</span></div>
+  </div>
+  <div v-if="enemy.rating" class="pvp_enemy_state"><img :src="'/assets/img/client/ratings/' + enemy.rating + '.png'"></div>
+  <div class="clear"></div>
+</div>

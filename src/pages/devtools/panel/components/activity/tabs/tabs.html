@@ -1,0 +1,3 @@
+<div class="activity_tabs" @wheel.passive="$panel.activity.stepTab($event.deltaY > 0 ? 1 : -1)">
+  <div v-for="tab in $panel.activity.tabs()" :id="'atab_' + tab.id" :key="tab.id" class="activity_tab hover conbut_radius_5500 skew_me" :class="{ active: store.tab === tab.id, tab_count_5: store.options.hasQuestTab, skew_it: store.options.isSkewed }" @click="$panel.activity.showTab(tab.id)">{{ $t(theme.termPrefix + tab.term) }}</div>
+</div>

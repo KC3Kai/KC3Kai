@@ -1,0 +1,17 @@
+<div class="abyss_combined">
+  <div v-for="start in [0, 6]" :key="start" class="abyss_fleet" :class="start ? 'abyss_fleet_2' : 'abyss_fleet_1'">
+    <div v-if="!theme.isFluid" class="sink_icons">
+      <battle-sunk-icon v-for="(ship, index) in ships.slice(start, start + 6)" :key="index" :ship="ship" :number="start + index + 1"></battle-sunk-icon>
+      <div class="clear"></div>
+    </div>
+    <div class="abyss_ships">
+      <template v-for="(ship, index) in ships.slice(start, start + 6)" :key="index">
+        <template v-if="ship">
+          <battle-enemy-hp v-if="!theme.isFluid && ship.hp" :hp="ship.hp" :number="start + index + 1" is-vertical></battle-enemy-hp>
+          <battle-enemy-ship :ship="ship" :index="start + index"></battle-enemy-ship>
+        </template>
+      </template>
+      <div class="clear"></div>
+    </div>
+  </div>
+</div>

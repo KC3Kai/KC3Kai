@@ -13,16 +13,24 @@
   const MARGIN_DEFAULT = 8;
 
   /**
-   * True if the mouse goes to the submenu on its right: the new position is in the triangle
-   * between the old position and the two left corners of the submenu.
+   * True if the mouse goes to the submenu on its right or below it: the new position is in the
+   * triangle between the old position and the two near corners of the submenu.
    * @param {{x: number, y: number}} from
    * @param {{x: number, y: number}} to
    * @param {DOMRect} submenu
-   * @param {number} margin - px above and below the submenu that are also a target
+   * @param {number} margin - px at the ends of the near side that are also a target
    * @returns {boolean}
    */
   const isGoingToSubmenu = (from, to, submenu, margin) => {
-    if (to.x <= from.x || from.x >= submenu.left) {
+    if (from.x >= submenu.left) {
+      if (to.y <= from.y || from.y >= submenu.top) {
+        return false;
+      }
+      // Where the line through the two positions meets the top side of the submenu
+      const x = from.x + (to.x - from.x) * (submenu.top - from.y) / (to.y - from.y);
+      return x >= submenu.left - margin && x <= submenu.right + margin;
+    }
+    if (to.x <= from.x) {
       return false;
     }
     // Where the line through the two positions meets the left side of the submenu
@@ -31,7 +39,7 @@
   };
 
   /**
-   * Vertical menus that open a submenu on the right of the hovered item.
+   * Menus that open a submenu on the right of the hovered item, or below all items.
    * On a diagonal way to the submenu, the mouse crosses other items: they do not open.
    * This is the "safe triangle" of the Amazon menu.
    * @see https://bjk5.com/post/44698559168/breaking-down-amazons-mega-dropdown
@@ -44,7 +52,7 @@
      * @param {function(): ?DOMRect} options.getSubmenuRect - box of the open submenu, null if there is none
      * @param {function(*)} options.onOpen - open the submenu of an item
      * @param {function()} [options.onClose] - close the menu; only for a menu that calls `leave`
-     * @param {number} [options.margin=8] - px above and below the submenu that are also a target:
+     * @param {number} [options.margin=8] - px at the ends of the near side that are also a target:
      *   use more for a submenu that is not much higher than an item
      * @returns {{follow: Function, hold: Function, leave: Function, reset: Function}}
      */

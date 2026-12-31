@@ -1,0 +1,5 @@
+<div :class="{ timer_running: timer.isRunning, timer_done: timer.isDone }">
+  <div class="timer-img shipiconbox border_radius_3" :class="{ locked: timer.isLocked, lsc: timer.isLargeBuild, new_ship: timer.isNewShip }" :title="timer.faceTitle" @dblclick="$panel.services.openShip(timer.faceId)"><img v-if="timer.icon" class="border_radius_3" :src="timer.icon"></div>
+  <div v-if="hasNumber" class="timer-expnum">{{ timer.expedNumber }}</div>
+  <div class="timer-time" :title="timer.timeTitle">{{ timer.text }}</div>
+</div>

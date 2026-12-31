@@ -1,0 +1,15 @@
+<div class="battle_conditions">
+  <battle-condition :label="battle.detection.label">
+    <div class="battle_cond_value battle_detection" :class="battle.detection.severity" :title="battle.detection.title">{{ battle.detection.text }}<template v-if="battle.detection.starColor">{{ " " }}<span :style="{ color: battle.detection.starColor }">&#9733;</span></template></div>
+    <battle-smoke v-if="!theme.isFluid && battle.smoke" :smoke="battle.smoke"></battle-smoke>
+  </battle-condition>
+  <battle-condition :label="battle.engagement.label">
+    <div class="battle_cond_value battle_engagement" :class="battle.engagement.severity" :title="battle.engagement.title">{{ battle.engagement.text }}</div>
+  </battle-condition>
+  <battle-condition :label="battle.contact.label">
+    <battle-contact :sides="battle.contact.sides"></battle-contact>
+  </battle-condition>
+  <battle-condition :label="battle.airBattle.label">
+    <div class="battle_cond_value battle_airbattle" :class="battle.airBattle.severity" :title="battle.airBattle.title">{{ battle.airBattle.text }}</div>
+  </battle-condition>
+</div>

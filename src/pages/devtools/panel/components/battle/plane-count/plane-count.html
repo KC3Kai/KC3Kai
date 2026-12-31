@@ -1,0 +1,8 @@
+<div class="plane_count" :class="planes.side" :title="$t(planes.term)">
+  <div class="plane_icon"><img :src="planes.icon"></div>
+  <div class="plane_text">
+    <span class="plane_before">{{ planes.before }}</span>
+    <span class="plane_after">{{ planes.lost > 0 ? "-" + planes.lost : "" }}</span>
+  </div>
+  <div class="clear"></div>
+</div>

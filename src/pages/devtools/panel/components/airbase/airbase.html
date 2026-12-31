@@ -1,0 +1,17 @@
+<div class="airbase">
+  <div class="airbase_infos" @click="$emit('toggle-name')">
+    <div class="airbase_info base_map hover">{{ base.map }}</div>
+    <div class="airbase_info base_name" :title="base.name">{{ base.name }}</div>
+    <div class="airbase_info base_stats">
+      <airbase-stat class="base_level" icon="lv" :text="base.level"></airbase-stat>
+      <airbase-stat class="base_range" icon="or" :text="base.range" :title="base.rangeTitle"></airbase-stat>
+      <airbase-stat class="base_afp" icon="if" :text="base.air" :title="$t('LandBaseTipFighterPower')"></airbase-stat>
+      <airbase-stat class="base_ifp" icon="ib" :text="base.interception" :title="$t('LandBaseTipAirDefensePower')" :text-title="base.interceptionTitle"></airbase-stat>
+      <div class="clear"></div>
+    </div>
+    <div class="airbase_info base_action" :data-action="base.actionKey" :title="base.actionTitle">{{ base.action }}</div>
+  </div>
+  <div class="base_planes">
+    <airbase-plane v-for="(plane, index) in base.planes" :key="index" :plane="plane" :base-id="base.id"></airbase-plane>
+  </div>
+</div>

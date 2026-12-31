@@ -58,6 +58,25 @@ See Manifest File [manifest.json] under "background" > "scripts"
 	
 	localStorage.kc3version = chrome.runtime.getManifest().version;
 	
+	let alertSound = null;
+	
+	/**
+	 * Play a sound in this page, extension pages need no click before it.
+	 * @param {string} src
+	 * @param {Object} props - properties of the audio element
+	 * @returns {HTMLAudioElement}
+	 */
+	const startSound = (src, props) => {
+		const audio = Object.assign(new Audio(src), props);
+		audio.play().catch((error) => {
+			// A new sound or the end of the alarm stopped this one; that is no error
+			if(error.name !== "AbortError"){
+				console.warn("Sound cannot play", src, error);
+			}
+		});
+		return audio;
+	};
+	
 	window.KC3Service = {
 		
 		/* SET API LINK
@@ -139,6 +158,17 @@ See Manifest File [manifest.json] under "background" > "scripts"
 			}
 		},
 		
+		/* PLAY SOUND
+		Play an alert sound once, a new one stops the old one.
+		Here and not in the panel, since a muted game tab also mutes the embedded panel
+		------------------------------------------*/
+		"playSound" :function(request, sender, callback){
+			if(alertSound){
+				alertSound.pause();
+			}
+			alertSound = startSound(request.src, { volume: request.volume });
+		},
+		
 		/* SCREENSHOT
 		Ask the game container to take a screenshot
 		------------------------------------------*/
@@ -167,6 +197,25 @@ See Manifest File [manifest.json] under "background" > "scripts"
 			} else {
 				response({ value: false });
 			}
+			return true;
+		},
+		
+		/* SAVE PANEL SCREENSHOT
+		Save an image that the panel has drawn, a DevTools page has no chrome.downloads
+		------------------------------------------*/
+		"savePanelScreenshot" :function(request, sender, response){
+			const screenshot = new KCScreenshot();
+			screenshot.playerName = request.playerName;
+			screenshot.generateScreenshotFilename();
+			KC3ImageExport.loadDataUrl(request.imageUrl).then((image) => {
+				const { width, height } = image;
+				screenshot.canvas = KC3ImageExport.drawImage({ width, height }, image);
+				screenshot.setCallback((error) => response({ value: !error }));
+				screenshot.output();
+			}).catch((error) => {
+				console.error("Failed to save panel screenshot", error);
+				response({ value: false });
+			});
 			return true;
 		},
 		
@@ -709,6 +758,24 @@ See Manifest File [manifest.json] under "background" > "scripts"
 		return window.KC3Service[request.action](request, sender, callback) === true;
 	});
 
+	/* Repeated sound of a page, see KC3Notification.playSoundLoop
+	Its port closes when the page stops the sound, or when the page itself closes
+	------------------------------------------*/
+	chrome.runtime.onConnect.addListener((port) => {
+		if (port.name !== "kc3_sound_loop") {
+			return;
+		}
+		let audio = null;
+		port.onMessage.addListener(({ src }) => {
+			audio = startSound(src, { loop: true });
+		});
+		port.onDisconnect.addListener(() => {
+			if (audio) {
+				audio.pause();
+			}
+		});
+	});
+
 	/* New cookie hack
 	Listen to change in cookies on the DMM website
 	Revert DMM cookies to ckcy=1 and cklg=welcome if changed
@@ -818,11 +885,10 @@ See Manifest File [manifest.json] under "background" > "scripts"
 	 */
 	const openPanelWindow = (tabId) => {
 		const createWindow = () => {
-			const theme = ConfigManager.pan_theme;
 			chrome.windows.create({
 				type: "popup",
 				url: chrome.runtime.getURL(
-					`pages/devtools/themes/${theme}/${theme}.html?host=popup&tabId=${tabId}`
+					`${ConfigManager.panelPath()}?host=popup&tabId=${tabId}`
 				),
 			}, (panelWindow) => {
 				panelWindows.set(tabId, panelWindow.id);
@@ -978,7 +1044,7 @@ See Manifest File [manifest.json] under "background" > "scripts"
 	}
 	
 	function isDevtools(url){
-		return url.indexOf("/pages/devtools/themes/") > -1;
+		return url.indexOf("/pages/devtools/") > -1;
 	}
 	
 	function screenshotSpecialMode(tabId, response){

@@ -1,0 +1,16 @@
+<div class="activity_box activity_expeditionPlanner" :class="{ disabled: store.selectedFleet > 4 }">
+  <template v-if="plan">
+    <planner-menu></planner-menu>
+    <div class="expPlanner_timer">
+      <div class="expPlanner_timer_description expPlanner_text">{{ $t("ExpedEstmTime") }}</div>
+      <div class="expPlanner_text estimated_time" :title="plan.time.title">{{ plan.time.text }}</div>
+    </div>
+    <div class="expPlanner_resos_title expPlanner_text">{{ $t("ExpedIncome") }}</div>
+    <planner-income></planner-income>
+    <planner-requirements></planner-requirements>
+    <div class="expPlanner_checker">
+      <div v-if="plan.isSupplied" class="requirements_textbox icon supplyCheck"><img src="/assets/img/ui/check.png"></div>
+      <div class="requirements_textbox text supplyCheck" :class="plan.isSupplied ? 'expPlanner_text_passed' : 'expPlanner_text_failed'">{{ $t(plan.isSupplied ? "PanelSupplied" : "PanelUnderSupplied") }}</div>
+    </div>
+  </template>
+</div>

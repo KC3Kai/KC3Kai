@@ -1,0 +1,8 @@
+<div class="shiplist airbase_list" :class="{ long_name: isLongName, wide_column: store.options.hasWideBases }">
+  <template v-if="theme.isMoon">
+    <moon-airbase v-for="base in bases" :key="base.id" :base="base"></moon-airbase>
+  </template>
+  <template v-else>
+    <airbase v-for="base in bases" :key="base.id" :base="base" @toggle-name="toggleName"></airbase>
+  </template>
+</div>

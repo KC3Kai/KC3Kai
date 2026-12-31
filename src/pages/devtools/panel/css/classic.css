@@ -1,0 +1,2337 @@
+@charset "utf-8";
+
+/* Same rules of Natsuiro and Moonlight. Loaded after common.css and before the theme file. */
+
+/* #region GLOBAL */
+
+.jp_fonts {
+  font-family: "Tahoma", "Helvetica", "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "Osaka", "メイリオ", "Meiryo", "Yu Gothic UI Semibold", "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+}
+
+.kr_fonts {
+  font-family: "AppleGothic", "Malgun Gothic", "GulimChe", "Dotum", "UnDotum", sans-serif;
+}
+
+.scn_fonts {
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Hiragino Sans GB", "Wenquanyi Micro Hei", "WenQuanYi Zen Hei Sharp", "WenQuanYi Zen Hei", "Heiti SC", "ST Heiti", "SimHei", sans-serif;
+}
+
+.tcn_fonts {
+  font-family: "Microsoft JhengHei UI", "Microsoft JhengHei", "Heiti TC", "LiHei Pro Medium", sans-serif;
+}
+
+/* #endregion */
+
+/* #region MODALS */
+
+.modalBox {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  display: none;
+}
+
+.modalBox .content {
+  padding: 10px;
+  border-radius: 10px;
+  top: 50%;
+  left: 50%;
+  position: absolute;
+  z-index: 2;
+}
+
+/* CATBOMB MODAL */
+
+#catBomb {
+  z-index: 102;
+}
+
+#catBomb .content.withDownload {
+  margin: -70px auto 0px -200px;
+  height: 140px;
+}
+
+#catBomb .image {
+  width: 40px;
+  height: 40px;
+  margin: 0px 10px 0px 0px;
+  float: left;
+}
+
+#catBomb .image img {
+  width: 40px;
+  height: 40px;
+}
+
+#catBomb .title {
+  width: 300px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 14px;
+  font-weight: bold;
+  float: left;
+  white-space: nowrap;
+}
+
+#catBomb .closebtn {
+  width: 25px;
+  height: 40px;
+  line-height: 30px;
+  font-size: 14px;
+  font-weight: bold;
+  float: left;
+  text-align: right;
+  font-size: 30px;
+  margin: 0px 0px 0px 5px;
+  color: #e88;
+}
+
+#catBomb .closebtn:hover {
+  color: #f55;
+}
+
+/* GAME UPDATE MODAL */
+
+#gameUpdate {
+  z-index: 101;
+}
+
+#gameUpdate .image img {
+  width: 40px;
+  height: 40px;
+}
+
+#gameUpdate .title {
+  width: 300px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 14px;
+  font-weight: bold;
+  float: left;
+  white-space: nowrap;
+}
+
+#gameUpdate .closebtn:hover {
+  color: #5f5;
+}
+
+/* #endregion */
+
+/* #region WRAPPER */
+
+.wrapper {
+  overflow: hidden;
+  margin: 0px auto;
+  display: none;
+  position: relative;
+  white-space: nowrap;
+  /* background:#FFFFE8; */
+}
+
+.module {
+  position: absolute;
+  /* background:rgba(255,0,0,.3); */
+}
+
+/* #endregion */
+
+/* #region HQ INFO */
+
+.module.admiral .admiral_lvnext:before {
+  content: attr(data-exp);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  text-align: right;
+  top: 0px;
+  left: -60px;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY */
+
+.module.activity .activity_box {
+  width: 190px;
+  height: 235px;
+  display: none;
+  padding: 5px;
+}
+
+.module.activity .activity_box.disabled {
+  filter: brightness(0.5);
+  -webkit-filter: brightness(0.5);
+  pointer-events: none;
+}
+
+.module.activity .activity_dismissable {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: BASIC */
+
+.module.activity .activity_basic {
+}
+
+/* Consumables */
+
+.module.activity .consumable {
+  width: 90px;
+  height: 20px;
+  float: left;
+}
+
+.module.activity .consumable_icon {
+  width: 20px;
+  height: 20px;
+  float: left;
+}
+
+.module.activity .consumable_icon img {
+  width: 14px;
+  height: 14px;
+  margin: 3px;
+  vertical-align: top;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: BATTLE */
+
+/* Map info */
+
+.module.activity .map_info {
+  width: 180px;
+  height: 20px;
+  line-height: 20px;
+  margin: 0px 0px 5px 0px;
+}
+
+/* .module.activity .map_info.map_finisher:not(.noBlink) .map_gauge {
+   animation: gauge-finish-her 5s infinite ease alternate;
+   } */
+.module.activity .map_info.map_finisher .map_hp {
+  color: #e66;
+}
+
+.module.activity .map_world {
+  width: 45px;
+  height: 20px;
+  float: left;
+  font-weight: bold;
+  color: #ffcc00;
+  font-size: 14px;
+  text-align: center;
+  margin: 0px 5px 0px 0px;
+}
+
+.module.activity .map_world.debuffed {
+  color: #dc8280;
+}
+
+.module.activity .map_hp {
+  width: 70px;
+  height: 20px;
+  float: left;
+  font-size: 11px;
+  color: #eee;
+  padding: 0px 0px 0px 5px;
+}
+
+/* Sortie nodes */
+
+.module.activity .sortie_nodes {
+  width: auto;
+  min-width: 180px;
+  height: 19px;
+  margin: 0px 0px 4px 0px;
+  position: relative;
+  display: inline-flex;
+}
+
+.module.activity .sortie_nodes .boss_node {
+  float: left;
+  position: absolute;
+  display: none;
+}
+
+.module.activity .sortie_nodes .boss_node img {
+  width: 19px;
+  height: 19px;
+  margin-top: -10px;
+}
+
+.module.activity .sortie_node.long_name {
+  font-size: 9px;
+  letter-spacing: -1px;
+}
+
+.module.activity .sortie_node.special_cutin {
+  box-shadow: 0px 0px 1px 2px #d0b;
+}
+
+.module.activity .sortie_node.smoke_screen {
+  box-shadow: 0px 0px 1px 2px #888;
+}
+
+.module.activity .sortie_node.nc_battle {
+  background: #7D0000;
+  text-shadow: 0px -1px 1px #7d0000,
+    1px 0px 1px #7d0000,
+    0px 1px 1px #7d0000,
+    -1px 0px 1px #7d0000;
+}
+
+.module.activity .sortie_node.nc_resource {
+  background: #007A00;
+  text-shadow: none;
+}
+
+.module.activity .sortie_node.nc_avoid {
+  background: #00B3B1;
+  text-shadow: none;
+}
+
+.module.activity .sortie_node.nc_night_battle {
+  background: #4233C3;
+}
+
+/* Abyss ships */
+
+.module.activity .node_type_battle {
+  position: relative;
+}
+
+/* Abyss single fleet */
+
+/* ABYSS FLEET */
+.module.activity .abyss_single .sink_icons {
+  width: 180px;
+  height: 0px;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.module.activity .abyss_single .sink_icons .sunk {
+  width: 16px;
+  height: 16px;
+  line-height: 16px;
+  float: left;
+  margin: 8px 0px 0px 14px;
+}
+
+.module.activity .abyss_single .sink_icons .safe img {
+  filter: grayscale(100%);
+  -webkit-filter: grayscale(100%);
+}
+
+.module.activity .abyss_single .abyss_ships {
+  width: 180px;
+  height: 26px;
+  margin: 0px 0px 1px 0px;
+}
+
+.module.activity .abyss_ships .sunk {
+  opacity: 0.6;
+}
+
+.module.activity .abyss_single .abyss_ship {
+  width: 26px;
+  height: 26px;
+  float: left;
+  margin: 0px 2px;
+  border-radius: 13px;
+  border: 1px solid #000;
+  overflow: hidden;
+  background: #888;
+  position: relative;
+}
+
+.module.activity .abyss_single .abyss_hps {
+  width: 180px;
+  height: 4px;
+  margin: 0px 0px 5px 0px;
+}
+
+.module.activity .abyss_single .abyss_hp {
+  width: 28px;
+  height: 4px;
+  margin: 0px 1px;
+  background: #222;
+  float: left;
+}
+
+.module.activity .abyss_single .abyss_hp.sunk {
+  opacity: 0.5;
+}
+
+.module.activity .abyss_single .abyss_hp_bar {
+  height: 4px;
+  background: #0f0;
+}
+
+/* Abyss combined fleet */
+
+.module.activity .abyss_combined {
+  width: 180px;
+  margin: 0px 0px 4px 0px;
+  display: none;
+}
+
+.module.activity .abyss_combined .abyss_fleet {
+  width: 180px;
+  height: 15px;
+  margin: 0px 0px 1px 0px;
+}
+
+.module.activity .abyss_combined .abyss_fleet_1 {
+}
+
+.module.activity .abyss_combined .abyss_fleet_2 {
+  margin: 0px 0px 0px 10px;
+}
+
+.module.activity .abyss_combined .sink_icons {
+  width: 180px;
+  height: 0px;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.module.activity .abyss_combined .sink_icons .sunk {
+  width: 10px;
+  height: 10px;
+  line-height: 10px;
+  float: left;
+  margin: 4px 0px 0px 17px;
+}
+
+.module.activity .abyss_combined .sink_icons .sunk img {
+  width: 10px;
+  height: 10px;
+  vertical-align: top;
+  display: none;
+}
+
+.module.activity .abyss_combined .sink_icons .shown img {
+  display: inline;
+}
+
+.module.activity .abyss_combined .sink_icons .safe img {
+  filter: grayscale(100%);
+  -webkit-filter: grayscale(100%);
+}
+
+.module.activity .abyss_combined .sink_icons .debuff img {
+  display: inline;
+  box-sizing: border-box;
+  padding-left: 10px;
+  background: url(../../../../assets/img/client/chuuha_land.png);
+  background-size: cover;
+}
+
+.module.activity .abyss_combined .abyss_ships {
+  width: 180px;
+  height: 15px;
+  margin: 0px 0px 0px 0px;
+}
+
+.module.activity .abyss_combined .abyss_hp {
+  width: 2px;
+  height: 15px;
+  margin: 0px 1px;
+  background: #222;
+  float: left;
+  overflow: hidden;
+}
+
+.module.activity .abyss_combined .abyss_hp.sunk {
+  opacity: 0.5;
+}
+
+.module.activity .abyss_combined .abyss_hp_bar {
+  height: 15px;
+  background: #0f0;
+}
+
+.module.activity .abyss_combined .abyss_ship {
+  width: 15px;
+  height: 15px;
+  line-height: 15px;
+  float: left;
+  margin: 0px 7px 0px 2px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #888;
+  position: relative;
+}
+
+.module.activity .abyss_combined .abyss_ship img {
+  width: 15px;
+  height: 15px;
+  position: relative;
+  vertical-align: top;
+}
+
+/* Battle flags */
+
+.module.activity .battle_flags {
+  width: 180px;
+  height: 30px;
+  margin: 0px 0px 5px 0px;
+}
+
+.module.activity .battle_flag {
+  width: 30px;
+  height: 30px;
+  float: left;
+}
+
+.module.activity .battle_flag img {
+  width: 24px;
+  height: 24px;
+  margin: 3px 6px;
+}
+
+.module.activity .battle_flag.battle_fish img.rounded {
+  width: 25px;
+  height: 25px;
+  margin-top: 2px;
+  border-radius: 50%;
+}
+
+.module.activity .battle_flag .support_exped {
+  width: 12px;
+  height: 12px;
+  line-height: 13px;
+  border-radius: 6px;
+  margin: 16px 0px 0px 3px;
+  position: absolute;
+  font-size: 8px;
+  text-align: center;
+  color: #fff;
+  background: #a69de6;
+  overflow: hidden;
+  text-shadow: none;
+  pointer-events: none;
+  display: none;
+}
+
+.module.activity .battle_flag .support_lbas {
+  width: 14px;
+  height: 13px;
+  line-height: 13px;
+  border-radius: 6px;
+  margin: 15px 0px 0px 17px;
+  position: absolute;
+  font-size: 8px;
+  text-align: center;
+  color: #ff0;
+  background: #5b5;
+  overflow: hidden;
+  text-shadow: none;
+  pointer-events: none;
+  display: none;
+}
+
+.module.activity .battle_flag .support_balloon {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  margin: 1px 0px 0px 18px;
+  position: absolute;
+  background: #fff;
+  opacity: 0.7;
+  overflow: hidden;
+  display: none;
+}
+
+.module.activity .battle_flag .support_balloon img {
+  width: 13px;
+  height: 13px;
+  vertical-align: top;
+  margin: 0px 0px;
+}
+
+.module.activity .battle_flag .support_balloon.deployed {
+  background: #fe5;
+}
+
+/* Battle conditions */
+
+.module.activity .battle_conditions {
+  width: 180px;
+  height: 56px;
+  margin: 0px 0px 3px 0px;
+}
+
+.module.activity .battle_condition {
+  width: 180px;
+  height: 14px;
+}
+
+.module.activity .battle_cond_icon {
+  width: 14px;
+  height: 14px;
+  line-height: 14px;
+  float: left;
+  margin: 0px 5px 0px 0px;
+}
+
+.module.activity .battle_cond_icon img {
+  width: 14px;
+  height: 14px;
+  vertical-align: top;
+}
+
+.module.activity .battle_cond_label {
+  width: 50px;
+  height: 14px;
+  line-height: 14px;
+  float: left;
+  font-size: 11px;
+  margin: 0px 5px 0px 0px;
+  color: #ccc;
+}
+
+.module.activity .battle_cond_value {
+  width: 106px;
+  height: 14px;
+  line-height: 14px;
+  font-size: 11px;
+  float: left;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.module.activity .battle_cond_value.best {
+  color: #1f1;
+}
+
+.module.activity .battle_cond_value.better {
+  color: #5f5;
+}
+
+.module.activity .battle_cond_value.good {
+  color: #afa;
+}
+
+.module.activity .battle_cond_value.bad {
+  color: #faa;
+}
+
+.module.activity .battle_cond_value.worse {
+  color: #f77;
+}
+
+.module.activity .battle_cond_value.worst {
+  color: #f44;
+}
+
+.module.activity .battle_cond_extra {
+  line-height: 14px;
+  font-size: 11px;
+  white-space: nowrap;
+  color: #fff;
+  display: none;
+}
+
+.module.activity .battle_cond_extra.smoke_screen {
+  position: absolute;
+  margin: -35px 0px 0px 21px;
+  filter: drop-shadow(0 0 2px #222);
+  z-index: 2;
+}
+
+.module.activity .battle_cond_extra.smoke_screen .smoke_icon {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  margin: 0 2px 0 0;
+  overflow: hidden;
+  vertical-align: top;
+  opacity: 0.7;
+}
+
+.module.activity .battle_cond_extra.smoke_screen .smoke_icon.triggered {
+  background: #fe5;
+}
+
+.module.activity .battle_cond_extra.smoke_screen .smoke_level {
+  pointer-events: none;
+}
+
+.module.activity .battle_contact img {
+  width: 15px;
+  height: 15px;
+  vertical-align: top;
+}
+
+.module.activity .battle_drop img {
+}
+
+.module.activity .battle_drop img.rounded {
+  border-radius: 50%;
+}
+
+.module.activity .battle_drop.new_ship {
+  filter: drop-shadow(0px 0px 3px #1f1);
+  -webkit-filter: drop-shadow(0px 0px 3px #1f1);
+}
+
+/* Battle planes */
+
+.module.activity .battle_planes {
+  width: 180px;
+  height: 44px;
+}
+
+.module.activity .plane_label {
+  width: 90px;
+  height: 14px;
+  line-height: 14px;
+  font-size: 11px;
+  color: #ffcc00;
+  text-align: center;
+  font-weight: bold;
+  float: left;
+}
+
+.module.activity .plane_count {
+  width: 90px;
+  height: 15px;
+  line-height: 15px;
+  float: left;
+  margin: 0px 0px 1px 0px;
+}
+
+.module.activity .plane_icon img {
+  width: 15px;
+  height: 15px;
+  position: relative;
+  top: -1px;
+  left: -2px;
+  vertical-align: top;
+}
+
+.module.activity .plane_text {
+  width: 70px;
+  height: 15px;
+  font-size: 11px;
+  float: left;
+}
+
+.module.activity .plane_before {
+  color: #eee;
+}
+
+.module.activity .plane_after {
+  color: #FF7979;
+}
+
+/* Resource nodes */
+
+.module.activity .node_res_icon {
+  width: 18px;
+  height: 18px;
+  float: left;
+  margin: 0px 5px 0px 0px;
+  vertical-align: top;
+}
+
+.module.activity .node_res_icon img {
+  width: 18px;
+  height: 18px;
+  vertical-align: top;
+}
+
+.module.activity .node_res_text {
+  width: 140px;
+  height: 20px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+/* Previously encountered */
+
+.module.activity .node_type_prev_encounters {
+  color: #eee;
+  font-size: 12px;
+}
+
+.module.activity .node_type_prev_encounters .prev_encounter_label {
+  color: #ffcc00;
+  height: 17px;
+}
+
+.module.activity .node_type_prev_encounters .encounters {
+  height: 165px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.module.activity .encounters .encounter_ships {
+  width: 154px;
+  height: 27px;
+  padding: 1px 0px 0px 2px;
+  float: left;
+}
+
+.module.activity .encounters .encounter_ships.combined {
+  height: 53px;
+}
+
+.module.activity .encounters .encounter_ship {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  margin: 0px 0px 1px 0px;
+  float: left;
+}
+
+.module.activity .encounters .encounter_ship img {
+  width: 25px;
+  height: 25px;
+  vertical-align: top;
+}
+
+.module.activity .encounters .encounter_ship.boss {
+  box-shadow: 0px 0px 1px 1px #5ef, 0px 0px 3px 2px #fe5;
+}
+
+.module.activity .encounters .encounter_ship.kai {
+  box-shadow: 0px 0px 1px 1px #2af;
+}
+
+.module.activity .encounters .encounter_ship.flagship {
+  box-shadow: 0px 0px 1px 1px #fc3;
+}
+
+.module.activity .encounters .encounter_ship.elite {
+  box-shadow: 0px 0px 1px 1px #f33;
+}
+
+/* Text nodes */
+
+.module.activity .node_type_text.dud {
+  background: #79E7FF;
+  border: 1px solid #1ABAEF;
+  text-shadow: none;
+}
+
+.module.activity .node_type_text.select {
+  background: #FFF;
+  border: 1px solid #CCC;
+  text-shadow: none;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: QUEST */
+
+.module.activity .activity_quest {
+  color: #FFF;
+}
+
+.module.activity .activity_quest .quest_filter_button[filter="1"] {
+  background: #d75048;
+}
+
+.module.activity .activity_quest .quest_filter_button[filter="2"] {
+  background: #98e75f;
+}
+
+.module.activity .activity_quest .quest_filter_button[filter="3"] {
+  background: #aaccee;
+}
+
+.module.activity .activity_quest .quest_filter_button[filter="4"] {
+  background: #996600;
+}
+
+.module.activity .activity_quest .quest_filter_button[filter="5"] {
+  background: #ae76fa;
+}
+
+.module.activity .activity_quest .quest_list {
+  display: block;
+  /* flex-direction: column; */
+  height: 195px;
+  overflow-y: auto;
+  margin-top: 5px;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: CRAFTING */
+
+.module.activity .activity_crafting .equipIcon img {
+  width: 24px;
+  height: 24px;
+  margin: 2px;
+  vertical-align: top;
+}
+
+.module.activity .activity_crafting .equipName {
+  width: 135px;
+  line-height: 14px;
+  float: left;
+  font-size: 12px;
+  color: #fff;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0px 0px 3px 0px;
+}
+
+.module.activity .activity_crafting .equipNote {
+  width: 170px;
+  line-height: 16px;
+  margin: 0px 0px 3px 0px;
+  color: #ccc;
+  font-size: 12px;
+}
+
+.module.activity .activity_crafting .equipStats {
+  width: 170px;
+  line-height: 20px;
+  margin: 0px 0px 3px 0px;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: EXPEDITION */
+
+.module.activity .activity_expedition {
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+
+.module.activity .activity_expedition .expres_img {
+  width: 170px;
+  height: 30px;
+  line-height: 30px;
+}
+
+.module.activity .activity_expedition .expres_status {
+  width: 170px;
+  font-size: 14px;
+  color: #ffcc00;
+  font-weight: bold;
+  text-align: center;
+}
+
+.module.activity .activity_expedition .expres_num {
+  width: 170px;
+  height: 14px;
+  line-height: 14px;
+  font-size: 12px;
+  color: #ccc;
+  text-align: center;
+  margin: 0px 0px 8px 0px;
+}
+
+.module.activity .activity_expedition .expres_resos {
+  width: 170px;
+  /* background:#cfc; */
+  height: 36px;
+  line-height: 16px;
+  margin: 0px 0px 5px 0px;
+}
+
+.module.activity .activity_expedition .expres_divHF {
+  /* divide half */
+  display: inline-block;
+  width: 85px;
+  float: left;
+}
+
+.module.activity .activity_expedition .expres_reso {
+  float: left;
+  /* background:#fcc; */
+  height: 16px;
+  line-height: 16px;
+  margin: 0px 0px 2px 0px;
+}
+
+.module.activity .activity_expedition .expres_icon {
+  width: 16px;
+  height: 16px;
+  float: left;
+  margin: 0px 9px 0px 0px;
+  /* background:#fcf; */
+}
+
+.module.activity .activity_expedition .expres_amt {
+  width: 60px;
+  height: 16px;
+  float: left;
+  /* background:#ccf; */
+  font-size: 12px;
+  color: #fff;
+}
+
+.module.activity .activity_expedition .expres_items {
+  width: 170px;
+  height: 20px;
+  margin: 0px 0px 3px 0px;
+}
+
+.module.activity .activity_expedition .expres_get {
+  max-width: 100px;
+  height: 20px;
+  line-height: 20px;
+  font-size: 12px;
+  color: #fff;
+  float: left;
+  margin: 0px 5px 0px 0px;
+}
+
+.module.activity .activity_expedition .expres_noget {
+  height: 20px;
+  line-height: 20px;
+  font-size: 12px;
+  color: #faa;
+  float: left;
+  display: none;
+}
+
+.module.activity .activity_expedition .expres_item {
+  width: 35px;
+  height: 20px;
+  line-height: 20px;
+  float: left;
+  margin: 0px 5px 0px 0px;
+}
+
+.module.activity .activity_expedition .expres_item_icon {
+  width: 16px;
+  height: 16px;
+  float: left;
+  margin: 0px 2px 0px 0px;
+}
+
+.module.activity .activity_expedition .expres_item_icon img {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0px;
+  vertical-align: top;
+}
+
+.module.activity .activity_expedition .expres_item_text {
+  width: 17px;
+  height: 20px;
+  float: left;
+  font-size: 12px;
+  color: #fff;
+}
+
+.module.activity .activity_expedition .expres_hqexp {
+  width: 170px;
+  height: 20px;
+  line-height: 20px;
+  margin: 0px 0px 5px 0px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.module.activity .activity_expedition .expres_hqexp_lbl {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.module.activity .activity_expedition .expres_hqexp_amt {
+  font-size: 12px;
+}
+
+.module.activity .activity_expedition .expres_hqexp_amt span.value {
+  color: #ffcc00;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.module.activity .activity_expedition .expres_ship_exp span.value {
+  font-weight: bold;
+  color: #ffcc00;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: MODERNIZE */
+
+.module.activity .activity_modernization {
+  padding: 5px 10px;
+}
+
+.module.activity .activity_modernization .mod_ship {
+  height: 50px;
+  padding: 5px 0px;
+  margin: 0px 0px 5px 0px;
+}
+
+.module.activity .activity_modernization .mod_result_stats {
+  width: 170px;
+  height: 142px;
+}
+
+.module.activity .activity_modernization .mod_result_stat {
+  width: 170px;
+  height: 18px;
+  line-height: 20px;
+  margin: 0px 0px 2px 0px;
+}
+
+.module.activity .activity_modernization .mod_result_icon {
+  width: 20px;
+  height: 20px;
+  margin: 0px 5px 0px 0px;
+  float: left;
+}
+
+.module.activity .activity_modernization .mod_result_icon img {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.module.activity .activity_modernization .mod_result_old {
+  width: 35px;
+  height: 20px;
+  float: left;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.module.activity .activity_modernization .mod_result_left {
+  width: 70px;
+  height: 20px;
+  float: left;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.module.activity .activity_modernization .mod_result_note {
+  width: 170px;
+  height: 30px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 15px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: EXPEDITION PLANNER */
+
+.module.activity .activity_expeditionPlanner {
+  text-align: center;
+  white-space: nowrap;
+  overflow-x: hidden;
+  /* no longer worked since chrome 114 */
+  overflow-y: overlay;
+}
+
+/* fixed width thank to overflow:overlay deprecated (behaves the same as auto) since chrome 114 */
+.module.activity .activity_expeditionPlanner > div {
+  width: 180px;
+}
+
+.module.activity .activity_expeditionPlanner .expPlan_dropdown_menu {
+  height: 28px;
+}
+
+.module.activity .activity_expeditionPlanner .expPlan_dropdown_topEntry {
+  display: none;
+}
+
+.module.activity .activity_expeditionPlanner .expPlanner_timer {
+  height: 20px;
+  margin-bottom: 4px;
+}
+
+.module.activity .activity_expeditionPlanner .expPlanner_timer_description {
+  float: left;
+  text-align: left;
+  width: 110px;
+}
+
+.module.activity .activity_expeditionPlanner .estimated_time {
+  float: right;
+  text-align: right;
+  max-width: 68px;
+  margin-right: 2px;
+}
+
+.module.activity .activity_expeditionPlanner .expPlanner_resos_title {
+  text-align: center;
+  height: 20px;
+  margin-bottom: 2px;
+  display: none;
+}
+
+.module.activity .activity_expeditionPlanner .expres_divHF {
+  /* divide half */
+  display: inline-block;
+  width: 65px;
+  height: 40px;
+  float: left;
+  /* text-align: center; */
+  /* background:#fcc; */
+}
+
+.module.activity .activity_expeditionPlanner .expres_greatbtn {
+  width: 40px;
+  /* background:#cfc; */
+  float: left;
+  height: 40px;
+  line-height: 40px;
+}
+
+.module.activity .activity_expeditionPlanner .expres_greatbtn img {
+  width: 40px;
+  height: 40px;
+  /* margin:2px;
+     vertical-align:top; */
+}
+
+.module.activity .activity_expeditionPlanner .expres_reso {
+  float: left;
+  /* background:#fcc; */
+  height: 16px;
+  line-height: 16px;
+  margin: 0px 0px 6px 0px;
+}
+
+.module.activity .activity_expeditionPlanner .expres_icon {
+  width: 16px;
+  height: 16px;
+  float: left;
+  margin: 0px 9px 0px 0px;
+  /* background:#fcf; */
+}
+
+.module.activity .activity_expeditionPlanner .expres_icon img {
+  width: 16px;
+  height: 16px;
+  vertical-align: top;
+}
+
+.module.activity .activity_expeditionPlanner .expPlanner_shipReqBox {
+  margin-right: 10px;
+}
+
+.module.activity .activity_expeditionPlanner .requirements_textbox {
+  display: inline-block;
+  margin-left: 2px;
+}
+
+.module.activity .activity_expeditionPlanner .expPlanner_checker_criterias {
+  margin-bottom: 1px;
+  white-space: initial;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: FIT */
+
+.module.activity .activity_gunfit .fit_value .fit_current {
+  float: left;
+  width: 100%;
+  height: 30px;
+  margin: 0px 0px 1px 0px;
+  padding: 0px 5px 0px 5px;
+}
+
+.module.activity .activity_gunfit .fit_value .fit_current .fit_label {
+  float: left;
+  width: 108px;
+  height: 30px;
+  margin-right: 2px;
+  padding-right: 2px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.module.activity .activity_gunfit .fit_value .fit_current .fit_unknown {
+  float: left;
+  width: 50px;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  display: none;
+}
+
+.module.activity .activity_gunfit .fit_value .fit_current .fit_unknown img {
+  width: 14px;
+  height: 14px;
+  vertical-align: text-top;
+}
+
+.module.activity .activity_gunfit .fit_value .fit_current .fit_day {
+  float: left;
+  width: 50px;
+}
+
+.module.activity .activity_gunfit .fit_value .fit_current .fit_day img {
+  width: 14px;
+  height: 14px;
+  margin-right: 1px;
+  vertical-align: text-bottom;
+}
+
+.module.activity .activity_gunfit .fit_value .fit_current .fit_night {
+  float: left;
+  width: 50px;
+}
+
+.module.activity .activity_gunfit .fit_value .fit_current .fit_night img {
+  width: 13px;
+  height: 13px;
+  margin-right: 2px;
+  vertical-align: text-bottom;
+}
+
+.module.activity .activity_gunfit .scrollable {
+  width: 176px;
+  max-height: 134px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.module.activity .activity_gunfit .scrollable::-webkit-scrollbar {
+  width: 3px;
+}
+
+.module.activity .activity_gunfit .oasw .oasw_message {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.module.activity .activity_gunfit .oasw .oasw_power {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.module.activity .activity_gunfit .oasw .oasw_power .value {
+  font-weight: bold;
+}
+
+.module.activity .activity_gunfit .aaci {
+  width: 176px;
+  height: auto;
+  margin: 0px 0px 2px 0px;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+.module.activity .activity_gunfit .aaci .apiId {
+  width: 20px;
+  height: 20px;
+  margin: 0px 2px 0px 0px;
+  padding: 1px 5px;
+  float: left;
+}
+
+.module.activity .activity_gunfit .aaci .shipIcon {
+  width: 18px;
+  height: 20px;
+  margin: 0px 1px 0px 0px;
+  padding: 1px 2px;
+  float: left;
+}
+
+.module.activity .activity_gunfit .aaci .equipIcons img {
+  width: 18px;
+  height: 18px;
+  margin-left: -4px;
+}
+
+.module.activity .activity_gunfit .aaci .equipIcons .plusIcon {
+  width: 15px;
+  height: 15px;
+  margin: 5px 0px 0px -12px;
+  position: relative;
+  pointer-events: none;
+  filter: hue-rotate(75deg);
+  -webkit-filter: hue-rotate(75deg);
+  transform: scaleX(-1);
+}
+
+.module.activity .activity_gunfit .aaci .equipIcons .minusIcon {
+  width: 15px;
+  height: 15px;
+  margin: 5px 0px 0px -12px;
+  position: relative;
+  pointer-events: none;
+  filter: hue-rotate(-90deg);
+  -webkit-filter: hue-rotate(-90deg);
+  transform: scaleX(-1);
+}
+
+.module.activity .activity_gunfit .aaci .fixed {
+  width: 25px;
+  height: 20px;
+  margin: 0px 1px 0px 0px;
+  padding: 1px 2px;
+  float: left;
+}
+
+.module.activity .activity_gunfit .aaci .modifier {
+  width: 34px;
+  height: 20px;
+  margin: 0px 2px 0px 0px;
+  padding: 1px 2px;
+  float: left;
+}
+
+.module.activity .activity_gunfit .landing {
+  width: 176px;
+  height: auto;
+  margin: 0px 0px 2px 0px;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+.module.activity .activity_gunfit .landing .shipIcon {
+  width: 18px;
+  height: 20px;
+  margin: 0px 5px 0px 5px;
+  float: left;
+}
+
+.module.activity .activity_gunfit .landing .power {
+  width: 50px;
+  height: 20px;
+  margin: 0px 2px 0px 0px;
+  float: left;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.module.activity .activity_gunfit .landing .power img {
+  width: 15px;
+  height: 15px;
+  vertical-align: text-top;
+}
+
+.module.activity .activity_gunfit .landing .power .value {
+  margin-left: 2px;
+}
+
+.module.activity .activity_gunfit .landing .modifiers {
+  width: 15px;
+}
+
+.module.activity .activity_gunfit .equip {
+  width: 176px;
+  height: auto;
+  margin: 0px 0px 2px 0px;
+  overflow: hidden;
+  overflow-y: auto;
+}
+
+.module.activity .activity_gunfit .equip .equipIcons {
+  margin: 0 5px 0 5px;
+}
+
+.module.activity .activity_gunfit .equip .statsBox div {
+  display: inline-block;
+  margin-right: 2px;
+  white-space: nowrap;
+}
+
+.module.activity .activity_gunfit .equip .statsBox span {
+  vertical-align: baseline;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: PVP */
+
+.module.activity .activity_pvp .pvp_header {
+  width: 170px;
+  margin: 0px 0px 1px 0px;
+  white-space: nowrap;
+}
+
+.module.activity .activity_pvp .pvp_title {
+  color: #ffcc00;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.module.activity .activity_pvp .pvp_create_kind {
+  color: #86b465;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.module.activity .activity_pvp .pvp_list {
+}
+
+.module.activity .activity_pvp .pvpEnemyInfo.friend .pvp_enemy_name {
+  color: #3ec03e;
+}
+
+.module.activity .activity_pvp .pvp_enemy_name {
+  width: 53px;
+  height: 17px;
+  line-height: 17px;
+  float: left;
+  padding-left: 2px;
+  margin: 0px 1px 1px 0px;
+  color: #3ec0bf;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.module.activity .activity_pvp .pvp_enemy_level {
+  width: 20px;
+  height: 17px;
+  line-height: 17px;
+  float: left;
+  padding-left: 2px;
+  margin: 0px 1px 1px 0px;
+  font-size: 11px;
+}
+
+.module.activity .activity_pvp .pvp_enemy_rank {
+  width: 38px;
+  height: 17px;
+  line-height: 17px;
+  float: left;
+  padding-left: 2px;
+  margin: 0px 1px 1px 0px;
+  overflow: hidden;
+  font-size: 11px;
+}
+
+.module.activity .activity_pvp .pvp_enemy_medals {
+  width: 17px;
+  height: 18px;
+  float: left;
+}
+
+.module.activity .activity_pvp .pvp_enemy_medals img {
+  width: 13px;
+  height: 13px;
+}
+
+.module.activity .activity_pvp .pvp_enemy_medals span {
+  font-size: 10px;
+  position: relative;
+  float: right;
+  margin-top: -12px;
+  margin-right: 1px;
+}
+
+.module.activity .activity_pvp .pvp_enemy_state {
+  width: 20px;
+  height: 36px;
+  margin-top: -18px;
+  float: right;
+}
+
+.module.activity .activity_pvp .pvp_enemy_state img {
+  width: 24px;
+  height: 24px;
+  margin-left: -2px;
+  margin-top: 6px;
+}
+
+.module.activity .activity_pvp .pvp_admiral {
+  width: 170px;
+  height: 92px;
+  margin: 0px 0px 1px 0px;
+  white-space: nowrap;
+}
+
+.module.activity .activity_pvp .pvp_admiral .pvp_admiral_name {
+  width: 170px;
+  height: 14px;
+  margin: 0px 0px 1px 0px;
+  float: left;
+}
+
+.module.activity .activity_pvp .pvp_admiral .pvp_admiral_name .l10n {
+  width: 42px;
+  margin: 0px 1px 0px 0px;
+  float: left;
+  font-size: 11px;
+  color: #3ec0bf;
+}
+
+.module.activity .activity_pvp .pvp_admiral .pvp_admiral_level {
+  width: 42px;
+  height: 15px;
+  line-height: 15px;
+  margin: 0px 1px 1px 0px;
+  float: left;
+}
+
+.module.activity .activity_pvp .pvp_admiral .pvp_admiral_level .l10n {
+  width: 16px;
+  color: #3ec0bf;
+  float: left;
+}
+
+.module.activity .activity_pvp .pvp_admiral .pvp_admiral_rank {
+  width: 76px;
+  height: 15px;
+  line-height: 15px;
+  margin: 0px 1px 1px 0px;
+  float: left;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.module.activity .activity_pvp .pvp_admiral .pvp_admiral_exp {
+  width: 50px;
+  height: 15px;
+  line-height: 15px;
+  float: left;
+  font-size: 11px;
+}
+
+.module.activity .activity_pvp .pvp_admiral .pvp_admiral_label {
+  width: 110px;
+  height: 13px;
+  line-height: 13px;
+  margin: 0px 1px 1px 0px;
+  float: left;
+  overflow: hidden;
+  font-size: 11px;
+  color: #c3b180;
+}
+
+.module.activity .activity_pvp .pvp_admiral .pvp_admiral_ships,
+.module.activity .activity_pvp .pvp_admiral .pvp_admiral_gears,
+.module.activity .activity_pvp .pvp_admiral .pvp_admiral_furniture {
+  width: 59px;
+  height: 13px;
+  line-height: 13px;
+  margin: 0px 0px 1px 0px;
+  float: left;
+  font-size: 11px;
+  text-align: right;
+}
+
+.module.activity .activity_pvp .pvp_fleet_list {
+  width: 170px;
+  height: 93px;
+  margin: 0px 0px 2px 0px;
+  white-space: nowrap;
+}
+
+.module.activity .activity_pvp .pvpFleetShip .pvp_fleet_ship_icon {
+  width: 28px;
+  height: 28px;
+  margin: 0px 3px 1px 0px;
+  float: left;
+}
+
+.module.activity .activity_pvp .pvpFleetShip .pvp_fleet_ship_name {
+  width: 49px;
+  height: 13px;
+  line-height: 13px;
+  margin: 0px 0px 1px 0px;
+  float: left;
+  overflow: hidden;
+}
+
+.module.activity .activity_pvp .pvpFleetShip .pvp_fleet_ship_level {
+  width: 32px;
+  height: 13px;
+  line-height: 13px;
+  margin: 0px 0px 0px 0px;
+  float: left;
+}
+
+.module.activity .activity_pvp .pvpFleetShip .pvp_fleet_ship_level .l10n {
+  width: 13px;
+  float: left;
+  overflow: hidden;
+  color: #3ec0bf;
+}
+
+.module.activity .activity_pvp .pvpFleetShip .pvp_fleet_ship_level .value {
+  width: 19px;
+  float: left;
+}
+
+.module.activity .activity_pvp .pvpFleetShip .pvp_fleet_ship_star {
+  width: 18px;
+  height: 13px;
+  line-height: 13px;
+  margin: 0px 0px 0px 0px;
+  float: left;
+}
+
+.module.activity .activity_pvp .pvpFleetShip .pvp_fleet_ship_star .star {
+  color: #eedab1;
+}
+
+.module.activity .activity_pvp .pvp_prediction {
+  width: 170px;
+  height: 15px;
+  line-height: 15px;
+  font-size: 11px;
+  margin: 2px 0px 1px 0px;
+  white-space: nowrap;
+}
+
+.module.activity .activity_pvp .pvp_base_exp {
+  width: 88px;
+  height: 15px;
+  float: left;
+  margin: 0px 1px 0px 0px;
+}
+
+.module.activity .activity_pvp .pvp_base_exp .l10n {
+  width: 59px;
+  float: left;
+  margin: 0px 1px 0px 0px;
+  color: #3ec0bf;
+  overflow: hidden;
+}
+
+.module.activity .activity_pvp .pvp_base_exp .value {
+  width: 28px;
+  float: left;
+}
+
+.module.activity .activity_pvp .pvp_formation {
+  width: 81px;
+  height: 15px;
+  float: left;
+}
+
+.module.activity .activity_pvp .pvp_formation .l10n {
+  width: 64px;
+  float: left;
+  margin: 0px 1px 0px 0px;
+  color: #3ec0bf;
+  overflow: hidden;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: REMODEL */
+
+.module.activity .activity_remodel .remodel_header .recipe_title,
+.module.activity .activity_remodel .remodel_header .result_title {
+  float: left;
+  width: 138px;
+  color: #ffcc00;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.module.activity .activity_remodel .remodelSlotItem.withStar {
+  height: 69px;
+}
+
+.module.activity .activity_remodel .remodelSlotItem.noReqs {
+  height: 22px;
+}
+
+.module.activity .activity_remodel .remodelSlotItem .remodel_slot_itemon {
+  float: left;
+  width: 40px;
+  height: 56px;
+}
+
+.module.activity .activity_remodel .remodelSlotItem.noReqs .remodel_slot_itemon {
+  display: none;
+}
+
+.module.activity .activity_remodel .remodelSlotItem .remodel_slot_itemon img {
+  width: 40px;
+  height: 56px;
+}
+
+.module.activity .activity_remodel .remodelSlotItem .remodel_slot_icon {
+  float: left;
+  width: 20px;
+  height: 20px;
+  margin-right: 2px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.module.activity .activity_remodel .remodelSlotItem .remodel_slot_icon img {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+}
+
+.module.activity .activity_remodel .remodelSlotItem .remodel_slot_name {
+  float: left;
+  width: 106px;
+  height: 20px;
+  color: #eee;
+  line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.module.activity .activity_remodel .remodelSlotItem.noReqs .remodel_slot_name {
+  width: 144px;
+}
+
+.module.activity .activity_remodel .remodelSlotItem.withStar .remodel_slot_name {
+  width: 106px;
+}
+
+.module.activity .activity_remodel .remodelSlotItem .remodel_slot_star {
+  float: left;
+  font-size: 11px;
+  font-weight: bold;
+  min-width: 38px;
+  height: 13px;
+  line-height: 13px;
+  margin: 0px 0px 0px 2px;
+  color: #45a9a5;
+  display: none;
+}
+
+.module.activity .activity_remodel .remodelSlotItem.noReqs .remodel_slot_star {
+  margin-top: 3px;
+}
+
+.module.activity .activity_remodel .remodelSlotItem .remodel_slot_star img {
+  width: 12px;
+  height: 12px;
+  margin-top: -2px;
+}
+
+.module.activity .activity_remodel .remodelSlotItem .remodel_slot_success {
+  float: left;
+  font-size: 11px;
+  min-width: 38px;
+  height: 13px;
+  line-height: 13px;
+  margin: 0px 0px 0px 2px;
+  color: #8ae9e4;
+  display: none;
+}
+
+.module.activity .activity_remodel .remodelSlotItem .remodel_slot_reqs::-webkit-scrollbar {
+  width: 3px;
+}
+
+.module.activity .activity_remodel .remodelSlotItem.noReqs .remodel_slot_reqs {
+  display: none;
+}
+
+.module.activity .activity_remodel .remodelSlotItem .remodel_slot_reqs div {
+  float: left;
+  height: 15px;
+  line-height: 15px;
+  margin-left: 2px;
+  display: inline-block;
+}
+
+.module.activity .activity_remodel .remodelSlotItem .remodel_slot_reqs img {
+  width: 12px;
+  height: 12px;
+  vertical-align: text-bottom;
+  margin-right: 1px;
+}
+
+.module.activity .activity_remodel .remodelSlotItem .remodel_slot_reqs span.certain {
+  color: #8ae9e4;
+  margin-left: 1px;
+}
+
+.module.activity .activity_remodel .remodel_consumptions {
+  font-size: 11px;
+}
+
+.module.activity .activity_remodel .remodel_consumptions .consume_title {
+}
+
+.module.activity .activity_remodel .remodel_consumptions .owned_item {
+  float: left;
+  margin-right: 5px;
+  display: none;
+}
+
+.module.activity .activity_remodel .remodel_consumptions .owned_item img {
+  width: 12px;
+  height: 12px;
+  vertical-align: text-top;
+}
+
+.module.activity .activity_remodel .remodel_consumptions .owned_star0_item .star0 {
+  color: #45a9a5;
+  font-weight: bold;
+}
+
+.module.activity .activity_remodel .remodel_consumptions .owned_item .value {
+  color: #45a9a5;
+  margin-left: 2px;
+}
+
+.module.activity .activity_remodel .remodel_consumptions .owned_item .value.red {
+  color: #f00;
+}
+
+.module.activity .activity_remodel .remodel_consume_item {
+  width: 170px;
+  height: 14px;
+  margin-bottom: 1px;
+}
+
+.module.activity .activity_remodel .remodel_consume_item .remodel_slot_icon {
+  float: left;
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.module.activity .activity_remodel .remodel_consume_item .remodel_slot_icon img {
+  width: 14px;
+  height: 14px;
+  vertical-align: top;
+}
+
+.module.activity .activity_remodel .remodel_consume_item .remodel_slot_name {
+  float: left;
+  width: 130px;
+  height: 14px;
+  color: #45a9a5;
+  line-height: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.module.activity .activity_remodel .remodel_consume_item .remodel_consume_amount {
+  float: left;
+  color: #45a9a5;
+  font-weight: bold;
+  line-height: 14px;
+}
+
+.module.activity .activity_remodel .remodel_footer > div {
+  float: right;
+  height: 17px;
+  line-height: 17px;
+  margin-left: 10px;
+}
+
+.module.activity .activity_remodel .remodel_footer .owned_devmats {
+}
+
+.module.activity .activity_remodel .remodel_footer .owned_screws {
+}
+
+.module.activity .activity_remodel .remodel_footer img {
+  width: 14px;
+  height: 14px;
+  vertical-align: text-bottom;
+  margin-right: 2px;
+}
+
+/* #endregion */
+
+/* #region QUESTS */
+
+.module.quests {
+}
+
+/* #endregion */
+
+/* #region CONTROLS */
+
+.module.controls {
+}
+
+.module.controls .fleet_lbas.badMorale img,
+.module.controls .fleet_lbas.needsSupply img {
+  margin-top: -2px;
+}
+
+/* #endregion */
+
+/* #region SUMMARY */
+
+.module.summary.disabled {
+  filter: brightness(0.5);
+  -webkit-filter: brightness(0.5);
+  pointer-events: none;
+}
+
+/* #endregion */
+
+/* #region FLEET */
+
+/* Long ship */
+
+.module.fleet .lship.ship-stamp:after {
+  content: attr(title);
+  display: inline;
+  top: 4px;
+  left: 20%;
+  position: absolute;
+  font-size: 20pt;
+  color: red;
+  transform: rotate(-3deg);
+  text-shadow: 1px 1px 1px black;
+  border: 1px red solid;
+  text-align: center;
+  vertical-align: middle;
+  width: 160px;
+  background-color: rgba(255,0,0,0.5);
+  z-index: 1;
+}
+
+.module.fleet .lship .ex_item .gear_icon {
+  overflow: hidden;
+}
+
+.module.fleet .lship .ex_item .gear_icon img {
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  vertical-align: top;
+}
+
+.module.fleet .lship .mvp_icon img {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+}
+
+.module.fleet .lship .ribbon.r-1 img,
+.module.fleet .sship .ribbon.r-1 img {
+  content: url("/assets/img/client/ribbons/1.png");
+  filter: drop-shadow(0 0 2px rgba(255,243,140,1));
+}
+
+.module.fleet .lship .ribbon.r-2 img,
+.module.fleet .sship .ribbon.r-2 img {
+  content: url("/assets/img/client/ribbons/2.png");
+  filter: drop-shadow(0 0 2px rgba(255,87,112,1));
+}
+
+.module.fleet .lship .ship_col1 {
+  width: 120px;
+  height: 41px;
+  float: left;
+  margin: 0px 5px 0px 0px;
+}
+
+.module.fleet .lship .ship_hp_max {
+  color: #aaa;
+  font-size: 11px;
+}
+
+.module.fleet .lship.seven .ship_hp_box {
+  height: 9px;
+}
+
+.module.fleet .lship:not(:hover) .ship_repair_data {
+  display: none;
+}
+
+.module.fleet .lship .ship_repair_data {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  font-size: 10px;
+  width: 100%;
+  height: 100%;
+}
+
+.module.fleet .lship .ship_repair_tick:before {
+  content: "+" attr(data-tick);
+}
+
+.module.fleet .lship .ship_gear.equipped .ship_gear_icon.item_being_used {
+  background: #fe3;
+}
+
+.module.fleet .lship .ship_gear.equipped .ship_gear_slot {
+  color: #ddd;
+}
+
+.module.fleet .lship .ship_gear.empty .ship_gear_slot {
+  color: #999;
+}
+
+.module.fleet .lship .ship_gear_icon {
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  float: left;
+  border-radius: 9px;
+  margin: 1px 3px 0px 0px;
+}
+
+.module.fleet .lship.seven .ship_exp_box {
+  display: none;
+}
+
+/* Short ship */
+
+.module.fleet .sship.ship-stamp:after {
+  content: attr(title);
+  display: inline;
+  top: 4px;
+  left: 20%;
+  position: absolute;
+  font-size: 20pt;
+  color: red;
+  transform: rotate(-3deg);
+  text-shadow: 1px 1px 1px black;
+  border: 1px red solid;
+  text-align: center;
+  vertical-align: middle;
+  width: 160px;
+  background-color: rgba(255,0,0,0.5);
+  z-index: 1;
+}
+
+.module.fleet .sship .ex_item .gear_star {
+  width: 12px;
+  position: absolute;
+  font-size: 8px;
+  margin: 8px 0px 0px -5px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  text-align: center;
+  line-height: 12px;
+  color: #ff0;
+  background: #45a9a5;
+  pointer-events: none;
+  display: none;
+}
+
+.module.fleet .sship .ex_item.item_being_used {
+  background: #fe3;
+}
+
+.module.fleet .sship .ex_item .gear_icon {
+  overflow: hidden;
+}
+
+.module.fleet .sship .mvp_icon img {
+  width: 20px;
+  height: 20px;
+  vertical-align: top;
+}
+
+/* Ship marks */
+
+.module.fleet .sSalt {
+  filter: blur(1.5px);
+  -webkit-filter: blur(1.5px);
+}
+
+.module.fleet .ship_no_lock {
+  visibility: hidden;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  background-color: pink;
+  color: red;
+}
+
+.module.fleet .sLock .ship_no_lock {
+  animation: lock-warning 0.5s steps(5,start) infinite;
+  visibility: visible;
+}
+
+/* Air bases */
+
+.module.fleet .airbase_list {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.airbase .airbase_info {
+  float: left;
+}
+
+.airbase .base_stats .base_stat {
+  width: 55px;
+  height: 20px;
+  float: left;
+  overflow: hidden;
+}
+
+.airbase .base_stats .base_stat.base_afp {
+  width: 75px;
+}
+
+.airbase .base_stats .base_stat.base_afp .base_stat_value {
+  width: 50px;
+}
+
+/* Planes */
+
+.base_plane_col {
+  float: left;
+  height: 24px;
+  overflow: hidden;
+}
+
+.base_plane_img img {
+  width: 100%;
+  vertical-align: middle;
+  margin: -60% -50%;
+  -webkit-mask-image: -webkit-linear-gradient(right, rgba(34,34,34,1) 30%,rgba(34,34,34,0) 100%);
+}
+
+.base_plane_count.unsupplied {
+  color: #f55;
+}
+
+.base_plane_cond img {
+  width: 16px;
+  height: 16px;
+  vertical-align: top;
+}
+
+/* #endregion */
+
+/* #region STATUS */
+
+.module.status .status_text.bad {
+  color: #faa;
+}
+
+.module.status .status_text.good {
+  color: #afa;
+}
+
+.module.status .status_text.slotsWarn {
+  color: #ffa;
+}
+
+.module.status .status_support {
+  display: none;
+}
+
+/* #endregion */
+
+/* #region LAYOUTS */
+
+/* Horizontal */
+
+.h .module.quests .quest {
+  width: 190px;
+}
+
+/* #endregion */
+
+/* #region TOOLTIP */
+
+.ui-tooltip-content p {
+  margin: 0px;
+}
+
+.ui-tooltip-content .ship_face_tooltip .ship_level span.l10n {
+  color: #3ec0bf;
+}
+
+.ui-tooltip-content .ship_face_tooltip .ship_level span.value.married {
+  color: #a97417;
+}
+
+.ui-tooltip-content .ship_face_tooltip .ship_level span.value.high {
+  color: #107e57;
+}
+
+.ui-tooltip-content .ship_face_tooltip .ship_level span.value.medium {
+  color: #36c2db;
+}
+
+.ui-tooltip-content .ship_face_tooltip .stat_value span {
+  display: inline;
+}
+
+.ui-tooltip-content .ship_face_tooltip .stat_wide .slide {
+  animation: slide infinite 3s alternate 1s;
+}
+
+/* #endregion */
+
+/* #region ANIMATIONS */
+
+@keyframes glowa10 {
+  from {
+    filter: drop-shadow(0 0 5px rgba(255, 87, 112, 0.5)) drop-shadow(0 0 7px rgba(228, 66, 141, 0.4)) drop-shadow(0 0 9px rgba(196, 45, 168, 0.3)) drop-shadow(0 0 7px rgba(228, 66, 141, 0.4)) drop-shadow(0 0 5px rgba(255, 87, 112, 0.5));
+  }
+
+  to {
+    filter: drop-shadow(0 0 5px #f5c1f5);
+  }
+}
+
+@-webkit-keyframes lock-warning {
+  to {
+    visibility: hidden;
+  }
+}
+
+@-webkit-keyframes gauge-finish-her {
+  0% {
+    background: #222;
+  }
+
+  100% {
+    background: #d22;
+  }
+}
+
+@keyframes slide {
+  from {
+    margin-left: 0px;
+  }
+
+  30% {
+    margin-left: 0px;
+  }
+
+  to {
+    margin-left: var(--maxOverflow, -50px);
+  }
+}
+
+/* #endregion */
+
+/* #region SCROLLBAR */
+
+::-webkit-scrollbar-thumb:window-inactive {
+  background: rgba(158,158,158,0.3);
+}
+
+/* #endregion */

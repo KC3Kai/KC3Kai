@@ -1,0 +1,4 @@
+<div class="ship_img shipiconbox">
+  <slot></slot>
+  <img ref="icon" class="border_radius_5" v-tip="tip" :src="ship.icon" @dblclick="$panel.services.openShip(ship.masterId)">
+</div>
