@@ -1859,6 +1859,29 @@
   display: block;
 }
 
+.module.controls .control_btn.btn_ss_panel img {
+  width: 17px;
+}
+
+/* One line that is longer than the panel: the wheel moves it */
+.h .module.controls .scrollable,
+.t .module.controls .scrollable,
+.h .module.controls .control_new_line,
+.t .module.controls .control_new_line {
+  display: flex;
+}
+
+.h .module.controls .scrollable {
+  width: 203px;
+  margin-right: -103px;
+  overflow: hidden;
+}
+
+.h .module.controls .control_btn,
+.t .module.controls .control_btn {
+  flex: none;
+}
+
 .module.controls .scroll_btn {
   width: 0px;
   height: 0px;
@@ -1992,7 +2015,8 @@
 .module.controls .btn_mute img,
 .module.controls .btn_resize img,
 .module.controls .btn_reload_iframe img,
-.module.controls .btn_ss1 img {
+.module.controls .btn_ss1 img,
+.module.controls .btn_ss_panel img {
   filter: invert(80%);
   -webkit-filter: invert(80%);
 }

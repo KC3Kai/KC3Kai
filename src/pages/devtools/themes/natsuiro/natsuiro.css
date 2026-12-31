@@ -1883,62 +1883,71 @@
   border: 2px solid #f00;
 }
 
-.module.controls .scrollable {
-  height: 38px;
-  margin: 0px 5px 3px 0px;
-  font-size: 0px;
-  word-spacing: 0px;
-  letter-spacing: 0px;
-  white-space: nowrap;
-  overflow-x: hidden;
-  overflow-y: hidden;
-}
-
-.module.controls .scroll_btn {
-  width: 0px;
-  height: 0px;
-  margin: 2px 5px 3px 0px;
-}
-
-.module.controls .scroll_left {
-  border-top: 13px solid transparent;
-  border-bottom: 13px solid transparent;
-  border-right: 15px solid #999999;
-}
-
-.module.controls .scroll_left.disabled {
-  border-right: 15px solid #333333;
-}
-
-.module.controls .scroll_right {
-  border-top: 13px solid transparent;
-  border-bottom: 13px solid transparent;
-  border-left: 15px solid #999999;
-}
-
-.module.controls .scroll_right.disabled {
-  border-left: 15px solid #333333;
+.module.controls .control_menu_row {
+  position: absolute;
+  gap: 5px;
 }
 
 .module.controls .control_btn {
   width: 40px;
   border-radius: 15px;
   background: #999999;
-  margin: 0px 5px 0px 0px;
   text-align: center;
   overflow: hidden;
   padding: 3px;
-  display: inline-block;
-  float: initial;
-}
-
-.module.controls .control_btn.disabled {
-  background: #333333;
+  float: none;
 }
 
 .module.controls .control_btn img {
   width: 34px;
   height: 24px;
+}
+
+.module.controls .btn_mute.alert_playing {
+  background: #ff4444;
+}
+
+.module.controls .btn_more {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 24px;
+  color: #000;
+}
+
+.module.controls .control_group.open .btn_more {
+  background: #ffcc00;
+}
+
+.module.controls .control_menu {
+  gap: 5px;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(34,34,34,0.96);
+  box-shadow: 0 2px 8px #000;
+}
+
+.module.controls .control_menu .control_btn {
+  color: #000;
+}
+
+.module.controls .control_menu .control_btn:hover {
+  background: #ffcc00;
+}
+
+.module.controls .control_menu .control_btn img {
+  width: 26px;
+  height: 20px;
+}
+
+.module.controls .control_menu .btn_reload_quests img,
+.module.controls .control_menu .btn_reload_quotes img {
+  width: 22px;
+  height: 22px;
+}
+
+.module.controls .control_menu .btn_ss_panel img {
+  width: 17px;
+  height: 13px;
 }
 
 /* #endregion */
@@ -3182,22 +3191,18 @@
   top: 5px;
 }
 
-.h .module.controls .control_btn {
+.h .module.controls .control_menu_row > .control_btn,
+.h .module.controls .control_group > .control_btn {
   /* float:right; */
   width: 30px;
   line-height: 29px;
   padding: 1px;
 }
 
-.h .module.controls .control_btn img {
+.h .module.controls .control_menu_row > .control_btn img,
+.h .module.controls .control_group > .control_btn img {
   width: 26px;
   height: 20px;
-}
-
-.h .module.controls .control_btn.btn_reload_quotes img,
-.h .module.controls .control_btn.btn_reload_quests img {
-  width: 22px;
-  height: 22px;
 }
 
 .h .module.controls .fleet_num {
@@ -3223,8 +3228,9 @@
   margin: 0px 2px 3px 0px;
 }
 
-.h .module.controls .scrollable {
-  width: 100px;
+.h .module.controls .control_menu_row {
+  top: 0px;
+  right: 4px;
 }
 
 .h .module.summary {
@@ -3275,8 +3281,9 @@
   top: 5px;
 }
 
-.v .module.controls .scrollable {
-  width: 175px;
+.v .module.controls .control_menu_row {
+  top: 33px;
+  left: 0px;
 }
 
 .v .module.summary {

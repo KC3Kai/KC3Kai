@@ -63,6 +63,86 @@ body {
 
 /* #endregion */
 
+/* #region TOOLTIPS */
+
+/* The mouse stays on the element below, also when the tooltip opens under it */
+.ui-tooltip {
+  pointer-events: none;
+}
+
+/* #endregion */
+
+/* #region CONTROLS: BUTTON MENU */
+
+/* Not `control_btns`: custom CSS of users has rules for that row, which scrolls */
+.module.controls .control_menu_row {
+  display: flex;
+}
+
+.module.controls .control_menu_row > .control.control_btn,
+.module.controls .control_group > .control.control_btn {
+  margin: 0;
+}
+
+.module.controls .control_group {
+  display: flex;
+  position: relative;
+}
+
+.module.controls .control_menu {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+}
+
+/* The menu of a button in the row */
+.module.controls .control_group:not(:last-child) .control_menu {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* The mouse can go from the button to the menu */
+.module.controls .control_menu::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+}
+
+.module.controls .control_group .control_menu .control_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  float: none;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+/* A frame around the camera: the panel, not the game */
+.module.controls .control_btn.btn_ss_panel {
+  position: relative;
+}
+
+.module.controls .control_btn.btn_ss_panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 18px;
+  margin: auto;
+  border: 1px dashed currentColor;
+  border-radius: 2px;
+}
+
+/* #endregion */
+
 /* #region ACTIVITY: EXPEDITION PLANNER */
 
 .module.activity .activity_expeditionPlanner::-webkit-scrollbar {

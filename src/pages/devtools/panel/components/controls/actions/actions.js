@@ -3,30 +3,18 @@
 (() => {
   "use strict";
 
-  const { controls } = KC3PanelApp;
-
-  /** Buttons: class name, title term, image, action, and hotkey if there is one */
-  const BUTTONS = [
-    { name: "reload_iframe", term: "PanelReloadIframe", image: "refreshif", action: controls.reloadGame, hotkey: "hotkey_reload_iframe" },
-    { name: "ss1", term: "PanelScreenshot", image: "cam1", action: controls.takeScreenshot, hotkey: "hotkey_screenshot" },
-    { name: "mute", term: "PanelToggleSounds", image: "mute", action: controls.toggleSounds, hotkey: "hotkey_mute" },
-    { name: "alert_toggle", term: "PanelToggleAlert", image: "alert", action: controls.toggleAlert, hotkey: "hotkey_alert" },
-    { name: "resize", term: "PanelFitWindow", image: "fit", action: controls.fitScreen },
-    { name: "export", term: "PanelExportToKCDB", image: "exportdeck", action: controls.exportFleets, hotkey: "hotkey_export" },
-    { name: "reload_quests", term: "PanelReloadQuests", image: "reload_quests", action: controls.reloadQuests },
-    { name: "reload_quotes", term: "PanelReloadQuotes", image: "reload_quotes", action: controls.reloadQuotes },
-  ];
+  const { BUTTONS } = KC3PanelApp.controls;
 
   /**
-   * The buttons of Moonlight, in two lines.
-   * @param {string[]} names - see `BUTTONS`
+   * One line of buttons.
+   * @param {string[]} names - see `BUTTONS` in actions/controls.js
    * @param {Object} images - different images by button name
    * @returns {Object[]}
    */
   const moonButtons = (names, images) => names.map((name) =>
     Object.assign({}, BUTTONS.find((button) => button.name === name), images[name]));
 
-  const ROWS_MOONLIGHT = [
+  const ROWS = [
     moonButtons([
       "ss1",
       "mute",
@@ -38,6 +26,7 @@
       "export",
       "reload_quests",
       "reload_quotes",
+      "ss_panel",
     ], {
       alert_toggle: { image: "alertfairytea", imageActive: "alertfairy" },
       export: { image: "exportdeck2" },
@@ -46,11 +35,7 @@
     }),
   ];
 
-  const ROWS = [
-    BUTTONS,
-  ];
-
-  /** The strip has less room than its buttons, so the arrows and the wheel move it. */
+  /** The buttons of Moonlight; the arrows and the wheel move a line that is too long. */
   KC3PanelApp.define("controls-actions", {
     mixins: [
       KC3PanelApp.strip,
@@ -59,7 +44,10 @@
     stripTime: 120,
     computed: {
       rows() {
-        return this.theme.isMoon ? ROWS_MOONLIGHT : ROWS;
+        // The alert button does nothing while the alert or its sound is off
+        return this.store.options.hasTaihaSound
+          ? ROWS
+          : ROWS.map((row) => row.filter(({ name }) => name !== "alert_toggle"));
       },
     },
   });

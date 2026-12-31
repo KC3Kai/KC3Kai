@@ -200,6 +200,25 @@ See Manifest File [manifest.json] under "background" > "scripts"
 			return true;
 		},
 		
+		/* SAVE PANEL SCREENSHOT
+		Save an image that the panel has drawn, a DevTools page has no chrome.downloads
+		------------------------------------------*/
+		"savePanelScreenshot" :function(request, sender, response){
+			const screenshot = new KCScreenshot();
+			screenshot.playerName = request.playerName;
+			screenshot.generateScreenshotFilename();
+			KC3ImageExport.loadDataUrl(request.imageUrl).then((image) => {
+				const { width, height } = image;
+				screenshot.canvas = KC3ImageExport.drawImage({ width, height }, image);
+				screenshot.setCallback((error) => response({ value: !error }));
+				screenshot.output();
+			}).catch((error) => {
+				console.error("Failed to save panel screenshot", error);
+				response({ value: false });
+			});
+			return true;
+		},
+		
 		/* CHECK PERMISSION
 		Check if permission `activeTab` is granted
 		------------------------------------------*/

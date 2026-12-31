@@ -3243,6 +3243,9 @@ body {
 
 .module.controls {
   grid-area: controls;
+  /* The button menu opens above the ships */
+  position: relative;
+  z-index: 10;
   display: flex;
   flex-flow: row wrap;
   align-items: center;
@@ -3336,47 +3339,6 @@ body {
       }
     }
 
-    &.scrollable {
-      display: flex;
-      align-items: center;
-      flex: 0 0 calc(100cqw - 280px);
-      max-width: calc(100cqw - 280px);
-      overflow: hidden;
-      font-size: 0;
-
-      @container (width < 320px) {
-        & {
-          flex: 1 1 calc(100cqw - 40px);
-          max-width: calc(100cqw - 40px);
-        }
-      }
-    }
-
-    &.scroll_btn {
-      width: 0;
-      height: 0;
-    }
-
-    &.scroll_left {
-      border-top: 13px solid transparent;
-      border-bottom: 13px solid transparent;
-      border-right: 15px solid #999;
-
-      &.disabled {
-        border-right: 15px solid #333;
-      }
-    }
-
-    &.scroll_right {
-      border-top: 13px solid transparent;
-      border-bottom: 13px solid transparent;
-      border-left: 15px solid #999;
-
-      &.disabled {
-        border-left: 15px solid #333;
-      }
-    }
-
     &.control_btn {
       flex: 0 0 40px;
       border-radius: 15px;
@@ -3385,14 +3347,6 @@ body {
       overflow: hidden;
       padding: 3px;
       display: inline-block;
-
-      &:has(+ .control_btn) {
-        margin-right: 5px;
-      }
-
-      &.disabled {
-        background: #333;
-      }
 
       & img {
         width: 34px;
@@ -3403,6 +3357,66 @@ body {
     &.active {
       background: #fc0;
       color: #000;
+    }
+  }
+
+  & .control_menu_row {
+    gap: 5px;
+
+    & .control_btn {
+      height: 30px;
+    }
+
+    & img {
+      vertical-align: top;
+    }
+  }
+
+  & .btn_mute.alert_playing {
+    background: #f44;
+  }
+
+  & .btn_more {
+    width: 40px;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 24px;
+    color: #000;
+  }
+
+  & .control_group.open .btn_more {
+    background: #fc0;
+  }
+
+  & .control_menu {
+    gap: 5px;
+    padding: 6px;
+    border-radius: 8px;
+    background: rgb(34 34 34 / 96%);
+    box-shadow: 0 2px 8px #000;
+
+    & .control_btn {
+      color: #000;
+
+      &:hover {
+        background: #fc0;
+      }
+
+      & img {
+        width: 26px;
+        height: 20px;
+      }
+
+      &.btn_reload_quests img,
+      &.btn_reload_quotes img {
+        width: 22px;
+        height: 22px;
+      }
+
+      &.btn_ss_panel img {
+        width: 17px;
+        height: 13px;
+      }
     }
   }
 }

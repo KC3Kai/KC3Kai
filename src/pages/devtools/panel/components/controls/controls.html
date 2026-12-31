@@ -1,5 +1,6 @@
 <div class="module controls" @wheel.passive="$panel.fleetSelect.onWheel">
   <controls-fleets></controls-fleets>
   <div v-if="theme.isFluid" class="control-separator"></div>
-  <controls-actions></controls-actions>
+  <controls-actions v-if="theme.isMoon"></controls-actions>
+  <controls-menu v-else></controls-menu>
 </div>
