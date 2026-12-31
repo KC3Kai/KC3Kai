@@ -366,7 +366,8 @@
 }
 
 .tab_akashi .eq_res .level_extra .level_label {
-  margin-right: 2px;
+  display: inline-block;
+  width: 45px;
   font-size: 11px;
   color: #45a9a5;
 }
@@ -374,6 +375,7 @@
 .tab_akashi .eq_res .level_extra img {
   width: 18px;
   height: 18px;
+  margin: 1px 1px 1px 1px;
 }
 
 .tab_akashi .eq_res .level_extra img.hover,
@@ -386,7 +388,7 @@
 }
 
 .tab_akashi .eq_res .level_extra .name {
-  max-width: 150px;
+  width: 100px;
   font-size: 12px;
   overflow: hidden;
   white-space: nowrap;
