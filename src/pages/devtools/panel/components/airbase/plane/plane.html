@@ -1,0 +1,14 @@
+<div class="airbase_plane" :class="{ moving: plane.isMoving }">
+  <template v-if="plane.state">
+    <div class="base_plane_col base_plane_img name_toggle_group" :title="plane.name" @dblclick="$panel.services.openGear(plane.masterId)"><fallback-img :sources="plane.images"></fallback-img></div>
+    <div v-tip="() => $panel.landBases.planeTip(baseId, plane)" class="base_plane_col base_plane_icon" @dblclick="$panel.services.openGear(plane.masterId)">
+      <div v-if="theme.isFluid && plane.stars > 0" class="base_plane_col base_plane_star">{{ plane.starText }}</div>
+      <img :src="plane.icon">
+    </div>
+    <div v-if="!theme.isFluid && plane.stars > 0" class="base_plane_col base_plane_star">{{ plane.starText }}</div>
+    <div class="base_plane_col base_plane_chevs"><img v-if="plane.ace > -1" :src="'/assets/img/client/achev/' + plane.ace + '.png'"></div>
+    <div class="base_plane_col base_plane_name" :title="plane.name">{{ plane.name }}</div>
+    <div class="base_plane_col base_plane_count name_toggle_group" :class="{ unsupplied: plane.isReady && plane.isUnsupplied }" :title="plane.supplyTitle"><template v-if="plane.isReady"><span class="base_plane_count_now">{{ plane.count }}</span> / {{ plane.countMax }}</template></div>
+    <div class="base_plane_col base_plane_cond name_toggle_group"><img v-if="plane.isReady" :src="plane.moraleIcon"></div>
+  </template>
+</div>

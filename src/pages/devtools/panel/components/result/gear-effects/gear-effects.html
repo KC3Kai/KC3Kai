@@ -1,0 +1,26 @@
+<div class="activity_gunfit activity_dismissable" @click="$panel.activity.showTab('basic')">
+  <div class="fit_ship fit_profile">
+    <div class="fit_ship_pic fit_profile_pic shipiconbox"><img class="border_radius_5" :src="view.icon"></div>
+    <div class="fit_ship_name fit_profile_name">{{ view.name }}</div>
+    <div class="fit_ship_level fit_profile_level"><span>{{ $t("LevelText") }}</span> <span class="value">{{ view.level }}</span></div>
+    <div class="clear"></div>
+  </div>
+  <div class="fit_gear fit_profile">
+    <div class="fit_gear_pic fit_profile_pic"><img class="border_radius_5" :src="view.gear.icon"></div>
+    <div v-if="theme.isMoon && view.gear.stars > 0" class="fit_gear_level fit_profile_level"><img src="/assets/img/client/eqstar.png">+<span>{{ view.gear.stars }}</span></div>
+    <div class="fit_gear_name fit_profile_name" :title="view.gear.name">{{ view.gear.name }}</div>
+    <div v-if="!theme.isMoon && view.gear.stars > 0" class="fit_gear_level fit_profile_level"><img src="/assets/img/client/eqstar.png">+<span>{{ view.gear.stars }}</span></div>
+    <div class="clear"></div>
+  </div>
+  <div class="scrollable fit-values">
+    <gear-effects-fit v-if="view.fit" :fit="view.fit" @click.stop="$panel.services.openStrategyRoom('mstship-' + view.masterId + '-gunfit')"></gear-effects-fit>
+    <div v-if="view.aswPower !== null" class="oasw border_radius_5">
+      <div class="oasw_message">{{ $t("EquipOaswMessage") }}</div>
+      <div class="oasw_power"><span>{{ $t("EquipOaswPower") }}</span> <span class="value">{{ view.aswPower }}</span></div>
+      <div class="clear"></div>
+    </div>
+    <gear-effects-aaci v-if="view.cutins.length" :cutins="view.cutins" @click.stop="$panel.services.openStrategyRoom('mstship-' + view.masterId + '-aaci')"></gear-effects-aaci>
+    <gear-effects-bonus v-if="view.bonus" :bonus="view.bonus"></gear-effects-bonus>
+    <gear-effects-anti-land v-if="view.antiLand.length" :enemies="view.antiLand"></gear-effects-anti-land>
+  </div>
+</div>

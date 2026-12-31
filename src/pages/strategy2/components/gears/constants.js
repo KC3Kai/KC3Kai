@@ -372,10 +372,15 @@ KC3Strategy2.gearsConstants = (() => {
             ],
           },
           {
-            // In game, but its types are not known yet
-            id: "unknown",
+            id: "carrier_recon",
             icon: 159,
-            types: [],
+            types: [
+              9, // Recon
+            ],
+            subs: [
+              9, // Carrier-Based Recon
+              94, // Carrier-Based Recon (II)
+            ],
           },
           {
             id: "bomber",

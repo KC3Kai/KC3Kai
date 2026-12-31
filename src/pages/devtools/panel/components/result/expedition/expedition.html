@@ -1,0 +1,33 @@
+<div class="activity_expedition activity_dismissable" @click="$panel.activity.showTab('basic')">
+  <div class="expres_img"><img :src="view.image"></div>
+  <div class="expres_status" :class="view.statusClass">{{ view.status }}</div>
+  <div class="expres_num">{{ view.name }}</div>
+  <div class="expres_resos">
+    <div v-for="start in [0, 2]" :key="start" class="expres_divHF">
+      <div v-for="{ icon, count } in view.resources.slice(start, start + 2)" :key="icon" class="expres_reso">
+        <div class="expres_icon"><img :src="icon"></div>
+        <div class="expres_amt">{{ count }}</div>
+      </div>
+      <div class="clear"></div>
+    </div>
+  </div>
+  <div class="expres_items">
+    <div class="expres_get">{{ $t("MissionGetItems") }}</div>
+    <div v-if="!view.items.length" class="expres_noget">{{ $t("None") }}</div>
+    <div v-for="(item, index) in view.items" :key="index" class="expres_item">
+      <div class="expres_item_icon"><img :src="item.icon"></div>
+      <div class="expres_item_text">{{ item.count }}</div>
+    </div>
+  </div>
+  <div class="expres_hqexp">
+    <span class="expres_hqexp_lbl">{{ $t("HQText") }}</span>
+    <span class="expres_hqexp_amt">+ <span class="value">{{ view.hqExp }}</span><span>{{ $t("ExpedExpUnit") }}</span></span>
+  </div>
+  <div class="expres_ships">
+    <div v-for="ship in view.ships" :key="ship.rosterId" class="expres_ship">
+      <div class="expres_ship_img shipiconbox"><img :src="ship.icon"></div>
+      <div class="expres_ship_exp">+ <span class="value">{{ ship.exp }}</span><span>{{ $t("ExpedExpUnit") }}</span></div>
+    </div>
+    <div class="clear"></div>
+  </div>
+</div>

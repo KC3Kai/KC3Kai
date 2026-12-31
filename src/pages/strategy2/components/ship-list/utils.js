@@ -433,7 +433,7 @@ KC3Strategy2.shipListUtils = (() => {
       sp: define("sp", "ShipSpeed", (ship) => (view.equip ? ship.sp : ship.isp)),
       rn: define("rn", "ShipLength", (ship) => (view.equip ? ship.range : ship.irange)),
       ac: define("ac", "ShipCarry", (ship) => ship.carry),
-      ctype: define("ctype", "ShipListGridTitleSClass", (ship) => ship.ctype),
+      ctype: define("ctype", "ShipListGridTitleSClass", (ship) => ship.className),
       bid: define("bid", "ShipListGridTitleMasterId", (ship) => ship.bid),
       sortno: define("sortno", "ShipListGridTitleSClassTip", (ship) => ship.sortno),
       sally: define("sally", "LockingTag", (ship) =>
@@ -513,6 +513,70 @@ KC3Strategy2.shipListUtils = (() => {
 
   // #endregion
 
+  // #region COLUMNS
+
+  /**
+   * @param {string[]} order - all columns of a page, in the default order
+   * @returns {string[]} the columns that the user can move; `name` stands for its block
+   */
+  const movableColumns = (order) => {
+    const { COLUMNS_FIXED, COLUMNS_NAME } = KC3Strategy2.shipListConstants;
+    return order.filter((name) =>
+      name === "name" || !(COLUMNS_FIXED.includes(name) || COLUMNS_NAME.includes(name)));
+  };
+
+  /**
+   * Read a saved order. Unknown and double names are skipped; a missing column
+   * goes after the column before it in the default order.
+   * @param {string[]} order - all columns of a page, in the default order
+   * @param {*} saved - saved movable columns, can be damaged
+   * @returns {string[]} all movable columns
+   */
+  const mergeColumnsOrder = (order, saved) => {
+    const defaults = movableColumns(order);
+    if (!Array.isArray(saved) || !saved.length) {
+      return defaults;
+    }
+    const merged = [...new Set(saved)].filter((name) => defaults.includes(name));
+    defaults.forEach((name, index) => {
+      if (!merged.includes(name)) {
+        // The first column has no neighbor: -1 + 1 is the first place
+        merged.splice(merged.indexOf(defaults[index - 1]) + 1, 0, name);
+      }
+    });
+    return merged;
+  };
+
+  /**
+   * @param {string[]} movable - movable columns in order
+   * @param {string} name - column to move
+   * @param {string} target - column at the new place
+   * @param {boolean} isAfter - put it after the target, not before
+   * @returns {string[]} the new order
+   */
+  const moveColumn = (movable, name, target, isAfter) => {
+    if (name === target) {
+      return movable.slice();
+    }
+    const moved = movable.filter((column) => column !== name);
+    moved.splice(moved.indexOf(target) + (isAfter ? 1 : 0), 0, name);
+    return moved;
+  };
+
+  /**
+   * @param {string[]} order - all columns of a page, in the default order
+   * @param {string[]} movable - movable columns in order
+   * @returns {string[]} all columns: the fixed ones, then the movable ones with the full name block
+   */
+  const fullColumnsOrder = (order, movable) => {
+    const { COLUMNS_FIXED, COLUMNS_NAME } = KC3Strategy2.shipListConstants;
+    return COLUMNS_FIXED
+      .concat(movable.flatMap((name) => (name === "name" ? COLUMNS_NAME : name)))
+      .filter((name) => order.includes(name));
+  };
+
+  // #endregion
+
   return {
     defaultFilters,
     normalizeFilters,
@@ -528,5 +592,10 @@ KC3Strategy2.shipListUtils = (() => {
 
     buildSorters,
     makeComparator,
+
+    movableColumns,
+    mergeColumnsOrder,
+    moveColumn,
+    fullColumnsOrder,
   };
 })();

@@ -19,6 +19,7 @@
     return {
       filters: saved.filters || {},
       views,
+      columnsOrder: saved.columnsOrder,
       lockTab: [
         "all",
         "mo",
@@ -44,6 +45,7 @@
           settings: {
             filters: settings.filters,
             views: settings.views,
+            columnsOrder: settings.columnsOrder,
           },
           lockTab: settings.lockTab,
           lockLimit: 2,
@@ -105,12 +107,16 @@
             equip: settings.views.equip ? 1 : 0,
             equipicons: !!settings.views.equipicons,
             lock: settings.views.lock,
+            ctype: settings.views.ctype,
             locktab: this.lockTab,
           };
           localStorage.setObject("srLocking", {
             filters: settings.filters,
             views,
+            columnsOrder: settings.columnsOrder,
           });
+          // The "Reset Columns" button can wrap the toolbar
+          this.$nextTick(this.adjustHeight);
         },
         onListReady() {
           this.$nextTick(this.adjustHeight);

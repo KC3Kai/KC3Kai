@@ -2446,18 +2446,19 @@
 		"rewardConsumables": [0, 0, 0, 5]
 	},
 	"962": {
-		"unlock": [964, 965],
-		"hash": 483836807
+		"unlock": [963],
+		"hash": 1025451417
 	},
 	"963": {
-		"unlock": [964, 965],
-		"hash": 298271828
+		"unlock": [964],
+		"hash": 1491037066
 	},
 	"964": {
-		"hash": -1652200691
+		"unlock": [965],
+		"hash": 1089933358
 	},
 	"965": {
-		"hash": -298978762
+		"hash": 402229282
 	},
 	"966": {
 		"unlock": [967],
@@ -2663,7 +2664,7 @@
 		"unlock": [1029, 1041, 1047]
 	},
 	"1024": {
-		"hash": 1532908049
+		"hash": -1218519704
 	},
 	"1025": {
 		"unlock": [1045]
@@ -2985,7 +2986,10 @@
 	"1171": {
 		"hash": -2068761457
 	},
-	"1172": {},
+	"1172": {
+		"unlock": [1173]
+	},
+	"1173": {},
 	"EoF&RemarksOfDataFormat": {
 		"unlock": ["ID list of quests can be unlocked by this"],
 		"tracking": ["arrays of progress requirements:", ["current progress counter, always 0-started", "counter max value for repeating times of one requirement condition"]],

@@ -216,6 +216,14 @@
         return BrowserHelper.isFirefox() && (this.options.disabled_firefox || []).includes(choice);
       },
 
+      /**
+       * @param {*} choice - choice value
+       * @returns {(string|undefined)} term of the tooltip for a deprecated choice, from `options.deprecated`
+       */
+      deprecatedTerm(choice) {
+        return (this.options.deprecated || {})[choice];
+      },
+
       /** Save a radio choice; a new language reloads the page. */
       choose(value) {
         if (this.save(value) && this.setting.id === "language") {

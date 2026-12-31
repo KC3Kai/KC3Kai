@@ -248,10 +248,10 @@
 							);
 						}
 					};
-					sortedElements.sort(function(a, b) {
+					$(sortedElements.get().sort(function(a, b) {
 						var primarySort = sorter(a, b, sortKey, sortOrder);
 						return primarySort ? primarySort : sorter(a, b, sortSecondKey, sortSecondOrder);
-					})
+					}))
 					.prependTo(boxSorted);
 				}
 				

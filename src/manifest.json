@@ -3,7 +3,7 @@
   "name": "KC3改 Development",
   "short_name": "KC3改",
   "description": "Kantai Collection Game Viewer and Helper",
-  "version": "35.9.2",
+  "version": "35.10.0",
   "devtools_page": "pages/devtools/init.html",
   "options_page": "pages/settings/index.html",
   "icons": {
@@ -146,17 +146,19 @@
       "all_frames": true
     }
   ],
-  "content_security_policy": "script-src 'self' https://ssl.google-analytics.com https://cdnjs.cloudflare.com 'unsafe-eval'; object-src 'self'",
+  "content_security_policy": "script-src 'self' 'unsafe-eval' https://cdnjs.cloudflare.com https://ssl.google-analytics.com; object-src 'self'",
   "web_accessible_resources": [
     "assets/img/*",
     "library/injections/dmm_injectable.js",
     "library/injections/axios_injectable.js",
     "library/injections/kcs2_injectable.js",
+    "pages/devtools/panel/*",
     "pages/devtools/themes/*"
   ],
   "browser_specific_settings": {
     "gecko": {
       "id": "kc3kai@hitomaru.dev",
+      "update_url": "https://github.com/KC3Kai/KC3Kai/releases/latest/download/updates.json",
       "strict_min_version": "142.0",
       "data_collection_permissions": {
         "required": [

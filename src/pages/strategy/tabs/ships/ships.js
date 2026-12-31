@@ -911,7 +911,7 @@
 						if(self.className !== $(".ship_name", this).data("class-name")) {
 							const showName = self.className === "inline" ? thisShip.fullName : thisShip.name;
 							$(".ship_name", this).text(showName).attr("title", showName)
-								.attr("data-class-name", self.className);
+								.attr("data-class-name", String(self.className));
 						}
 						// Recomputes stats if equipment get in
 						if(self.equipMode !== $(".ship_hp", this).data("equip-mode")) {

@@ -1,0 +1,18 @@
+<div class="module consumableList border_radius_5">
+  <div class="consumable_toggles border_radius_3">
+    <div class="consumable_icon disabled consumable_toggle consumable_all_toggle" @click="$panel.moon.hideAllConsumables()"><img src="/assets/img/ui/useitem_x.png"></div>
+    <template v-for="{ name, icon, index } in groups" :key="name">
+      {{ " " }}
+      <div class="consumable_icon consumable_toggle" :class="['consumable_' + name + '_toggle', { disabled: !store.consumableGroups[index] }]" @click="$panel.moon.toggleConsumables(index)"><img :src="'/assets/img/useitems/' + icon + '.png'"></div>
+    </template>
+    <div class="clear"></div>
+  </div>
+  <div class="consumable_display">
+    <template v-for="{ name, index, boxes } in groups" :key="name">
+      <div v-if="store.consumableGroups[index]" class="consumables border_radius_3" :class="'consumable_' + name">
+        <consumables-box v-for="box in boxes" :key="box.name" :class="{ itemPage: box.itemId || box.isSmall }" :box="box"></consumables-box>
+      </div>
+      {{ " " }}
+    </template>
+  </div>
+</div>

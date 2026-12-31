@@ -92,7 +92,7 @@
         },
         /** Node drop boxes after the filters. */
         nodes() {
-          this.version; // jshint ignore:line
+          this.version; // eslint-disable-line no-unused-expressions
           const dropTable = this.dropTable || {};
           const allNodes = {};
           const recountNodes = (edgeId, dropInfo) => {

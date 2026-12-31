@@ -590,7 +590,7 @@
 					const letterDiv = $('<div class="letter"></div>').text(l)
 						.css("left", letters[l][0] + "px")
 						.css("top", letters[l][1] + "px");
-					if(l.length > 1) letterDiv.css("font-size", 34 - 6 * l.length);
+					if(l.length > 1) letterDiv.css("font-size", (34 - 6 * l.length) + "px");
 					$(".overlay_markers").append(letterDiv);
 					letterDiv.on("pointerdown", pointerDownFunc).on("pointerup", pointerUpFunc);
 				}

@@ -380,7 +380,7 @@
 			});
 			$(".tab_gears .item_types .item_type img").each((_, img) => {
 				$(img).attr("src", KC3Meta.itemIcon($(img).parent().data("type")));
-			}).error(e => {
+			}).on("error", e => {
 				$(e.target).unbind("error").attr("src", "/assets/img/ui/empty.png");
 			});
 			$(".tab_gears .item_types .item_type").each((_, elm) => {
@@ -667,7 +667,7 @@
 				ItemElem.attr("id", "gears-{0}-{1}".format(ThisSlotitem.type_id, ThisSlotitem.id));
 				$(".icon img", ItemElem)
 					.attr("src", KC3Meta.itemIcon(ThisSlotitem.type_id))
-					.error(function() { $(this).unbind("error").attr("src", "/assets/img/ui/empty.png"); })
+					.on("error", function() { $(this).unbind("error").attr("src", "/assets/img/ui/empty.png"); })
 					.attr("title", `[${ThisSlotitem.id}]\n${getItemList(ThisSlotitem.held, ThisSlotitem.extras).join("\n")}`)
 					.attr("alt", ThisSlotitem.id)
 					.on("click", gearClickFunc);

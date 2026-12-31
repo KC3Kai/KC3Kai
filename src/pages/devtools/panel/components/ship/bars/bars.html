@@ -1,0 +1,5 @@
+<div class="ship_bars hover" :title="ship.supply.barsTitle" :style="{ opacity: store.hasShipBars ? 1 : 0 }" @click="store.hasShipBars = !store.hasShipBars">
+  <div class="ship_bar ship_exp" :style="{ width: 120 * ship.expRatio + 'px' }"></div>
+  <div class="ship_bar ship_fuel" :style="{ width: 120 * Math.min(ship.supply.fuel, 1) + 'px' }"></div>
+  <div class="ship_bar ship_ammo" :style="{ width: 120 * Math.min(ship.supply.ammo, 1) + 'px' }"></div>
+</div>

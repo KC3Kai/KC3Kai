@@ -352,7 +352,7 @@ def build(slotlists, details, results, fallbacks=(), start2=None):
             if rows[1] == UNKNOWN_ROW and max((lv for o in by_gear[gear] for b in o['levels'] for lv in o['levels'][b]), default=9) < 4:
                 max_level = 4; capped.add(gear)
             key = json.dumps([upgrade, rp['res'], rows, levels])
-            e = entries.setdefault(key, {'upgrade': upgrade, 'resource': [rp['res']] + rows, 'levels': levels, 'maxLevel': max_level, 'helpers': collections.defaultdict(set), 'generic': set()})
+            e = entries.setdefault(key, {'upgrade': upgrade, 'resource': [rp['res']] + rows, 'levels': levels, 'max_level': max_level, 'helpers': collections.defaultdict(set), 'generic': set()})
             for h, ds in rp['helpers'].items(): e['helpers'][h] |= ds
             if rp['generic']: e['generic'] |= rp['days']
         result = []
@@ -364,7 +364,7 @@ def build(slotlists, details, results, fallbacks=(), start2=None):
             for ds, ships in patterns.items(): req.append([[d in ds for d in range(7)], ships])
             imp = {'upgrade': e['upgrade'], 'req': req, 'resource': e['resource']}
             if e['levels']: imp['levels'] = e['levels']
-            if e['maxLevel']: imp['maxLevel'] = e['maxLevel']
+            if e['max_level']: imp['max_level'] = e['max_level']
             result.append(imp)
             for di, d in enumerate(DAYS):
                 ships = (NO_HELPER if di in e['generic'] else []) + [h for h in sorted(e['helpers']) if di in e['helpers'][h]]
@@ -385,7 +385,7 @@ def build(slotlists, details, results, fallbacks=(), start2=None):
     report['rows of single levels written to `levels`'] = level_rows
     report['levels with extra items filled from'] = dict(kept_levels)
     report['levels with extra items unknown, written as null (gear, level)'] = sorted(unknown_extras)
-    report['gears only improvable up to +4, written as `maxLevel`'] = sorted(capped)
+    report['gears only improvable up to +4, written as `max_level`'] = sorted(capped)
     report['cost rows filled from'] = dict(kept_rows)
     report['cost rows unknown, written as -1 (gear, recipe, band)'] = unknown_rows
     report['upgrade targets (result never submitted) filled from'] = dict(kept_target)

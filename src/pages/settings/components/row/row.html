@@ -31,7 +31,8 @@
         v-for="choice in options.choices"
         :key="choice[0]"
         type="button"
-        :class="{ 'is-on': choice[0] == value }"
+        :class="{ 'is-on': choice[0] == value, 'is-deprecated': deprecatedTerm(choice[0]) }"
+        :title="deprecatedTerm(choice[0]) && $t(deprecatedTerm(choice[0]))"
         :disabled="setting.disabled || isChoiceOff(choice[0])"
         @click="choose(choice[0])"
       >{{ $t(choice[1]) }}</button>

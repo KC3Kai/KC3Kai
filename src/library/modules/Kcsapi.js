@@ -534,7 +534,8 @@ Previously known as "Reactor"
 			var rosterId = parseInt(params.api_ship_id, 10),
 				slotIdx  = parseInt(params.api_slot_pos, 10),
 				shipObj  = KC3ShipManager.get(rosterId),
-				stype    = shipObj.master().api_stype;
+				stype    = shipObj.master().api_stype,
+				ctype    = shipObj.master().api_ctype;
 			var prevsMax = shipObj.slotsMax,
 				slotsMax = response.api_data.api_onslot_max;
 			var usedHangar = 0, usedTorch = 0;
@@ -544,7 +545,8 @@ Previously known as "Reactor"
 				const mstmax = shipObj.slotCapacity(slotIdx, true);
 				const curmax = shipObj.slotCapacity(slotIdx, false);
 				const incmax = curmax - mstmax;
-				const expandCostsByStype = ({
+				// see `findExpansionCost` in main.js#HangarExpansionUtil
+				let expandCostsByStype = ({
 					"7": { // CVL
 						"1": { hangar: 1, torch: 1 },
 						"2": { hangar: 2, torch: 2 },
@@ -561,7 +563,26 @@ Previously known as "Reactor"
 						"3": { hangar: 2, torch: 2 },
 						"4": { hangar: 3, torch: 4 },
 					},
+					// added since 2026-12-18
+					"10": { // BBV
+						"byCtype": {
+							"37": { // Yamato K2Juu
+								"1": { hangar: 1, torch: 4 },
+								"2": { hangar: 1, torch: 6 },
+								"3": { hangar: 2, torch: 8 },
+							},
+							"others": {
+								"1": { hangar: 1, torch: 8 },
+								"2": { hangar: 2, torch: 10 },
+								"3": { hangar: 3, torch: 12 },
+							}
+						}
+					},
 				})[stype] || {};
+				if(expandCostsByStype.byCtype) {
+					expandCostsByStype = expandCostsByStype.byCtype[ctype]
+						|| expandCostsByStype.byCtype.others || {};
+				}
 				usedHangar = (expandCostsByStype[incmax] || {}).hangar || 0;
 				usedTorch = (expandCostsByStype[incmax] || {}).torch || 0;
 				PlayerManager.consumables.hangarExpansion -= usedHangar;
@@ -1230,7 +1251,8 @@ Previously known as "Reactor"
 				shipToSupply.ammo  = ship.api_bull;
 				shipToSupply.slots = ship.api_onslot;
 				
-				shipDf.then(shipFn);
+				// not `then`: async since jQuery 3, would run after the save below
+				shipDf.done(shipFn);
 			});
 			KC3ShipManager.save();
 			
@@ -2265,7 +2287,7 @@ Previously known as "Reactor"
 					],[0,0,0]];
 					//console.debug("Offering a preparation of async to", rosterId, shipData.name());
 					var df = shipData.checkDefer();
-					df[0].then(function(expedId,supplyData){
+					df[0].done(function(expedId,supplyData){
 						if(typeof expedId !== 'undefined' && expedId !== null) {
 							var
 								kan = KC3ShipManager.get(rosterId), // retrieve latest ship data

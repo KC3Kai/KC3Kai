@@ -508,33 +508,40 @@
 								|| PlayerManager.hq.lastMaterial[3] < resArr[0][3]){
 								$(".eq_res_line.material", ResBox).addClass("insufficient");
 							}
-							
-							showDevScrew("0_5", resArr[1][0], resArr[1][1], resArr[1][2], resArr[1][3]);
-							checkDevScrew("0_5", itemId, resArr[1][1], resArr[1][2]);
-							showConsumedItemList("0_5", resArr[1][4], resArr[1][5]);
-							
-							showDevScrew("6_9", resArr[2][0], resArr[2][1], resArr[2][2], resArr[2][3]);
-							checkDevScrew("6_9", itemId, resArr[2][1], resArr[2][2]);
-							showConsumedItemList("6_9", resArr[2][4], resArr[2][5]);
-							// Costs unknown at all means improvement of these levels not opened by game yet
-							if(resArr[2][0] < 0 && resArr[2][2] < 0){
-								$(".eq_res_line.plus6_9", ResBox).addClass("insufficient").hide();
+
+							const maxLevel = imp.max_level || 11;
+							const groupArr = ["0_5", "6_9", "max"];
+
+							for (let i = 0; i < 2; i++) {
+								const group = [parseInt(groupArr[i][0]), parseInt(groupArr[i][2])];
+								const res = resArr[i + 1];
+
+								// if group is unreachable due to level cap, hide it
+								if (group[0] >= maxLevel) {
+									$(".eq_res_line.plus{0}".format(groupArr[i]), ResBox).addClass("insufficient").hide();
+								} else {
+									showDevScrew(groupArr[i], res[0], res[1], res[2], res[3]);
+									checkDevScrew(groupArr[i], itemId, res[1], res[2]);
+									showConsumedItemList(groupArr[i], res[4], res[5]);
+
+									if (group[0] < maxLevel && group[1] + 1 >= maxLevel) {
+										// Gears reached the max level can not be improved any more
+										const byLevel = (self.instances[itemId] || {}).byLevel || {};
+										const owned = Object.keys(byLevel).reduce((sum, level) => sum + (level >= group[0] && level < maxLevel ? byLevel[level] : 0), 0);
+										$(".eq_res_label.plus{0}".format(groupArr[i]), ResBox).html("&#x2605;+{0}~+{1}".format(group[0], maxLevel - 1))
+											.attr("title", owned).toggleClass("insufficient", !owned);
+										if(!owned) $(".eq_res_line.plus{0}".format(groupArr[i]), ResBox).addClass("insufficient");
+										// add level cap note
+										$("<div/>").addClass("eq_res_line plus_level level_extras")
+											.append($("<div/>").addClass("eq_res_label").html("&nbsp;"))
+											.append($("<div/>").addClass("level_extra").append(
+												$("<span/>").addClass("level_label").html("max &#x2605;+{0}".format(maxLevel))
+											)).insertBefore($(".eq_res_line.plus{0}".format(groupArr[i + 1]), ResBox))
+											.after($("<div/>").addClass("clear"));
+									}
+								}
 							}
-							// Only the first part of improvement opened by game, eg: up to +4
-							if(imp.maxLevel > 0 && imp.maxLevel < 6){
-								// Gears reached the max level can not be improved any more
-								const byLevel = (self.instances[itemId] || {}).byLevel || {};
-								const owned = Object.keys(byLevel).reduce((sum, level) => sum + (level < imp.maxLevel ? byLevel[level] : 0), 0);
-								$(".eq_res_label.plus0_5", ResBox).html("&#x2605;+0~+{0}".format(imp.maxLevel - 1))
-									.attr("title", owned).toggleClass("insufficient", !owned);
-								if(!owned) $(".eq_res_line.plus0_5", ResBox).addClass("insufficient");
-								$("<div/>").addClass("eq_res_line plus_level level_extras")
-									.append($("<div/>").addClass("eq_res_label").html("&nbsp;"))
-									.append($("<div/>").addClass("level_extra").append(
-										$("<span/>").addClass("level_label").html("max &#x2605;+{0}".format(imp.maxLevel))
-									)).insertBefore($(".eq_res_line.plus6_9", ResBox))
-									.after($("<div/>").addClass("clear"));
-							}
+							
 							// Costs of some levels are different from others in the same range,
 							// eg: extra items consumed since +7, show them in additional lines grouped by the same costs
 							const levelGroups = [];
@@ -553,7 +560,9 @@
 								const range = group.from < 6 ? "0_5" : "6_9";
 								const stars = group.from === group.to ? String(group.from) : "{0}_{1}".format(group.from, group.to);
 								// lines of 0~5 go before line of 6~9, lines of 6~9 go before line of max
-								const nextLine = $(".eq_res_line.plus{0}".format(group.from < 6 ? "6_9" : "max"), ResBox);
+								const nextLine = group.from < maxLevel && group.to + 1 >= maxLevel
+									? $(".eq_res_line.plus_level.level_extras", ResBox)
+									: $(".eq_res_line.plus{0}".format(group.from < 6 ? "6_9" : "max"), ResBox);
 								let owned = 0;
 								for(let level = group.from; level <= group.to; level++){
 									owned += ((self.instances[itemId] || {}).byLevel || {})[level] || 0;

@@ -1,0 +1,17 @@
+<div ref="row" class="control_menu_row" @wheel.stop.passive>
+  <template v-for="button in rowButtons" :key="button.name">
+    <div v-if="button.name === 'mute' && store.options.hasTaihaSound" class="control_group" @mouseenter="open('mute')" @mouseleave="hoverMenu.leave()">
+      <controls-button :button="button" has-menu></controls-button>
+      <div v-if="openGroup === 'mute'" class="control_menu" @click="close">
+        <controls-button :button="alertButton" is-in-menu></controls-button>
+      </div>
+    </div>
+    <controls-button v-else :button="button"></controls-button>
+  </template>
+  <div class="control_group" :class="{ open: openGroup === 'more' }" @mouseenter="open('more')" @mouseleave="hoverMenu.leave()">
+    <div ref="more" class="control hover control_btn btn_more" @click="open('more')">⋯</div>
+    <div v-if="openGroup === 'more'" class="control_menu" :style="{ gridTemplateColumns: `repeat(${Math.min(menuButtons.length, 3)}, auto)` }" @click="close">
+      <controls-button v-for="button in menuButtons" :key="button.name" :button="button" is-in-menu></controls-button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<div class="rotation">
+  <moon-page-buttons :buttons="buttons" @select="$panel.moon.showPage"></moon-page-buttons>
+  <div class="rotated" :class="'page' + store.rotation">
+    <template v-if="store.rotation === PAGES.MAIN">
+      <moon-admiral></moon-admiral>
+      <moon-summary></moon-summary>
+    </template>
+    <moon-timers v-else-if="store.rotation === PAGES.TIMERS" class="expeditions3"></moon-timers>
+    <quests v-else-if="store.rotation === PAGES.QUESTS" name="quests2"></quests>
+    <moon-stats v-else-if="store.rotation === PAGES.STATS"></moon-stats>
+  </div>
+</div>

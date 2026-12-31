@@ -1,0 +1,17 @@
+<div class="remodel_consumptions">
+  <div class="consume_title">{{ $t("RemodelItemConsumeNeeds") }}</div>
+  <div class="remodel_consume_items">
+    <div v-for="item in consumption.items" :key="item.key" class="remodel_consume_item" :class="{ useitem: item.isUseItem }">
+      <div class="remodel_slot_icon"><img :src="item.icon" @dblclick="$panel.services.openGear(item.masterId)"></div>
+      <div class="remodel_slot_name" :title="item.name">{{ item.name }}</div>
+      <div class="remodel_consume_amount">x{{ item.count }}</div>
+    </div>
+  </div>
+  <div class="remodel_owned_items">
+    <template v-if="consumption.owned">
+      <div class="owned_item owned_star0_item"><img src="/assets/img/client/eqstar.png"><span class="star0">0</span><span class="value" :class="{ red: !consumption.owned.hasUnimproved }">x{{ consumption.owned.unimproved }}</span></div>
+      <div class="owned_item owned_free_item"><img src="/assets/img/client/equiplock-x.png"><span class="value" :class="{ red: !consumption.owned.hasFree }">x{{ consumption.owned.free }}</span></div>
+    </template>
+    <div v-for="item in consumption.items.filter(({ isUseItem }) => isUseItem)" :key="item.key" class="owned_item owned_use_items"><img :src="item.icon"><span class="value" :class="{ red: item.countOwned < item.count }">x{{ item.countOwned }}</span></div>
+  </div>
+</div>

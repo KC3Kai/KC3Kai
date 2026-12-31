@@ -36,7 +36,7 @@ function formatData(startHour, endHour, options, result){
 		datasets[options.graphableItems.dbkey[gii]] = {
 			label: options.graphableItems.full[gii],
 			fill: false,
-			lineTension: 0.4,
+			tension: 0.4,
 			borderWidth: 1.5,
 			borderColor: "#"+options.graphableItems.colorhex[gii],
 			pointRadius: 2,

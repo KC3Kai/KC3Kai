@@ -12,9 +12,9 @@
       <div class="section_body">
         <div class="page_section">{{ $t('ConsumablesItemsInPossession') }}</div>
         <div class="item_list">
-          <div class="item" v-for="item in items" :key="item.id">
-            <img :src="item.icon" :title="item.id" />
-            <div class="name" :title="item.name">{{ item.name }}</div>
+          <div class="item" v-for="item in items" :key="item.id" @mouseover="openTip(item, $event)">
+            <img :src="item.icon" :alt="item.id" />
+            <div class="name">{{ item.name }}</div>
             <div class="value">{{ item.value }}</div>
           </div>
         </div>

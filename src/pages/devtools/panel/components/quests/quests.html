@@ -1,0 +1,6 @@
+<div class="module" :class="[name || 'quests', { compact: store.options.isCompactQuests, quest_extendable: !name, squish: !name && theme.isMoon && store.isQuestExtended }]">
+  <quests-item v-for="quest in store.quests" :key="quest.id" :quest="quest" :class="{ untracked: quest.isUntracked, complete: quest.isComplete }">
+    <template #color><div class="quest_color hover border_radius_3" :class="quest.labelClass" :style="{ background: quest.color }" :title="$t('PanelToggleQuestComplete')" @click="$panel.toggleQuest(quest.id)">&nbsp;</div></template>
+    <div class="quest_track border_radius_3" :title="quest.trackTitle">{{ quest.track }}</div>
+  </quests-item>
+</div>

@@ -60,7 +60,7 @@
       <template v-if="selected">
         <h2 class="update-detail-title">{{ selected.title }}</h2>
         <a class="update-detail-link" :href="selected.link">{{ selected.link }}</a>
-        <div class="update-detail-body" v-html="selectedHtml"></div>
+        <div class="update-detail-body" v-html="selected.bodyHtml"></div>
       </template>
     </article>
   </main>

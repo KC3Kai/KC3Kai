@@ -3,7 +3,7 @@
 	_gaq.push(['_trackEvent', "DevTools Opened", 'clicked']);
 	
 	// Document ready
-	$(document).on("ready", function() {
+	$(document).ready(function() {
 		// Firefox shows the panel embedded in the game page, so no DevTools tabs
 		if (BrowserHelper.isFirefox()) {
 			return;
@@ -14,17 +14,7 @@
 			// Attempt to load config from localStorage
 			ConfigManager.load();
 			
-			// Check if theme exists
-			$.ajax({
-				type: "HEAD",
-				url: "themes/" + ConfigManager.pan_theme + "/" + ConfigManager.pan_theme + ".html",
-				success: function(){
-					createPanel( ConfigManager.pan_theme );
-				},
-				error: function(){
-					createFailPanel();
-				}
-			});
+			createPanel( ConfigManager.panelPath() );
 			
 			if (ConfigManager.apiRecorder) {
 				createApiRecorderPanel();
@@ -46,12 +36,12 @@
 	}
 	
 	// Execute Chrome API to add panels to devtools
-	function createPanel( theme ) {
+	function createPanel( path ) {
 		const p = chrome.devtools.panels.create("DevKC3Kai",
 			"../../assets/img/logo/16.png",
-			"pages/devtools/themes/" + theme + "/" + theme + ".html"
+			path
 		);
-		if(p) p.then(panelCreateCallback).catch(panelCreateException.bind(undefined, theme));
+		if(p) p.then(panelCreateCallback).catch(panelCreateException.bind(undefined, path));
 	}
 	
 	function createFailPanel() {

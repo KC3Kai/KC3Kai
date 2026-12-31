@@ -10,6 +10,13 @@
   const ROW_INSET = 7;
 
   /**
+   * Height of an option and the gap after it, in px: the way to the child
+   * row can drift by one option.
+   * @type {number}
+   */
+  const OPTION_PITCH = 38;
+
+  /**
    * Dropdown of icons only, with a blank option first.
    * Emits `update:modelValue` with the picked id, or "" for blank.
    * An option with `children` shows them in a row on hover; a pick
@@ -85,9 +92,21 @@
       watch: {
         open(value) {
           if (!value) {
-            this.hoverId = "";
+            this.hideChildren();
           }
         },
+      },
+      created() {
+        this.hoverMenu = HoverMenu.create({
+          getSubmenuRect: () => this.$refs.row
+            ? this.$refs.row.getBoundingClientRect()
+            : null,
+          onOpen: (id) => this.showChildren(id),
+          margin: OPTION_PITCH,
+        });
+      },
+      unmounted() {
+        this.hoverMenu.reset();
       },
       methods: {
         /**
@@ -100,23 +119,25 @@
         },
 
         /**
-         * Show the children of the option under the pointer, right of the
-         * list, their first line level with the option.
-         * @param {Object} option - The option under the pointer.
-         * @param {MouseEvent} event - Its mouseover event.
+         * Show the children of an option, right of the list, their first
+         * line level with the option. An option without children hides them.
+         * @param {string} id - Option id, "" = blank.
          */
-        hover(option, event) {
-          this.hoverId = option.children
-            ? option.id
-            : "";
-          if (!this.hoverId) {
+        showChildren(id) {
+          this.hoverId = id;
+          if (!this.hoverOption) {
             return;
           }
-          const item = event.currentTarget;
-          const list = item.parentElement;
+          const { list } = this.$refs;
+          const item = [...list.children].find((element) => element.dataset.id === id);
           // The row is outside the list, else the list scroll cuts it
           this.rowTop = list.offsetTop + list.clientTop + item.offsetTop - list.scrollTop - ROW_INSET;
           this.rowLeft = list.offsetLeft + list.offsetWidth;
+        },
+
+        hideChildren() {
+          this.hoverMenu.reset();
+          this.hoverId = "";
         },
 
         /**

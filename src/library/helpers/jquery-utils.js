@@ -4,6 +4,259 @@
 (() => {
   "use strict";
 
+  // #region COMPATIBILITY
+
+  (($) => {
+    /**
+     * Removed in jQuery 4, still used by croppie and bootstrap-slider.
+     * @param {*} obj - value to check
+     * @returns {boolean} true if `obj` is a function
+     */
+    $.isFunction = (obj) => typeof obj === "function";
+
+    /**
+     * Removed in jQuery 4, still used by the SR1 fleet tab.
+     * @param {*} [text] - value to trim
+     * @returns {string} trimmed text, "" for null and undefined
+     */
+    $.trim = (text) => String(text ?? "").trim();
+
+    // jQuery UI has its own slider, so bootstrap-slider only adds `bootstrapSlider`
+    if ($.fn.bootstrapSlider) {
+      $.fn.slider = $.fn.bootstrapSlider;
+    }
+
+    /**
+     * Default display values by tag name, see `$.fn.show` below.
+     * @type {Object<string, string>}
+     */
+    const defaultDisplays = {};
+
+    /**
+     * Get the display value that the browser gives to a tag.
+     * @param {string} tag - tag name
+     * @returns {string} display value, like "block" or "inline"
+     */
+    const getDefaultDisplay = (tag) => {
+      if (!defaultDisplays[tag]) {
+        const el = $(document.createElement(tag)).appendTo(document.body);
+        const display = el.css("display");
+        el.remove();
+        defaultDisplays[tag] = display === "none" ? "block" : display;
+      }
+      return defaultDisplays[tag];
+    };
+
+    const originalShow = $.fn.show;
+
+    /**
+     * Since jQuery 3, `show()` on an element outside the page keeps it hidden when
+     * the CSS has `display: none`. Panel themes show parts of a box before they
+     * append it, so set the display value like jQuery 2 did.
+     * @param {...*} args - same as the jQuery method
+     * @returns {jQuery} this
+     */
+    $.fn.show = function (...args) {
+      const result = originalShow.apply(this, args);
+      if (args.length) {
+        return result;
+      }
+      return this.each(function () {
+        if (this.style && !this.style.display && !this.isConnected) {
+          this.style.display = getDefaultDisplay(this.nodeName);
+        }
+      });
+    };
+  })(jQuery);
+
+  // #endregion
+
+  // #region EVENTS
+
+  (($) => {
+    // AOP around the dispatcher for any exception thrown from event handlers
+    const originalEventDispatch = $.event.dispatch;
+    $.event.dispatch = function () {
+      try {
+        originalEventDispatch.apply(this, arguments);
+      } catch (error) {
+        console.error("Uncaught event", error, this);
+        throw error;
+      }
+    };
+  })(jQuery);
+
+  // #endregion
+
+  // #region DISPLAY
+
+  (($) => {
+    /**
+     * Set display without reading the computed style, unlike show()/hide().
+     * @param {boolean} visible - false hides, true sets `display`
+     * @param {string} [display=""] - the display value to set; "" restores the CSS value
+     * @returns {jQuery} this
+     */
+    $.fn.toggleDisplay = function (visible, display = "") {
+      return this.css("display", visible ? display : "none");
+    };
+  })(jQuery);
+
+  // #endregion
+
+  // #region TOOLTIP
+
+  (($) => {
+    /**
+     * jQuery UI tooltip options that look like the native tooltip.
+     */
+    const nativeTooltipOptions = {
+      position: { my: "left top", at: "left+25 bottom", collision: "flipfit" },
+      items: "[title],[titlealt]",
+      content: function () {
+        // Default escaping not used, keep html, simulate native one
+        return ($(this).attr("title") || $(this).attr("titlealt") || "")
+          .replace(/\n/g, "<br/>")
+          .replace(/\t/g, "&emsp;&emsp;");
+      },
+    };
+
+    /**
+     * Delay in ms before async content opens the tooltip, so the element highlight paints first.
+     */
+    const tooltipHoverDelay = 150;
+
+    /**
+     * Send the tooltip content after `tooltipHoverDelay`.
+     * Skips the open when the element was removed during the delay (a page change).
+     * @param {jQuery} el - the tooltip element
+     * @param {Function} response - the jQuery UI content callback
+     * @param {string} html - the tooltip content
+     */
+    const respondLater = (el, response, html) => setTimeout(() => {
+      if (el[0] && el[0].isConnected) {
+        response(html);
+      }
+    }, tooltipHoverDelay);
+
+    /**
+     * Tooltip content option: runs the `tooltipBuild` function of the element on show,
+     * or uses its `titlealt` / `title` text. Newlines and tabs become HTML.
+     * @param {Function} [response] - the jQuery UI content callback; without it, returns the HTML
+     * @returns {string|undefined} the HTML when no callback is given
+     */
+    $.lazyTooltipContent = function (response) {
+      const el = $(this);
+      // The builder lives on the element, jQuery data is removed when
+      // a cached list row is cleared and then used again.
+      const build = (el[0] && el[0].tooltipBuild) || el.data("tooltipBuild");
+      const source = build ? build() : (el.attr("titlealt") || el.attr("title") || "");
+      const html = source
+        .replace(/\n/g, "<br/>")
+        .replace(/\t/g, "&emsp;&emsp;");
+      if (typeof response !== "function") {
+        return html;
+      }
+      respondLater(el, response, html);
+    };
+
+    /**
+     * Same as `$.lazyTooltipContent`, but keeps the builder output as HTML.
+     * @param {Function} [response] - the jQuery UI content callback; without it, returns the HTML
+     * @returns {string|undefined} the HTML when no callback is given
+     */
+    $.lazyTooltipContentRaw = function (response) {
+      const el = $(this);
+      const build = (el[0] && el[0].tooltipBuild) || el.data("tooltipBuild");
+      const html = build ? build() : "";
+      if (typeof response !== "function") {
+        return html;
+      }
+      respondLater(el, response, html);
+    };
+
+    /**
+     * Create a tooltip only when the element has none, so no duplicate instance is made.
+     * @param {Object} [opts] - jQuery UI tooltip options
+     * @param {boolean} [isExtendDefault=true] - merge `opts` into the native-like options
+     * @returns {jQuery} this
+     */
+    $.fn.lazyInitTooltip = function (opts, isExtendDefault = true) {
+      if (typeof this.tooltip("instance") === "undefined") {
+        this.tooltip(isExtendDefault
+          ? $.extend(true, {}, nativeTooltipOptions, opts)
+          : opts || nativeTooltipOptions
+        );
+      }
+      return this;
+    };
+
+    /**
+     * Register a heavy content builder that runs on first show only.
+     * The builder is stored on the element, where `$.lazyTooltipContent` reads it.
+     * @param {Function} build - returns the tooltip content
+     * @param {Object} [opts] - jQuery UI tooltip options
+     * @returns {jQuery} this
+     */
+    $.fn.lazyTooltip = function (build, opts) {
+      const options = $.extend({ content: $.lazyTooltipContent }, opts);
+      return this
+        .attr("titlealt", "")
+        .data("tooltipBuild", build)
+        .each(function () {
+          const instance = $(this).tooltip("instance");
+          if (instance) {
+            // Keep an instance created by the panel setup, but swap its content.
+            instance.option("content", options.content);
+          } else {
+            $(this).tooltip($.extend(true, {}, nativeTooltipOptions, options));
+          }
+        });
+    };
+
+    /**
+     * Create native-like tooltips for the children of the element that have a `title`.
+     * @returns {jQuery} this
+     */
+    $.fn.createChildrenTooltips = function () {
+      $.each($("[title]:not([disabled])", this), function (_, el) {
+        $(el).lazyInitTooltip();
+      });
+      return this;
+    };
+
+    /**
+     * Close the open tooltips of the children of the element.
+     * @returns {jQuery} this
+     */
+    $.fn.hideChildrenTooltips = function () {
+      $.each($("[title]:not([disabled]),[titlealt]:not([disabled])", this), function (_, el) {
+        if (typeof $(el).tooltip("instance") !== "undefined") {
+          $(el).tooltip("close");
+        }
+      });
+      return this;
+    };
+
+    /**
+     * Call a tooltip method on each element of the set that has a tooltip.
+     * `.tooltip("instance")` alone checks only the first element of a set.
+     * @param {string} method - a jQuery UI tooltip method, such as "destroy", "open" or "close"
+     * @returns {jQuery} this
+     */
+    $.fn.tooltipIfAny = function (method) {
+      return this.each(function () {
+        if ($(this).tooltip("instance")) {
+          $(this).tooltip(method);
+        }
+      });
+    };
+  })(jQuery);
+
+  // #endregion
+
+  // #region THROTTLE
+
   /**
    * Simulate throttle/debounce func like the ones in lodash
    * docs see: https://github.com/cowboy/jquery-throttle-debounce
@@ -18,7 +271,6 @@
         no_trailing = undefined;
       }
       function wrapper() {
-        /* jshint validthis:true */
         var self = this || this_obj;
         var args = arguments;
         var elapsed = Date.now() - last_exec;
@@ -54,6 +306,9 @@
     };
   }(jQuery));
 
+  // #endregion
+
+  // #region LAZY IMAGES
 
   /**
    * jQuery Unveil
@@ -103,6 +358,9 @@
     };
   }(jQuery));
 
+  // #endregion
+
+  // #region VISIBILITY
 
   /**
    * jQuery Visible/Unvisible plugin, v2.0.3 modded
@@ -212,173 +470,6 @@
     };
   }(jQuery));
 
-
-  (function ($) {
-    // AOP around the dispatcher for any exception thrown from event handlers
-    const originalEventDispatch = $.event.dispatch;
-    $.event.dispatch = function () {
-      try {
-        originalEventDispatch.apply(this, arguments);
-      } catch (error) {
-        console.error("Uncaught event", error, this);
-        throw error;
-      }
-    };
-
-    /**
-     * Set display without reading the computed style, unlike show()/hide().
-     * @param {boolean} visible - false hides, true sets `display`
-     * @param {string} [display=""] - the display value to set; "" restores the CSS value
-     * @returns {jQuery} this
-     */
-    $.fn.toggleDisplay = function (visible, display = "") {
-      return this.css("display", visible ? display : "none");
-    };
-
-    /**
-     * jQuery UI tooltip options that look like the native tooltip.
-     */
-    const nativeTooltipOptions = {
-      position: { my: "left top", at: "left+25 bottom", collision: "flipfit" },
-      items: "[title],[titlealt]",
-      content: function () {
-        // Default escaping not used, keep html, simulate native one
-        return ($(this).attr("title") || $(this).attr("titlealt") || "")
-          .replace(/\n/g, "<br/>")
-          .replace(/\t/g, "&emsp;&emsp;");
-      }
-    };
-
-    /**
-     * Delay in ms before async content opens the tooltip, so the element highlight paints first.
-     */
-    const tooltipHoverDelay = 150;
-
-    /**
-     * Send the tooltip content after `tooltipHoverDelay`.
-     * Skips the open when the element was removed during the delay (a page change).
-     * @param {jQuery} el - the tooltip element
-     * @param {Function} response - the jQuery UI content callback
-     * @param {string} html - the tooltip content
-     */
-    const respondLater = (el, response, html) => setTimeout(() => {
-      if (el[0] && el[0].isConnected) {
-        response(html);
-      }
-    }, tooltipHoverDelay);
-
-    /**
-     * Tooltip content option: runs the `tooltipBuild` function of the element on show,
-     * or uses its `titlealt` / `title` text. Newlines and tabs become HTML.
-     * @param {Function} [response] - the jQuery UI content callback; without it, returns the HTML
-     * @returns {string|undefined} the HTML when no callback is given
-     */
-    $.lazyTooltipContent = function (response) {
-      const el = $(this);
-      // The builder lives on the element, jQuery data is removed when
-      // a cached list row is cleared and then used again.
-      const build = (el[0] && el[0].tooltipBuild) || el.data("tooltipBuild");
-      const source = build ? build() : (el.attr("titlealt") || el.attr("title") || "");
-      const html = source
-        .replace(/\n/g, "<br/>")
-        .replace(/\t/g, "&emsp;&emsp;");
-      if (typeof response !== "function") {
-        return html;
-      }
-      respondLater(el, response, html);
-    };
-
-    /**
-     * Same as `$.lazyTooltipContent`, but keeps the builder output as HTML.
-     * @param {Function} [response] - the jQuery UI content callback; without it, returns the HTML
-     * @returns {string|undefined} the HTML when no callback is given
-     */
-    $.lazyTooltipContentRaw = function (response) {
-      const el = $(this);
-      const build = (el[0] && el[0].tooltipBuild) || el.data("tooltipBuild");
-      const html = build ? build() : "";
-      if (typeof response !== "function") {
-        return html;
-      }
-      respondLater(el, response, html);
-    };
-
-    /**
-     * Create a tooltip only when the element has none, so no duplicate instance is made.
-     * @param {Object} [opts] - jQuery UI tooltip options
-     * @param {boolean} [isExtendDefault=true] - merge `opts` into the native-like options
-     * @returns {jQuery} this
-     */
-    $.fn.lazyInitTooltip = function (opts, isExtendDefault = true) {
-      if (typeof this.tooltip("instance") === "undefined") {
-        this.tooltip(isExtendDefault ?
-          $.extend(true, {}, nativeTooltipOptions, opts) :
-          opts || nativeTooltipOptions
-        );
-      }
-      return this;
-    };
-
-    /**
-     * Register a heavy content builder that runs on first show only.
-     * The builder is stored on the element, where `$.lazyTooltipContent` reads it.
-     * @param {Function} build - returns the tooltip content
-     * @param {Object} [opts] - jQuery UI tooltip options
-     * @returns {jQuery} this
-     */
-    $.fn.lazyTooltip = function (build, opts) {
-      const options = $.extend({ content: $.lazyTooltipContent }, opts);
-      return this
-        .attr("titlealt", "")
-        .data("tooltipBuild", build)
-        .each(function () {
-          const instance = $(this).tooltip("instance");
-          if (instance) {
-            // Keep an instance created by the panel setup, but swap its content.
-            instance.option("content", options.content);
-          } else {
-            $(this).tooltip($.extend(true, {}, nativeTooltipOptions, options));
-          }
-        });
-    };
-
-    /**
-     * Create native-like tooltips for the children of the element that have a `title`.
-     * @returns {jQuery} this
-     */
-    $.fn.createChildrenTooltips = function () {
-      $.each($("[title]:not([disabled])", this), function (_, el) {
-        $(el).lazyInitTooltip();
-      });
-      return this;
-    };
-
-    /**
-     * Close the open tooltips of the children of the element.
-     * @returns {jQuery} this
-     */
-    $.fn.hideChildrenTooltips = function () {
-      $.each($("[title]:not([disabled]),[titlealt]:not([disabled])", this), function (_, el) {
-        if (typeof $(el).tooltip("instance") !== "undefined")
-          $(el).tooltip("close");
-      });
-      return this;
-    };
-
-    /**
-     * Call a tooltip method on each element of the set that has a tooltip.
-     * `.tooltip("instance")` alone checks only the first element of a set.
-     * @param {string} method - a jQuery UI tooltip method, such as "destroy", "open" or "close"
-     * @returns {jQuery} this
-     */
-    $.fn.tooltipIfAny = function (method) {
-      return this.each(function () {
-        if ($(this).tooltip("instance")) {
-          $(this).tooltip(method);
-        }
-      });
-    };
-
-  }(jQuery));
+  // #endregion
 
 })();

@@ -5,6 +5,9 @@
   KC3Strategy2.components.ShipGrid = KC3Strategy2.loadComponent(
     "components/ship-grid/ship-grid.html",
     {
+      components: {
+        "ship-header": KC3Strategy2.components.ShipHeader,
+      },
       props: {
         rows: { type: Array, required: true },
         columns: { type: Object, required: true },
@@ -14,6 +17,7 @@
       emits: [
         "sort",
         "ready",
+        "column-move",
         "row-dragstart",
         "row-dragend",
       ],
@@ -25,12 +29,8 @@
         this.$emit("ready");
       },
       computed: {
-        orderMap() {
-          const map = {};
-          (this.columns.order || []).forEach((name, index) => {
-            map[name] = index;
-          });
-          return map;
+        shownColumns() {
+          return new Set(this.columns.order || []);
         },
         hiddenColumns() {
           return new Set(this.columns.hidden || []);
@@ -43,31 +43,25 @@
         },
       },
       methods: {
+        /**
+         * The place comes from a CSS variable of the list, so a move does not render the rows again.
+         * @param {string} name - column name
+         * @returns {object} cell style
+         */
         cellStyle(name) {
-          const order = this.orderMap[name];
-          if (order === undefined) {
+          if (!this.shownColumns.has(name)) {
             return {
-              order: (this.columns.order || []).length + 1,
               display: "none",
             };
           }
           return {
-            order,
+            order: `var(--column-${name})`,
           };
         },
         cellClass(name) {
           return {
             hidden: this.hiddenColumns.has(name),
           };
-        },
-        isSorted(name) {
-          return this.sorters.some((sorter) => sorter.name === name);
-        },
-        sort(name) {
-          this.$emit("sort", name);
-        },
-        statIcon(name) {
-          return KC3Meta.statIcon(name);
         },
         pageLabel(index) {
           return KC3Meta.term("ShipListPageNoPattern").format(Math.ceil((index + 1) / 10));

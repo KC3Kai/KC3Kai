@@ -553,11 +553,15 @@
             "type": "radio",
             "options": {
               "choices": [
-                ["moonlight", "Moonlight"],
                 ["natsuiro", "Natsuiro"],
+                ["moonlight", "Moonlight"],
                 ["murasaki", "Murasaki"],
+                ["yozora", "Yozora"],
                 ["plain", "Plain"]
-              ]
+              ],
+              "deprecated": {
+                "plain": "SettingsThemeDeprecated"
+              }
             }
           },
           {
@@ -1291,6 +1295,20 @@
           },
           {
             "id": "pan_custom_css_murasaki",
+            "name": "SettingsPanelCustomCSS",
+            "type": "textarea",
+            "options": {
+              "tooltip": "SettingsPanelCustomCSSTip"
+            }
+          }
+        ]
+      },
+      {
+        "section": "Yozora",
+        "title": "Theme: Yozora",
+        "contents": [
+          {
+            "id": "pan_custom_css_yozora",
             "name": "SettingsPanelCustomCSS",
             "type": "textarea",
             "options": {

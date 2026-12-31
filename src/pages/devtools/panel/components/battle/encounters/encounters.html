@@ -1,0 +1,7 @@
+<div class="node_types node_type_prev_encounters">
+  <div class="prev_encounter_label hover" @click="$panel.encounters.openPage()">{{ $t("BattlePreviousEncounters") }}</div>
+  <div class="encounters">
+    <battle-encounter v-for="encounter in store.encounters" :key="encounter.key" :encounter="encounter"></battle-encounter>
+  </div>
+  <div class="clear"></div>
+</div>

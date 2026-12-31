@@ -1,0 +1,10 @@
+<div :id="id" class="modalBox">
+  <div class="blackFilter"></div>
+  <div class="content" :class="contentClass">
+    <div class="image"><img :src="image"></div>
+    <div class="title" v-html="title"></div>
+    <div class="closebtn hover" @click="$emit('close')">x</div>
+    <div class="clear"></div>
+    <slot></slot>
+  </div>
+</div>

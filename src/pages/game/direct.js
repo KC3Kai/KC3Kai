@@ -37,7 +37,7 @@
 		});
 	}
 	
-	$(document).on("ready", function(){
+	$(document).ready(function(){
 		// Load previously stored configs
 		ConfigManager.load();
 		KC3Meta.init("../../data/");

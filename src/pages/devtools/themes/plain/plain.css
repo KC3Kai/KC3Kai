@@ -1209,3 +1209,9 @@ html,body {
 	height:120px;
 	left:555px; top:195px;
 }
+
+/* Undo ui-widget-shadow of jquery-ui.min.css, see global.css */
+.ui-tooltip.ui-widget-shadow {
+	padding:8px;
+	background:#fff;
+}

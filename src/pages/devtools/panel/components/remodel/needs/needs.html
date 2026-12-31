@@ -1,0 +1,5 @@
+<div class="remodel_slot_reqs">
+  <template v-for="{ name, icon, count } in needs.materials" :key="name"><div :class="'remodel_req_' + name"><img :src="icon"><span>{{ count }}</span></div>{{ " " }}</template>
+  <div v-if="theme.isFluid" class="remodel-req-separator"></div>
+  <template v-for="{ name, icon, count, countCertain } in needs.kits" :key="name"><div :class="'remodel_req_' + name"><img :src="icon"><span class="req">x{{ count }}</span><span v-if="countCertain > 0" class="certain">({{ countCertain }})</span></div>{{ " " }}</template>
+</div>

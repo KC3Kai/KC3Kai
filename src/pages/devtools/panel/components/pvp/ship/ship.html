@@ -1,0 +1,8 @@
+<div class="pvpFleetShip">
+  <div class="pvp_fleet_ship_icon shipiconbox"><img :src="ship.icon" :title="ship.type" @dblclick="$panel.services.openShip(ship.masterId)"></div>
+  <div class="pvp_fleet_ship_texts">
+    <div class="pvp_fleet_ship_name" :title="ship.name">{{ ship.name }}</div>
+    <div class="pvp_fleet_ship_level"><div class="l10n">{{ $t("LevelShort") }}</div><div class="value">{{ ship.level }}</div></div>
+    <div class="pvp_fleet_ship_star"><span class="star">&#9733;</span><span class="value">{{ ship.stars }}</span></div>
+  </div>
+</div>

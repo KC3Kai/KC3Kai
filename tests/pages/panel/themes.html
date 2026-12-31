@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css" media="screen">
+    <style id="panel_css"></style>
+  </head>
+  <body>
+    <div id="qunit"></div>
+    <div id="qunit-fixture"></div>
+
+    <!-- TEST TOOLS -->
+    <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
+    <!-- SCRIPTS -->
+    <script src="../../../src/assets/js/vue.global.prod.js"></script>
+    <script type="text/javascript">
+      window.ConfigManager = {};
+      // Parts of the page that read the game data
+      window.KC3PanelStubs = {
+        activity: { checkQuestTab() {} },
+        layout: { update() {} },
+        moonSummary: { update() {} },
+      };
+    </script>
+    <script src="../../../src/pages/devtools/panel/core/namespace.js"></script>
+    <script src="../../../src/pages/devtools/panel/constants.js"></script>
+    <script src="../../../src/pages/devtools/panel/core/store.js"></script>
+    <script src="../../../src/pages/devtools/panel/core/themes.js"></script>
+    <script src="../../../src/pages/devtools/panel/actions/moon.js"></script>
+    <script src="themes.js"></script>
+  </body>
+</html>

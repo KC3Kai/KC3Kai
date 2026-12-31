@@ -1,0 +1,312 @@
+@charset "utf-8";
+
+/* Same rules of all themes. Loaded before the theme file, so a theme can override them. */
+
+/* #region GLOBAL */
+
+#factory {
+  display: none;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+#critical {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  z-index: 90;
+  pointer-events: none;
+  display: none;
+}
+
+/* WAITING SCREEN */
+
+.waitingForActions.logo {
+  width: 100%;
+  height: 70px;
+  top: 16px;
+  position: absolute;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY */
+
+#atab_activity {
+  cursor: default;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: BATTLE */
+
+.module.activity .activity_battle {
+  white-space: nowrap;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: EXPEDITION */
+
+.module.activity .activity_expedition .expres_img img {
+  width: 170px;
+  height: 30px;
+  vertical-align: top;
+}
+
+/* #endregion */
+
+/* #region TOOLTIPS */
+
+/* The mouse stays on the element below, also when the tooltip opens under it */
+.ui-tooltip {
+  pointer-events: none;
+}
+
+/* #endregion */
+
+/* #region CONTROLS: BUTTON MENU */
+
+/* Not `control_btns`: custom CSS of users has rules for that row, which scrolls */
+.module.controls .control_menu_row {
+  display: flex;
+}
+
+.module.controls .control_menu_row > .control.control_btn,
+.module.controls .control_group > .control.control_btn {
+  margin: 0;
+}
+
+.module.controls .control_group {
+  display: flex;
+  position: relative;
+}
+
+.module.controls .control_menu {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+}
+
+/* The menu of a button in the row */
+.module.controls .control_group:not(:last-child) .control_menu {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* The mouse can go from the button to the menu */
+.module.controls .control_menu::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+}
+
+.module.controls .control_group .control_menu .control_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  float: none;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+/* A frame around the camera: the panel, not the game */
+.module.controls .control_btn.btn_ss_panel {
+  position: relative;
+}
+
+.module.controls .control_btn.btn_ss_panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 18px;
+  margin: auto;
+  border: 1px dashed currentColor;
+  border-radius: 2px;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: EXPEDITION PLANNER */
+
+.module.activity .activity_expeditionPlanner::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* The classes `open` are from components/planner/menu. The 6 worlds and the 8 lines of expeditions
+   have almost the same height, and fill the activity box. */
+
+.module.activity .activity_expeditionPlanner .expPlan_dropdown_title.open > .expPlan_dropdown_topEntry {
+  display: block;
+  z-index: 10;
+}
+
+/* Invisible triangle from the button to the bottom of the narrower world list:
+   the menu stays open while the mouse goes through it */
+.module.activity .activity_expeditionPlanner .expPlan_dropdown_title.open::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 206px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%, 0 100%);
+  cursor: default;
+  z-index: 9;
+}
+
+.module.activity .activity_expeditionPlanner .expPlan_dropdown_title .expPlan_world {
+  height: 34px;
+  line-height: 32px;
+}
+
+/* Numbered expeditions in the first column, and the ones with a letter in the second */
+.module.activity .activity_expeditionPlanner .expPlan_dropdown_title .open > .expPlan_entries {
+  display: grid;
+  grid-template-rows: repeat(8, 25px);
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+
+.module.activity .activity_expeditionPlanner .expPlan_dropdown_title .expedition_entry {
+  line-height: 23px;
+}
+
+.module.activity .activity_expeditionPlanner .requirements {
+  display: inline-block;
+}
+
+.module.activity .activity_expeditionPlanner .expPlanner_requirements {
+  margin-bottom: 4px;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: PVP */
+
+.module.activity .activity_pvp .pvp_admiral .pvp_admiral_name .value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: REMODEL */
+
+.module.activity .activity_remodel .remodel_header .recipe_title span {
+  color: #3ec0bf;
+}
+
+.module.activity .activity_remodel .remodel_header .result_title.failure {
+  color: #f00;
+}
+
+/* #endregion */
+
+/* #region LAND BASES */
+
+/* A click switches the names: do not select the text */
+.airbase_infos {
+  user-select: none;
+}
+
+/* #endregion */
+
+/* #region ANIMATIONS */
+
+.pinkglowanim {
+  animation: glowa10 1s infinite alternate;
+}
+
+/* A new page of the consumables: its boxes are new elements, so the animation starts */
+.consumables.slide_next .consumable {
+  animation: consumables-slide 120ms ease-out;
+}
+
+.consumables.slide_previous .consumable {
+  --slide-from: -10px;
+  animation: consumables-slide 120ms ease-out;
+}
+
+@keyframes consumables-slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--slide-from, 10px));
+  }
+}
+
+/* #endregion */
+
+/* #region SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+/* #endregion */
+
+/* #region TOOLTIP */
+
+.tooltip_table {
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltip_table td {
+  padding: 0;
+}
+
+.tooltip_table td + td {
+  padding-left: 12px;
+  text-align: right;
+}
+
+/* An icon above each column of numbers; the last column can have a note */
+.tooltip_icon_table {
+  white-space: nowrap;
+}
+
+.tooltip_icon_table th {
+  padding: 0 0 0 14px;
+}
+
+.tooltip_icon_table td + td {
+  padding-left: 14px;
+}
+
+.tooltip_icon_table th img {
+  display: block;
+  width: 15px;
+  height: 15px;
+  margin-left: auto;
+}
+
+.tooltip_icon_table td:nth-child(6) {
+  text-align: left;
+}
+
+.tooltip_icon_table td img {
+  width: 12px;
+  height: 12px;
+  margin-right: 2px;
+  vertical-align: -2px;
+}
+
+/* #endregion */

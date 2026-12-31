@@ -275,6 +275,10 @@
   color: #fff;
 }
 
+.settings-choices button.is-deprecated:not(.is-on) {
+  opacity: 0.7;
+}
+
 .settings-choices button:disabled {
   opacity: 0.5;
   cursor: default;

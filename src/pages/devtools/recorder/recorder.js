@@ -3,7 +3,7 @@
 	var list = [];
 	var recording = false;
 	
-	$(document).on("ready", function(){
+	$(document).ready(function(){
 		$("#record").on("click", function(e) {
 			recording = !recording;
 			if (recording) {

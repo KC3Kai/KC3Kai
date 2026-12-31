@@ -1,0 +1,10 @@
+<div class="map_info" :class="{ map_finisher: gauge.isFinisher, noBlink: gauge.isFinisher && !store.options.hasGaugeBlink, 'use-gpu': gauge.isFinisher && store.options.hasGaugeBlink }">
+  <div class="map_world hover" :class="{ debuffed: sortie.isDebuffed }" :title="sortie.isDebuffed ? $t('Debuffed') : null" @click="$panel.sortie.openBattleLog($event.altKey)">{{ sortie.world }}</div>
+  <div v-tip="minimapTip" class="map_gauge bar_border_radius4" :class="store.options.barClasses">
+    <div class="nowhp bar_border_radius3" :class="store.options.barClasses" :style="{ width: gauge.now * 100 + '%' }"></div>
+    <div class="curhp bar_border_radius3" :class="store.options.barClasses" :style="{ width: gauge.current * 100 + '%' }"></div>
+    <div class="clear"></div>
+  </div>
+  <div class="map_hp" :title="gauge.title || null">{{ gauge.text }}</div>
+  <div class="clear"></div>
+</div>

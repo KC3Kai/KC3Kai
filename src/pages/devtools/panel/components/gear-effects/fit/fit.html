@@ -1,0 +1,16 @@
+<div class="fit_value border_radius_5">
+  <div class="fit_current">
+    <div class="fit_label" v-html="$t('FitWeightValue')"></div>
+    <div class="fit_current_value">
+      <div v-if="fit.isUnknown" class="fit_unknown"><img src="/assets/img/stats/sb.png"><br v-if="!theme.isFluid"><span>{{ $t("FitWeightUnknown") }}</span></div>
+      <template v-else>
+        <div class="fit_day"><img src="/assets/img/ui/dark_day.png"><span :class="fit.day.kind">{{ fit.day.text }}</span></div>
+        <div class="fit_night"><img src="/assets/img/ui/dark_yasen.png"><span :class="fit.night.kind">{{ fit.night.text }}</span></div>
+      </template>
+    </div>
+  </div>
+  <div class="fit_total">
+    <span>{{ $t("FitWeightTotal") }}</span> <span class="value">{{ fit.total }}</span>
+  </div>
+  <div class="clear"></div>
+</div>
