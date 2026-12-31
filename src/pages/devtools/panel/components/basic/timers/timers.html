@@ -1,0 +1,17 @@
+<div class="expeditions">
+  <basic-timer v-for="(timer, index) in store.timers.expeds" :key="index" class="expedition" :class="'expedition_' + (index + 1)" :timer="timer" :has-number="true"></basic-timer>
+  <div class="clear"></div>
+</div>
+<div class="timers">
+  <div class="timer_boxes repairs">
+    <template v-for="(timer, index) in store.timers.repairs" :key="index">
+      <basic-timer v-if="!hidesLocked || !timer.isLocked" class="timer_box" :class="'repair_' + (index + 1)" :timer="timer"></basic-timer>
+    </template>
+  </div>
+  <div class="timer_boxes builds">
+    <template v-for="(timer, index) in store.timers.builds" :key="index">
+      <basic-timer v-if="!hidesLocked || !timer.isLocked" class="timer_box" :class="'build_' + (index + 1)" :timer="timer"></basic-timer>
+    </template>
+  </div>
+  <div class="clear"></div>
+</div>

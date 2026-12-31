@@ -1,0 +1,10 @@
+<div class="module activity">
+  <activity-tabs></activity-tabs>
+  <div class="activity_body border_radius_5">
+    <basic v-if="store.tab === 'basic'"></basic>
+    <battle v-else-if="store.tab === 'battle'"></battle>
+    <quest-list v-else-if="store.tab === 'quest'"></quest-list>
+    <planner v-else-if="store.tab === 'expeditionPlanner'"></planner>
+    <component :is="'result-' + store.result.kind" v-else-if="store.result" :key="store.result.id" :view="store.result.view" class="activity_box result_box"></component>
+  </div>
+</div>

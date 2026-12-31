@@ -1,0 +1,6 @@
+<div class="equip">
+  <div v-for="(gears, index) in bonus.gears" :key="index" class="equipInfo border_radius_5">
+    <div class="equipIcons"><template v-for="(gear, gearIndex) in gears" :key="gearIndex"><span v-if="gearIndex">+</span><img :src="gear.icon" :title="gear.title"></template></div>
+  </div>
+  <div class="statsBox border_radius_5"><div v-for="stat in bonus.stats" :key="stat.key" :title="stat.title"><img :src="stat.icon"><span>{{ stat.text }}</span></div></div>
+</div>

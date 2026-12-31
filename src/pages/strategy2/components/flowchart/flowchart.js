@@ -122,7 +122,7 @@
           if (!this.loaded) {
             return { roots: [], extras: [] };
           }
-          this.version; // jshint ignore:line
+          this.version; // eslint-disable-line no-unused-expressions
           const flowchartIds = [];
           const roots = ROOT_QUEST_IDS.map((questId) => this.seedBranch(questId, flowchartIds));
           // Other non-flowchart quests, sort by ID like in-game

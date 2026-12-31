@@ -1,0 +1,4731 @@
+@charset "utf-8";
+
+/* Yozora: 770 x 480 px below the game, dark gray and blue colors.
+   In a smaller DevTools area it shrinks to 760 x 450 px, then it scrolls.
+   This theme uses nested CSS; the build makes it flat. */
+
+/* #region GLOBAL */
+
+/* The names, groups and order of panel/css/vars.css */
+:root {
+  /* Backgrounds, texts and state colors */
+  --theme-base: #1e1f22;
+  --theme-box: #2b2d31;
+  --theme-page: #313338;
+  --theme-raised: #383a40;
+  --theme-hover: #404249;
+  --theme-text: #dbdee1;
+  --theme-text-strong: #f2f3f5;
+  --theme-text-muted: #949ba4;
+  --theme-accent: #5865f2;
+  --theme-green: #23a55a;
+  --theme-yellow: #f0b232;
+  --theme-orange: #e67e22;
+  --theme-red: #f23f43;
+  --theme-blue: #00a8fc;
+
+  /* Shared colors with more than one use */
+  --theme-dark: #111214;
+  --theme-danger: #7a2226;
+  --theme-icon-box: #5c5e66;
+  --theme-box-red: #3b2a2e;
+  --theme-red-dark: #a12828;
+  --theme-green-dark: #248046;
+  --theme-lilac: #949cf7;
+
+  /* Ship boxes */
+  --theme-ship-taiha: var(--theme-box-red);
+  --theme-ship-repairing: #263646;
+  --theme-ship-akashi: #2c3a30;
+  --theme-ship-nosaki: #3d3226;
+  --theme-ship-special: #4851ae;
+  --theme-ship-married: #ffb8c6;
+
+  /* HP states. The yellow is lighter: `--theme-yellow` looks like the orange. */
+  --theme-hp-green: var(--theme-green);
+  --theme-hp-yellow: #fee75c;
+  --theme-hp-orange: var(--theme-orange);
+  --theme-hp-red: var(--theme-red);
+  --theme-hp-blue: var(--theme-blue);
+  --theme-hp-gray: var(--theme-text-muted);
+
+  /* Morale. The yellow of the other themes: `--theme-yellow` looks like the orange state. */
+  --theme-morale-sparkle: #ffff00;
+  --theme-morale-strong: #ffe000;
+  --theme-morale-strongplus: #ffc000;
+  --theme-morale-normal: var(--theme-base);
+  --theme-morale-mamiya: #ffddbb;
+  --theme-morale-orange: var(--theme-orange);
+  --theme-morale-red: var(--theme-red);
+
+  /* Bars */
+  --theme-bar-exp: #78a9da;
+  --theme-bar-fuel: var(--theme-green-dark);
+  --theme-bar-ammo: #8f6428;
+
+  /* Battle nodes */
+  --theme-node-enemy: var(--theme-red-dark);
+  --theme-node-enemy-combined: #6d1b1b;
+  --theme-node-resource: var(--theme-green-dark);
+  --theme-node-maelstrom: #9b84ee;
+  --theme-node-avoid: #0f8a88;
+  --theme-node-night: #4752c4;
+  --theme-node-cutin: #d0b;
+  --theme-node-boss: #5ef;
+
+  /* Quests: type marks, category filters, inactive name and count, active and completed row, memo in the tooltip */
+  --theme-quest-daily: #6af;
+  --theme-quest-weekly: #8ff;
+  --theme-quest-monthly: #3f6;
+  --theme-quest-quarterly: #f95;
+  --theme-quest-yearly: #94f;
+  --theme-quest-other: #fe6;
+  --theme-quest-filter-sortie: #d75048;
+  --theme-quest-filter-pvp: #98e75f;
+  --theme-quest-filter-exped: #aaccee;
+  --theme-quest-filter-arsenal: #996600;
+  --theme-quest-filter-others: #ae76fa;
+  --theme-quest-text: var(--theme-text);
+  --theme-quest-active: #30375a;
+  --theme-quest-completed: #22603f;
+  --theme-quest-memo: #9cdcf0;
+
+  /* Line at the bottom of the expedition timers */
+  --theme-timer-idle: #4e5058;
+  --theme-timer-running: #78a9da;
+  --theme-timer-done: var(--theme-green);
+
+  /* Time of the color and bar changes */
+  --theme-transition: 200ms;
+
+  /* For the sliding text in the ship tooltip, set by the page */
+  --maxOverflow: 0;
+}
+
+body {
+  background: var(--theme-base);
+  color: var(--theme-text);
+  font: 12px/1.25 "gg sans", "Noto Sans", "Segoe UI", sans-serif;
+}
+
+.hover {
+  cursor: pointer;
+}
+
+/* The panel follows the height of the page. Not in the game page: there the frame
+   takes its height from the panel. In percent, because "Panel Scale" also zooms vh. */
+html,
+body,
+#app:not([data-host="embed"]),
+#app:not([data-host="embed"]) > .width-wrapper {
+  height: 100%;
+}
+
+#app[data-host="embed"] .wrapper {
+  height: 480px;
+}
+
+/* The modules fill the left column, then they wrap to the right one */
+.wrapper {
+  display: flex;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  gap: 4px;
+  box-sizing: border-box;
+  width: clamp(760px, 100%, 770px);
+  height: clamp(450px, 100%, 480px);
+  margin: 0 auto;
+  padding: 4px;
+  overflow: hidden;
+  position: relative;
+  background: var(--theme-base);
+
+  & *,
+  & *::before,
+  & *::after {
+    box-sizing: border-box;
+  }
+
+  .wrapper_bg,
+  .control-separator,
+  .clear {
+    display: none;
+  }
+
+  > .module {
+    width: calc(100% - 242px);
+    min-height: 0;
+    border-radius: 6px;
+    background: var(--theme-box);
+  }
+
+  > :is(.admiral, .activity, .quests) {
+    width: 238px;
+  }
+
+  img {
+    object-fit: contain;
+  }
+}
+
+/* panel.css sets these with the #app id, so they need it here too */
+#app.fluid .wrapper > .module {
+  :is(
+    .shiplist,
+    .activity_box,
+    .abyss_combined
+  ) {
+    display: grid;
+  }
+
+  .abyss_combined .abyss_ships {
+    display: grid;
+  }
+
+  .battle_flag .smoke_screen {
+    display: flex;
+  }
+
+  .activity_tab,
+  .activity_body {
+    background: none;
+  }
+
+  .activity_tab:hover {
+    background: var(--theme-raised);
+  }
+
+  .activity_tab.active {
+    background: var(--theme-accent);
+  }
+}
+
+/* These images are dark, for a light background */
+.wrapper :is(
+  .control_btn,
+  .summary_icon,
+  .base_stat_icon,
+  .equipStatIcon,
+  .statsBox
+) img {
+  filter: brightness(0) invert(0.75);
+}
+
+/* #endregion */
+
+/* #region ADMIRAL */
+
+.module.admiral {
+  flex: 0 0 34px;
+  display: grid;
+  grid-template: 17px 13px / minmax(0, 1fr) auto auto;
+  column-gap: 6px;
+  padding: 1px 7px 0;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+
+  .admiral_level {
+    display: contents;
+  }
+
+  .admiral_name,
+  .admiral_comm {
+    grid-column: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admiral_name {
+    grid-row: 1;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+
+    &.censor {
+      color: transparent;
+      text-shadow: 0 0 8px var(--theme-text-muted);
+    }
+  }
+
+  .admiral_comm {
+    grid-row: 2;
+    font-size: 10.5px;
+    color: var(--theme-text-muted);
+  }
+
+  .admiral_lvtxt {
+    grid-area: 1 / 2 / 2 / 4;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .admiral_lvnext,
+  .admiral_rank {
+    grid-row: 2;
+    font-size: 10.5px;
+    color: var(--theme-text-muted);
+  }
+
+  .admiral_lvnext {
+    grid-column: 2;
+
+    /* The HQ exp of the sortie: above the HQ exp, at the left of the HQ level */
+    &::after {
+      content: attr(data-exp-gain);
+      position: absolute;
+      top: 3px;
+      right: 60px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 13px;
+      color: var(--theme-green);
+    }
+  }
+
+  .admiral_rank {
+    grid-column: 3;
+  }
+
+  /* The bar has a width of 58 px in the template: scale it to the full box */
+  .admiral_lvbox {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 58px;
+    height: 3px;
+    background: var(--theme-base);
+    transform: scaleX(calc(238 / 58));
+    transform-origin: left;
+  }
+
+  .admiral_lvbar {
+    height: 100%;
+    background: var(--theme-green);
+  }
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: TABS */
+
+.module.activity {
+  flex: 0 0 278px;
+  display: grid;
+  grid-template-rows: 20px minmax(0, 1fr);
+  gap: 4px;
+  padding: 5px;
+
+  .activity_tabs {
+    display: flex;
+    gap: 2px;
+  }
+
+  .activity_tab {
+    flex: 1 1 auto;
+    padding: 0 4px;
+    border-radius: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 20px;
+    color: var(--theme-text-muted);
+
+    &:hover {
+      color: var(--theme-text);
+    }
+
+    &.active {
+      color: #fff;
+    }
+  }
+
+  .activity_body,
+  .activity_box {
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .activity_box {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .activity_box.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: BASIC */
+
+.module.activity .activity_basic {
+  display: grid;
+  grid-template-rows: 85px auto minmax(0, 1fr);
+  gap: 5px;
+
+  .consumables {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: 23px;
+    gap: 3px;
+    position: relative;
+    cursor: pointer;
+
+    /* Page dots: 4 pages, and one more during food events */
+    &::after {
+      content: "";
+      position: absolute;
+      left: calc(50% - 23px);
+      bottom: 1px;
+      width: 46px;
+      height: 4px;
+      --dot: radial-gradient(circle closest-side, var(--theme-hover) 90%, transparent);
+      --dot-on: radial-gradient(circle closest-side, var(--theme-accent) 90%, transparent);
+      background:
+        var(--dot-1, var(--dot)) 0 0 / 8px 4px no-repeat,
+        var(--dot-2, var(--dot)) 12px 0 / 8px 4px no-repeat,
+        var(--dot-3, var(--dot)) 24px 0 / 8px 4px no-repeat,
+        var(--dot-4, var(--dot)) 36px 0 / 8px 4px no-repeat;
+    }
+
+    &:has(.page1)::after {
+      --dot-1: var(--dot-on);
+    }
+
+    &:has(.page2)::after {
+      --dot-2: var(--dot-on);
+    }
+
+    &:has(.page3)::after {
+      --dot-3: var(--dot-on);
+    }
+
+    &:has(.page4)::after {
+      --dot-4: var(--dot-on);
+    }
+
+    &:has(.page5)::after {
+      left: calc(50% - 29px);
+      width: 56px;
+      background:
+        var(--dot) 0 0 / 8px 4px no-repeat,
+        var(--dot) 12px 0 / 8px 4px no-repeat,
+        var(--dot) 24px 0 / 8px 4px no-repeat,
+        var(--dot) 36px 0 / 8px 4px no-repeat,
+        var(--dot-on) 48px 0 / 8px 4px no-repeat;
+    }
+  }
+
+  .consumable {
+    grid-column: span 3;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 5px;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: var(--theme-base);
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--theme-text-strong);
+
+    &:is(.itemPage, .column3) {
+      grid-column: span 2;
+    }
+
+    /* Count and max have fixed columns, so "/" is in line */
+    &:has(.consumable_max) {
+      grid-template-columns: 18px minmax(0, 1fr) 36px;
+      column-gap: 0;
+    }
+  }
+
+  .consumable_icon {
+    height: 18px;
+    text-align: center;
+
+    img {
+      display: block;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .consumable_text {
+    text-align: right;
+
+    &.danger {
+      color: var(--theme-yellow);
+    }
+
+    &.fulled {
+      color: var(--theme-red);
+    }
+  }
+
+  .consumable_max {
+    font-weight: 400;
+    color: var(--theme-text-muted);
+  }
+
+  .consumable_ltext {
+    grid-column: 2 / -1;
+
+    &.regenCap {
+      color: var(--theme-yellow);
+    }
+
+    &.hardCap {
+      color: var(--theme-red);
+    }
+  }
+
+  .expeditions,
+  .timers,
+  .timer_boxes {
+    display: grid;
+    gap: 4px;
+  }
+
+  .expeditions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .timers {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    min-height: 0;
+  }
+
+  .timer_boxes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-height: 0;
+  }
+
+  .expedition,
+  .timer_box {
+    border-radius: 4px;
+    background: var(--theme-base);
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: 11px;
+  }
+
+  .expedition {
+    display: grid;
+    grid-template: 1fr 1fr / 26px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 2px;
+    height: 36px;
+    padding: 2px 0 2px 2px;
+    /* State line; a shadow does not change the height */
+    box-shadow: inset 0 -3px 0 var(--theme-timer-idle);
+
+    &.timer_running {
+      box-shadow: inset 0 -3px 0 var(--theme-timer-running);
+    }
+
+    &.timer_done {
+      box-shadow: inset 0 -3px 0 var(--theme-timer-done);
+    }
+
+    &:has(.locked) {
+      box-shadow: none;
+    }
+
+    .timer-time {
+      font-size: 9px;
+    }
+
+    .timer-img,
+    .timer-img img {
+      width: 26px;
+      height: 32px;
+    }
+
+    .timer-img {
+      grid-row: 1 / 3;
+    }
+  }
+
+  .repairs {
+    --dock-icon: url("/assets/img/client/bucket.png");
+  }
+
+  .builds {
+    --dock-icon: url("/assets/img/client/ibuild.png");
+  }
+
+  .timer_box {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) 14px;
+    justify-items: center;
+    padding: 2px 0 1px;
+
+    /* No time below the lock or the icon of an empty dock, so it is in the middle of the box */
+    &:has(.timer-time:empty) {
+      grid-template-rows: minmax(0, 1fr);
+      align-items: center;
+      padding: 0;
+    }
+
+    .timer-time:empty {
+      display: none;
+    }
+
+    &:has(.timer-time:empty) .timer-img:not(.locked) {
+      width: 24px;
+      height: 24px;
+      background: var(--dock-icon) center / contain no-repeat;
+      filter: grayscale(1);
+      opacity: 0.35;
+    }
+  }
+
+  .timer-img {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    position: relative;
+
+    img {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    &.locked {
+      background: url("/assets/img/ui/lock.png") center / 16px no-repeat;
+      opacity: 0.5;
+    }
+
+    &.lsc img {
+      box-shadow: 0 0 0 2px var(--theme-red);
+    }
+
+    &.new_ship {
+      filter: drop-shadow(0 0 2px #1f1);
+    }
+  }
+
+  .timer-expnum {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+
+    &:not(:empty)::before {
+      content: "#";
+    }
+  }
+
+  .timer-time {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 10px;
+    max-width: 100%;
+  }
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: BATTLE */
+
+.module.activity .activity_battle {
+  display: grid;
+  grid-template-rows: 16px 20px minmax(0, 1fr);
+  gap: 3px;
+
+  .map_info {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 6px;
+    padding: 0 3px;
+
+    &.map_finisher {
+      .map_hp {
+        color: var(--theme-red);
+      }
+
+      &.noBlink .map_gauge {
+        background: var(--theme-danger);
+      }
+
+      &:not(.noBlink) .map_gauge {
+        animation: yozora-gauge 0.25s infinite alternate;
+      }
+    }
+  }
+
+  .map_world {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+
+    &.debuffed {
+      color: var(--theme-orange);
+    }
+  }
+
+  .map_gauge {
+    height: 7px;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    background: var(--theme-base);
+
+    > div {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: 4px;
+    }
+  }
+
+  .nowhp {
+    background: var(--theme-red);
+  }
+
+  .curhp {
+    background: var(--theme-green);
+  }
+
+  .map_hp {
+    font-size: 10.5px;
+    color: var(--theme-text-muted);
+  }
+
+  .sortie_nodes {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: flex-end;
+    width: 225px;
+    /* The script moves the box by the width of the other themes */
+    left: 0 !important;
+
+    &:has(.sortie_node_10) {
+      gap: 2px;
+    }
+
+    /* 9 nodes between the arrows; the padding is for the ring of the boss node */
+    &:has(.node_arrow) {
+      justify-content: flex-start;
+      width: 226px;
+      margin: -2px 0;
+      padding: 2px 0;
+      overflow: hidden;
+    }
+  }
+
+  /* The nodes slide behind the arrows, so the box is opaque and only its button is round and dim */
+  .node_arrow {
+    flex: 0 0 13px;
+    position: sticky;
+    background: var(--theme-box);
+    /* Covers the ring of a boss node behind it */
+    box-shadow: 0 0 0 2px var(--theme-box);
+    cursor: pointer;
+    z-index: 1;
+
+    &::before {
+      display: block;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--theme-raised);
+      text-align: center;
+      font-size: 11px;
+      line-height: 20px;
+    }
+
+    &:hover::before {
+      background: var(--theme-hover);
+    }
+
+    &.disabled {
+      box-shadow: none;
+      pointer-events: none;
+
+      &::before {
+        opacity: 0.4;
+      }
+    }
+  }
+
+  .node_arrow_left {
+    left: 0;
+
+    &::before {
+      content: "◀";
+    }
+  }
+
+  .node_arrow_right {
+    right: 0;
+
+    &::before {
+      content: "▶";
+    }
+  }
+
+  .sortie_node {
+    flex: 0 0 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--theme-raised);
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 20px;
+    color: #fff;
+
+    &:empty {
+      background: var(--theme-page);
+      opacity: 0.5;
+    }
+
+    &.nc_battle,
+    &.nc_air_battle,
+    &.nc_air_raid,
+    &.nc_long_range_raid,
+    &.nc_air_support_sub,
+    &.nc_enemy_combined {
+      background: var(--theme-node-enemy);
+    }
+
+    &.nc_air_battle,
+    &.nc_air_raid,
+    &.nc_long_range_raid {
+      background: linear-gradient(135deg, var(--theme-orange) 35%, var(--theme-node-enemy) 35%);
+    }
+
+    &.nc_enemy_combined {
+      background: linear-gradient(90deg, var(--theme-node-enemy) 50%, var(--theme-node-enemy-combined) 50%);
+    }
+
+    &.nc_air_support_sub {
+      background: linear-gradient(135deg, var(--theme-blue) 35%, var(--theme-node-enemy) 35%);
+    }
+
+    &.nc_resource {
+      background: var(--theme-node-resource);
+    }
+
+    &.nc_maelstrom {
+      background: var(--theme-node-maelstrom);
+    }
+
+    &.nc_select {
+      background: var(--theme-text);
+      color: var(--theme-base);
+    }
+
+    &.nc_avoid {
+      background: var(--theme-node-avoid);
+    }
+
+    &.nc_night_battle {
+      background: var(--theme-node-night);
+    }
+
+    &.nc_night_to_day {
+      background: linear-gradient(135deg, var(--theme-node-night) 50%, var(--theme-node-enemy) 50%);
+    }
+
+    &.nc_boss {
+      box-shadow: 0 0 0 2px var(--theme-red);
+    }
+
+    &.long_name {
+      font-size: 9px;
+      letter-spacing: -0.5px;
+    }
+
+    &.special_cutin {
+      box-shadow: 0 0 0 2px var(--theme-node-cutin);
+    }
+
+    &.smoke_screen {
+      box-shadow: 0 0 0 2px var(--theme-text-muted);
+    }
+  }
+
+  .node_types {
+    min-height: 0;
+  }
+
+  .node_type_battle {
+    display: grid;
+    grid-template: minmax(0, 1fr) 34px auto auto / minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  .abyss_single,
+  .abyss_combined {
+    display: grid;
+    align-content: center;
+    gap: 2px;
+  }
+
+  .abyss_fleet {
+    display: contents;
+  }
+
+  :is(.abyss_combined, .abyss_single) .abyss_ships {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  .abyss_ship {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    position: relative;
+
+    > img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    &.sunk > img {
+      opacity: 0.4;
+    }
+
+    &.boss > img {
+      box-shadow: 0 0 0 1px var(--theme-node-boss);
+    }
+
+    &.kai > img {
+      box-shadow: 0 0 0 1px var(--theme-blue);
+    }
+
+    &.flagship > img {
+      box-shadow: 0 0 0 1px var(--theme-yellow);
+    }
+
+    &.elite > img {
+      box-shadow: 0 0 0 1px var(--theme-red);
+    }
+
+    /* Not the HP bar: it has this class too */
+    .sunk:not(.abyss_hp) {
+      display: none;
+      position: absolute;
+      right: 1px;
+      bottom: 5px;
+      z-index: 1;
+
+      &.shown,
+      &.debuff {
+        display: block;
+      }
+
+      img {
+        display: block;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      &.safe img {
+        filter: grayscale(1);
+      }
+
+      &.debuff:not(.shown) img {
+        padding-left: 15px;
+        background: url("/assets/img/client/chuuha_land.png") center / cover;
+      }
+    }
+  }
+
+  .abyss_combined .abyss_ship {
+    gap: 1px;
+
+    > img {
+      width: 25px;
+      height: 25px;
+    }
+
+    .sunk:not(.abyss_hp) {
+      right: 3px;
+      bottom: 3px;
+    }
+  }
+
+  .abyss_hp {
+    width: 34px;
+    height: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--theme-base);
+  }
+
+  .abyss_hp_bar {
+    height: 100%;
+    border-radius: 2px;
+  }
+
+  .battle_flags {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  /* The battle images are black, so the box is lighter than the other boxes */
+  .battle_flag {
+    display: grid;
+    place-items: center;
+    height: 34px;
+    border-radius: 4px;
+    position: relative;
+    background: var(--theme-icon-box);
+
+    > img {
+      width: 28px;
+      height: 28px;
+
+      &.rounded {
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
+        object-fit: cover;
+      }
+    }
+
+    &.new_ship {
+      box-shadow: 0 0 0 2px var(--theme-green);
+    }
+
+    /* The script turns the box: turn only the image */
+    &.battle_eformation {
+      transform: none !important;
+
+      &[style*="rotate"] > img {
+        transform: rotate(-90deg);
+      }
+    }
+  }
+
+  .support_exped,
+  .support_lbas,
+  .support_balloon,
+  .battle_flag .smoke_screen {
+    position: absolute;
+    min-width: 13px;
+    height: 13px;
+    padding: 0 2px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 13px;
+    color: #fff;
+    z-index: 1;
+  }
+
+  .support_exped {
+    top: -1px;
+    left: -1px;
+    background: var(--theme-accent);
+  }
+
+  .support_lbas {
+    top: -1px;
+    right: -1px;
+    background: var(--theme-green-dark);
+  }
+
+  .support_balloon {
+    bottom: -1px;
+    left: -1px;
+    padding: 0;
+    background: var(--theme-text);
+
+    &.deployed {
+      background: var(--theme-yellow);
+    }
+
+    img {
+      display: block;
+      width: 13px;
+      height: 13px;
+    }
+  }
+
+  .battle_flag .smoke_screen {
+    display: flex;
+    bottom: -1px;
+    right: -1px;
+    background: var(--theme-base);
+
+    .smoke_icon {
+      width: 13px;
+      height: 13px;
+      opacity: 0.6;
+
+      &.triggered {
+        opacity: 1;
+      }
+    }
+  }
+
+  .battle_conditions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .battle_condition {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: var(--theme-base);
+  }
+
+  .battle_cond_icon {
+    display: none;
+  }
+
+  .battle_cond_label {
+    font-size: 10px;
+    color: var(--theme-text-muted);
+  }
+
+  .battle_cond_value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 11px;
+    font-weight: 700;
+
+    &:is(.good, .better, .best) {
+      color: var(--theme-green);
+    }
+
+    &:is(.bad, .worse, .worst) {
+      color: var(--theme-red);
+    }
+
+    img {
+      width: 16px;
+      height: 16px;
+      vertical-align: middle;
+    }
+  }
+
+  .battle_planes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 3px;
+  }
+
+  .plane_label {
+    text-align: center;
+    font-size: 10px;
+    line-height: 11px;
+    color: var(--theme-text-muted);
+  }
+
+  .plane_count {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 19px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: var(--theme-base);
+
+    &:is(.fighter_ally, .bomber_ally) {
+      grid-column: 1;
+    }
+
+    &:is(.fighter_enemy, .bomber_enemy) {
+      grid-column: 2;
+    }
+  }
+
+  .plane_icon img {
+    display: block;
+    width: 17px;
+    height: 17px;
+  }
+
+  .plane_text {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .plane_after {
+    color: var(--theme-red);
+  }
+
+  /* Nodes without a battle */
+
+  .node_type_resource,
+  .node_type_text {
+    align-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 10px;
+    min-height: 60px;
+    padding: 8px;
+    border-radius: 6px;
+    background: var(--theme-base);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .node_type_text {
+    white-space: normal;
+    text-align: center;
+
+    &.select {
+      color: var(--theme-blue);
+    }
+  }
+
+  .node_type_maelstrom {
+    background: var(--theme-box-red);
+
+    .node_res_text {
+      color: var(--theme-red);
+    }
+  }
+
+  .node_res_icon img {
+    display: block;
+    width: 26px;
+    height: 26px;
+  }
+
+  .node_type_prev_encounters {
+    display: grid;
+    grid-template-rows: 16px minmax(0, 1fr);
+  }
+
+  .prev_encounter_label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--theme-text-muted);
+  }
+
+  .encounters {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    overflow-y: auto;
+  }
+
+  .encounter_record {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 4px;
+    border-radius: 4px;
+    background: var(--theme-base);
+
+    &.matched {
+      box-shadow: inset 0 0 0 1px var(--theme-accent);
+    }
+  }
+
+  .encounter_formation img {
+    display: block;
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    background: var(--theme-icon-box);
+    transform: rotate(-90deg);
+  }
+
+  .encounter_ships {
+    display: grid;
+    grid-template-columns: repeat(6, 28px);
+    gap: 3px;
+
+    &.is_preview {
+      margin-left: 31px;
+    }
+  }
+
+  .encounter_ship {
+    border-radius: 50%;
+
+    img {
+      display: block;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    &.boss {
+      box-shadow: 0 0 0 1px var(--theme-node-boss);
+    }
+
+    &.kai {
+      box-shadow: 0 0 0 1px var(--theme-blue);
+    }
+
+    &.flagship {
+      box-shadow: 0 0 0 1px var(--theme-yellow);
+    }
+
+    &.elite {
+      box-shadow: 0 0 0 1px var(--theme-red);
+    }
+  }
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: QUEST LIST */
+
+.module.activity .activity_quest {
+  display: grid;
+  grid-template: 24px minmax(0, 1fr) / minmax(0, 1fr) 24px;
+  gap: 4px;
+
+  .quest_filters {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  /* With a selected category, the others are dim */
+  .quest_filters:has(.active) .quest_filter_button:not(.active, :hover) {
+    opacity: 0.3;
+  }
+
+  /* The same colors as in the game and in the other themes */
+  .quest_filter_button {
+    border-radius: 4px;
+    cursor: pointer;
+
+    &[filter="1"] {
+      background: var(--theme-quest-filter-sortie);
+    }
+
+    &[filter="2"] {
+      background: var(--theme-quest-filter-pvp);
+    }
+
+    &[filter="3"] {
+      background: var(--theme-quest-filter-exped);
+    }
+
+    &[filter="4"] {
+      background: var(--theme-quest-filter-arsenal);
+    }
+
+    &[filter="5"] {
+      background: var(--theme-quest-filter-others);
+    }
+
+    &:hover {
+      filter: brightness(1.15);
+    }
+  }
+
+  .quest_scrolltop_button {
+    grid-area: 1 / 2;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 24px;
+    background: var(--theme-base);
+    cursor: pointer;
+
+    &::before {
+      content: "▲";
+    }
+
+    &:hover {
+      background: var(--theme-raised);
+    }
+  }
+
+  .quest_list {
+    grid-area: 2 / 1 / 3 / 3;
+    overflow-y: auto;
+  }
+
+  .quest_page {
+    padding-left: 3px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 13px;
+    color: var(--theme-text-strong);
+  }
+
+  .quest {
+    margin-bottom: 1px;
+    border-radius: 3px;
+    color: var(--theme-quest-text);
+
+    &.activated {
+      background: var(--theme-quest-active);
+      color: var(--theme-text-strong);
+    }
+
+    &.completed {
+      background: var(--theme-quest-completed);
+      color: var(--theme-text-strong);
+    }
+
+    &.percent50::after {
+      content: "50%";
+    }
+
+    &.percent80::after {
+      content: "80%";
+    }
+
+    &::after {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--theme-lilac);
+    }
+  }
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: EXPEDITION PLANNER */
+
+.module.activity .activity_expeditionPlanner {
+  grid-template: 24px 18px 47px minmax(0, 1fr) / minmax(0, 1fr) auto;
+  align-content: start;
+  gap: 4px;
+  position: relative;
+  white-space: nowrap;
+
+  .expPlanner_text {
+    font-size: 10.5px;
+    color: var(--theme-text-muted);
+  }
+
+  .expPlanner_text_passed {
+    color: var(--theme-green);
+  }
+
+  .expPlanner_text_failed {
+    color: var(--theme-red);
+  }
+
+  /* Menu: the worlds in 2 rows, and the expeditions of the open world below them.
+     So the way of the mouse is short, and each item is large. */
+
+  .expPlan_dropdown_menu {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  .expPlan_dropdown_title {
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+
+    ul {
+      display: none;
+      position: absolute;
+      gap: 2px;
+      top: 26px;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      padding: 2px;
+      border-radius: 4px;
+      list-style: none;
+      background: var(--theme-dark);
+      box-shadow: 0 0 0 1px var(--theme-hover), 0 4px 10px #000;
+      z-index: 10;
+    }
+
+    ul ul {
+      top: 100%;
+    }
+
+    &.open > .expPlan_dropdown_topEntry {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* The list is as wide as the button, so it needs no triangle */
+    &.open::after {
+      content: none;
+    }
+
+    .expPlan_world {
+      height: 30px;
+      border-radius: 4px;
+      text-align: center;
+      line-height: 30px;
+      background: var(--theme-box);
+
+      &:hover {
+        background: var(--theme-hover);
+      }
+
+      &.open {
+        background: var(--theme-accent);
+        color: #fff;
+      }
+    }
+
+    .open > .expPlan_entries {
+      grid-template: none / repeat(5, minmax(0, 1fr));
+      grid-auto-flow: row;
+      grid-auto-rows: 32px;
+      z-index: 11;
+    }
+
+    .expedition_entry {
+      font-size: 13px;
+      line-height: 32px;
+
+      /* After 8 numbers, the expeditions with a letter start in a new row */
+      &:nth-child(9) {
+        grid-column-start: 1;
+      }
+    }
+  }
+
+  .dropdown_title {
+    padding: 0 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 24px;
+    background: var(--theme-raised);
+
+    &:hover {
+      background: var(--theme-hover);
+    }
+  }
+
+  .expedition_entry {
+    text-align: center;
+    font-weight: 600;
+    background: var(--theme-box);
+
+    &:hover {
+      background: var(--theme-hover);
+    }
+
+    &.cond_passed {
+      color: var(--theme-green);
+    }
+
+    &.cond_failed {
+      color: var(--theme-red);
+    }
+  }
+
+  .expPlanner_timer {
+    grid-area: 2 / 1 / 3 / 3;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 5px;
+    line-height: 18px;
+  }
+
+  .estimated_time {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .expPlanner_resos_title {
+    display: none;
+  }
+
+  /* Fuel above ammo, steel above bauxite, then the button in the two rows */
+  .expres_resos {
+    grid-area: 3 / 1 / 4 / 3;
+    display: grid;
+    grid-template: repeat(2, 22px) / repeat(2, minmax(0, 1fr)) 44px;
+    grid-auto-flow: column;
+    gap: 3px;
+  }
+
+  .expres_amt {
+    flex: 1;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .expres_greatbtn {
+    grid-area: 1 / 3 / 3 / 4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    background: var(--theme-base);
+  }
+
+  .expres_greatbtn img {
+    display: block;
+    width: 36px;
+    height: 31px;
+  }
+
+  .expPlanner_requirements {
+    grid-area: 4 / 1 / 5 / 3;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+  }
+
+  .expPlanner_checker_criterias,
+  .expPlanner_req_fleetComposition {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  /* One value: its name, and the number in green or red, on the same text line */
+  .requirements,
+  .canister_criterias,
+  .row_gsrate,
+  .expPlanner_shipReqBox {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    height: 20px;
+    line-height: 20px;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--theme-base);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  /* A value that the expedition does not need: only a space is in the box */
+  .requirements:not(:has(.requirements_textbox)) {
+    display: none;
+  }
+
+  .canister_criterias {
+    align-self: center;
+  }
+
+  /* At the right of the supply bar: the button does not move the other values.
+     The line height puts it on the text line of the bar. */
+  .row_gsrate {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 22px;
+    line-height: 24px;
+    padding: 0 8px;
+    background: none;
+    z-index: 1;
+  }
+
+  .gsrate_content {
+    color: var(--theme-text-strong);
+
+    &[data-gsState="impossible"] {
+      color: var(--theme-red);
+    }
+
+    &[data-gsState="no-overdrum"] {
+      color: var(--theme-orange);
+    }
+
+    &[data-gsState="likely"] {
+      color: var(--theme-yellow);
+    }
+
+    &[data-gsState="guaranteed"] {
+      color: var(--theme-green);
+    }
+  }
+
+  .expPlanner_checker {
+    grid-area: 4 / 1 / 5 / 3;
+    align-self: end;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    background: var(--theme-base);
+
+    img {
+      display: block;
+      width: 15px;
+      height: 15px;
+    }
+  }
+}
+
+/* 4 resources in one row: planner and expedition result */
+.module.activity :is(.activity_expeditionPlanner, .activity_expedition) {
+  .expres_divHF {
+    display: contents;
+
+    /* Not a grid item (panel.css sets its display) */
+    .clear {
+      position: absolute;
+    }
+  }
+
+  .expres_reso {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+    background: var(--theme-base);
+  }
+
+  .expres_icon img {
+    display: block;
+    width: 15px;
+    height: 15px;
+  }
+
+  .expres_amt {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: PVP */
+
+.module.activity .activity_pvp {
+  white-space: nowrap;
+
+  .pvpList {
+    display: grid;
+    grid-template-rows: 16px minmax(0, 1fr);
+    gap: 3px;
+    height: 100%;
+  }
+
+  .pvp_header {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .pvp_title {
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .pvp_create_kind {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 10.5px;
+    color: var(--theme-text-muted);
+  }
+
+  .pvp_list {
+    display: grid;
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    min-height: 0;
+  }
+
+  /* Medals and rating have their own columns, also if one is empty */
+  .pvpEnemyInfo {
+    display: grid;
+    grid-template: repeat(3, 13px) / 36px 20px minmax(0, 1fr) 32px 28px;
+    align-content: center;
+    align-items: center;
+    column-gap: 5px;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: var(--theme-base);
+
+    &.friend {
+      box-shadow: inset 3px 0 var(--theme-yellow);
+    }
+  }
+
+  .pvp_enemy_pic {
+    grid-area: 1 / 1 / 4 / 2;
+    cursor: pointer;
+
+    img {
+      display: block;
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+  }
+
+  .pvp_enemy_texts {
+    display: contents;
+  }
+
+  :is(.pvp_enemy_name, .pvp_enemy_rank, .pvp_enemy_comment) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pvp_enemy_name {
+    grid-area: 1 / 2 / 2 / 4;
+    font-weight: 700;
+    line-height: 13px;
+    color: var(--theme-text-strong);
+    cursor: pointer;
+  }
+
+  .pvp_enemy_level,
+  .pvp_enemy_rank,
+  .pvp_enemy_comment {
+    font-size: 10px;
+    line-height: 12px;
+    color: var(--theme-text-muted);
+  }
+
+  .pvp_enemy_level {
+    grid-area: 2 / 2;
+    font-weight: 700;
+  }
+
+  .pvp_enemy_rank {
+    grid-area: 2 / 3;
+  }
+
+  .pvp_enemy_comment {
+    grid-area: 3 / 2 / 4 / 4;
+  }
+
+  .pvp_enemy_medals {
+    grid-area: 1 / 4 / 4 / 5;
+    display: grid;
+    grid-template-columns: 15px minmax(0, 1fr);
+    column-gap: 2px;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+
+    img {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .pvp_enemy_state {
+    grid-area: 1 / 5 / 4 / 6;
+
+    img {
+      display: block;
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  /* Fleet of one opponent */
+
+  .pvpFleet {
+    display: grid;
+    grid-template-rows: auto 18px minmax(0, 1fr) 20px;
+    gap: 3px;
+    height: 100%;
+  }
+
+  .l10n,
+  .pvp_admiral_label {
+    font-size: 9.5px;
+    color: var(--theme-text-muted);
+  }
+
+  .pvp_admiral {
+    display: grid;
+    grid-template: 15px 16px 20px 13px / repeat(3, minmax(0, 1fr));
+    column-gap: 6px;
+    row-gap: 1px;
+    align-items: center;
+  }
+
+  .pvp_admiral_name,
+  .pvp_admiral_level {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    min-width: 0;
+
+    .value {
+      font-weight: 700;
+      color: var(--theme-text-strong);
+    }
+  }
+
+  .pvp_admiral_name {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  .pvp_admiral_level {
+    grid-area: 1 / 3;
+    justify-content: flex-end;
+  }
+
+  .pvp_admiral_rank {
+    grid-area: 2 / 1;
+  }
+
+  .pvp_admiral_exp {
+    grid-area: 2 / 2;
+  }
+
+  .pvp_admiral_comment {
+    grid-area: 2 / 3;
+    padding: 0 5px;
+    border-radius: 3px;
+    background: var(--theme-base);
+  }
+
+  :is(.pvp_admiral_rank, .pvp_admiral_exp, .pvp_admiral_comment) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 10.5px;
+    line-height: 16px;
+  }
+
+  .pvp_admiral_label {
+    grid-row: 3;
+    align-self: end;
+    white-space: normal;
+    line-height: 10px;
+  }
+
+  :is(.pvp_admiral_ships, .pvp_admiral_gears, .pvp_admiral_furniture) {
+    grid-row: 4;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 13px;
+  }
+
+  .pvp_admiral_ships {
+    grid-column: 1;
+  }
+
+  .pvp_admiral_gears {
+    grid-column: 2;
+  }
+
+  .pvp_admiral_furniture {
+    grid-column: 3;
+  }
+
+  .pvp_fleet_name {
+    padding: 0 6px;
+    border-radius: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 700;
+    line-height: 18px;
+    color: var(--theme-text-strong);
+    background: var(--theme-raised);
+  }
+
+  .pvp_fleet_list {
+    display: grid;
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    min-height: 0;
+  }
+
+  .pvpFleetShip,
+  .pvp_fleet_ship_texts {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .pvpFleetShip {
+    padding: 0 6px 0 2px;
+    border-radius: 4px;
+    font-size: 11px;
+    background: var(--theme-base);
+  }
+
+  .pvp_fleet_ship_texts {
+    flex: 1;
+  }
+
+  .pvp_fleet_ship_icon img {
+    display: block;
+    width: 20px;
+    height: 18px;
+    border-radius: 3px;
+    object-fit: cover;
+  }
+
+  .pvp_fleet_ship_name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    color: var(--theme-text-strong);
+  }
+
+  .pvp_fleet_ship_level {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+
+  .pvp_fleet_ship_star {
+    color: var(--theme-yellow);
+  }
+
+  .pvp_prediction {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: var(--theme-base);
+    }
+
+    .l10n {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .value {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    img {
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      background: var(--theme-icon-box);
+    }
+  }
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: EXPEDITION RESULT */
+
+.module.activity .activity_expedition {
+  grid-template: 32px 16px 16px 22px 28px minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  .expres_img {
+    grid-area: 1 / 1 / 2 / 3;
+    text-align: center;
+  }
+
+  .expres_status {
+    grid-area: 3 / 1 / 4 / 3;
+    text-align: center;
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 700;
+
+    &.exp_status0,
+    &.exp_status1 {
+      color: var(--theme-red);
+    }
+
+    &.exp_status2 {
+      color: var(--theme-green);
+    }
+
+    &.exp_status3 {
+      color: var(--theme-yellow);
+    }
+  }
+
+  .expres_num {
+    grid-area: 2 / 1 / 3 / 3;
+    text-align: center;
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  :is(.expres_num, .expres_status) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .expres_resos {
+    grid-area: 4 / 1 / 5 / 3;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .expres_items,
+  .expres_hqexp {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 6px;
+    border-radius: 4px;
+    /* One size for the labels and the values, so they stand on the same line */
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--theme-base);
+  }
+
+  .expres_get,
+  .expres_hqexp_lbl {
+    font-weight: 400;
+    color: var(--theme-text-muted);
+  }
+
+  .expres_item {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+
+    img {
+      display: block;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .expres_ships {
+    grid-area: 6 / 1 / 7 / 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 44px;
+    gap: 4px;
+  }
+
+  .expres_ship {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 3px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    background: var(--theme-base);
+
+    img {
+      display: block;
+      width: 28px;
+      height: 38px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+  }
+
+  .expres_ship_exp {
+    min-width: 0;
+    white-space: normal;
+    line-height: 13px;
+
+    .value {
+      font-weight: 700;
+      color: var(--theme-text-strong);
+    }
+  }
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: CRAFTING */
+
+.module.activity .activity_crafting {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 5px;
+  cursor: pointer;
+
+  .equipItems {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .equipItem {
+    flex: none;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    column-gap: 7px;
+    align-items: center;
+    padding: 5px 7px;
+    border-radius: 4px;
+    background: var(--theme-base);
+  }
+
+  .equipIcon {
+    grid-row: 1 / 3;
+
+    img {
+      display: block;
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  .equipName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .equipNote {
+    grid-column: 2;
+    font-size: 10.5px;
+    color: var(--theme-text-muted);
+  }
+
+  .equipStats {
+    grid-column: 1 / 3;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .equipStat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+
+    img {
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .equipResources {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .equipResource {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+    background: var(--theme-base);
+
+    /* The template has steel before ammo */
+    &:nth-child(2) {
+      order: 1;
+    }
+
+    &:nth-child(4) {
+      order: 2;
+    }
+
+    img {
+      display: block;
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .equipFooter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 4px;
+    font-weight: 700;
+    background: var(--theme-base);
+
+    img {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .multiCount {
+    margin-right: 8px;
+    color: var(--theme-text-strong);
+  }
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: MODERNIZATION */
+
+/* The 7 stats share the height between the ship and the note */
+.module.activity .activity_modernization {
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  .mod_ship {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    border-radius: 4px;
+    background: var(--theme-base);
+
+    img {
+      display: block;
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+  }
+
+  .mod_ship_details {
+    min-width: 0;
+  }
+
+  .mod_ship_name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .mod_ship_level {
+    font-size: 11px;
+    color: var(--theme-text-muted);
+  }
+
+  .mod_result_stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(0, 27px);
+    gap: 3px;
+  }
+
+  .mod_result_stat {
+    display: grid;
+    grid-template-columns: 22px 38px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 7px;
+    padding: 0 8px;
+    border-radius: 4px;
+    background: var(--theme-base);
+
+    img {
+      display: block;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .mod_result_old {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .mod_result_plus {
+    font-weight: 700;
+    color: var(--theme-green);
+  }
+
+  .mod_result_left {
+    color: var(--theme-text-muted);
+  }
+
+  .mod_result_note {
+    text-align: center;
+    white-space: normal;
+    font-size: 10.5px;
+    color: var(--theme-text-muted);
+  }
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: GEAR EFFECTS */
+
+.module.activity .activity_gunfit {
+  grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 4px;
+  cursor: pointer;
+
+  .fit_profile {
+    flex: none;
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 7px;
+    padding: 2px 6px 2px 3px;
+    border-radius: 4px;
+    white-space: nowrap;
+    background: var(--theme-base);
+  }
+
+  .fit_profile_pic img {
+    display: block;
+    width: 30px;
+    height: 26px;
+    border-radius: 4px;
+    object-fit: contain;
+  }
+
+  .fit_ship_pic img {
+    object-fit: cover;
+  }
+
+  .fit_profile_name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .fit_profile_level {
+    font-size: 11px;
+    color: var(--theme-text-muted);
+
+    img {
+      width: 11px;
+      height: 11px;
+    }
+  }
+
+  .fit_gear_level {
+    align-items: center;
+    color: var(--theme-blue);
+  }
+
+  .fit-values {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+    overflow: hidden auto;
+  }
+
+  .fit_value,
+  .oasw,
+  .aaciPattern,
+  .equipInfo,
+  .statsBox,
+  .landingInfo {
+    border-radius: 4px;
+    background: var(--theme-base);
+  }
+
+  .fit_value {
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2px 8px;
+    padding: 3px 7px;
+  }
+
+  /* The label has its own line */
+  .fit_current {
+    display: contents;
+  }
+
+  .fit_label {
+    flex: 0 0 100%;
+  }
+
+  .fit_current_value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  :is(.fit_day, .fit_night, .fit_unknown) {
+    align-items: center;
+    gap: 3px;
+    font-weight: 700;
+  }
+
+  .fit_bonus {
+    color: var(--theme-green);
+  }
+
+  .fit_penalty {
+    color: var(--theme-red);
+  }
+
+  /* These two images are dark */
+  :is(.fit_day, .fit_night, .dayPower, .nightPower, .modifiers) img {
+    width: 16px;
+    height: 16px;
+    filter: brightness(0) invert(0.75);
+  }
+
+  .fit_label,
+  .fit_total,
+  .oasw_message {
+    font-size: 10.5px;
+    color: var(--theme-text-muted);
+  }
+
+  .fit_total .value {
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .oasw {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 8px;
+    padding: 3px 7px;
+  }
+
+  .oasw_power {
+    font-weight: 700;
+    color: var(--theme-green);
+  }
+
+  .aaciList,
+  .landingList {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  .aaciPattern {
+    display: grid;
+    grid-template-columns: 20px 24px minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 6px;
+    height: 25px;
+    padding: 0 7px;
+    font-size: 11px;
+
+    &.triggerable {
+      background: var(--theme-raised);
+      box-shadow: inset 2px 0 var(--theme-green);
+    }
+  }
+
+  .apiId {
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .shipIcon img {
+    display: block;
+    width: 23px;
+    height: 23px;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+
+  .equipIcons {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+
+    img {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .equip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .equipInfo,
+  .statsBox {
+    min-height: 24px;
+    padding: 2px 7px;
+  }
+
+  .statsBox {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 10px;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 700;
+    }
+
+    img {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .landing {
+    flex: none;
+  }
+
+  .landingList {
+    flex: 1;
+  }
+
+  .landingInfo {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+    height: 25px;
+    padding: 0 7px;
+  }
+
+  .power {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+  }
+}
+
+/* #endregion */
+
+/* #region ACTIVITY: REMODEL */
+
+.module.activity .activity_remodel {
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .remodel_header {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 2px 4px 2px 7px;
+    border-radius: 4px;
+    background: var(--theme-base);
+
+    .recipe_title span {
+      color: var(--theme-blue);
+    }
+  }
+
+  :is(.recipe_title, .result_title) {
+    min-width: 0;
+    overflow: hidden;
+    line-height: 14px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .result_title {
+    color: var(--theme-green);
+
+    &.failure {
+      color: var(--theme-red);
+    }
+  }
+
+  .assistant_ship img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+
+  :is(.remodel_slotlist, .remodel_scrollable) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+    overflow: hidden auto;
+  }
+
+  .remodelSlotItem {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    background: var(--theme-base);
+
+    &.sptype1 {
+      box-shadow: inset 0 0 0 1px var(--theme-green-dark);
+    }
+
+    &.sptype2 {
+      box-shadow: inset 0 0 0 1px var(--theme-yellow);
+    }
+  }
+
+  .remodel_slot_itemon {
+    flex: 0 0 34px;
+
+    img {
+      display: block;
+      width: 34px;
+      height: 42px;
+    }
+  }
+
+  .remodel_slot_desc {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .remodel_slot_imgname {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .remodel_slot_icon img {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+
+  .remodel_slot_name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .remodel_slot_star {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--theme-blue);
+
+    img {
+      width: 11px;
+      height: 11px;
+    }
+  }
+
+  .remodel_slot_success {
+    font-size: 10.5px;
+    color: var(--theme-green);
+  }
+
+  /* 4 resources, then the 2 kits in the second line */
+  .remodel_slot_reqs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px 7px;
+    font-size: 10.5px;
+
+    img {
+      width: 12px;
+      height: 12px;
+      margin-right: 2px;
+      vertical-align: -2px;
+    }
+
+    .req {
+      font-weight: 700;
+      color: var(--theme-text-strong);
+    }
+
+    .certain {
+      margin-left: 2px;
+      color: var(--theme-text-muted);
+    }
+  }
+
+  .remodel-req-separator {
+    flex: 0 0 100%;
+  }
+
+  :is(.consume_title, .remodel_upgrade_title) {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--theme-text-muted);
+  }
+
+  .remodel_consumptions,
+  .remodel_consume_items {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  .remodel_consume_item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    background: var(--theme-base);
+  }
+
+  .remodel_consume_amount {
+    font-weight: 700;
+  }
+
+  .remodel_owned_items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .owned_item {
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    background: var(--theme-raised);
+
+    img {
+      width: 13px;
+      height: 13px;
+      vertical-align: -2px;
+    }
+
+    .value {
+      margin-left: 4px;
+      font-weight: 700;
+
+      &.red {
+        color: var(--theme-red);
+      }
+    }
+  }
+
+  .remodel_footer {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    margin-top: auto;
+
+    > div {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      height: 22px;
+      border-radius: 4px;
+      font-weight: 700;
+      background: var(--theme-base);
+    }
+
+    img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+/* #endregion */
+
+/* #region QUESTS */
+
+.wrapper .quest {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 18px;
+  padding: 0 5px 0 1px;
+  font-size: 11px;
+  white-space: nowrap;
+
+  /* The quest color, then the period of the quest */
+  .quest_color {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    border-right: 2px solid transparent;
+    position: relative;
+    overflow: visible;
+    font-size: 0;
+
+    /* A larger area for the click */
+    &.hover::before {
+      content: "";
+      position: absolute;
+      inset: -2px -5px -2px -4px;
+    }
+
+    &.label_daily {
+      border-right-color: var(--theme-quest-daily);
+    }
+
+    &.label_weekly {
+      border-right-color: var(--theme-quest-weekly);
+    }
+
+    &.label_monthly {
+      border-right-color: var(--theme-quest-monthly);
+    }
+
+    &.label_quarterly {
+      border-right-color: var(--theme-quest-quarterly);
+    }
+
+    &.label_yearly {
+      border-right-color: var(--theme-quest-yearly);
+    }
+
+    &.label_other {
+      border-right-color: var(--theme-quest-other);
+    }
+  }
+
+  .quest_text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.module.quests {
+  /* The smallest height for 8 quests, then it fills the column */
+  flex: 1 1 122px;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 3px;
+  overflow: hidden;
+
+  .quest {
+    flex: 0 1 18px;
+    min-height: 14px;
+    border-radius: 3px;
+
+    &.complete {
+      background: var(--theme-quest-completed);
+    }
+
+    &.untracked .quest_track {
+      display: none;
+    }
+
+    &.percent50 .quest_track {
+      color: var(--theme-yellow);
+    }
+
+    &.percent80 .quest_track {
+      color: var(--theme-green);
+    }
+
+    &.complete .quest_track {
+      color: var(--theme-text-strong);
+    }
+  }
+
+  .quest_track {
+    flex: none;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 700;
+    color: var(--theme-quest-text);
+  }
+}
+
+/* #endregion */
+
+/* #region CONTROLS */
+
+.module.controls {
+  flex: 0 0 36px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 5px;
+
+  .control {
+    flex: none;
+    display: grid;
+    place-items: center;
+    height: 28px;
+    border-radius: 5px;
+    background: var(--theme-raised);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--theme-text);
+
+    &.hover:hover {
+      background: var(--theme-hover);
+    }
+
+    img {
+      display: block;
+      height: 18px;
+    }
+  }
+
+  :is(.fleet_num, .fleet_rengo, .fleet_lbas) {
+    min-width: 32px;
+    padding: 0 6px;
+
+    &.preSortieCheck {
+      box-shadow: inset 0 0 0 2px var(--theme-orange);
+    }
+
+    &.onExped {
+      box-shadow: inset 0 0 0 2px var(--theme-accent);
+    }
+
+    &.badMorale {
+      box-shadow: inset 0 0 0 2px var(--theme-orange);
+    }
+
+    &.needsSupply {
+      box-shadow: inset 0 0 0 2px var(--theme-red);
+    }
+
+    &.hasTaiha {
+      background: var(--theme-danger);
+      color: #fff;
+    }
+
+    &.active,
+    &.active:hover {
+      background: var(--theme-accent);
+      color: #fff;
+    }
+  }
+
+  .control_menu_row {
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .control_btn {
+    width: 30px;
+
+    img {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .btn_mute.alert_playing,
+  .btn_mute.alert_playing:hover {
+    background: var(--theme-danger);
+  }
+
+  .btn_more {
+    font-size: 16px;
+  }
+
+  .control_group.open .btn_more {
+    background: var(--theme-hover);
+  }
+
+  .control_menu {
+    gap: 4px;
+    padding: 5px;
+    border-radius: 6px;
+    background: var(--theme-box);
+    box-shadow: 0 0 0 1px var(--theme-base), 0 4px 14px #000;
+
+    .control_btn:hover {
+      background: var(--theme-accent);
+      color: #fff;
+    }
+
+    .btn_ss_panel img {
+      width: 15px;
+      height: 15px;
+    }
+  }
+}
+
+/* #endregion */
+
+/* #region SUMMARY */
+
+.module.summary {
+  flex: 0 0 24px;
+  display: grid;
+  /* Fixed columns in the proportions of Natsuiro: the icons do not move when a value changes */
+  grid-template-columns: minmax(0, 61fr) minmax(0, 65fr) minmax(0, 89fr) minmax(0, 54fr) minmax(0, 70fr);
+  align-items: center;
+  padding: 0 6px 0 16px;
+
+  &.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .summary_box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--theme-text-strong);
+  }
+
+  .summary_icon img {
+    display: block;
+    width: 17px;
+    height: 17px;
+  }
+
+  .summary_text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .summary_sub {
+    order: 1;
+    padding: 0 3px;
+    border-radius: 3px;
+    background: var(--theme-raised);
+    font-size: 9px;
+    line-height: 12px;
+    color: var(--theme-text-muted);
+  }
+}
+
+/* #endregion */
+
+/* #region SHIPS */
+
+.wrapper > .module.fleet {
+  flex: 1 1 0;
+  border-radius: 0;
+  background: none;
+  overflow: hidden;
+  container: fleet / size;
+}
+
+.module.fleet {
+  .shiplist {
+    display: grid;
+    gap: 4px;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .shiplist_single {
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+
+    &:has(.seven) {
+      grid-template-rows: repeat(7, minmax(0, 1fr));
+    }
+  }
+
+  .shiplist_combined {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shiplist_combined_fleet {
+    display: grid;
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    min-height: 0;
+  }
+}
+
+.module.fleet .lship {
+  /* Color of the HP state, for the left edge */
+  --state: var(--theme-hp-green);
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--theme-box);
+  box-shadow: inset 3px 0 var(--state);
+
+  /* The boxes of the template are only groups here */
+  :is(.lship-image, .lship-details, .ship_img, .ship_gears) {
+    display: contents;
+  }
+
+  &:has(.hp_shouha) {
+    --state: var(--theme-hp-yellow);
+  }
+
+  &:has(.hp_chuuha) {
+    --state: var(--theme-hp-orange);
+  }
+
+  &:has(.hp_taiha) {
+    --state: var(--theme-hp-red);
+    background: var(--theme-ship-taiha);
+  }
+
+  &:has(.hp_repairing) {
+    --state: var(--theme-hp-blue);
+  }
+
+  &:has(.hp_fcf) {
+    --state: var(--theme-hp-gray);
+    opacity: 0.6;
+  }
+
+  &.akashiMark {
+    background: var(--theme-ship-akashi);
+  }
+
+  &.nosakiMark {
+    background: var(--theme-ship-nosaki);
+  }
+
+  &.hp_repairing {
+    background: var(--theme-ship-repairing);
+  }
+
+  /* 65 % of the accent color on the box color */
+  &.special_cutin {
+    background: var(--theme-ship-special);
+  }
+
+  &.sSalt {
+    filter: blur(1.5px);
+  }
+
+  &.sWife .ship_name {
+    color: var(--theme-ship-married);
+  }
+
+  &.ship-stamp::after {
+    content: attr(title);
+    position: absolute;
+    inset: 20% 30%;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--theme-red);
+    border-radius: 4px;
+    background: rgb(122 34 38 / 85%);
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    transform: rotate(-3deg);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .ship_no_lock {
+    display: none;
+  }
+
+  &.sLock .ship_no_lock {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    text-align: center;
+    background: var(--theme-danger);
+    color: #fff;
+    z-index: 6;
+    animation: yozora-blink 0.5s steps(5, start) infinite;
+  }
+
+  /* Picture and marks */
+
+  .ship_img > img {
+    grid-area: image;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 0;
+    border-radius: 5px;
+    object-fit: cover;
+    background: var(--theme-base);
+  }
+
+  .mvp_icon,
+  .ribbon,
+  .locktag {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .mvp_icon {
+    top: 0;
+    left: 4px;
+    /* Above the ribbon */
+    z-index: 2;
+
+    img {
+      display: block;
+      width: 20px;
+      height: 15px;
+    }
+  }
+
+  .ribbon {
+    grid-area: image;
+    top: -1px;
+    left: 3px;
+    opacity: 0.85;
+    transform: rotate(34deg);
+
+    img {
+      display: block;
+      width: 12px;
+      height: 38px;
+    }
+
+    &.r-1 img {
+      content: url("/assets/img/client/ribbons/1.png");
+      filter: drop-shadow(0 0 2px rgb(255 243 140));
+    }
+
+    &.r-2 img {
+      content: url("/assets/img/client/ribbons/2.png");
+      filter: drop-shadow(0 0 2px rgb(255 87 112));
+    }
+  }
+
+  .locktag {
+    grid-area: image;
+    top: -2px;
+    right: -3px;
+    min-width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 14px;
+    color: #fff;
+    text-shadow: 0 0 2px #000, 0 0 2px #000;
+  }
+
+  /* Name, level and HP */
+
+  .ship_name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    color: var(--theme-text-strong);
+  }
+
+  .ship_type,
+  .ship_level {
+    font-size: 10px;
+    color: var(--theme-text-muted);
+  }
+
+  .ship_level .goaled {
+    color: var(--theme-green);
+  }
+
+  .ship_hp_text {
+    text-align: right;
+    font-size: 11px;
+  }
+
+  .ship_hp_cur {
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .ship_hp_max {
+    margin-left: -3px;
+    color: var(--theme-text-muted);
+  }
+
+  .ship_hp_box {
+    height: 11px;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+    background: var(--theme-dark);
+    container-type: inline-size;
+
+    /* Limits of the damage states: a dark and a light line at 25, 50 and 75 % */
+    &::after {
+      --line: linear-gradient(90deg, rgb(0 0 0 / 75%) 50%, rgb(255 255 255 / 60%) 50%);
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        var(--line) calc(25cqw - 1px) 0 / 2px 100% no-repeat,
+        var(--line) calc(50cqw - 1px) 0 / 2px 100% no-repeat,
+        var(--line) calc(75cqw - 1px) 0 / 2px 100% no-repeat;
+      pointer-events: none;
+    }
+  }
+
+  /* No position: the loss text is in the middle of the box, not of the bar */
+  .ship_hp_bar {
+    height: 100%;
+    border-radius: 3px;
+
+    &.hp_sunk {
+      background: var(--theme-hover);
+    }
+  }
+
+  .ship_hp_prediction {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 3px;
+  }
+
+  :is(.ship_hp_bar:not(.hp_sunk), .ship_hp_prediction) {
+    &.hp_normal {
+      background: var(--theme-hp-green);
+    }
+
+    &.hp_shouha {
+      background: var(--theme-hp-yellow);
+    }
+
+    &.hp_chuuha {
+      background: var(--theme-hp-orange);
+    }
+
+    &.hp_taiha {
+      background: var(--theme-hp-red);
+    }
+
+    &.hp_repairing {
+      background: var(--theme-hp-blue);
+    }
+
+    &.hp_fcf {
+      background: var(--theme-hp-gray);
+    }
+  }
+
+  .ship_hp_pred_value {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 11px;
+    color: #fff;
+    text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 2px #000;
+    pointer-events: none;
+  }
+
+  /* Covers the 50 % line behind the number */
+  .ship_hp_diff {
+    display: inline-block;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: rgb(17 18 20 / 80%);
+  }
+
+  /* Akashi repair, on hover */
+  .ship_repair_data {
+    display: none;
+    position: absolute;
+    inset: 0;
+    justify-content: space-around;
+    font-size: 10px;
+    line-height: 11px;
+    background: var(--theme-base);
+    z-index: 1;
+  }
+
+  &:hover .ship_repair_data {
+    display: flex;
+  }
+
+  .ship_repair_tick {
+    color: var(--theme-green);
+
+    &::before {
+      content: "+" attr(data-tick);
+    }
+  }
+
+  /* Morale */
+
+  .ship_morale {
+    border-radius: 4px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 17px;
+    color: var(--theme-base);
+
+    /* The glow of Murasaki: from 53, 58 and 71 */
+    &.glowing {
+      box-shadow: 0 0 10px 1px var(--theme-morale-sparkle);
+    }
+
+    &.strong {
+      box-shadow: 0 0 10px 2px var(--theme-morale-strong);
+    }
+
+    &.strongplus {
+      box-shadow: 0 0 10px 3px var(--theme-morale-strongplus);
+    }
+
+    &.morale_normal {
+      color: var(--theme-text);
+    }
+
+    &.morale_red {
+      color: #fff;
+    }
+  }
+
+  .ship_exp_label,
+  .ship_exp_next {
+    font-size: 10px;
+    color: var(--theme-text-muted);
+  }
+
+  .ship_exp_label {
+    position: relative;
+  }
+
+  .expNotice {
+    position: absolute;
+    top: -14px;
+    left: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--theme-yellow);
+    text-shadow: 0 0 4px #000, 0 0 4px #000;
+    z-index: 2;
+  }
+
+  .ship_exp_box {
+    position: absolute;
+    left: 3px;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+  }
+
+  .ship_exp_bar {
+    height: 100%;
+    box-shadow: none;
+    /* As in Natsuiro and Murasaki */
+    background: var(--theme-bar-exp);
+  }
+
+  /* Gear: 5 columns, and the last one for the ex-slot */
+
+  .ship_gear,
+  .ex_item {
+    align-self: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    position: relative;
+    background: var(--theme-base);
+  }
+
+  .ship_gear {
+    visibility: hidden;
+
+    &:is(.equipped, .empty, .is_open) {
+      visibility: visible;
+    }
+
+    /* Opened, but the gear list does not have it yet */
+    &:not(.equipped, .empty):has(.ship_gear_icon) {
+      visibility: visible;
+    }
+  }
+
+  .ex_item {
+    grid-area: ex;
+    background: var(--theme-raised);
+  }
+
+  :is(.ship_gear_icon, .gear_icon) {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    box-shadow: none;
+
+    img {
+      width: 21px;
+      height: 21px;
+    }
+  }
+
+  .goddess {
+    box-shadow: 0 0 0 1px var(--theme-yellow);
+  }
+
+  .item_being_used {
+    background: rgb(240 178 50 / 45%);
+  }
+
+  :is(.ship_gear_star, .gear_star) {
+    position: absolute;
+    top: -2px;
+    left: 1px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 11px;
+    color: var(--theme-blue);
+    text-shadow: 0 0 2px #000, 0 0 2px #000;
+    z-index: 1;
+  }
+
+  .ship_gear_ace {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    img {
+      display: block;
+      width: 10px;
+      height: 10px;
+    }
+  }
+
+  .ship_gear_slot {
+    position: absolute;
+    right: 1px;
+    bottom: -1px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 11px;
+    color: #fff;
+    text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 2px #000;
+
+    &.expand {
+      color: #7fd3ff;
+    }
+
+    &.shouha {
+      color: var(--theme-hp-yellow);
+    }
+
+    &.chuuha {
+      color: var(--theme-hp-orange);
+    }
+
+    &:is(.taiha, .empty) {
+      color: #ff7478;
+    }
+  }
+
+  /* Fuel and ammo */
+
+  .ship_supply {
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+    background: var(--theme-dark);
+  }
+
+  .ship_supply_bar {
+    height: 100%;
+    background: var(--theme-bar-fuel);
+  }
+
+  .ship_ammo .ship_supply_bar {
+    background: var(--theme-bar-ammo);
+  }
+
+  .ship_supply_text {
+    position: absolute;
+    inset: 0;
+    padding-right: 5px;
+    background: url("/assets/img/client/fuel.png") 3px center / 12px no-repeat;
+    text-align: right;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 2px #000, 0 0 2px #000;
+  }
+
+  .ship_ammo .ship_supply_text {
+    background-image: url("/assets/img/client/ammo.png");
+  }
+}
+
+/* One ship of a single fleet */
+.module.fleet .shiplist_single .lship {
+  grid-template:
+    "image col1 col2 g1 g2 g3 g4 g5 ex supply" minmax(0, 1fr)
+    / 46px minmax(0, 1fr) 46px 26px 26px 26px 26px 26px 26px 56px;
+  column-gap: 4px;
+  align-items: center;
+  padding: 3px 5px 3px 7px;
+
+  .ship_img > img {
+    max-height: 46px;
+  }
+
+  .locktag {
+    top: 1px;
+    right: auto;
+    left: 33px;
+  }
+
+  .ship_col1 {
+    grid-area: col1;
+    display: grid;
+    grid-template: 15px 13px 14px / auto minmax(0, 1fr) 42px;
+    align-items: center;
+    column-gap: 4px;
+    margin-right: 6px;
+  }
+
+  .ship_name {
+    grid-column: 1 / -1;
+    font-size: 12.5px;
+    line-height: 15px;
+  }
+
+  .ship_level {
+    grid-column: 2 / -1;
+  }
+
+  .ship_hp_box {
+    grid-area: 3 / 1 / 4 / 3;
+  }
+
+  .ship_hp_text {
+    grid-area: 3 / 3;
+  }
+
+  .ship_col2 {
+    grid-area: col2;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    /* The glow of the morale does not reach the number below */
+    gap: 7px 0;
+  }
+
+  .ship_morale {
+    grid-column: 1 / -1;
+  }
+
+  /* Without its text: the box is only for the notice of the level goal */
+  .ship_exp_label {
+    font-size: 0;
+  }
+
+  .ship_exp_next {
+    /* A larger area for the tooltip, the number does not move */
+    margin: -7px 0 -8px;
+    padding: 7px 0 8px;
+    font-size: 9px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right;
+  }
+
+  .ship_supplies {
+    grid-area: supply;
+    display: grid;
+    gap: 3px;
+    padding-left: 4px;
+  }
+
+  .ship_supply {
+    height: 17px;
+    line-height: 17px;
+  }
+}
+
+/* One ship of a combined fleet */
+.module.fleet .shiplist_combined .lship {
+  grid-template:
+    "image name name name name name type morale" 15px
+    "image hp hp hp hp hp hptext hptext" 13px
+    "supply g1 g2 g3 g4 g5 ex ex" minmax(0, 1fr)
+    / 46px 24px 24px 24px 24px 24px minmax(0, 1fr) 30px;
+  gap: 1px 3px;
+  padding: 3px 5px 2px 7px;
+
+  .ship_col1,
+  .ship_col2 {
+    display: contents;
+  }
+
+  .ship_level,
+  .ship_exp_label,
+  .ship_exp_next {
+    display: none;
+  }
+
+  .ship_type {
+    grid-area: type;
+    margin-right: 4px;
+    text-align: right;
+    line-height: 15px;
+  }
+
+  .ship_img > img {
+    height: 29px;
+    object-position: center 20%;
+  }
+
+  .locktag {
+    top: 1px;
+    right: auto;
+    left: 33px;
+  }
+
+  .ribbon img {
+    height: 29px;
+  }
+
+  .ship_name {
+    grid-area: name;
+    line-height: 15px;
+  }
+
+  .ship_hp_box {
+    grid-area: hp;
+    align-self: center;
+    /* Into the free part of the text column: 3-digit HP needs only 41px */
+    margin-right: -19px;
+  }
+
+  .ship_hp_text {
+    grid-area: hptext;
+    line-height: 13px;
+    /* Above the glow of the morale */
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Lower than its row and with a smaller glow, because the HP text is directly below */
+  .ship_morale {
+    grid-area: morale;
+    align-self: start;
+    line-height: 13px;
+
+    &.glowing {
+      box-shadow: 0 0 5px 1px var(--theme-morale-sparkle);
+    }
+
+    &.strong {
+      box-shadow: 0 0 5px 1px var(--theme-morale-strong);
+    }
+
+    &.strongplus {
+      box-shadow: 0 0 6px 1px var(--theme-morale-strongplus);
+    }
+  }
+
+  .ship_gear,
+  .ex_item {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Directly after the 5th slot */
+  .ex_item {
+    justify-self: start;
+  }
+
+  .ship_supplies {
+    grid-area: supply;
+    /* The box fills the cell, so the tooltip does not need a hover on the thin bars */
+    display: grid;
+    align-content: center;
+    gap: 3px;
+  }
+
+  .ship_supply {
+    height: 5px;
+  }
+
+  .ship_supply_text {
+    display: none;
+  }
+
+  /* 366px is the height in the full panel */
+  @container fleet (height < 365px) {
+    grid-template-rows: 15px 12px minmax(0, 1fr);
+    row-gap: 0;
+    padding-block: 1px 0;
+
+    .ship_img > img {
+      height: 27px;
+    }
+
+    /* Above the exp bar */
+    .ship_gear_slot {
+      translate: 0 -2px;
+    }
+  }
+}
+
+.module.fleet .lship {
+  .ship_gear_1 {
+    grid-area: g1;
+  }
+
+  .ship_gear_2 {
+    grid-area: g2;
+  }
+
+  .ship_gear_3 {
+    grid-area: g3;
+  }
+
+  .ship_gear_4 {
+    grid-area: g4;
+  }
+
+  .ship_gear_5 {
+    grid-area: g5;
+  }
+}
+
+/* #endregion */
+
+/* #region LAND BASES */
+
+.module.fleet .airbase_list {
+  /* 6 bases fit, more bases scroll */
+  grid-auto-rows: calc((100% - 5 * 4px) / 6);
+  overflow-y: auto;
+
+  .airbase {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 4px;
+    min-height: 0;
+    padding: 4px;
+    border-radius: 6px;
+    background: var(--theme-box);
+    white-space: nowrap;
+  }
+
+  .airbase_infos {
+    display: grid;
+    grid-template: 18px minmax(0, 1fr) / auto minmax(0, 1fr) auto;
+    column-gap: 5px;
+    align-items: center;
+    padding-left: 4px;
+    cursor: pointer;
+  }
+
+  .base_map {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .base_name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .base_action {
+    grid-area: 1 / 3;
+    padding: 0 5px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 15px;
+    background: var(--theme-accent);
+    color: #fff;
+
+    &[data-action="Sortie"] {
+      background: var(--theme-red);
+    }
+
+    &[data-action="Retreat"] {
+      background: var(--theme-orange);
+    }
+
+    &[data-action="Rest"] {
+      background: var(--theme-green);
+    }
+
+    &[data-action="Waiting"] {
+      background: var(--theme-hover);
+    }
+  }
+
+  .base_stats {
+    grid-area: 2 / 1 / 3 / 4;
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    row-gap: 1px;
+  }
+
+  .base_stat {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .base_stat_icon img {
+    display: block;
+    width: 13px;
+    height: 13px;
+  }
+
+  .base_stat_value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .base_planes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    min-height: 0;
+  }
+
+  /* Each value has its own column, so an empty one keeps its place.
+     The columns between them share the free width. */
+  .airbase_plane {
+    display: grid;
+    grid-template: 20px 13px minmax(0, 1fr) / 20px minmax(0, 1fr) 10px minmax(0, 1fr) 10px minmax(0, 1fr) 15px;
+    align-items: center;
+    min-width: 0;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: var(--theme-base);
+
+    &.moving {
+      opacity: 0.5;
+    }
+  }
+
+  .base_plane_img {
+    display: none;
+  }
+
+  .base_plane_icon {
+    grid-area: 1 / 1 / 2 / 4;
+    display: grid;
+    grid-template-columns: 20px 10px;
+    justify-content: space-between;
+    align-items: center;
+
+    img {
+      grid-area: 1 / 1;
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .base_plane_star {
+    grid-area: 1 / 2;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--theme-blue);
+  }
+
+  .base_plane_chevs {
+    grid-area: 1 / 5;
+
+    img {
+      display: block;
+      width: 18px;
+      height: 14px;
+      /* The image has empty sides */
+      margin-left: -4px;
+    }
+  }
+
+  .base_plane_cond {
+    grid-area: 1 / 7;
+
+    img {
+      display: block;
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .base_plane_name {
+    grid-area: 2 / 1 / 3 / -1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 10px;
+    line-height: 14px;
+  }
+
+  .base_plane_count {
+    grid-area: 3 / 1 / 4 / -1;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--theme-text-strong);
+
+    &.unsupplied {
+      color: var(--theme-yellow);
+    }
+  }
+
+  /* 2 digits wide, so the counts align at the "/" */
+  .base_plane_count_now {
+    display: inline-block;
+    min-width: 2ch;
+    text-align: right;
+  }
+
+  /* After a click on a base: the full plane name in the place of the count */
+  &.long_name {
+    .base_plane_name {
+      grid-row: 2 / 4;
+      align-self: start;
+      white-space: normal;
+      line-height: 12px;
+      max-height: 24px;
+    }
+
+    .base_plane_count {
+      display: none;
+    }
+  }
+}
+
+/* #endregion */
+
+/* #region STATUS */
+
+.wrapper > .module.status {
+  flex: 0 0 34px;
+  display: grid;
+  /* The boxes do not move when a text changes: the 2 timers have a fixed width for "100:00:00",
+     and the other 4 share the rest, by their longest English texts */
+  grid-template-columns: repeat(2, minmax(0, 92fr)) repeat(2, minmax(0, 85fr)) repeat(2, 67px);
+  gap: 4px;
+  background: none;
+
+  .status_box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    padding: 0 1px;
+    border-radius: 6px;
+    background: var(--theme-box);
+    box-shadow: inset 0 -2px var(--theme-hover);
+
+    &:has(.good) {
+      box-shadow: inset 0 -2px var(--theme-green);
+    }
+
+    &:has(.slotsWarn) {
+      box-shadow: inset 0 -2px var(--theme-yellow);
+    }
+
+    &:has(.bad) {
+      background: var(--theme-box-red);
+      box-shadow: inset 0 -2px var(--theme-red);
+    }
+  }
+
+  .status_icon img {
+    display: block;
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Order: combined type (or the support power in its place), supply, HP, the others */
+  .status_butai,
+  .status_support {
+    order: -3;
+  }
+
+  .status_supply {
+    order: -2;
+  }
+
+  .status_repair {
+    order: -1;
+  }
+
+  .status_support .status_icon img {
+    filter: brightness(0) invert(0.75);
+  }
+
+  .status_text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--theme-text-strong);
+
+    &.good {
+      color: var(--theme-green);
+    }
+
+    &.slotsWarn {
+      color: var(--theme-yellow);
+    }
+
+    &.bad {
+      color: var(--theme-red);
+    }
+  }
+}
+
+/* #endregion */
+
+/* #region WAITING SCREEN */
+
+.waitingForActions.text {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  width: 300px;
+  max-width: 90%;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 50px;
+  background: var(--theme-box);
+  color: var(--theme-text-strong);
+  transform: translateX(-50%);
+}
+
+/* #endregion */
+
+/* #region MESSAGES */
+
+#critical {
+  box-shadow: inset 0 0 20px rgb(242 63 67 / 60%);
+
+  &.anim2 {
+    box-shadow: inset 0 0 60px rgb(242 63 67 / 85%);
+  }
+}
+
+.modalBox {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  align-items: center;
+  z-index: 102;
+
+  .blackFilter {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 70%);
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 10px;
+    min-width: 260px;
+    max-width: 90vw;
+    padding: 14px;
+    border-radius: 8px;
+    position: relative;
+    background: var(--theme-page);
+    box-shadow: 0 0 0 1px var(--theme-hover), 0 8px 24px #000;
+  }
+
+  .clear {
+    display: none;
+  }
+
+  .image img {
+    display: block;
+    width: 40px;
+    height: 40px;
+  }
+
+  .title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+  }
+
+  .closebtn {
+    align-self: start;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 20px;
+    color: var(--theme-text-muted);
+
+    &:hover {
+      color: var(--theme-red);
+    }
+  }
+
+  .description {
+    grid-column: 1 / -1;
+  }
+
+  a {
+    color: var(--theme-blue);
+  }
+
+  .download {
+    grid-column: 1 / -1;
+    padding: 6px;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 700;
+    background: var(--theme-accent);
+    color: #fff;
+  }
+}
+
+#app .panel_notice {
+  background: var(--theme-accent);
+}
+
+/* #endregion */
+
+/* #region TOOLTIP */
+
+.ui-tooltip {
+  max-width: 500px;
+  padding: 3px 7px;
+  border: 1px solid var(--theme-hover) !important;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 12px;
+  background: var(--theme-dark);
+  color: var(--theme-text);
+  box-shadow: 0 4px 12px #000;
+
+  img {
+    object-fit: cover;
+  }
+
+  /* Dark images; the ship tooltip has its own rule */
+  :is(.stats_icon_img, img[src*="/stats/"]) {
+    filter: brightness(0) invert(0.75);
+  }
+
+  hr {
+    margin: 3px 0;
+    border-color: var(--theme-hover);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .monofont {
+    font-family: Consolas, "Courier New", monospace;
+  }
+
+  .power_capped {
+    color: #f47fff;
+  }
+}
+
+.ui-tooltip .ship_face_tooltip {
+  display: flex;
+  flex-flow: row wrap;
+  width: 252px;
+  height: 314px;
+  padding: 0;
+  gap: 0;
+
+  > div {
+    height: 17px;
+    line-height: 17px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ship_full_name {
+    flex: 0 0 208px;
+    text-overflow: ellipsis;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+
+    .ship_masterId {
+      color: var(--theme-yellow);
+    }
+
+    .ship_yomi {
+      color: var(--theme-text-muted);
+    }
+  }
+
+  .ship_rosterId {
+    flex: 0 0 40px;
+    text-align: right;
+    font-size: 11px;
+    color: var(--theme-yellow);
+  }
+
+  .ship_stype {
+    flex: 0 0 35px;
+  }
+
+  .ship_level {
+    flex: 0 0 42px;
+
+    .l10n {
+      color: var(--theme-text-muted);
+    }
+
+    .married {
+      color: var(--theme-ship-married);
+    }
+
+    .high {
+      color: var(--theme-green);
+    }
+
+    .medium {
+      color: var(--theme-blue);
+    }
+  }
+
+  .ship_exp_next {
+    flex: 0 0 75px;
+    font-size: 11px;
+
+    .l10n {
+      color: var(--theme-text-muted);
+    }
+  }
+
+  .ship_morale {
+    flex: 0 0 32px;
+    font-size: 11px;
+
+    img {
+      width: 13px;
+      height: 13px;
+      margin-right: 1px;
+      vertical-align: text-bottom;
+    }
+  }
+
+  .ship_hp {
+    flex: 0 0 48px;
+    text-align: right;
+  }
+
+  > :is(.ship_stats_col, .ship_stats_row) {
+    display: flex;
+    height: auto;
+  }
+
+  .ship_stats_col {
+    flex: 0 0 126px;
+    flex-flow: row wrap;
+    gap: 2px;
+  }
+
+  .ship_stats_row {
+    flex: 0 0 250px;
+  }
+
+  :is(.stat_icon, .stat_value, .aa_col) {
+    height: 19px;
+    overflow: hidden;
+    white-space: nowrap;
+    line-height: 18px;
+    border: 1px solid var(--theme-dark);
+    background: var(--theme-box);
+  }
+
+  .stat_icon {
+    display: flex;
+    flex: 0 0 52px;
+    align-items: center;
+    gap: 2px;
+
+    img {
+      max-width: 19px;
+      height: 16px;
+      filter: brightness(0) invert(0.75);
+    }
+  }
+
+  .stat_name {
+    font-size: 11px;
+    color: var(--theme-text-muted);
+  }
+
+  .stat_value {
+    flex: 0 0 71px;
+    padding-right: 3px;
+    text-align: right;
+    font-size: 11px;
+
+    span {
+      display: inline;
+    }
+
+    .equip,
+    .mod,
+    .level,
+    .luck,
+    .sp {
+      margin-left: 1px;
+      font-size: 10px;
+    }
+
+    .equip,
+    .mod {
+      color: var(--theme-text-muted);
+    }
+
+    .level {
+      color: #3ec0bf;
+    }
+
+    .luck {
+      color: var(--theme-green);
+    }
+
+    .sp {
+      color: var(--theme-lilac);
+    }
+
+    .oasw,
+    &:is(.SpeedFaster, .SpeedFastest, .RangeChanged) {
+      color: var(--theme-blue);
+    }
+  }
+
+  /* Columns: naked stat, current stat, differences; a long row uses the free space */
+  .stat_value:not(.text_center, .text_left) {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+
+    .current {
+      flex: 0 1 20px;
+      min-width: min-content;
+    }
+
+    .stat_diff {
+      flex: 0 1 19px;
+      min-width: min-content;
+      text-align: left;
+    }
+  }
+
+  .stat_wide {
+    flex: 0 0 249px;
+
+    .slide {
+      animation: slide 3s 1s infinite alternate;
+    }
+  }
+
+  .aa_col {
+    flex: 0 0 49px;
+    padding-right: 3px;
+    text-align: right;
+    font-size: 11px;
+
+    &.bomberSlot img {
+      width: 15px;
+      height: 15px;
+      margin: -5px 0 0 -2px;
+    }
+
+    &:is(.sd_both, .sd_prop, .sd_fixed, .sd_fail) {
+      color: var(--theme-red);
+    }
+  }
+
+  .text_center {
+    text-align: center;
+  }
+
+  .text_left {
+    text-align: left;
+  }
+
+  .text_right {
+    text-align: right;
+  }
+}
+
+/* #endregion */
+
+/* #region ANIMATIONS */
+
+/* Hover, active and state colors. Only colors: with `all`, boxes would also move. */
+.wrapper :is(
+  .activity_tab,
+  .quest,
+  .quest_filter_button,
+  .quest_scrolltop_button,
+  .dropdown_title,
+  .expPlan_world,
+  .expedition_entry,
+  .expedition,
+  .control,
+  .lship,
+  .ship_morale,
+  .status_box,
+  .closebtn
+),
+.wrapper .node_arrow::before {
+  transition: var(--theme-transition) ease-out;
+  transition-property: color, background-color, box-shadow, opacity, filter;
+}
+
+/* A new fleet has new elements, so its bars do not slide from the old ships */
+.wrapper :is(
+  .admiral_lvbar,
+  .nowhp,
+  .curhp,
+  .ship_hp_bar,
+  .ship_hp_prediction,
+  .ship_supply_bar,
+  .ship_exp_bar
+) {
+  transition: var(--theme-transition) ease-out;
+  transition-property: width, background-color;
+}
+
+@keyframes yozora-gauge {
+  to {
+    background: var(--theme-red-dark);
+  }
+}
+
+@keyframes yozora-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* A long text in the ship tooltip */
+@keyframes slide {
+  0%,
+  30% {
+    margin-left: 0;
+  }
+
+  100% {
+    margin-left: var(--maxOverflow, -50px);
+  }
+}
+
+@keyframes glowa10 {
+  from {
+    filter: drop-shadow(0 0 5px rgb(88 101 242 / 60%));
+  }
+
+  to {
+    filter: drop-shadow(0 0 10px rgb(88 101 242 / 100%));
+  }
+}
+
+/* #endregion */
+
+/* #region SCROLLBAR */
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: var(--theme-hover);
+}
+
+.wrapper ::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* #endregion */

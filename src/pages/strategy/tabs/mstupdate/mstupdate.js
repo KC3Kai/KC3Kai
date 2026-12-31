@@ -138,7 +138,7 @@
 						`${self.gameServer.urlPrefix}/kcs2/resources${cardPng}`);
 				} else {
 					$(".gear_cg img", gearBox).attr("src", KC3Meta.itemIcon(gearData.api_type[3]))
-						.error(function(e) {
+						.on("error", function(e) {
 							$(this).unbind("error").attr("src", "/assets/img/ui/empty.png");
 						});
 				}

@@ -1,0 +1,13 @@
+<div class="pvp_admiral">
+  <div class="pvp_admiral_name"><div class="l10n">{{ $t("Name") }}</div><div v-tip="() => $panel.tooltips.textHtml(admiral.name)" class="value jp_fonts">{{ admiral.name }}</div></div>
+  <div class="pvp_admiral_level"><div class="l10n">{{ $t("LevelShort") }}</div><div class="value">{{ admiral.level }}</div></div>
+  <div class="pvp_admiral_rank" :title="admiral.rank">{{ admiral.rank }}</div>
+  <div class="pvp_admiral_exp">{{ admiral.exp }}</div>
+  <div v-tip="() => $panel.tooltips.textHtml(admiral.comment)" class="pvp_admiral_comment border_radius_3 jp_fonts">{{ admiral.comment }}</div>
+  <div class="pvp_admiral_label">{{ $t("ShipGirlsOwned") }}</div>
+  <div class="pvp_admiral_ships">{{ admiral.shipSlots }}</div>
+  <div class="pvp_admiral_label">{{ $t("EquipmentItemCount") }}</div>
+  <div class="pvp_admiral_gears">{{ admiral.gearSlots }}</div>
+  <div class="pvp_admiral_label">{{ $t("FurnitureOwned") }}</div>
+  <div class="pvp_admiral_furniture">{{ admiral.furniture }}</div>
+</div>

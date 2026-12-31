@@ -1,0 +1,104 @@
+@charset "utf-8";
+
+/* All theme variables with the colors of the themes before Yozora. The panel always
+   loads this file first, so a theme file only sets the ones that it changes.
+   The page reads the variables of the HP states, the morale circle and the quest memo.
+   The others change something only in a theme that uses them. Keep the order of yozora.css. */
+
+:root {
+  /* Backgrounds, texts and state colors */
+  --theme-base: #000000;
+  --theme-box: #222222;
+  --theme-page: #333333;
+  --theme-raised: #444444;
+  --theme-hover: #555555;
+  --theme-text: #eeeeee;
+  --theme-text-strong: #ffffff;
+  --theme-text-muted: #aaaaaa;
+  --theme-accent: #ffcc00;
+  --theme-green: #00cc00;
+  --theme-yellow: #ffff00;
+  --theme-orange: #ff9900;
+  --theme-red: #ff0000;
+  --theme-blue: #aaccee;
+
+  /* Shared colors with more than one use */
+  --theme-dark: #000000;
+  --theme-danger: #7d0000;
+  --theme-icon-box: #555555;
+  --theme-box-red: rgba(255, 0, 0, 0.4);
+  --theme-red-dark: #7d0000;
+  --theme-green-dark: #007a00;
+  --theme-lilac: #a69de6;
+
+  /* Ship boxes */
+  --theme-ship-taiha: var(--theme-box-red);
+  --theme-ship-repairing: rgba(100, 255, 100, 0.3);
+  --theme-ship-akashi: rgba(191, 255, 100, 0.15);
+  --theme-ship-nosaki: rgba(225, 116, 0, 0.2);
+  --theme-ship-special: rgba(170, 0, 136, 0.4);
+  --theme-ship-married: #ffbbbb;
+
+  /* HP states */
+  --theme-hp-green: #00ff00;
+  --theme-hp-yellow: #ffff00;
+  --theme-hp-orange: #ff9900;
+  --theme-hp-red: #ff0000;
+  --theme-hp-blue: #aaccee;
+  --theme-hp-gray: #ffffff;
+
+  /* Morale */
+  --theme-morale-sparkle: #ffff00;
+  --theme-morale-strong: #ffe000;
+  --theme-morale-strongplus: #ffc000;
+  --theme-morale-normal: #ffffff;
+  --theme-morale-mamiya: #ffddbb;
+  --theme-morale-orange: #ffb74a;
+  --theme-morale-red: #ffa6a6;
+
+  /* Bars */
+  --theme-bar-exp: #78a9da;
+  --theme-bar-fuel: #00cc00;
+  --theme-bar-ammo: #999900;
+
+  /* Battle nodes */
+  --theme-node-enemy: var(--theme-red-dark);
+  --theme-node-enemy-combined: #cc0000;
+  --theme-node-resource: var(--theme-green-dark);
+  --theme-node-maelstrom: #d2c6ff;
+  --theme-node-avoid: #00b3b1;
+  --theme-node-night: #4233c3;
+  --theme-node-cutin: #dd00bb;
+  --theme-node-boss: #a90a0a;
+
+  /* Quests: type marks, category filters, name and count, active and completed row, memo in the tooltip */
+  --theme-quest-daily: #66aaff;
+  --theme-quest-weekly: #88ffff;
+  --theme-quest-monthly: #33ff66;
+  --theme-quest-quarterly: #ff9955;
+  --theme-quest-yearly: #9944ff;
+  --theme-quest-other: #ffee66;
+  --theme-quest-filter-sortie: #d75048;
+  --theme-quest-filter-pvp: #98e75f;
+  --theme-quest-filter-exped: #aaccee;
+  --theme-quest-filter-arsenal: #996600;
+  --theme-quest-filter-others: #ae76fa;
+  --theme-quest-text: var(--theme-text);
+  --theme-quest-active: rgba(255, 153, 51, 0.2);
+  --theme-quest-completed: rgba(0, 255, 0, 0.2);
+  --theme-quest-memo: #6699aa;
+
+  /* Line at the bottom of the expedition timers */
+  --theme-timer-idle: #555555;
+  --theme-timer-running: #78a9da;
+  --theme-timer-done: #00ff00;
+
+  /* Time of the color and bar changes */
+  --theme-transition: 0s;
+}
+
+/* Not in the list, because the page sets them on the root element:
+   - `--pan-*`: colors and corners from the settings, see core/themes.js
+   - `--maxOverflow`: sliding text in the ship tooltip
+   Only for custom CSS, on `.control_menu_row`:
+   - `--first-buttons`: control buttons that come first, for example `ss1 ss_panel export` */

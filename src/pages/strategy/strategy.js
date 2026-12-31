@@ -18,7 +18,7 @@
 		}
 	});
 
-	$(document).on("ready", function(){
+	$(document).ready(function(){
 		// Panel links open the SR version used last
 		localStorage.srRecentVersion = "1";
 		// Initialize data managers

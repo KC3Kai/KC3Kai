@@ -1,0 +1,13 @@
+<div class="activity_remodel">
+  <div class="remodelResult">
+    <remodel-header :view="view"><div class="result_title" :class="{ failure: view.isFailure }">{{ view.title }}</div></remodel-header>
+    <div class="remodel_improved"><remodel-item v-if="view.before" :item="view.before"></remodel-item></div>
+    <div class="clear"></div>
+    <template v-if="view.after">
+      <div v-if="view.hasAfterTitle" class="remodel_upgrade_title">{{ $t("RemodelItemUpgradeTo") }}</div>
+      <div class="remodel_upgrade_to"><remodel-item :item="view.after"></remodel-item></div>
+    </template>
+    <div class="clear"></div>
+    <remodel-footer :view="view"></remodel-footer>
+  </div>
+</div>

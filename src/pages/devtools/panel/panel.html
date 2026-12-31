@@ -1,0 +1,22 @@
+<taiha-alert v-if="store.isTaihaAlert"></taiha-alert>
+<div class="width-wrapper">
+  <div v-if="store.isRunning" class="wrapper" :class="$panel.layout.cssClass()">
+    <div class="wrapper_bg"></div>
+    <moon-rotation v-if="theme.isMoon"></moon-rotation>
+    <admiral v-else></admiral>
+    <activity></activity>
+    <quests></quests>
+    <controls></controls>
+    <fleet-summary v-if="!theme.isMoon"></fleet-summary>
+    <fleet></fleet>
+    <moon-rotation-second v-if="theme.isMoon"></moon-rotation-second>
+    <fleet-status v-else></fleet-status>
+  </div>
+</div>
+<template v-if="!store.isRunning">
+  <div class="waitingForActions logo"><img src="/assets/img/logo/64.png" class="pinkglowanim use-gpu"></div>
+  <div class="waitingForActions text"><div v-if="theme.isMoon" class="textbox">{{ $t("PanelWaitActions") }}</div><template v-else>{{ $t("PanelWaitActions") }}</template></div>
+</template>
+<transition name="fade"><modal-error v-if="store.errorModal"></modal-error></transition>
+<transition name="fade"><modal-message v-if="store.messageModal"></modal-message></transition>
+<transition name="slide"><div v-if="store.notice" class="panel_notice">{{ store.notice }}</div></transition>

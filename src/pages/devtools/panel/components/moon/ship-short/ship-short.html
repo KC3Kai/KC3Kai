@@ -1,0 +1,23 @@
+<div class="sship border_radius_5" :class="ship.classes" :title="ship.stampTitle">
+  <ship-image :ship="ship" :is-escort="isEscort" :position="$panel.moon.tipPosition(isEscort)"></ship-image>
+  <ship-mvp :mvp="ship.mvp"></ship-mvp>
+  <ship-locktag :tag="ship.lockTag"></ship-locktag>
+  <ship-exslot :ship="ship"></ship-exslot>
+  <ship-ribbon :type="ship.ribbon"></ship-ribbon>
+  <div class="ship_info">
+    <div class="ship_name">{{ ship.name }}</div>
+    <div class="ship_hp">
+      <div class="ship_type" :title="ship.typeTitle">{{ ship.type }}</div>
+      <ship-hp-text :hp="ship.hp"></ship-hp-text>
+      <moon-hp-box :hp="ship.hp"></moon-hp-box>
+      <div class="clear"></div>
+    </div>
+    <div class="clear"></div>
+    <ship-morale :morale="ship.morale"></ship-morale>
+  </div>
+  <ship-gears :ship="ship" :is-ace-last="true"></ship-gears>
+  <div class="clear"></div>
+  <ship-supplies :ship="ship" :length="25"></ship-supplies>
+  <ship-no-lock></ship-no-lock>
+  <div class="sship_background border_radius_5"></div>
+</div>

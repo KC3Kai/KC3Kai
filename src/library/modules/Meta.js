@@ -95,10 +95,11 @@ Provides access to data on built-in JSON files
 			116,           // Zuihou (Poke dupe)
 			123, 142, 295, // Kinugasa
 			126, 398,      // I-168
-			127, 399,      // I-58
+			127, 399, 754, // I-58
 			135, 304, 543, 743, // Naganami
 			136,           // Yamato Kai (Poke dupe)
 			145, 961,      // Shigure Kai Ni(San) (Event/Equip2 reuse)
+			158,           // Sendai Kai Ni
 			196, 1031,     // Hiryuu Kai Ni(San)
 			321,           // Ooyodo Kai (Friend50 cut)
 			412,           // Yamashiro Kai Ni (Poke dupe)
@@ -121,6 +122,7 @@ Provides access to data on built-in JSON files
 			694,           // Kirishima K2C
 			748,           // Fusou Kai Ni Ho
 			749,           // Yamashiro Kai Ni Ho
+			756,           // Hagikaze Kai Tei
 			942, 737,      // Richard P.Leary
 			935, 724,      // Jean Bart (Equip2 dupe?)
 			945,           // No.101 Transport Ship
@@ -128,6 +130,7 @@ Provides access to data on built-in JSON files
 			955, 960,      // Kiyoshimo K2(D)
 			967,           // Mogador Kai
 			975,           // Harusame Kai Ni
+			980,           // Tokitsukaze Kai Ni
 			983,           // Hamanami Kai Ni
 			986,           // Shirayuki Kai Ni
 			997,           // Sugi Kai
@@ -225,6 +228,7 @@ Provides access to data on built-in JSON files
 			1035, // Fubuki K3 -> K3G(T6)
 			710, // Suzunami Kai -> K2
 			119, // Kitakami K2 -> K3
+			322, // Tokitsukaze Kai -> K2
 		],
 		// all ships for special cut-in attacks
 		specialCutinIds: [541, 571, 572, 573, 576, 577, 591, 592, 593, 954, 694, 601, 1496, 913, 918, 184, 634, 635, 639, 640, 944, 949, 911, 916, 546, 392, 969, 724, 364, 733, 1065, 1070],
@@ -244,19 +248,6 @@ Provides access to data on built-in JSON files
 		queenElizabethClassCutinShips: [364, 733],
 		// getCountryName by ctype in `main.js#SlotItemEffectParamModel.SHIP_COUNTRY`
 		countryCtypeMap: {
-			"UnitedStates": [
-				65, 69, 83, 84, 87, 91, 93, 95, 99, 102, 105, 106, 107, 110,
-				114, 116, 118, 121, 122, 125
-			],
-			"UnitedKingdom": [67, 78, 82, 88, 108, 112, 134, 135],
-			"Italy": [58, 61, 64, 68, 80, 92, 113, 124],
-			"Netherlands": [98],
-			"Australia": [96],
-			"Sweden": [89, 140],
-			"Germany": [47, 48, 55, 57, 63],
-			"France": [70, 79, 128, 129, 138, 139, 141],
-			"Norway": [133],
-			"Russia": [73, 81, 131],
 			"Japan": [
 				1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
 				21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
@@ -264,6 +255,20 @@ Provides access to data on built-in JSON files
 				71, 72, 74, 75, 76, 77, 85, 86, 90, 94, 97, 100, 101, 103, 104, 109,
 				111, 115, 117, 119, 120, 123, 126, 127, 130, 132, 136
 			],
+			"Germany": [47, 48, 55, 57, 63],
+			"Italy": [58, 61, 64, 68, 80, 92, 113, 124],
+			"UnitedStates": [
+				65, 69, 83, 84, 87, 91, 93, 95, 99, 102, 105, 106, 107, 110,
+				114, 116, 118, 121, 122, 125
+			],
+			"UnitedKingdom": [67, 78, 82, 88, 108, 112, 134, 135],
+			"France": [70, 79, 128, 129, 138, 139, 141],
+			"Russia": [73, 81, 131],
+			"Thailand": [137],
+			"Norway": [133],
+			"Sweden": [89, 140],
+			"Netherlands": [98],
+			"Australia": [96],
 		},
 		// https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2
 		countryNameIsoCode: {
@@ -275,6 +280,8 @@ Provides access to data on built-in JSON files
 			"Sweden": "se",
 			"Germany": "de",
 			"France": "fr",
+			"Norway": "no",
+			"Thailand": "th",
 			"Russia": "ru",
 			"Japan": "jp",
 		},
@@ -337,6 +344,7 @@ Provides access to data on built-in JSON files
 			"1002":64, // Nosaki K: 給糧艦
 			// "1070",    Hiemaru K has 特運潜母艦 icon designation, but not listed here
 			"1071":65, // Kitakami K3: 改装多目的搭載母艦(icon designation is '多目的搭母艦')
+			"754": 66, // I-58 K Shou: 改装哨戒潜水艦(icon '潜改哨')
 		},
 		
 		/* Initialization
@@ -1241,7 +1249,8 @@ Provides access to data on built-in JSON files
 						tprs   = $.extend({}, tpBase);
 					switch(typeof data) {
 						case 'number':
-							tprs.value = (tprs.clear = isFinite(data) && !isNaN(data)) ? data * mod : tprs.value;
+							tprs.clear = isFinite(data) && !isNaN(data);
+							tprs.value = tprs.clear ? data * mod : tprs.value;
 						break;
 						default:
 							tprs.clear = false;
@@ -1262,7 +1271,8 @@ Provides access to data on built-in JSON files
 						tprs   = $.extend({}, tpBase);
 					switch(typeof data) {
 						case 'number':
-							tprs.value = (tprs.clear = isFinite(data) && !isNaN(data)) ? data * mod : tprs.value;
+							tprs.clear = isFinite(data) && !isNaN(data);
+							tprs.value = tprs.clear ? data * mod : tprs.value;
 						break;
 					}
 					return tprs;
@@ -1279,7 +1289,8 @@ Provides access to data on built-in JSON files
 						tprs   = $.extend({}, tpBase);
 					switch(typeof data) {
 						case 'number':
-							tprs.value = (tprs.clear = isFinite(data) && !isNaN(data)) ? data : tprs.value;
+							tprs.clear = isFinite(data) && !isNaN(data);
+							tprs.value = tprs.clear ? data : tprs.value;
 						break;
 					}
 					return tprs;
@@ -1560,7 +1571,7 @@ Provides access to data on built-in JSON files
 		},
 		
 		formatNumber :function(number, locale, options){
-			return !ConfigManager.info_format_numbers || $.type(number) !== "number" ?
+			return !ConfigManager.info_format_numbers || typeof number !== "number" ?
 				number : number.toLocaleString(locale, options);
 		},
 		

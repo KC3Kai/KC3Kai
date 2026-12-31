@@ -9,7 +9,7 @@
     shipData ? KC3Meta.shipName(shipData.api_name) : KC3Meta.shipNameById(masterId));
 
   const toQuoteHtmlLines = (quote, showDelayTime = true) => {
-    if ($.type(quote) === "string") return quote;
+    if (typeof quote === "string") return quote;
     return Object.keys(quote)
       .map((k) => ((showDelayTime ? "({1}) " : "") + "{0}").format(quote[k], k))
       .join("</br>");

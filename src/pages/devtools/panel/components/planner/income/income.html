@@ -1,0 +1,10 @@
+<div class="expres_resos">
+  <div v-for="names in [['fuel', 'ammo'], ['steel', 'bauxite']]" :key="names[0]" class="expres_divHF">
+    <div v-for="name in names" :key="name" class="expres_reso">
+      <div class="expres_icon"><img :src="'/assets/img/client/' + name + '.png'"></div>
+      <div class="expres_amt" :class="name" :title="store.planner.income[name].title">{{ store.planner.income[name].text }}</div>
+    </div>
+    <div class="clear"></div>
+  </div>
+  <div class="expres_greatbtn hover" @click="$panel.planner.toggleGreatSuccess()"><img :src="'/assets/img/ui/btn-' + (store.planner.isGreatSuccess ? '' : 'x') + 'gs.png'"></div>
+</div>

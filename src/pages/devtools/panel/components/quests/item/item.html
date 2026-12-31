@@ -1,0 +1,5 @@
+<div class="quest" :class="{ percent50: quest.progress === 1, percent80: quest.progress === 2 }">
+  <slot name="color"><div class="quest_color border_radius_3" :class="quest.labelClass" :style="{ background: quest.color }">&nbsp;</div></slot>
+  <div v-tip="tip" class="quest_text">{{ quest.name }}</div>
+  <slot></slot>
+</div>

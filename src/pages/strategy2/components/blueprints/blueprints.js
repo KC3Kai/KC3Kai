@@ -24,7 +24,7 @@
           if (!this.loaded) {
             return [];
           }
-          this.version; // jshint ignore:line
+          this.version; // eslint-disable-line no-unused-expressions
           const list = this.viewType === "all" ? this.allShips : this.ownedShips;
           const owned = this.viewType === "owned";
           return list.filter((ship) => {

@@ -1,0 +1,7 @@
+<div class="node_types node_type_resource border_radius_5" :class="{ node_type_maelstrom: resource.isMaelstrom }">
+  <template v-for="(item, index) in resource.items" :key="index">
+    <div class="node_res_icon"><img :src="item.icon"></div>
+    <div class="node_res_text" :title="item.title">{{ item.text }}</div>
+  </template>
+  <div class="clear"></div>
+</div>

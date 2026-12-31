@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* global Vue, markdown, KC3ReleaseFeed */
+  /* global Vue, KC3ReleaseFeed */
   _gaq.push(["_trackPageview"]);
 
   ConfigManager.load();
@@ -34,13 +34,6 @@
         selected: null,
         listUrl: KC3ReleaseFeed.listUrl,
       };
-    },
-
-    computed: {
-      /** @returns {string} HTML of the selected release notes */
-      selectedHtml() {
-        return this.selected ? markdown.toHTML(this.selected.body) : "";
-      },
     },
 
     mounted() {

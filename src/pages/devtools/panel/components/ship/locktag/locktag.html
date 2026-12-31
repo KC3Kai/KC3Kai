@@ -1,0 +1,3 @@
+<div v-if="tag" class="locktag" :class="['color-' + tag.tagId, { locked: tag.isLocked }]" :style="{ backgroundColor: color }">
+  <span class="solid">{{ tag.text }}</span>
+</div>

@@ -1,44 +1,72 @@
+/* #region VENDOR */
+
+/*
+jQuery UI 1.14 puts `ui-widget-shadow` on the tooltip itself, but the rule of this
+class in jquery-ui.min.css (1.11) is for a see-through box behind an element.
+*/
+.ui-tooltip.ui-widget-shadow {
+  opacity: 1;
+  border-radius: 3px;
+}
+
+/* #endregion */
+
+/* #region COMMON */
+
 .hover {
-	cursor: pointer;
+  cursor: pointer;
 }
+
 .clear {
-	clear: both !important;
+  clear: both !important;
 }
+
 .i18n {
-	visibility: hidden;
+  visibility: hidden;
 }
+
 .xhidden {
-	display: none;
+  display: none;
 }
-/* a trick to yeild animation to GPU acceleration */
+
+/* A trick to yield animation to GPU acceleration */
 .use-gpu {
-	will-change: transform;
-	transform: rotateZ(360deg);
-	/*transform: translate3d(0, 0, 0);*/
-	backface-visibility: hidden;
-	perspective: 1000px;
+  will-change: transform;
+  transform: rotateZ(360deg);
+  backface-visibility: hidden;
+  perspective: 1000px;
 }
+
+/* #endregion */
+
+/* #region IMAGES */
+
 /*
 To resolve over blurred downsized image issue.
 `scroll-behavior` default enabled since Chrome 61, but
 can be enabled via `chrome://flags/#enable-experimental-web-platform-features`.
 */
 @supports (scroll-behavior: smooth) {
-	img[src$=".gif"], img[src$=".png"] {
-		image-rendering: -webkit-optimize-contrast;
-	}
+  img[src$=".gif"],
+  img[src$=".png"] {
+    image-rendering: -webkit-optimize-contrast;
+  }
 }
+
 /*
 Common styles for ship icon images, to fit large rectangle -> smaller circle.
 Known pixelated image issue (downsized <50%?) found,
 if `object-fit: cover` used since Chrome 103.
 Applying `overflow-clip-margin` (since 90) workaround for now. (tested on 119)
 https://stackoverflow.com/questions/74502978/object-fit-cover-gives-pixelated-images-on-chrome
+Must stay after the rule above, to override its `image-rendering`.
 */
 .shipiconbox img,
 img.shipiconimg {
-	object-fit: cover;
-	object-position: center;
-	image-rendering: auto;
-	overflow-clip-margin: unset;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  overflow-clip-margin: unset;
 }
+
+/* #endregion */

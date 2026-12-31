@@ -1,0 +1,15 @@
+<div class="activity_box activity_quest">
+  <div class="quest_filters">
+    <div v-for="{ id, term } in $panel.QUEST_FILTERS" :key="id" class="quest_filter_button border_radius_3" :class="{ active: store.questFilter === id }" :filter="id" :title="$t(term)" @click="toggleFilter(id)">
+      <div></div>
+    </div>
+    <div v-if="theme.isMoon" class="quest_filter_button quest_scrolltop_button" @click="scrollTop"></div>
+  </div>
+  <div ref="list" class="quest_list border_radius_3">
+    <template v-for="(quests, index) in pages" :key="index">
+      <div class="quest_page">{{ index + 1 }}</div>
+      <quests-item v-for="quest in quests" :key="quest.id" :quest="quest" :class="{ activated: quest.status === 2, completed: quest.status === 3 }"></quests-item>
+    </template>
+  </div>
+  <div v-if="!theme.isMoon" class="quest_scrolltop_button" @click="scrollTop"></div>
+</div>

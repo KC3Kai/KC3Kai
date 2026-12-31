@@ -1,0 +1,9 @@
+<div class="battle_flag battle_support" :titlealt="isHidden ? null : support.tip">
+  <template v-if="!isHidden">
+    <div v-if="support.fleet" class="support_exped">{{ support.fleet }}</div>
+    <div v-if="support.hasLandBases" class="support_lbas">AB</div>
+    <div v-if="support.balloon" class="support_balloon" :class="{ deployed: support.balloon.isDeployed }" :title="support.balloon.title"><img :src="support.balloon.icon"></div>
+    <battle-smoke v-if="theme.isFluid && smoke" :smoke="smoke"></battle-smoke>
+  </template>
+  <img :src="support.icon" :style="{ visibility: isHidden ? 'hidden' : '' }">
+</div>

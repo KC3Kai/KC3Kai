@@ -1,0 +1,4 @@
+<div class="consumables" :class="slideClass" @click="step(1)" @wheel.passive="onWheel">
+  <consumables-box v-for="box in boxes" :key="page + box.name" :class="['page' + page, box.classes, { itemPage: page > 2 }]" :box="box"></consumables-box>
+  <div class="clear"></div>
+</div>

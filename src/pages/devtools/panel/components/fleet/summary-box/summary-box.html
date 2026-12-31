@@ -1,0 +1,7 @@
+<div class="summary_box">
+  <slot></slot>
+  <div class="summary_icon" :class="{ hover: action }" :title="iconTitle" @click="action && action()"><img :src="icon"></div>
+  <div v-tip="tip" class="summary_text" :class="{ hover: textAction }" @click="textAction && textAction()">{{ text }}</div>
+  <slot name="lines"></slot>
+  <div class="clear"></div>
+</div>

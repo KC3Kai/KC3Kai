@@ -55,7 +55,7 @@
       @row-dragstart="onRowDragStart"
       @row-dragend="onRowDragEnd"
     >
-      <template #toolbar="{ allShips }">
+      <template #toolbar="{ allShips, isColumnsOrderChanged }">
         <div class="planner_header">
           <div class="controls">
             <div class="controls_left" v-show="showLockTabs">
@@ -66,6 +66,7 @@
             <div class="controls_right">
               <div class="control toggleFixedScroll hover bscolor1" @click="toggleFixedScroll">{{ $t('LockingPlannerScrollToggleButton') }}</div>
               <div class="control clearAllPlans hover bscolor1" @click="clearAllPlans">{{ $t('LockingPlannerClearLocksButton') }}</div>
+              <div class="control reset_columns hover bscolor1" v-show="isColumnsOrderChanged" @click="$refs.list.resetColumns()">{{ $t('ShipListResetColumns') }}</div>
               <div class="control resetFilters hover bscolor1" @click="resetFilters">{{ $t('LockingPlannerResetFilterButton') }}</div>
             </div>
           </div>

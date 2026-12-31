@@ -1,0 +1,20 @@
+<div class="activity_modernization activity_dismissable" @click="$panel.activity.showTab('basic')">
+  <div class="mod_ship">
+    <div class="mod_ship_pic shipiconbox"><img :src="view.icon"></div>
+    <div class="mod_ship_details">
+      <div class="mod_ship_name" :title="view.name">{{ view.name }}</div>
+      <div class="mod_ship_level"><span>{{ $t("LevelText") }}</span> <span class="value">{{ view.level }}</span></div>
+    </div>
+    <div class="clear"></div>
+  </div>
+  <div class="mod_result_stats">
+    <div v-for="stat in view.stats" :key="stat.name" class="mod_result_stat" :class="'mod_result_' + stat.name">
+      <div class="mod_result_icon"><img :src="stat.icon"></div>
+      <div class="mod_result_old">{{ stat.before }}</div>
+      <div class="mod_result_plus" :style="{ visibility: stat.increase > 0 ? 'visible' : 'hidden' }">+<span class="value">{{ stat.increase }}</span></div>
+      <div class="mod_result_left"><span class="value">{{ stat.left }}</span></div>
+      <div class="clear"></div>
+    </div>
+  </div>
+  <div class="mod_result_note">{{ $t("ModernizationResultNote") }}</div>
+</div>

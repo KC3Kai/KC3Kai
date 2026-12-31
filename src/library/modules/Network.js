@@ -194,7 +194,8 @@ Listens to network history and triggers callback if game events happen
 		 * Tell the game page the panel height, so the iframe fits the content.
 		 */
 		fitEmbedHeight :function(){
-			const panelElement = document.querySelector(".wrapper") || document.body;
+			// The Vue panel makes its .wrapper when the game starts, the box around it is always there
+			const panelElement = document.querySelector(".width-wrapper, .wrapper") || document.body;
 			const postHeight = () => {
 				window.parent.postMessage({
 					type: "KC3_PANEL:HEIGHT",

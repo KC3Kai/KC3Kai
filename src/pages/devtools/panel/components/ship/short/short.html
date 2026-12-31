@@ -1,0 +1,21 @@
+<div class="sship" :class="ship.classes" :title="ship.stampTitle">
+  <ship-image :ship="ship" :is-escort="isEscort"></ship-image>
+  <ship-mvp :mvp="ship.mvp"></ship-mvp>
+  <ship-locktag :tag="ship.lockTag"></ship-locktag>
+  <ship-exslot :ship="ship"></ship-exslot>
+  <ship-ribbon :type="ship.ribbon"></ship-ribbon>
+  <div class="ship_info">
+    <div class="ship_name">{{ ship.name }}</div>
+    <div class="ship_hp">
+      <div class="ship_type" :title="ship.typeTitle">{{ ship.type }}</div>
+      <ship-hp-text :hp="ship.hp"></ship-hp-text>
+      <ship-hp-box :hp="ship.hp" :length="88"></ship-hp-box>
+      <div class="clear"></div>
+    </div>
+    <ship-morale :morale="ship.morale"></ship-morale>
+    <div class="clear"></div>
+  </div>
+  <div class="clear"></div>
+  <ship-bars :ship="ship"></ship-bars>
+  <ship-no-lock></ship-no-lock>
+</div>

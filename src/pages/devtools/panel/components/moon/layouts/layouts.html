@@ -1,0 +1,4 @@
+<div class="module layouts border_radius_5">
+  <div class="layout_header">{{ $t("PanelLayoutSelection") }}</div>
+  <div v-for="{ name, icon, layout } in buttons" :key="layout" class="layout_btn" :class="name" @click="$panel.moon.setLayout(layout)"><img :src="'/assets/img/ui/' + icon + '.png'" class="border_radius_5"></div>
+</div>

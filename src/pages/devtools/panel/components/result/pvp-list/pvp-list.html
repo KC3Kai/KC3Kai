@@ -1,0 +1,13 @@
+<div class="activity_pvp">
+  <div class="pvpList">
+    <div class="pvp_header">
+      <div class="pvp_title">{{ $t("PvpListTitle") }}</div>
+      <div class="pvp_create_kind">{{ view.kind }}</div>
+      <div class="clear"></div>
+    </div>
+    <div class="pvp_list">
+      <pvp-enemy v-for="enemy in view.enemies" :key="enemy.id" :enemy="enemy"></pvp-enemy>
+    </div>
+    <div class="clear"></div>
+  </div>
+</div>
