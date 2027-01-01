@@ -85,6 +85,15 @@ body {
   box-shadow: 0 0 0 1px var(--theme-base);
 }
 
+/* A long sortie moves the first nodes out of the box */
+.module.activity .sortie_nodes {
+  left: var(--nodes-left);
+}
+
+.module.activity .battle_eformation.is_rotated {
+  transform: rotate(-90deg);
+}
+
 /* #endregion */
 
 /* #region ACTIVITY: EXPEDITION */

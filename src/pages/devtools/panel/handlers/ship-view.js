@@ -419,13 +419,15 @@ KC3PanelApp.shipView = (() => {
     : ship.shipIcon());
 
   /**
-   * State classes of the ship box root.
+   * State classes of the ship box root. `state_*` has the state of the HP bar and of its prediction.
    * @param {Object} ship
    * @param {Object} hp - see `hpView`
    * @param {Object} flags - see `shipView`
    * @returns {Object} Vue class object
    */
   const boxClasses = (ship, hp, flags) => ({
+    [hp.state.replace("hp_", "state_")]: true,
+    [hp.afterState.replace("hp_", "state_")]: !!hp.afterState,
     sWife: ship.level >= 100,
     sSalt: ConfigManager.salt_list.includes(ship.master().kc3_bship),
     sLock: ConfigManager.lock_list.includes(ship.rosterId) && !ship.lock,

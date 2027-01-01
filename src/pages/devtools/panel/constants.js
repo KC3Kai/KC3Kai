@@ -79,9 +79,9 @@ KC3PanelApp.constants = (() => {
       hasNodeArrows: true,
       hasShipAnimation: true,
       colors: {
-        "--pan-box-bg": "#2b2d31",
+        "--pan-box-bg": "var(--theme-box)",
         "--pan-shiplist-bg": "transparent",
-        "--pan-ship-icon-bg": "#1e1f22",
+        "--pan-ship-icon-bg": "var(--theme-base)",
         "--pan-ship-icon-border": "transparent",
         "--pan-drop-shadow": "transparent",
       },

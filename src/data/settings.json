@@ -1308,6 +1308,28 @@
         "title": "Theme: Yozora",
         "contents": [
           {
+            "id": "pan_theme_variant_yozora",
+            "name": "Theme Variant",
+            "type": "radio",
+            "options": {
+              "choices": [
+                ["dark", "Dark"],
+                ["light", "Light"]
+              ]
+            }
+          },
+          {
+            "id": "pan_layout_yozora",
+            "name": "Layout",
+            "type": "radio",
+            "options": {
+              "choices": [
+                ["horizontal", "Horizontal"],
+                ["vertical", "Vertical"]
+              ]
+            }
+          },
+          {
             "id": "pan_custom_css_yozora",
             "name": "SettingsPanelCustomCSS",
             "type": "textarea",

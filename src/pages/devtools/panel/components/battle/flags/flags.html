@@ -1,5 +1,5 @@
 <div class="battle_flags">
-  <div v-if="battle.formation" class="battle_flag battle_eformation" :style="{ transform: battle.formation.isRotated ? 'rotate(-90deg)' : '' }" :title="battle.formation.title"><img :src="battle.formation.icon"></div>
+  <div v-if="battle.formation" class="battle_flag battle_eformation" :class="{ is_rotated: battle.formation.isRotated }" :title="battle.formation.title"><img :src="battle.formation.icon"></div>
   <battle-item v-if="battle.item" :item="battle.item"></battle-item>
   <battle-support v-else :support="battle.support" :smoke="battle.smoke" :is-hidden="battle.isPvP"></battle-support>
   <div class="battle_flag battle_aaci" :title="battle.aaci.title"><img :src="battle.aaci.icon"></div>

@@ -153,6 +153,8 @@ KC3PanelApp.themes = (() => {
   const options = (id, config) => {
     const isOn = (key) => !!config[key + list[id].suffix];
     return Object.assign({
+      variant: config["pan_theme_variant" + list[id].suffix] || "",
+      isVertical: config["pan_layout" + list[id].suffix] === "vertical",
       hasHpMetrics: isOn("pan_hp_bar_metrics"),
       isCompactQuests: isOn("pan_compact_quests"),
       hasWideBases: isOn("pan_wider_lbas"),

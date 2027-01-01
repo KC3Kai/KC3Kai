@@ -1,4 +1,4 @@
-<div ref="strip" class="sortie_nodes" @scroll.passive="updateEnds" @wheel.passive="hasArrows && onNodesWheel($event)" :style="{ left: nodes.length > NODES_SHOWN ? -20 * (nodes.length - NODES_SHOWN) + 'px' : '' }">
+<div ref="strip" class="sortie_nodes" :class="{ has_arrows: hasArrows, has_many: nodes.length > NODES_SHOWN }" @scroll.passive="updateEnds" @wheel.passive="hasArrows && onNodesWheel($event)" :style="{ '--nodes-left': nodes.length > NODES_SHOWN ? -20 * (nodes.length - NODES_SHOWN) + 'px' : '' }">
   <div v-if="hasArrows" class="node_arrow node_arrow_left" :class="{ disabled: isAtStart }" @click="move(-1)"></div>
   <template v-if="!isHidden">
     <div v-if="!theme.isFluid && bossIndex >= 0" class="boss_node" :style="{ left: 20 * bossIndex + 'px' }" @click="$panel.battleHistory.select(bossIndex)">
