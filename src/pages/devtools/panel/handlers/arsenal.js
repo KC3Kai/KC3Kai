@@ -41,6 +41,8 @@
     const master = KC3Master.slotitem(masterId);
     const count = KC3GearManager.countByMasterId(masterId);
     return {
+      gearId: item.api_id,
+      masterId,
       icon: KC3Meta.itemIcon(master.api_type[3]),
       name: KC3GearManager.get(item.api_id).name(),
       note: count === 1
@@ -100,6 +102,8 @@
   handlers.Modernize = (data) => {
     const ship = KC3ShipManager.get(data.rosterId);
     activity.showResult("modernization", {
+      rosterId: ship.rosterId,
+      masterId: ship.masterId,
       icon: KC3Meta.shipIcon(ship.masterId),
       name: ship.name(),
       level: ship.level,

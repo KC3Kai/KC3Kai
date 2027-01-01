@@ -1,4 +1,4 @@
-<div class="pvpFleetShip">
+<div class="pvpFleetShip" :data-id="ship.id" :data-mst-id="ship.masterId">
   <div class="pvp_fleet_ship_icon shipiconbox"><img :src="ship.icon" :title="ship.type" @dblclick="$panel.services.openShip(ship.masterId)"></div>
   <div class="pvp_fleet_ship_texts">
     <div class="pvp_fleet_ship_name" :title="ship.name">{{ ship.name }}</div>

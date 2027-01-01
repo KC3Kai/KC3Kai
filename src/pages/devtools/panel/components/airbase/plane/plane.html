@@ -1,4 +1,4 @@
-<div class="airbase_plane" :class="{ moving: plane.isMoving }">
+<div class="airbase_plane" :class="{ moving: plane.isMoving }" :data-id="plane.gearId" :data-mst-id="plane.masterId">
   <template v-if="plane.state">
     <div class="base_plane_col base_plane_img name_toggle_group" :title="plane.name" @dblclick="$panel.services.openGear(plane.masterId)"><fallback-img :sources="plane.images"></fallback-img></div>
     <div v-tip="() => $panel.landBases.planeTip(baseId, plane)" class="base_plane_col base_plane_icon" @dblclick="$panel.services.openGear(plane.masterId)">

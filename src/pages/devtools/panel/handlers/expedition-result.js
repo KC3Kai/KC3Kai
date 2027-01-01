@@ -80,11 +80,10 @@ KC3PanelApp.expedition = (() => {
       ships: response.api_ship_id.slice(1)
         .map((rosterId, index) => ({ rosterId, exp: response.api_get_ship_exp[index] }))
         .filter(({ rosterId }) => rosterId > 0)
-        .map(({ rosterId, exp }) => ({
-          rosterId,
-          exp,
-          icon: KC3Meta.shipIcon(KC3ShipManager.get(rosterId).masterId),
-        })),
+        .map(({ rosterId, exp }) => {
+          const { masterId } = KC3ShipManager.get(rosterId);
+          return { rosterId, masterId, exp, icon: KC3Meta.shipIcon(masterId) };
+        }),
     };
   };
 

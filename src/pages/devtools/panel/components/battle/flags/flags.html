@@ -5,6 +5,6 @@
   <div class="battle_flag battle_aaci" :title="battle.aaci.title"><img :src="battle.aaci.icon"></div>
   <div class="battle_flag battle_night" :title="battle.night.title"><img :src="battle.night.icon" :class="{ hover: battle.night.canSimulate }" @dblclick="battle.night.canSimulate && $panel.battle.simulateNight($event.altKey)"></div>
   <div class="battle_flag battle_rating" :title="battle.rating.title"><img :src="battle.rating.icon" :style="{ opacity: battle.rating.opacity }"></div>
-  <div class="battle_flag battle_drop shipiconbox" :class="{ new_ship: battle.drop.isNew }" :title="battle.drop.title" @dblclick="$panel.services.openShip(battle.drop.masterId)"><img :src="battle.drop.icon" :class="{ rounded: battle.drop.isRounded }" :style="{ visibility: battle.isPvP ? 'hidden' : '' }"></div>
+  <div class="battle_flag battle_drop shipiconbox" :class="{ new_ship: battle.drop.isNew }" :data-mst-id="battle.drop.masterId || null" :title="battle.drop.title" @dblclick="$panel.services.openShip(battle.drop.masterId)"><img :src="battle.drop.icon" :class="{ rounded: battle.drop.isRounded }" :style="{ visibility: battle.isPvP ? 'hidden' : '' }"></div>
   <div class="clear"></div>
 </div>
