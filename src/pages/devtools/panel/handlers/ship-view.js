@@ -142,7 +142,8 @@ KC3PanelApp.shipView = (() => {
   const hpView = (ship) => {
     const [hp, hpMax] = ship.hp;
     const [hpAfter, hpAfterMax] = ship.afterHp;
-    const ratio = hp / hpMax;
+    // A sunk ship has a negative HP, and CSS ignores a negative width
+    const ratio = Math.max(hp / hpMax, 0);
     const afterRatio = hpAfter / hpAfterMax;
     const isRepairing = PlayerManager.repairShips.indexOf(ship.rosterId) > -1;
     const isPredicted = !!ConfigManager.info_battle && hp !== hpAfter;
