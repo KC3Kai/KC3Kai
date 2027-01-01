@@ -136,8 +136,8 @@ KC3PanelApp.store = Vue.shallowReactive({
   isQuestExtended: false,
   /** Shown state by consumable group */
   consumableGroups: [],
-  /** See `KC3PanelApp.moonSummary` */
-  moonSummary: {},
+  /** See `KC3PanelApp.moonStats` */
+  moonStats: [],
 
   // #endregion MOONLIGHT
 });

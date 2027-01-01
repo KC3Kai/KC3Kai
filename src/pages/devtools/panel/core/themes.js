@@ -251,7 +251,7 @@ KC3PanelApp.themes = (() => {
       store.theme = id;
       applyAppearance();
       KC3PanelApp.layout.update();
-      KC3PanelApp.moonSummary.update();
+      KC3PanelApp.moonStats.update();
       return true;
     }).catch((error) => {
       console.error("Panel theme change", error);

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="../../../node_modules/qunit/qunit/qunit.css" media="screen">
+  </head>
+  <body>
+    <div id="qunit"></div>
+    <div id="qunit-fixture"></div>
+
+    <!-- TEST TOOLS -->
+    <script src="../../../node_modules/qunit/qunit/qunit.js"></script>
+    <!-- SCRIPTS -->
+    <script src="../../../src/assets/js/vue.global.prod.js"></script>
+    <script type="text/javascript">
+      Object.assign(window, {
+        ConfigManager: {},
+        KC3Meta: { formationText: (id) => `formation ${id}`, term: () => "" },
+        AntiAir: {},
+        KC3Calc: { getFleetsFighterPowerText: () => "" },
+      });
+      Math.qckInt = (method, value, digits) => Math[method](value * 10 ** digits) / 10 ** digits;
+      Array.prototype.sumValues = function() {
+        return this.reduce((sum, value) => sum + value, 0);
+      };
+    </script>
+    <script src="../../../src/pages/devtools/panel/core/namespace.js"></script>
+    <script src="../../../src/pages/devtools/panel/constants.js"></script>
+    <script src="../../../src/pages/devtools/panel/core/store.js"></script>
+    <script type="text/javascript">
+      KC3PanelApp.fleetSelect = { COMBINED: "combined", LBAS: "lbas" };
+      KC3PanelApp.fleetStatus = { transportPoints: () => [17, 25] };
+    </script>
+    <script src="../../../src/pages/devtools/panel/handlers/fleet-summary.js"></script>
+    <script src="fleet-summary.js"></script>
+  </body>
+</html>

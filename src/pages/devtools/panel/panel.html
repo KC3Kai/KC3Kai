@@ -1,13 +1,14 @@
 <taiha-alert v-if="store.isTaihaAlert"></taiha-alert>
 <div class="width-wrapper">
-  <div v-if="store.isRunning" class="wrapper" :class="$panel.layout.cssClass()">
+  <div v-if="store.isRunning" class="wrapper" :class="[$panel.layout.cssClass(), { is_lbas: store.selectedFleet === $panel.fleetSelect.LBAS }]">
     <div class="wrapper_bg"></div>
     <moon-rotation v-if="theme.isMoon"></moon-rotation>
     <admiral v-else></admiral>
     <activity></activity>
     <quests></quests>
     <controls></controls>
-    <fleet-summary v-if="!theme.isMoon"></fleet-summary>
+    <fleet-summary-columns v-if="theme.hasSummaryColumns"></fleet-summary-columns>
+    <fleet-summary v-else-if="!theme.isMoon"></fleet-summary>
     <fleet></fleet>
     <moon-rotation-second v-if="theme.isMoon"></moon-rotation-second>
     <fleet-status v-else></fleet-status>

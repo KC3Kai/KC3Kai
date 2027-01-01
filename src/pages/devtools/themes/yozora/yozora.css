@@ -352,6 +352,10 @@ body,
     height: var(--height-max);
   }
 
+  [data-host="embed"].is_vertical & {
+    height: 724px;
+  }
+
   > .module {
     width: calc(100% - var(--left) - 4px);
     min-height: 0;
@@ -368,15 +372,15 @@ body,
    and the quest box has the height for 8 quests. */
 .is_vertical .wrapper {
   --width-min: 470px;
-  --height-min: 694px;
-  --height-max: 724px;
+  --height-min: 712px;
+  --height-max: 742px;
   display: grid;
   grid-template:
     "activity admiral" 34px
     "activity quests" 156px
     "activity status" 80px
     "controls controls" 36px
-    "summary summary" 24px
+    "summary summary" 42px
     "fleet fleet" minmax(0, 1fr)
     / var(--left) minmax(0, 1fr);
 
@@ -406,6 +410,11 @@ body,
 
   > .fleet {
     grid-area: fleet;
+  }
+
+  /* No summary: the land bases start in its row */
+  &.is_lbas > .fleet {
+    grid-row: summary / fleet;
   }
 
   > .status {
@@ -3362,40 +3371,114 @@ body,
 /* #region SUMMARY */
 
 .module.summary {
-  flex: 0 0 24px;
-  display: grid;
-  /* Fixed columns in the proportions of Natsuiro: the icons do not move when a value changes */
-  grid-template-columns: minmax(0, 61fr) minmax(0, 65fr) minmax(0, 89fr) minmax(0, 54fr) minmax(0, 70fr);
-  align-items: center;
-  padding: 0 4px 0 6px;
+  flex: 0 0 42px;
+  display: flex;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-text-strong);
 
-  @container panel (width >= 720px) {
-    padding: 0 6px 0 16px;
-  }
+  .summary_column {
+    display: grid;
+    grid-template-rows: repeat(2, 21px);
+    align-items: center;
+    column-gap: 5px;
+    padding: 0 6px;
+    position: relative;
 
-  &.disabled {
-    opacity: 0.3;
-    pointer-events: none;
+    @container panel (width >= 720px) {
+      padding: 0 9px;
+    }
+
+    & + .summary_column::before {
+      content: "";
+      position: absolute;
+      inset: 5px auto 5px 0;
+      width: 1px;
+      background: var(--theme-raised);
+    }
   }
 
   .summary_box {
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: 5px;
+    min-width: 0;
     position: relative;
-    white-space: nowrap;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--theme-text-strong);
+  }
 
-    @container panel (width >= 720px) {
-      gap: 5px;
-      font-size: 12px;
+  /* Each row takes half of the cell, up to its edges */
+  .summary_rows {
+    padding: 0;
+
+    .summary_box {
+      height: 100%;
+      padding: 0 6px;
+
+      @container panel (width >= 720px) {
+        padding-inline: 9px;
+      }
     }
   }
 
+  /* The full cell or row has the tooltip and takes the click */
+  :is(.summary_box, .summary_transport, .summary_sight):hover {
+    border-radius: 4px;
+    background: var(--theme-hover);
+  }
+
   .summary_icon {
-    --icon: 17px;
+    --icon: 16px;
+  }
+
+  /* The icon of a column, left of its two lines */
+  .summary_column_icon {
+    grid-row: 1 / 3;
+  }
+
+  /* The next columns do not move when a value gets one more digit */
+  :is(.summary-level, .summary-speed) .summary_text {
+    min-width: 32px;
+  }
+
+  .summary_transport {
+    --icon: 20px;
+  }
+
+  .summary_points {
+    --icon: 14px;
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 40px;
+  }
+
+  .summary_sight {
+    grid-template-columns: repeat(3, auto);
+    column-gap: 7px;
+  }
+
+  .summary_factor {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 44px;
+
+    &.active {
+      color: var(--theme-lilac);
+    }
+  }
+
+  .summary_factor_label {
+    font-weight: 400;
+    color: var(--theme-text-muted);
+  }
+
+  .summary_air {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .summary_sub {
@@ -3406,6 +3489,134 @@ body,
     font-size: 9px;
     line-height: 12px;
     color: var(--theme-text-muted);
+  }
+
+  .summary-airfp .summary_icon {
+    margin-right: 3px;
+  }
+
+  /* The icon opens the list, and the rest of the row has the tooltip: together they fill the row */
+  .summary_rows .summary-antiair {
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+
+    > .summary_icon {
+      display: flex;
+      align-items: center;
+      padding: 0 3px 0 6px;
+
+      @container panel (width >= 720px) {
+        padding-left: 9px;
+      }
+    }
+  }
+
+  .formation_value {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    padding: 0 2px 0 5px;
+
+    .summary_text {
+      flex: none;
+    }
+  }
+
+  .formation_name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--theme-text-muted);
+  }
+
+  .formation_menu {
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    display: flex;
+    /* The list starts below the icon. One that is too wide goes out on the left, not at the panel edge */
+    flex-direction: row-reverse;
+    pointer-events: none;
+
+    /* The mouse can go from the icon to the list */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -4px 0 100%;
+      pointer-events: auto;
+    }
+  }
+
+  .formation_list {
+    flex: none;
+    margin-right: auto;
+    padding: 4px;
+    border-radius: 6px;
+    pointer-events: auto;
+    background: var(--theme-box);
+    box-shadow: 0 0 0 1px var(--theme-base), 0 4px 14px var(--theme-shadow);
+  }
+
+  .formation_item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 7px;
+    align-items: center;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 4px;
+
+    &:hover {
+      background: var(--theme-hover);
+    }
+
+    &.active {
+      background: var(--theme-accent);
+      color: #fff;
+
+      img {
+        filter: brightness(0) invert(1);
+      }
+    }
+  }
+
+  .formation_antiair {
+    min-width: 24px;
+    text-align: right;
+  }
+}
+
+/* Narrow horizontal: the large values need the room of these icons */
+@container panel (width < 720px) {
+  #app:not(.is_vertical) .module.summary {
+    .summary_column {
+      column-gap: 4px;
+      padding: 0 5px;
+    }
+
+    .summary_rows {
+      padding: 0;
+    }
+
+    .summary_column_icon {
+      display: none;
+    }
+
+    .summary_points {
+      grid-column: 1;
+    }
+
+    .summary_sight {
+      grid-template-columns: repeat(2, auto);
+      column-gap: 8px;
+    }
   }
 }
 
@@ -4370,6 +4581,23 @@ body,
       translate: 0 -2px;
     }
   }
+
+  /* Lowest panel: the gear must not cover the HP bar */
+  @container fleet (height < 330px) {
+    padding-block: 1px 2px;
+
+    :is(.ship_gear, .ex_item) {
+      height: 19px;
+    }
+  }
+
+  @container fleet (width >= 505px) and (height < 330px) {
+    padding-block: 1px 0;
+
+    :is(.ship_gear, .ex_item) {
+      height: 22px;
+    }
+  }
 }
 
 /* #endregion */
@@ -4856,6 +5084,23 @@ body .ui-tooltip {
 
   .power_capped {
     color: var(--theme-tooltip-capped);
+  }
+
+  /* The sizes are inline styles: zoom makes the text larger, and the minimum the ship images */
+  .speed_tip {
+    zoom: 1.2;
+    padding-top: 4px;
+
+    > div {
+      row-gap: 4px;
+    }
+
+    img {
+      min-width: 22px;
+      min-height: 22px;
+      border-radius: 3px;
+      vertical-align: middle;
+    }
   }
 }
 

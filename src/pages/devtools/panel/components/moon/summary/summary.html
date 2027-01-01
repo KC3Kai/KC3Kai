@@ -1,17 +1,14 @@
 <div class="module summary border_radius_5" :class="{ disabled: store.selectedFleet === $panel.fleetSelect.LBAS }">
   <fleet-summary-box class="summary-eqlos" icon="/assets/img/stats_p2/ls.png" :text="$t('ShipLos')" :tip="tips.lineOfSight">
-    <template #lines><div v-for="(line, index) in moon.lineOfSight" :key="index" :class="'summary_textf33' + (index + 1)">{{ line }}</div></template>
+    <template #lines><div v-for="(value, index) in store.summary.lineOfSightFactors" :key="index" :class="'summary_textf33' + (index + 1)">x{{ index + 1 }}: {{ value }}</div></template>
   </fleet-summary-box>
   <fleet-summary-box class="summary-airfp" icon="/assets/img/stats_p2/ac.png" :text="store.summary.air" :tip="tips.air" :action="isCombined ? $panel.fleetSummary.nextAir : null" :text-action="$panel.fleetSummary.nextAirMode">
     <div v-if="store.summary.isCombinedAir" class="summary_sub">12</div>
   </fleet-summary-box>
   <fleet-summary-box v-tip="tips.antiAir" class="summary-antiair" icon="/assets/img/stats_p2/aa.png" :text="store.summary.antiAir"></fleet-summary-box>
-  <fleet-summary-box class="summary-formation" :icon="formationIcon" :icon-title="store.summary.formationTitle" :text="moon.formationText" :action="$panel.fleetSummary.nextFormation"></fleet-summary-box>
+  <fleet-summary-box class="summary-formation" :icon="formationIcon" :icon-title="store.summary.formationTitle" :text="store.summary.formationText" :action="$panel.fleetSummary.nextFormation"></fleet-summary-box>
   <fleet-summary-box v-tip="$panel.fleetStatus.transportTip" class="summary-transport" icon="/assets/img/items_p2/20.png" :text="$t('PanelTransportPointsAbbr')">
-    <template #lines>
-      <div class="summary_textS">{{ moon.transportRankS }}</div>
-      <div class="summary_textA">{{ moon.transportRankA }}</div>
-    </template>
+    <template #lines><div v-for="{ rank, points } in store.summary.transport" :key="rank" :class="'summary_text' + rank">{{ rank }}: {{ points }}</div></template>
   </fleet-summary-box>
   <fleet-summary-box class="summary-saury" icon="/assets/img/useitems/68.png" :text="itemText(68)"></fleet-summary-box>
   <fleet-summary-box class="summary-sardines" icon="/assets/img/useitems/93.png" :text="itemText(93)"></fleet-summary-box>

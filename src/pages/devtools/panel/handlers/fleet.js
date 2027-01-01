@@ -155,7 +155,7 @@
     updateShips();
     const fleets = fleetSelect.fleets();
     store.summary = keepEqual(store.summary, KC3PanelApp.fleetSummary.view(fleets));
-    KC3PanelApp.moonSummary.update();
+    KC3PanelApp.moonStats.update();
     store.status = ConfigManager.info_fleetstat
       ? keepEqual(store.status, KC3PanelApp.fleetStatus.view(fleets))
       : null;
