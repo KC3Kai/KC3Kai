@@ -6,7 +6,7 @@
     <div class="improvement_icon summary_icon_imp"><img src="/assets/img/ships/187.png" class="border_radius_5"></div>
     <div class="clear"></div>
   </div>
-  <div v-for="{ name, value, improved } in store.moonSummary.stats" :key="name" class="summary_box" :class="'summary-sum' + ({ as: 'asw', ls: 'los' }[name] || name)">
+  <div v-for="{ name, value, improved } in store.moonStats" :key="name" class="summary_box" :class="'summary-sum' + ({ as: 'asw', ls: 'los' }[name] || name)">
     <div class="summary_icon"><img :src="'/assets/img/stats_p2/' + name + '.png'"></div>
     <div class="summary_text summed">{{ value }}</div>
     <div class="summary_text summed_imp">{{ improved }}</div>

@@ -1,4 +1,4 @@
-<div v-if="ship.exSlot" class="ex_item" :class="{ empty: !ship.exSlot.icon, goddess: ship.exSlot.isGoddess, item_being_used: ship.exSlot.isUsed }" :data-mst-id="ship.exSlot.masterId">
+<div v-if="ship.exSlot" class="ex_item" :class="{ empty: !ship.exSlot.icon, goddess: ship.exSlot.isGoddess, item_being_used: ship.exSlot.isUsed }" :data-id="ship.exSlot.gearId" :data-mst-id="ship.exSlot.masterId">
   <div v-if="ship.exSlot.stars" class="gear_star">{{ ship.exSlot.stars }}</div>
   <div class="gear_icon"><gear-icon v-if="ship.exSlot.icon" :gear="ship.exSlot" :roster-id="ship.rosterId"></gear-icon></div>
 </div>

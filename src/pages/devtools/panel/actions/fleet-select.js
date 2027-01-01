@@ -56,9 +56,10 @@ KC3PanelApp.fleetSelect = (() => {
    */
   const selectLater = (number) => {
     clearTimeout(stepTimer);
+    const isAtOnce = [store.selectedFleet, number].includes(LBAS);
     store.selectedFleet = number;
-    if (number === LBAS) {
-      // At once, so the wheel can scroll the list
+    if (isAtOnce) {
+      // To the land bases: the wheel can scroll the list. From them: the previous fleet does not show.
       refresh();
       return;
     }
@@ -88,20 +89,29 @@ KC3PanelApp.fleetSelect = (() => {
   };
 
   /**
+   * True if the wheel scrolls a list under the mouse, which is not at its end.
+   * The listener must not be passive, or the list can be at its end before this check.
+   * @param {WheelEvent} event
+   * @returns {boolean}
+   */
+  const canListScroll = (event) => {
+    const scrollable = findScrollable(event.target, event.currentTarget);
+    if (!scrollable) {
+      return false;
+    }
+    const { scrollTop, clientHeight, scrollHeight } = scrollable;
+    return event.deltaY > 0 ? scrollTop + clientHeight < scrollHeight - 1 : scrollTop > 0;
+  };
+
+  /**
    * The wheel changes the view, but a list under the mouse scrolls to its end first.
    * @param {WheelEvent} event
    */
   const onWheel = (event) => {
-    const isDown = event.deltaY > 0;
-    const scrollable = findScrollable(event.target, event.currentTarget);
-    if (scrollable) {
-      const { scrollTop, clientHeight, scrollHeight } = scrollable;
-      const isAtEnd = isDown ? scrollTop + clientHeight >= scrollHeight - 1 : scrollTop <= 0;
-      if (!isAtEnd) {
-        return;
-      }
+    if (canListScroll(event)) {
+      return;
     }
-    step(isDown ? 1 : -1);
+    step(event.deltaY > 0 ? 1 : -1);
   };
 
   /**
@@ -132,6 +142,7 @@ KC3PanelApp.fleetSelect = (() => {
     refresh,
     select,
     selectLater,
+    canListScroll,
     onWheel,
     follow,
   };

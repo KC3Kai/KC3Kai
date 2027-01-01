@@ -1,5 +1,5 @@
 <div class="activity_box activity_quest">
-  <div class="quest_filters">
+  <div class="quest_filters" :class="{ has_active: store.questFilter }">
     <div v-for="{ id, term } in $panel.QUEST_FILTERS" :key="id" class="quest_filter_button border_radius_3" :class="{ active: store.questFilter === id }" :filter="id" :title="$t(term)" @click="toggleFilter(id)">
       <div></div>
     </div>

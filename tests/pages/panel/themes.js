@@ -90,6 +90,21 @@
     assert.equal(document.getElementById("pan_custom_css").textContent, ".a{}");
   });
 
+  QUnit.test("only yozora reads its variant and its vertical layout", (assert) => {
+    const config = Object.assign({}, window.ConfigManager, {
+      pan_theme_variant_yozora: "light",
+      pan_layout_yozora: "vertical",
+    });
+    const isOnlyYozora = (option) => {
+      const ids = Object.keys(themes.list).filter((id) => themes.options(id, config)[option]);
+      assert.deepEqual(ids, ["yozora"], option);
+    };
+    isOnlyYozora("variant");
+    isOnlyYozora("isVertical");
+    assert.equal(themes.options("yozora", config).variant, "light");
+    assert.notOk(themes.options("yozora", window.ConfigManager).isVertical);
+  });
+
   QUnit.test("only murasaki has its own item pages", (assert) => {
     const ids = Object.keys(themes.list).filter((id) => themes.list[id].isMurasaki);
     assert.deepEqual(ids, ["murasaki"]);

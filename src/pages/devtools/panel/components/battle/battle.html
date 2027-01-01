@@ -1,19 +1,19 @@
-<div class="activity_box activity_battle" :style="{ opacity: store.sortie.isActive ? 1 : 0.25 }">
+<div class="activity_box activity_battle" :style="{ opacity: store.sortie.isActive ? 1 : 0.25 }" @wheel="$panel.battleHistory.onWheel">
   <battle-map-info :sortie="store.sortie"></battle-map-info>
   <battle-nodes :nodes="store.sortie.nodes" :is-hidden="store.sortie.areNodesHidden"></battle-nodes>
-  <div v-if="store.battle.mode === 'battle'" class="node_types node_type_battle">
-    <battle-enemy-fleet v-if="store.battle.enemy.isCombined" :ships="store.battle.enemy.ships"></battle-enemy-fleet>
-    <battle-enemy-single v-else :ships="store.battle.enemy.ships"></battle-enemy-single>
-    <battle-flags :battle="store.battle"></battle-flags>
-    <battle-conditions :battle="store.battle"></battle-conditions>
+  <div v-if="battle.mode === 'battle'" :key="viewKey" class="node_types node_type_battle" :class="slideClass">
+    <battle-enemy-fleet v-if="battle.enemy.isCombined" :ships="battle.enemy.ships"></battle-enemy-fleet>
+    <battle-enemy-single v-else :ships="battle.enemy.ships"></battle-enemy-single>
+    <battle-flags :battle="battle"></battle-flags>
+    <battle-conditions :battle="battle"></battle-conditions>
     <div class="battle_planes">
       <div class="plane_label">{{ $t("BattleFriendly") }}</div>
       <div class="plane_label">{{ $t("BattleEnemy") }}</div>
-      <battle-plane-count v-for="planes in store.battle.planes" :key="planes.side" :planes="planes"></battle-plane-count>
+      <battle-plane-count v-for="planes in battle.planes" :key="planes.side" :planes="planes"></battle-plane-count>
       <div class="clear"></div>
     </div>
   </div>
-  <battle-resource v-else-if="store.battle.mode === 'resource'" :resource="store.battle.resource"></battle-resource>
-  <battle-encounters v-else-if="store.battle.mode === 'encounters'"></battle-encounters>
-  <div v-else-if="store.battle.mode === 'text'" class="node_types node_type_text border_radius_5" :class="store.battle.text.kind" :title="store.battle.text.title">{{ store.battle.text.text }}</div>
+  <battle-resource v-else-if="battle.mode === 'resource'" :key="viewKey" :class="slideClass" :resource="battle.resource"></battle-resource>
+  <battle-encounters v-else-if="battle.mode === 'encounters'" :key="viewKey" :class="slideClass"></battle-encounters>
+  <div v-else-if="battle.mode === 'text'" :key="viewKey" class="node_types node_type_text border_radius_5" :class="[battle.text.kind, slideClass]" :title="battle.text.title">{{ battle.text.text }}</div>
 </div>

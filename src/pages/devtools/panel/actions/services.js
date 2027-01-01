@@ -15,6 +15,8 @@ KC3PanelApp.services = (() => {
 
   let noticeTimer = 0;
 
+  let noticeCount = 0;
+
   /**
    * Open a Strategy Room tab.
    * @param {string} tabPath - tab id with parameters, for example `mstship-1`
@@ -65,14 +67,16 @@ KC3PanelApp.services = (() => {
   const gameUrl = (path) => PlayerManager.hq.getServer().urlPrefix + path;
 
   /**
-   * Show a short message on the panel.
+   * Show a short message on the panel. It pushes the message before it away.
    * @param {string} text
+   * @param {string} [type=info] - icon and color: `info`, `done` or `failed`
    */
-  const notify = (text) => {
+  const notify = (text, type = "info") => {
     clearTimeout(noticeTimer);
-    KC3PanelApp.store.notice = text;
+    noticeCount += 1;
+    KC3PanelApp.store.notice = { id: noticeCount, text, type };
     noticeTimer = setTimeout(() => {
-      KC3PanelApp.store.notice = "";
+      KC3PanelApp.store.notice = null;
     }, NOTICE_DURATION);
   };
 

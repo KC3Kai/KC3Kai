@@ -4,7 +4,7 @@
 KC3PanelApp.sortie = (() => {
   "use strict";
 
-  const { store, battleView } = KC3PanelApp;
+  const { store, battleView, battleHistory } = KC3PanelApp;
 
   // #region CONSTANTS
 
@@ -48,6 +48,7 @@ KC3PanelApp.sortie = (() => {
     KC3PanelApp.tooltips.close(".module.activity");
     store.sortie = { isActive: false, world: "", isDebuffed: false, nodes: [], areNodesHidden: false, gauge: emptyGauge() };
     store.battle = battleView.empty();
+    battleHistory.goLive();
     store.encounters = [];
     store.hq = Object.assign({}, store.hq, { expGain: "" });
   };
@@ -234,6 +235,8 @@ KC3PanelApp.sortie = (() => {
   /** The fleet goes to the next node. */
   KC3PanelApp.handlers.CompassResult = () => {
     KC3PanelApp.tooltips.close(".module.activity");
+    battleHistory.keepBattle();
+    battleHistory.goLive();
     const node = KC3SortieManager.currentNode();
     const letter = String(KC3Meta.nodeLetter(KC3SortieManager.map_world, KC3SortieManager.map_num, node.id));
     updateNode({
@@ -296,8 +299,10 @@ KC3PanelApp.sortie = (() => {
     };
   };
 
+  /** Open the log of the node that shows. An air raid has no log, so its node opens the battle. */
   const openBattleLog = (isPopup) => {
-    const log = battleLog();
+    const pastNode = battleHistory.pastNode();
+    const log = pastNode ? pastNode.log : battleLog();
     if (log) {
       KC3PanelApp.services.openBattleLogs(log, isPopup);
     }
@@ -311,6 +316,7 @@ KC3PanelApp.sortie = (() => {
     updateNode,
     updateGauge,
     updateGaugeOf,
+    battleLog,
     openBattleLog,
   };
 })();

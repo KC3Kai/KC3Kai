@@ -63,13 +63,39 @@
     return keepEqualItems(before, ships, "rosterId");
   };
 
+  /**
+   * Rows of the longest move between two ship lists.
+   * @param {Object[]} before - shown ships
+   * @param {Object[]} after - new ships
+   * @param {number} rows - result of the last change, kept if no ship has a new place: the
+   *   boxes can still slide when the same data comes again
+   * @returns {number} 1 or more
+   */
+  const moveRows = (before, after, rows) => {
+    const idsBefore = before.map(({ rosterId }) => rosterId);
+    const idsAfter = after.map(({ rosterId }) => rosterId);
+    if (idsBefore.join() === idsAfter.join()) {
+      return rows;
+    }
+    const moves = idsAfter
+      .filter((id) => idsBefore.includes(id))
+      .map((id) => Math.abs(idsAfter.indexOf(id) - idsBefore.indexOf(id)));
+    return Math.max(1, ...moves);
+  };
+
   const updateShips = () => {
     const isCombined = store.selectedFleet === fleetSelect.COMBINED;
-    const { main, escort } = store.fleet;
+    const { main, escort, moveRowsMain, moveRowsEscort } = store.fleet;
+    const id = isCombined ? 1 : store.selectedFleet;
+    const mainNew = fleetShips(id, main);
+    const escortNew = isCombined ? fleetShips(2, escort) : [];
     store.fleet = {
+      id,
       isCombined,
-      main: fleetShips(isCombined ? 1 : store.selectedFleet, main),
-      escort: isCombined ? fleetShips(2, escort) : [],
+      main: mainNew,
+      escort: escortNew,
+      moveRowsMain: moveRows(main, mainNew, moveRowsMain),
+      moveRowsEscort: moveRows(escort, escortNew, moveRowsEscort),
     };
   };
 
@@ -129,7 +155,7 @@
     updateShips();
     const fleets = fleetSelect.fleets();
     store.summary = keepEqual(store.summary, KC3PanelApp.fleetSummary.view(fleets));
-    KC3PanelApp.moonSummary.update();
+    KC3PanelApp.moonStats.update();
     store.status = ConfigManager.info_fleetstat
       ? keepEqual(store.status, KC3PanelApp.fleetStatus.view(fleets))
       : null;

@@ -93,8 +93,19 @@
   --theme-timer-running: #78a9da;
   --theme-timer-done: #00ff00;
 
+  /* Parts that look different in the light variant: shadow of the menus, filter of the dark images,
+     gear slots, text on the morale boxes */
+  --theme-shadow: #000000;
+  --theme-icon-filter: none;
+  --theme-gear-box: var(--theme-base);
+  --theme-gear-star: var(--theme-blue);
+  --theme-morale-text: var(--theme-base);
+
   /* Time of the color and bar changes */
   --theme-transition: 0s;
+
+  /* Time of the fade-in of new boxes: tabs, ships, land bases, consumables pages; in Yozora also of the ship box slide */
+  --theme-transition-appear: 150ms;
 }
 
 /* Not in the list, because the page sets them on the root element:

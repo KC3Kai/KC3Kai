@@ -265,7 +265,7 @@ body {
       margin: 1px 0;
 
       & .admiral_lvbar {
-        width: 58px;
+        width: var(--exp-width);
         height: 12px;
         background: #0f0;
       }
@@ -3372,7 +3372,7 @@ body {
     }
   }
 
-  & .btn_mute.alert_playing {
+  & .btn_alert_toggle.alert_playing {
     background: #f44;
   }
 

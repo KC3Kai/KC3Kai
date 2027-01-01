@@ -1,7 +1,7 @@
 <div class="remodel_consumptions">
   <div class="consume_title">{{ $t("RemodelItemConsumeNeeds") }}</div>
   <div class="remodel_consume_items">
-    <div v-for="item in consumption.items" :key="item.key" class="remodel_consume_item" :class="{ useitem: item.isUseItem }">
+    <div v-for="item in consumption.items" :key="item.key" class="remodel_consume_item" :class="{ useitem: item.isUseItem }" :data-mst-id="item.masterId">
       <div class="remodel_slot_icon"><img :src="item.icon" @dblclick="$panel.services.openGear(item.masterId)"></div>
       <div class="remodel_slot_name" :title="item.name">{{ item.name }}</div>
       <div class="remodel_consume_amount">x{{ item.count }}</div>

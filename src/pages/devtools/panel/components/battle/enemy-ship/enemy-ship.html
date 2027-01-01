@@ -1,4 +1,4 @@
-<div class="abyss_ship shipiconbox" :class="['abyss_ship_' + (index + 1), ship.borderClass, { sunk: ship.isSunk }]" @dblclick="$panel.services.openShip(ship.masterId)">
+<div class="abyss_ship shipiconbox" :class="['abyss_ship_' + (index + 1), ship.borderClass, { sunk: ship.isSunk }]" :data-mst-id="ship.masterId" @dblclick="$panel.services.openShip(ship.masterId)">
   <battle-sunk-icon v-if="theme.isFluid" :ship="ship" :number="index + 1"></battle-sunk-icon>
   <img v-tip="() => $panel.battle.enemyTip(index)" :src="ship.icon">
   <battle-enemy-hp v-if="theme.isFluid && ship.hp" :hp="ship.hp" :number="index + 1"></battle-enemy-hp>

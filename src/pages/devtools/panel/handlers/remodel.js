@@ -30,6 +30,7 @@
     const assistantId = shipId || PlayerManager.fleets[0].ship(0).masterId;
     const { screws, devmats, arsenalMaterial } = PlayerManager.consumables;
     return {
+      shipId: assistantId,
       shipIcon: KC3Meta.shipIcon(assistantId, undefined, false),
       shipName: KC3Meta.shipName(assistantId),
       screws,

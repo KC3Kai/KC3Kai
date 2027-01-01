@@ -1,13 +1,14 @@
 <taiha-alert v-if="store.isTaihaAlert"></taiha-alert>
 <div class="width-wrapper">
-  <div v-if="store.isRunning" class="wrapper" :class="$panel.layout.cssClass()">
+  <div v-if="store.isRunning" class="wrapper" :class="[$panel.layout.cssClass(), { is_lbas: store.selectedFleet === $panel.fleetSelect.LBAS }]">
     <div class="wrapper_bg"></div>
     <moon-rotation v-if="theme.isMoon"></moon-rotation>
     <admiral v-else></admiral>
     <activity></activity>
     <quests></quests>
     <controls></controls>
-    <fleet-summary v-if="!theme.isMoon"></fleet-summary>
+    <fleet-summary-columns v-if="theme.hasSummaryColumns"></fleet-summary-columns>
+    <fleet-summary v-else-if="!theme.isMoon"></fleet-summary>
     <fleet></fleet>
     <moon-rotation-second v-if="theme.isMoon"></moon-rotation-second>
     <fleet-status v-else></fleet-status>
@@ -19,4 +20,4 @@
 </template>
 <transition name="fade"><modal-error v-if="store.errorModal"></modal-error></transition>
 <transition name="fade"><modal-message v-if="store.messageModal"></modal-message></transition>
-<transition name="slide"><div v-if="store.notice" class="panel_notice">{{ store.notice }}</div></transition>
+<transition :name="store.notice ? 'push' : 'slide'"><div v-if="store.notice" :key="store.notice.id" class="panel_notice" :class="`is_${store.notice.type}`">{{ store.notice.text }}</div></transition>

@@ -3,9 +3,6 @@
 KC3PanelApp.define("moon-summary", {
   computed: {
     tips: () => KC3PanelApp.fleetSummary.tips,
-    moon() {
-      return this.store.moonSummary;
-    },
     isCombined() {
       return this.store.selectedFleet === KC3PanelApp.fleetSelect.COMBINED;
     },

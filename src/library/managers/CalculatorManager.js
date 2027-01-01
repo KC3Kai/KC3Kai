@@ -434,7 +434,7 @@
                 .addClass("shipiconimg")
                 .css(shipIconStyles)
                 .prop("outerHTML");
-            const styles = ship.isAbsent() || ship.isDummy() ? "color:#aaa" :
+            const styles = ship.isAbsent() || ship.isDummy() ? "color:var(--theme-tooltip-absent, #aaa)" :
                 spd === minSpeed && spd < maxSpeed ? "color:#ee39bf" :
                 spd > ospd ? "color:#7aabb8" : "";
             text += '&nbsp;<span style="{1}">{0}</span></div>'
@@ -448,7 +448,7 @@
                     .attr("src", KC3Meta.shipIcon(ship.masterId))
                     .css(shipIconStyles)
                     .prop("outerHTML");
-                const styles = ship.isAbsent() || ship.isDummy()  ? "color:#aaa" :
+                const styles = ship.isAbsent() || ship.isDummy()  ? "color:var(--theme-tooltip-absent, #aaa)" :
                     spd === minSpeed && spd < maxSpeed ? "color:#ee39bf" :
                     spd > ospd ? "color:#7aabb8" : "";
                 text += '&nbsp;<span style="{1}">{0}</span></div>'

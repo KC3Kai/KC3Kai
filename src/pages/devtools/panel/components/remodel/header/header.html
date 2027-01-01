@@ -1,5 +1,5 @@
 <div class="remodel_header hover" @click="$panel.services.openStrategyRoom('akashi')">
   <slot></slot>
-  <div class="assistant_ship shipiconbox border_radius_5"><img :src="view.shipIcon" :title="view.shipName"></div>
+  <div class="assistant_ship shipiconbox border_radius_5" :data-mst-id="view.shipId"><img :src="view.shipIcon" :title="view.shipName"></div>
   <div class="clear"></div>
 </div>

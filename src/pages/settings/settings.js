@@ -162,6 +162,11 @@
     },
 
     computed: {
+      /** @returns {boolean} true in the light mode */
+      isLight() {
+        return KC3Settings.store.valueOf("settings_theme") === "light";
+      },
+
       /** @returns {Object[]} groups to show: all, or only the settings not at their default */
       shownGroups() {
         if (!KC3Settings.store.state.changedOnly) {
@@ -178,6 +183,11 @@
     },
 
     watch: {
+      /** Also after another page saved the config; `settings-theme.js` sets the first value. */
+      isLight() {
+        document.documentElement.dataset.theme = ConfigManager.settings_theme;
+      },
+
       /** Cards come and go with the filter, so the scroll spy watches the new ones. */
       shownGroups() {
         // jQuery UI puts tooltips on body; a row the filter removed leaves its tooltip open
@@ -198,6 +208,11 @@
     },
 
     methods: {
+      /** Change between the dark and the light mode. */
+      toggleTheme() {
+        KC3Settings.store.save({ id: "settings_theme" }, this.isLight ? "dark" : "light");
+      },
+
       /** Scroll to a search result and flash its row. */
       pick(id) {
         this.scrollTo(`setting-${id}`);

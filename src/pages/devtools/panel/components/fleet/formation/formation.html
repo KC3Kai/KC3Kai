@@ -1,0 +1,16 @@
+<div class="summary_box summary-antiair hover" @click="$panel.fleetSummary.nextFormation">
+  <div class="summary_icon" @mouseenter="open" @mouseleave="leave"><img :src="icon(store.summary.formation)"></div>
+  <div v-tip="tip" class="formation_value">
+    <div class="summary_text">{{ store.summary.antiAir }}</div>
+    <div class="formation_name">{{ store.summary.formationText }}</div>
+  </div>
+  <div v-if="isOpen" class="formation_menu" @mouseenter="open" @mouseleave="leave" @click.stop>
+    <div class="formation_list">
+      <div v-for="{ id, name, antiAir } in $panel.fleetSummary.formations()" :key="id" class="formation_item hover" :class="{ active: id === store.summary.formation }" @click="choose(id)">
+        <div class="summary_icon"><img :src="icon(id)"></div>
+        <div>{{ name }}</div>
+        <div class="formation_antiair">{{ antiAir }}</div>
+      </div>
+    </div>
+  </div>
+</div>

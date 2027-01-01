@@ -1,4 +1,4 @@
-<div class="module fleet" @wheel.passive="$panel.fleetSelect.onWheel">
+<div class="module fleet" @wheel="$panel.fleetSelect.onWheel">
   <airbase-list v-if="store.selectedFleet === $panel.fleetSelect.LBAS" :bases="store.bases"></airbase-list>
   <fleet-combined v-else-if="store.fleet.isCombined" :main="store.fleet.main" :escort="store.fleet.escort"></fleet-combined>
   <fleet-single v-else :ships="store.fleet.main"></fleet-single>

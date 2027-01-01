@@ -1,4 +1,4 @@
-<div class="airbase_plane border_radius_5" :class="{ moving: plane.isMoving }">
+<div class="airbase_plane border_radius_5" :class="{ moving: plane.isMoving }" :data-id="plane.gearId" :data-mst-id="plane.masterId">
   <template v-if="plane.state">
     <div v-tip="tip" class="base_plane_col base_plane_img" @dblclick="$panel.services.openGear(plane.masterId)"><fallback-img :sources="plane.images"></fallback-img></div>
     <div v-tip="tip" class="base_plane_col base_plane_name">{{ plane.stars > 0 ? "+" + plane.stars + " " : "" }}{{ plane.name }}</div>

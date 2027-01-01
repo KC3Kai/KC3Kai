@@ -12,6 +12,12 @@
       <img class="settings-logo" src="../../assets/img/logo/64.png" />
       <h1 class="settings-title">{{ $t("SettingsTitle") }}</h1>
       <settings-search :index="index" :settings="settingsById" @pick="pick"></settings-search>
+      <button
+        type="button"
+        class="settings-theme-button"
+        :title="$t(isLight ? 'Dark' : 'Light')"
+        @click="toggleTheme"
+      >{{ isLight ? "🌙" : "☀" }}</button>
     </header>
 
     <template v-for="group in shownGroups" :key="group.anchor">

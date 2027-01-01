@@ -177,7 +177,7 @@
 }
 
 .module.admiral .admiral_lvbar {
-  width: 58px;
+  width: var(--exp-width);
   height: 10px;
   background: #606077;
 }

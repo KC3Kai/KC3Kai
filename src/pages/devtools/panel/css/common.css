@@ -17,11 +17,10 @@ body {
   width: 100%;
   height: 100%;
   position: fixed;
-  top: 0px;
-  left: 0px;
+  top: 0;
+  left: 0;
   z-index: 90;
   pointer-events: none;
-  display: none;
 }
 
 /* WAITING SCREEN */
@@ -51,6 +50,50 @@ body {
   white-space: nowrap;
 }
 
+.module.activity .sortie_node.is_viewable {
+  cursor: pointer;
+}
+
+.module.activity .sortie_node:is(.is_selected, .has_raid) {
+  position: relative;
+}
+
+/* The shown node: four corners around the circle, because rings and inset colors show the kind of the node */
+.module.activity .sortie_node .node_selected {
+  --corner: linear-gradient(#000 0 0) no-repeat;
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--theme-accent);
+  -webkit-mask:
+    var(--corner) 0 0 / 5px 5px,
+    var(--corner) 100% 0 / 5px 5px,
+    var(--corner) 0 100% / 5px 5px,
+    var(--corner) 100% 100% / 5px 5px;
+  pointer-events: none;
+}
+
+/* An air raid on the land bases occurred here */
+.module.activity .sortie_node.has_raid::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--theme-orange);
+  box-shadow: 0 0 0 1px var(--theme-base);
+}
+
+/* A long sortie moves the first nodes out of the box */
+.module.activity .sortie_nodes {
+  left: var(--nodes-left);
+}
+
+.module.activity .battle_eformation.is_rotated {
+  transform: rotate(-90deg);
+}
+
 /* #endregion */
 
 /* #region ACTIVITY: EXPEDITION */
@@ -59,86 +102,6 @@ body {
   width: 170px;
   height: 30px;
   vertical-align: top;
-}
-
-/* #endregion */
-
-/* #region TOOLTIPS */
-
-/* The mouse stays on the element below, also when the tooltip opens under it */
-.ui-tooltip {
-  pointer-events: none;
-}
-
-/* #endregion */
-
-/* #region CONTROLS: BUTTON MENU */
-
-/* Not `control_btns`: custom CSS of users has rules for that row, which scrolls */
-.module.controls .control_menu_row {
-  display: flex;
-}
-
-.module.controls .control_menu_row > .control.control_btn,
-.module.controls .control_group > .control.control_btn {
-  margin: 0;
-}
-
-.module.controls .control_group {
-  display: flex;
-  position: relative;
-}
-
-.module.controls .control_menu {
-  position: absolute;
-  z-index: 50;
-  top: calc(100% + 4px);
-  right: 0;
-  display: grid;
-}
-
-/* The menu of a button in the row */
-.module.controls .control_group:not(:last-child) .control_menu {
-  right: auto;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-/* The mouse can go from the button to the menu */
-.module.controls .control_menu::before {
-  content: "";
-  position: absolute;
-  bottom: 100%;
-  left: 0;
-  width: 100%;
-  height: 4px;
-}
-
-.module.controls .control_group .control_menu .control_btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  float: none;
-  width: 30px;
-  height: 30px;
-  margin: 0;
-  padding: 0;
-}
-
-/* A frame around the camera: the panel, not the game */
-.module.controls .control_btn.btn_ss_panel {
-  position: relative;
-}
-
-.module.controls .control_btn.btn_ss_panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 20px;
-  height: 18px;
-  margin: auto;
-  border: 1px dashed currentColor;
-  border-radius: 2px;
 }
 
 /* #endregion */
@@ -219,6 +182,75 @@ body {
 
 /* #endregion */
 
+/* #region CONTROLS: BUTTON MENU */
+
+/* Not `control_btns`: custom CSS of users has rules for that row, which scrolls */
+.module.controls .control_menu_row {
+  display: flex;
+}
+
+.module.controls .control_menu_row > .control.control_btn,
+.module.controls .control_group > .control.control_btn {
+  margin: 0;
+}
+
+.module.controls .control_group {
+  display: flex;
+  position: relative;
+}
+
+.module.controls .control_menu {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+}
+
+/* The mouse can go from the button to the menu */
+.module.controls .control_menu::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+}
+
+.module.controls .control_group .control_menu .control_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  float: none;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+/* `scale`, because Moonlight uses `transform` */
+.module.controls .control_btn:active {
+  scale: 0.88;
+}
+
+/* A frame around the camera: the panel, not the game */
+.module.controls .control_btn.btn_ss_panel {
+  position: relative;
+}
+
+.module.controls .control_btn.btn_ss_panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 18px;
+  margin: auto;
+  border: 1px dashed currentColor;
+  border-radius: 2px;
+}
+
+/* #endregion */
+
 /* #region LAND BASES */
 
 /* A click switches the names: do not select the text */
@@ -228,41 +260,12 @@ body {
 
 /* #endregion */
 
-/* #region ANIMATIONS */
-
-.pinkglowanim {
-  animation: glowa10 1s infinite alternate;
-}
-
-/* A new page of the consumables: its boxes are new elements, so the animation starts */
-.consumables.slide_next .consumable {
-  animation: consumables-slide 120ms ease-out;
-}
-
-.consumables.slide_previous .consumable {
-  --slide-from: -10px;
-  animation: consumables-slide 120ms ease-out;
-}
-
-@keyframes consumables-slide {
-  from {
-    opacity: 0;
-    transform: translateX(var(--slide-from, 10px));
-  }
-}
-
-/* #endregion */
-
-/* #region SCROLLBAR */
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-/* #endregion */
-
 /* #region TOOLTIP */
+
+/* The mouse stays on the element below, also when the tooltip opens under it */
+.ui-tooltip {
+  pointer-events: none;
+}
 
 .tooltip_table {
   border-spacing: 0;
@@ -307,6 +310,40 @@ body {
   height: 12px;
   margin-right: 2px;
   vertical-align: -2px;
+}
+
+/* #endregion */
+
+/* #region ANIMATIONS */
+
+.pinkglowanim {
+  animation: glowa10 1s infinite alternate;
+}
+
+/* A new page of the consumables: its boxes are new elements, so the animation starts */
+.consumables.slide_next .consumable {
+  animation: consumables-slide var(--theme-transition-appear) ease-out;
+}
+
+.consumables.slide_previous .consumable {
+  --slide-from: -10px;
+  animation: consumables-slide var(--theme-transition-appear) ease-out;
+}
+
+@keyframes consumables-slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--slide-from, 10px));
+  }
+}
+
+/* #endregion */
+
+/* #region SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
 /* #endregion */

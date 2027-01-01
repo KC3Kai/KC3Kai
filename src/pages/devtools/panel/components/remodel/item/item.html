@@ -1,4 +1,4 @@
-<div class="remodelSlotItem border_radius_5" :class="[item.typeClass, { noReqs: !item.needs, withStar: item.stars !== undefined }]">
+<div class="remodelSlotItem border_radius_5" :class="[item.typeClass, { noReqs: !item.needs, withStar: item.stars !== undefined }]" :data-mst-id="item.masterId">
   <div v-if="item.needs" class="remodel_slot_itemon hover"><fallback-img :sources="item.images" :title="item.info" @click="$panel.services.openGear(item.masterId)"></fallback-img></div>
   <div class="remodel_slot_desc">
     <div class="remodel_slot_imgname">

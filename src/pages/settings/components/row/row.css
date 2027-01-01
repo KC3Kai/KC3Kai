@@ -1,45 +1,51 @@
 /* #region ROWS */
 
+/* On a small screen the control goes under its label */
 .settings-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   padding: 8px 14px;
   border-bottom: 1px solid var(--settings-line);
   scroll-margin-top: calc(var(--settings-header) + 52px);
-}
 
-.settings-row:last-child {
-  border-bottom: 0;
-  border-radius: 0 0 10px 10px;
-}
+  @media (width > 600px) {
+    flex-wrap: nowrap;
+  }
 
-.settings-row:hover {
-  background: var(--settings-row);
-}
+  &:last-child {
+    border-bottom: 0;
+    border-radius: 0 0 10px 10px;
+  }
 
-/* A whole switch row is one click target */
-.settings-row.is-check {
-  cursor: pointer;
-  user-select: none;
-}
+  &:hover {
+    background: var(--settings-row);
+  }
 
-.settings-row.is-check.is-disabled {
-  cursor: default;
-}
+  /* A whole switch row is one click target */
+  &.is-check {
+    cursor: pointer;
+    user-select: none;
 
-.settings-row.is-top {
-  align-items: flex-start;
-}
+    &.is-disabled {
+      cursor: default;
+    }
+  }
 
-.settings-row.is-flash {
-  animation: settings-flash 1.6s;
+  &.is-top {
+    align-items: flex-start;
+  }
+
+  &.is-flash {
+    animation: settings-flash 1.6s;
+  }
 }
 
 @keyframes settings-flash {
   0%,
   40% {
-    background: #4db3ff40;
+    background: var(--settings-flash);
     box-shadow: inset 3px 0 var(--settings-accent);
   }
 
@@ -56,57 +62,48 @@
   border-radius: 50%;
   background: var(--settings-changed);
   visibility: hidden;
+
+  .is-changed & {
+    visibility: visible;
+  }
 }
 
-.settings-row.is-changed .settings-dot {
-  visibility: visible;
-}
-
-/* Fixed label column; a long label wraps */
+/* A long label wraps */
 .settings-label {
-  flex: 0 0 200px;
+  flex: 1 1 calc(100% - 60px);
   overflow-wrap: anywhere;
-}
 
-/* A label with a tooltip gets a small mark */
-.settings-row.is-tip .settings-label::after {
-  content: "ⓘ";
-  margin-left: 5px;
-  color: var(--settings-muted);
-  font-size: 11px;
-}
+  /* A column with a fixed width */
+  @media (width > 600px) {
+    flex: 0 0 200px;
+  }
 
-.settings-row.is-danger .settings-label {
-  color: var(--settings-danger);
+  /* A label with a tooltip gets a small mark */
+  .is-tip &::after {
+    content: "ⓘ";
+    margin-left: 5px;
+    color: var(--settings-muted);
+    font-size: 11px;
+  }
+
+  .is-danger & {
+    color: var(--settings-danger);
+  }
 }
 
 .settings-control {
   display: flex;
-  flex: 1;
+  flex: 1 1 100%;
   flex-wrap: wrap;
+  order: 5;
   align-items: center;
   gap: 6px;
   min-width: 0;
-}
 
-.settings-note {
-  display: inline-block;
-  color: var(--settings-ok);
-  font-size: 14px;
-  font-weight: 700;
-  animation: settings-note-pop 1.5s ease-out forwards;
-}
-
-.settings-note.is-reset {
-  color: var(--settings-accent);
-  animation-name: settings-note-spin;
-}
-
-.settings-note.is-error {
-  color: var(--settings-danger);
-  font-size: 12px;
-  font-weight: 400;
-  animation: settings-note-in 0.2s ease-out;
+  @media (width > 600px) {
+    flex: 1;
+    order: 0;
+  }
 }
 
 /* The reset button fills the right end of the row, so it is easy to click */
@@ -121,26 +118,50 @@
   font-size: 15px;
   cursor: pointer;
   visibility: hidden;
-}
 
-.settings-row:last-child .settings-reset {
-  border-bottom-right-radius: 10px;
-}
+  .is-changed & {
+    visibility: visible;
+  }
 
-.settings-row.is-changed .settings-reset {
-  visibility: visible;
-}
+  .settings-row:last-child & {
+    border-bottom-right-radius: 10px;
+  }
 
-.settings-reset:hover {
-  background: var(--settings-line);
-  color: var(--settings-accent);
+  &:hover {
+    background: var(--settings-line);
+    color: var(--settings-accent);
+  }
 }
 
 /* #endregion */
 
-/* #region NOTE EFFECTS */
+/* #region NOTES */
 
-/* The pop and the spin last NOTE_OK_TIME of row.js. */
+/* The pop and the spin last NOTE_OK_TIME of row.js */
+.settings-note {
+  display: inline-block;
+  color: var(--settings-ok);
+  font-size: 14px;
+  font-weight: 700;
+  animation: settings-note-pop 1.5s ease-out forwards;
+
+  &.is-reset {
+    color: var(--settings-accent);
+    animation-name: settings-note-spin;
+  }
+
+  &.is-error {
+    color: var(--settings-danger);
+    font-size: 12px;
+    font-weight: 400;
+    animation: settings-note-in 0.2s ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 @keyframes settings-note-pop {
   0% {
     opacity: 0;
@@ -201,15 +222,9 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .settings-note {
-    animation: none;
-  }
-}
-
 /* #endregion */
 
-/* #region CONTROLS */
+/* #region SWITCH */
 
 .settings-switch {
   position: relative;
@@ -217,125 +232,135 @@
   height: 20px;
   border: 0;
   border-radius: 10px;
-  background: #555;
+  background: var(--settings-off);
   cursor: pointer;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--settings-fill-text);
+    transition: left 0.15s;
+  }
+
+  &.is-on {
+    background: var(--settings-fill);
+
+    &::after {
+      left: 18px;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
 }
 
-.settings-switch::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #fff;
-  transition: left 0.15s;
-}
+/* #endregion */
 
-.settings-switch.is-on {
-  background: var(--settings-accent);
-}
+/* #region CHOICES */
 
-.settings-switch.is-on::after {
-  left: 18px;
-}
-
-.settings-switch:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-/* Choice buttons: each one its own box, so a wrapped group still looks right */
+/* Each choice is its own box, so a wrapped group still looks right */
 .settings-choices {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 4px;
+
+  button {
+    min-width: 90px;
+    padding: 6px 14px;
+    border: 1px solid var(--settings-line);
+    border-radius: 6px;
+    background: var(--settings-field);
+    color: var(--settings-text);
+    font-size: 13px;
+    line-height: 18px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--settings-accent);
+    }
+
+    &.is-on {
+      border-color: var(--settings-fill);
+      background: var(--settings-fill);
+      color: var(--settings-fill-text);
+    }
+
+    &.is-deprecated:not(.is-on) {
+      opacity: 0.7;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
 }
 
-.settings-choices button {
-  min-width: 90px;
-  padding: 6px 14px;
-  border: 1px solid var(--settings-line);
-  border-radius: 6px;
-  background: var(--settings-bg);
-  color: var(--settings-text);
-  font-size: 13px;
-  line-height: 18px;
-  cursor: pointer;
-}
+/* #endregion */
 
-.settings-choices button:hover {
-  border-color: var(--settings-accent);
-}
+/* #region FIELDS */
 
-.settings-choices button.is-on {
-  border-color: var(--settings-accent);
-  background: var(--settings-accent);
-  color: #fff;
-}
+.settings-control {
+  input,
+  select,
+  textarea {
+    padding: 4px 8px;
+    border: 1px solid var(--settings-line);
+    border-radius: 6px;
+    background: var(--settings-field);
+    color: var(--settings-text);
+    font: inherit;
+  }
 
-.settings-choices button.is-deprecated:not(.is-on) {
-  opacity: 0.7;
-}
+  select {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+  }
 
-.settings-choices button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    font: 12px/1.4 Consolas, monospace;
+    resize: vertical;
 
-.settings-control input,
-.settings-control select,
-.settings-control textarea {
-  padding: 4px 8px;
-  border: 1px solid var(--settings-line);
-  border-radius: 6px;
-  background: var(--settings-bg);
-  color: var(--settings-text);
-  font: inherit;
-}
+    &.is-json {
+      min-height: 50px;
+    }
+  }
 
-.settings-control input.is-short {
-  width: 90px;
-}
+  .is-short {
+    width: 90px;
+  }
 
-.settings-control input.is-long {
-  flex: 1;
-  width: 100%;
-}
+  .is-long {
+    flex: 1;
+    width: 100%;
+  }
 
-.settings-control select {
-  flex: 1;
-  min-width: 0;
-  padding: 6px 8px;
-}
+  .settings-hotkey {
+    width: 160px;
+    border-bottom-width: 2px;
+    background: var(--settings-row);
+    font: 12px monospace;
+    text-align: center;
+    cursor: pointer;
 
-.settings-control textarea {
-  width: 100%;
-  min-height: 90px;
-  font: 12px/1.4 Consolas, monospace;
-  resize: vertical;
-}
-
-.settings-control textarea.is-json {
-  min-height: 50px;
+    &.is-recording {
+      border-color: var(--settings-accent);
+    }
+  }
 }
 
 .settings-unit {
   color: var(--settings-muted);
-}
-
-.settings-control input.settings-hotkey {
-  width: 160px;
-  border-bottom-width: 2px;
-  background: var(--settings-row);
-  font: 12px monospace;
-  text-align: center;
-  cursor: pointer;
-}
-
-.settings-control input.settings-hotkey.is-recording {
-  border-color: var(--settings-accent);
 }
 
 .settings-hotkey-clear,
@@ -346,34 +371,14 @@
   cursor: pointer;
 }
 
-.settings-play:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
 /* Keep the space of the button, so all hotkey fields have the same width */
 .settings-hotkey-clear.is-hidden {
   visibility: hidden;
 }
 
-/* #endregion */
-
-/* #region SMALL SCREENS */
-
-/* The control goes under its label */
-@media (max-width: 600px) {
-  .settings-row {
-    flex-wrap: wrap;
-  }
-
-  .settings-label {
-    flex: 1 1 calc(100% - 60px);
-  }
-
-  .settings-control {
-    flex: 1 1 100%;
-    order: 5;
-  }
+.settings-play:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 /* #endregion */

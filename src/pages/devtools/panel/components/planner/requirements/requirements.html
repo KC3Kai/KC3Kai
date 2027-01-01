@@ -17,7 +17,7 @@
   </div>
   <div class="expPlanner_checker_criterias">
     <template v-for="{ name, term, check } in plan.stats" :key="name">
-      <div class="requirements">
+      <div class="requirements" :class="{ is_unused: !check }">
         <div v-if="check" class="requirements_textbox expPlanner_text">{{ $t(term) }}</div>
         <planner-check :class="name" :check="check"></planner-check>
       </div>

@@ -8,7 +8,7 @@ KC3PanelApp.startup = (() => {
 
   // #region CONSTANTS
 
-  const LANG_URL = "https://raw.githubusercontent.com/KC3Kai/kc3-translations/master/data/en/quests.json";
+  const LANG_URL = "https://raw.githubusercontent.com/KC3Kai/kc3-translations/master/data/";
 
   const QUEST_META_URL = "https://raw.githubusercontent.com/KC3Kai/KC3Kai/develop/src/data/quests_meta.json";
 
@@ -45,20 +45,29 @@ KC3PanelApp.startup = (() => {
     return response.json();
   });
 
-  /** Get the newest English quest texts, if the setting is on. */
+  /**
+   * Get the newest quest texts of the current language, if the setting is on.
+   * English is always the base, for quests without a translation.
+   * @returns {Promise}
+   */
   const updateQuestTexts = () => {
-    if (!ConfigManager.checkLiveQuests || ConfigManager.language !== "en") {
-      return;
+    if (!ConfigManager.checkLiveQuests) {
+      return Promise.resolve();
     }
     const version = "?v=" + Date.now();
-    Promise.all([
-      fetchJson(LANG_URL + version),
-      fetchJson("../../../data/lang/data/en/quests.json"),
-    ]).then(([newQuests, localQuests]) => {
+    const fetchQuests = (language) => fetchJson(`${LANG_URL}${language}/quests.json${version}`);
+    const { language } = ConfigManager;
+    return Promise.all([
+      fetchQuests("en"),
+      language === "en" ? null : fetchQuests(language),
+    ]).then(([enQuests, ownQuests]) => {
+      const liveQuests = ownQuests ? KC3Translation.extendQuests(enQuests, ownQuests) : enQuests;
+      // A quest that is only in the local files stays
+      const newQuests = Object.assign({}, KC3Meta._quests, liveQuests);
       if (JSON.stringify(newQuests) === JSON.stringify(KC3Meta._quests)) {
         return null;
       }
-      KC3Meta._quests = $.extend(true, localQuests, newQuests);
+      KC3Meta._quests = newQuests;
       return fetchJson(QUEST_META_URL + version).then((newMeta) => {
         KC3Meta._questsMeta = newMeta;
       });

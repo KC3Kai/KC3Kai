@@ -29,6 +29,7 @@
     "sr_locking_fscroll",
     "idbSaveLedgers",
     "forwardConsoleOutput",
+    "settings_theme",
   ];
 
   /** Settings that have no default on purpose (hidden and deleted on profile import). */

@@ -1,9 +1,9 @@
 <div class="shiplist shiplist_combined">
-  <div class="shiplist_combined_fleet shiplist_main">
-    <component :is="theme.shipShortComponent" v-for="ship in main" :key="ship.rosterId" :ship="ship"></component>
-  </div>
-  <div class="shiplist_combined_fleet shiplist_escort">
-    <component :is="theme.shipShortComponent" v-for="ship in escort" :key="ship.rosterId" :ship="ship" :is-escort="true"></component>
-  </div>
+  <transition-group :key="store.theme" tag="div" name="ship" appear appear-from-class="ship-appear-from" :css="theme.hasAnimation" :style="{ '--move-rows': store.fleet.moveRowsMain }" class="shiplist_combined_fleet shiplist_main">
+    <component :is="theme.shipShortComponent" v-for="(ship, index) in main" :key="ship.rosterId" :id="'ship-' + ship.rosterId" :data-id="ship.rosterId" :data-mst-id="ship.masterId" :ship="ship" :style="{ '--row': index + 1 }"></component>
+  </transition-group>
+  <transition-group :key="store.theme" tag="div" name="ship" appear appear-from-class="ship-appear-from" :css="theme.hasAnimation" :style="{ '--move-rows': store.fleet.moveRowsEscort }" class="shiplist_combined_fleet shiplist_escort">
+    <component :is="theme.shipShortComponent" v-for="(ship, index) in escort" :key="ship.rosterId" :id="'ship-' + ship.rosterId" :data-id="ship.rosterId" :data-mst-id="ship.masterId" :ship="ship" :style="{ '--row': index + 1 }" :is-escort="true"></component>
+  </transition-group>
   <div class="clear"></div>
 </div>
