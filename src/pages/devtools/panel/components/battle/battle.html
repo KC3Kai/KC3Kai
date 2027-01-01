@@ -1,7 +1,7 @@
 <div class="activity_box activity_battle" :style="{ opacity: store.sortie.isActive ? 1 : 0.25 }" @wheel="$panel.battleHistory.onWheel">
   <battle-map-info :sortie="store.sortie"></battle-map-info>
   <battle-nodes :nodes="store.sortie.nodes" :is-hidden="store.sortie.areNodesHidden"></battle-nodes>
-  <div v-if="battle.mode === 'battle'" class="node_types node_type_battle">
+  <div v-if="battle.mode === 'battle'" :key="viewKey" class="node_types node_type_battle" :class="slideClass">
     <battle-enemy-fleet v-if="battle.enemy.isCombined" :ships="battle.enemy.ships"></battle-enemy-fleet>
     <battle-enemy-single v-else :ships="battle.enemy.ships"></battle-enemy-single>
     <battle-flags :battle="battle"></battle-flags>
@@ -13,7 +13,7 @@
       <div class="clear"></div>
     </div>
   </div>
-  <battle-resource v-else-if="battle.mode === 'resource'" :resource="battle.resource"></battle-resource>
-  <battle-encounters v-else-if="battle.mode === 'encounters'"></battle-encounters>
-  <div v-else-if="battle.mode === 'text'" class="node_types node_type_text border_radius_5" :class="battle.text.kind" :title="battle.text.title">{{ battle.text.text }}</div>
+  <battle-resource v-else-if="battle.mode === 'resource'" :key="viewKey" :class="slideClass" :resource="battle.resource"></battle-resource>
+  <battle-encounters v-else-if="battle.mode === 'encounters'" :key="viewKey" :class="slideClass"></battle-encounters>
+  <div v-else-if="battle.mode === 'text'" :key="viewKey" class="node_types node_type_text border_radius_5" :class="[battle.text.kind, slideClass]" :title="battle.text.title">{{ battle.text.text }}</div>
 </div>

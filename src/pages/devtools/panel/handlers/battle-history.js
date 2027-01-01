@@ -76,6 +76,15 @@ KC3PanelApp.battleHistory = (() => {
   };
 
   /**
+   * The step that shows.
+   * @returns {{index: number, isAirRaid: boolean, isLive: boolean}}
+   */
+  const shownStep = () => {
+    const list = steps();
+    return list[currentStep(list)];
+  };
+
+  /**
    * The view that the battle page shows.
    * @returns {Object} see `battleView.empty`
    */
@@ -155,6 +164,7 @@ KC3PanelApp.battleHistory = (() => {
   return {
     keepBattle,
     keepRaid,
+    shownStep,
     view,
     pastNode,
     isViewable,

@@ -1,3 +1,3 @@
-<transition-group :key="store.theme + store.fleet.id" tag="div" name="ship" appear appear-from-class="ship-appear-from" :css="theme.hasShipAnimation" :style="{ '--move-rows': store.fleet.moveRowsMain }" class="shiplist shiplist_single" :class="{ has_seven: ships.length >= 7 }">
+<transition-group :key="store.theme + store.fleet.id" tag="div" name="ship" appear appear-from-class="ship-appear-from" :css="theme.hasAnimation" :style="{ '--move-rows': store.fleet.moveRowsMain }" class="shiplist shiplist_single" :class="{ has_seven: ships.length >= 7 }">
   <component :is="theme.shipLongComponent" v-for="(ship, index) in ships" :key="ship.rosterId" :id="'ship-' + ship.rosterId" :data-id="ship.rosterId" :data-mst-id="ship.masterId" :ship="ship" :style="{ '--row': index + 1 }" :class="{ seven: ships.length >= 7 }"></component>
 </transition-group>

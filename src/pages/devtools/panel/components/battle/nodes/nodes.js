@@ -27,8 +27,14 @@ KC3PanelApp.define("battle-nodes", {
     bossIndex() {
       return this.nodes.findLastIndex((node) => node.isBoss);
     },
+    /** Without a selection the live view shows, which is always the last node. */
+    selectedIndex() {
+      const selection = this.store.battleSelection;
+      return selection ? selection.index : this.nodes.length - 1;
+    },
   },
   watch: {
+    selectedIndex: "glideMark",
     "nodes.length": {
       handler: "showNewest",
       flush: "post",
@@ -48,6 +54,21 @@ KC3PanelApp.define("battle-nodes", {
     }
   },
   methods: {
+    /** The distance for the CSS animation: the new corners start at the place of the old ones, also if these still move. */
+    glideMark() {
+      const findMark = () => this.$refs.strip.querySelector(".node_selected");
+      const oldMark = findMark();
+      if (!oldMark) {
+        return;
+      }
+      const { left } = oldMark.getBoundingClientRect();
+      this.$nextTick(() => {
+        const mark = findMark();
+        if (mark) {
+          mark.style.setProperty("--glide-from", `${left - mark.getBoundingClientRect().left}px`);
+        }
+      });
+    },
     showNewest() {
       if (this.hasArrows) {
         this.slide(this.end());
@@ -81,10 +102,8 @@ KC3PanelApp.define("battle-nodes", {
         node.raid ? KC3Meta.term("PanelCostNodeAirRaid") : "",
       ].filter((line) => !!line).join("\n") || null;
     },
-    /** Without a selection the live view shows, which is always the last node. */
     isSelected(index) {
-      const selection = this.store.battleSelection;
-      return index === (selection ? selection.index : this.nodes.length - 1);
+      return index === this.selectedIndex;
     },
     historyClasses(index) {
       return {
