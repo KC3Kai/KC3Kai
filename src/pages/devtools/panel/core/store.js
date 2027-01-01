@@ -116,7 +116,7 @@ KC3PanelApp.store = Vue.shallowReactive({
 
   errorModal: null,
   messageModal: null,
-  notice: "",
+  notice: null,
   isTaihaAlert: false,
   /** The state behind the alert, also if the settings hide the border */
   isAlertActive: false,

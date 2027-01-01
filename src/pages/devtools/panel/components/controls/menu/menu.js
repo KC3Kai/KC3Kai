@@ -7,6 +7,7 @@
   const BUTTONS_ROW = [
     "ss1",
     "mute",
+    "alert_toggle",
     "export",
     "reload_iframe",
     "ss_panel",
@@ -30,8 +31,9 @@
   /** As many buttons as the row has room for, and a menu with the other ones. */
   KC3PanelApp.define("controls-menu", {
     data: () => ({
-      /** Open menu: `mute`, `more` or null */
-      openGroup: null,
+      isOpen: false,
+      /** Open until the next click on the menu button */
+      isKept: false,
       slots: SLOTS_MIN,
       /** Names from custom CSS: hidden buttons in the row, and buttons that come first */
       hiddenNames: [],
@@ -40,7 +42,9 @@
     computed: {
       sortedNames() {
         const first = this.firstNames.filter((name) => BUTTONS_ROW.includes(name));
-        return [...new Set([...first, ...BUTTONS_ROW])];
+        // The alert button does nothing while the alert or its sound is off
+        return [...new Set([...first, ...BUTTONS_ROW])]
+          .filter((name) => name !== "alert_toggle" || this.store.options.hasTaihaSound);
       },
 
       rowNames() {
@@ -61,18 +65,14 @@
 
       menuButtons() {
         const rest = this.sortedNames.filter((name) => !this.rowNames.includes(name));
-        // The alert button is below the sound button, if custom CSS keeps that one in the row
-        const hasAlert = this.store.options.hasTaihaSound
-          && (rest.includes("mute") || this.hiddenNames.includes("mute"));
-        return [...rest, ...(hasAlert ? ["alert_toggle"] : []), ...BUTTONS_MENU].map(findButton);
+        return [...rest, ...BUTTONS_MENU].map(findButton);
       },
     },
     created() {
-      this.alertButton = findButton("alert_toggle");
       // Without submenus: only the delay before it closes
       this.hoverMenu = HoverMenu.create({
         onClose: () => {
-          this.openGroup = null;
+          this.isOpen = false;
         },
       });
       // A new object after each change of the theme, the settings or the custom CSS
@@ -91,14 +91,39 @@
       this.hoverMenu.reset();
     },
     methods: {
-      open(group) {
+      open() {
         this.hoverMenu.hold();
-        this.openGroup = group;
+        this.isOpen = true;
       },
 
       close() {
         this.hoverMenu.reset();
-        this.openGroup = null;
+        this.isOpen = false;
+        this.isKept = false;
+      },
+
+      toggleKept() {
+        if (this.isKept) {
+          this.close();
+          return;
+        }
+        this.open();
+        this.isKept = true;
+      },
+
+      leave() {
+        if (this.isKept) {
+          return;
+        }
+        this.hoverMenu.leave();
+      },
+
+      /** After a click on a button of the menu */
+      closeUnlessKept() {
+        if (this.isKept) {
+          return;
+        }
+        this.close();
       },
 
       /** Count the buttons that fit after the fleet buttons, or in a line of their own. */

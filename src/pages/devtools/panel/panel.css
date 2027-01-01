@@ -457,27 +457,71 @@
 /* #region NOTICE */
 
 .panel_notice {
+  --notice-color: #000;
   position: fixed;
   top: 8px;
   left: 50%;
   z-index: 10000;
-  padding: 6px 12px;
-  border-radius: 4px;
-  background: #000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  padding: 6px 14px 6px 10px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 6px;
+  background: var(--notice-color);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 45%), 0 6px 18px rgb(0 0 0 / 60%);
   color: #fff;
   font-size: 14px;
   transform: translate(-50%, 0);
 }
 
-/* Comes in from above the panel, and goes back */
-.slide-enter-active,
-.slide-leave-active {
-  transition: transform 0.25s ease;
+.panel_notice.is_failed {
+  --notice-color: #a11;
 }
 
-.slide-enter-from,
+/* The icon */
+.panel_notice::before {
+  content: "i";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 18px;
+  color: var(--notice-color);
+}
+
+.panel_notice.is_done::before {
+  content: "\2713";
+}
+
+.panel_notice.is_failed::before {
+  content: "\2715";
+}
+
+/* Comes in from above the panel, and goes back after its time */
+.push-enter-active,
+.push-leave-active,
+.slide-leave-active {
+  transition: 0.2s ease;
+  transition-property: transform, opacity;
+}
+
+.push-enter-from,
 .slide-leave-to {
   transform: translate(-50%, -150%);
+}
+
+/* A new notice pushes the old one down: the same way, at the same time */
+.push-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 150%);
 }
 
 /* #endregion */

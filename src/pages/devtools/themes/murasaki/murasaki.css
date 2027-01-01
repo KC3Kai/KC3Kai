@@ -3372,7 +3372,7 @@ body {
     }
   }
 
-  & .btn_mute.alert_playing {
+  & .btn_alert_toggle.alert_playing {
     background: #f44;
   }
 

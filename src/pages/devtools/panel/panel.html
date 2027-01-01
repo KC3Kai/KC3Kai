@@ -19,4 +19,4 @@
 </template>
 <transition name="fade"><modal-error v-if="store.errorModal"></modal-error></transition>
 <transition name="fade"><modal-message v-if="store.messageModal"></modal-message></transition>
-<transition name="slide"><div v-if="store.notice" class="panel_notice">{{ store.notice }}</div></transition>
+<transition :name="store.notice ? 'push' : 'slide'"><div v-if="store.notice" :key="store.notice.id" class="panel_notice" :class="`is_${store.notice.type}`">{{ store.notice.text }}</div></transition>

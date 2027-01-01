@@ -3085,6 +3085,12 @@ body,
   .control_btn {
     width: 30px;
 
+    /* While the game tab takes the screenshot */
+    &:is(.active, .active:hover) {
+      background: var(--theme-accent);
+      color: #fff;
+    }
+
     img {
       width: 20px;
       height: 20px;
@@ -4378,7 +4384,11 @@ body,
 }
 
 #app .panel_notice {
-  background: var(--theme-accent);
+  --notice-color: var(--theme-accent);
+
+  &.is_failed {
+    --notice-color: var(--theme-danger);
+  }
 }
 
 /* #endregion */

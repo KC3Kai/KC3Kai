@@ -97,13 +97,6 @@ body {
   display: grid;
 }
 
-/* The menu of a button in the row */
-.module.controls .control_group:not(:last-child) .control_menu {
-  right: auto;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
 /* The mouse can go from the button to the menu */
 .module.controls .control_menu::before {
   content: "";
@@ -123,6 +116,11 @@ body {
   height: 30px;
   margin: 0;
   padding: 0;
+}
+
+/* `scale`, because Moonlight uses `transform` */
+.module.controls .control_btn:active {
+  scale: 0.88;
 }
 
 /* A frame around the camera: the panel, not the game */

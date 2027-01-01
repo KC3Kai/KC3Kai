@@ -5,8 +5,6 @@ KC3PanelApp.define("controls-button", {
   props: {
     button: Object,
     isInMenu: Boolean,
-    // A menu opens below the button
-    hasMenu: Boolean,
   },
   computed: {
     image() {
@@ -26,16 +24,14 @@ KC3PanelApp.define("controls-button", {
       if (this.isInMenu) {
         return { position: { my: "right top", at: "left-8 top", of: ".control_menu" } };
       }
-      return this.hasMenu
-        ? { position: { my: "right top", at: "left-14 bottom+4" } }
-        : {};
+      return {};
     },
     classes() {
       const { name } = this.button;
       return {
         active: name === "ss1" && this.store.isTakingScreenshot,
-        // The button that stops the sound is below this one
-        alert_playing: name === "mute" && this.store.isAlertActive && this.store.options.hasTaihaSound,
+        // This button stops the sound
+        alert_playing: name === "alert_toggle" && this.store.isAlertActive,
         skew_it: this.store.options.isSkewed,
       };
     },
