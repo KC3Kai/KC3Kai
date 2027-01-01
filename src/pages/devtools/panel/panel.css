@@ -6,6 +6,19 @@
 
 /* Colors from the settings: see STYLE_KEYS in themes.js */
 
+/* The shadow color on all sides of texts and icons */
+#app {
+  --shadow-outline:
+    -1px -1px 1px var(--pan-drop-shadow),
+    0 -1px 1px var(--pan-drop-shadow),
+    1px -1px 1px var(--pan-drop-shadow),
+    -1px 0 1px var(--pan-drop-shadow),
+    1px 0 1px var(--pan-drop-shadow),
+    -1px 1px 1px var(--pan-drop-shadow),
+    0 1px 1px var(--pan-drop-shadow),
+    1px 1px 1px var(--pan-drop-shadow);
+}
+
 #app .wrapper_bg {
   opacity: var(--pan-opacity);
 }
@@ -58,15 +71,7 @@
   .ship_exp_next,
   .ship_gear_slot
 ) {
-  text-shadow:
-    -1px -1px 1px var(--pan-drop-shadow),
-    0 -1px 1px var(--pan-drop-shadow),
-    1px -1px 1px var(--pan-drop-shadow),
-    -1px 0 1px var(--pan-drop-shadow),
-    1px 0 1px var(--pan-drop-shadow),
-    -1px 1px 1px var(--pan-drop-shadow),
-    0 1px 1px var(--pan-drop-shadow),
-    1px 1px 1px var(--pan-drop-shadow);
+  text-shadow: var(--shadow-outline);
 }
 
 #app :is(
@@ -74,15 +79,7 @@
   .ship_exp_bar,
   .ship_gear_icon
 ) {
-  box-shadow:
-    -1px -1px 1px var(--pan-drop-shadow),
-    0 -1px 1px var(--pan-drop-shadow),
-    1px -1px 1px var(--pan-drop-shadow),
-    -1px 0 1px var(--pan-drop-shadow),
-    1px 0 1px var(--pan-drop-shadow),
-    -1px 1px 1px var(--pan-drop-shadow),
-    0 1px 1px var(--pan-drop-shadow),
-    1px 1px 1px var(--pan-drop-shadow);
+  box-shadow: var(--shadow-outline);
 }
 
 /* #endregion */
@@ -282,15 +279,7 @@
 }
 
 #app.moon :is(.rotation, .rotation2, .fleet_num) {
-  text-shadow:
-    -1px -1px 1px var(--pan-drop-shadow),
-    0 -1px 1px var(--pan-drop-shadow),
-    1px -1px 1px var(--pan-drop-shadow),
-    -1px 0 1px var(--pan-drop-shadow),
-    1px 0 1px var(--pan-drop-shadow),
-    -1px 1px 1px var(--pan-drop-shadow),
-    0 1px 1px var(--pan-drop-shadow),
-    1px 1px 1px var(--pan-drop-shadow);
+  text-shadow: var(--shadow-outline);
 }
 
 /* Corners */
@@ -414,10 +403,6 @@
 /* #region MOTION */
 
 /* The border of the taiha alert grows and shrinks; `anim2` of the theme is the large one */
-#critical {
-  display: block;
-}
-
 #critical.is_animated {
   animation: panel_alert 0.5s infinite alternate;
 }
