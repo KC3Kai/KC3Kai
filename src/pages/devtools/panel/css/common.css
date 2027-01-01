@@ -51,6 +51,41 @@ body {
   white-space: nowrap;
 }
 
+.module.activity .sortie_node.is_viewable {
+  cursor: pointer;
+}
+
+.module.activity .sortie_node:is(.is_selected, .has_raid) {
+  position: relative;
+}
+
+/* The shown node: four corners around the circle, because rings and inset colors show the kind of the node */
+.module.activity .sortie_node .node_selected {
+  --corner: linear-gradient(#000 0 0) no-repeat;
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--theme-accent);
+  -webkit-mask:
+    var(--corner) 0 0 / 5px 5px,
+    var(--corner) 100% 0 / 5px 5px,
+    var(--corner) 0 100% / 5px 5px,
+    var(--corner) 100% 100% / 5px 5px;
+  pointer-events: none;
+}
+
+/* An air raid on the land bases occurred here */
+.module.activity .sortie_node.has_raid::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--theme-orange);
+  box-shadow: 0 0 0 1px var(--theme-base);
+}
+
 /* #endregion */
 
 /* #region ACTIVITY: EXPEDITION */

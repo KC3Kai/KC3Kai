@@ -103,6 +103,8 @@ KC3PanelApp.store = Vue.shallowReactive({
   },
   /** Data of the current node, see `KC3PanelApp.battleView.empty` */
   battle: {},
+  /** The shown past view `{ index, isAirRaid }`, or null for the current node, see `KC3PanelApp.battleHistory` */
+  battleSelection: null,
   encounters: [],
   planner: null,
   /** The box of the "activity" tab: `{ id, kind, view }`, see `KC3PanelApp.activity.showResult` */
