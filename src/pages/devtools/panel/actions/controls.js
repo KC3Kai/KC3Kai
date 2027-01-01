@@ -8,6 +8,15 @@ KC3PanelApp.controls = (() => {
 
   const { callService, toggleSounds } = KC3PanelApp.startup;
 
+  /** Milliseconds to wait for the answer of the game tab, which does not always come */
+  const SCREENSHOT_TIMEOUT = 10000;
+
+  /** These do not belong in the picture of the panel */
+  const CLASSES_NOT_DRAWN = [
+    "control_menu",
+    "panel_notice",
+  ];
+
   /**
    * Control buttons.
    * - name: end of the class name
@@ -43,6 +52,21 @@ KC3PanelApp.controls = (() => {
 
   const toggleAlert = () => KC3PanelApp.taihaAlert.toggle();
 
+  /** @param {boolean} isSaved */
+  const notifyScreenshot = (isSaved) => {
+    KC3PanelApp.services.notify(
+      KC3Meta.term(isSaved ? "PanelNoticeScreenshotSaved" : "PanelNoticeScreenshotFailed"),
+      isSaved ? "done" : "failed"
+    );
+  };
+
+  /**
+   * Result of the game screenshot. Without the KC3 game page, the answer is the error, or null.
+   * @param {*} response - undefined if nothing answers
+   * @returns {boolean}
+   */
+  const isScreenshotSaved = (response) => response === null || !!(response && response.success);
+
   const takeScreenshot = () => {
     if (store.isTakingScreenshot) {
       return;
@@ -60,7 +84,10 @@ KC3PanelApp.controls = (() => {
         });
         return null;
       }
-      return callService("screenshot", { playerName: PlayerManager.hq.name });
+      return Promise.race([
+        callService("screenshot", { playerName: PlayerManager.hq.name }),
+        new Promise((resolve) => setTimeout(resolve, SCREENSHOT_TIMEOUT)),
+      ]).then((response) => notifyScreenshot(isScreenshotSaved(response)));
     }).then(() => {
       store.isTakingScreenshot = false;
     });
@@ -82,6 +109,7 @@ KC3PanelApp.controls = (() => {
       // Keeps `.wrapper_bg` above the background color
       isolation: "isolate",
     },
+    filter: (node) => !CLASSES_NOT_DRAWN.some((name) => node.classList?.contains(name)),
     features: {
       restoreScrollPosition: true,
     },
@@ -98,7 +126,11 @@ KC3PanelApp.controls = (() => {
     new Promise((resolve) => setTimeout(resolve))
       .then(() => drawPanel(wrapper))
       .then((imageUrl) => callService("savePanelScreenshot", { imageUrl, playerName: PlayerManager.hq.name }))
-      .catch((error) => console.error("Panel screenshot failed", error))
+      .then((response) => notifyScreenshot(!!(response && response.value)))
+      .catch((error) => {
+        console.error("Panel screenshot failed", error);
+        notifyScreenshot(false);
+      })
       .then(() => {
         isTakingPanelScreenshot = false;
       });
@@ -109,7 +141,9 @@ KC3PanelApp.controls = (() => {
    * @param {Event|Object} event
    */
   const exportFleets = ({ altKey, ctrlKey, metaKey }) => {
-    if (altKey && KC3PanelApp.services.copyText(JSON.stringify(PlayerManager.prepareDeckbuilder()))) {
+    const { services } = KC3PanelApp;
+    if (altKey && services.copyText(JSON.stringify(PlayerManager.prepareDeckbuilder()))) {
+      services.notify(KC3Meta.term("PanelNoticeFleetsCopied"), "done");
       return;
     }
     if (!altKey && (ctrlKey || metaKey)) {
@@ -121,11 +155,17 @@ KC3PanelApp.controls = (() => {
 
   const fitScreen = () => callService("fitScreen");
 
-  const reloadQuotes = () => callService("reloadMeta", { type: "Quotes" });
+  const notifyReload = () => KC3PanelApp.services.notify(KC3Meta.term("PanelNoticeReloadRequested"));
+
+  const reloadQuotes = () => {
+    callService("reloadMeta", { type: "Quotes" });
+    notifyReload();
+  };
 
   const reloadQuests = () => {
     KC3Meta.reloadQuests();
     callService("reloadMeta", { type: "Quests" });
+    notifyReload();
   };
 
   return {

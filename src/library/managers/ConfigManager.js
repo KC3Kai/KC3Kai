@@ -240,7 +240,9 @@ Retrieves when needed to apply on components
 
 				// #region Theme: Yozora
 
-				pan_custom_css_yozora : "",
+				pan_theme_variant_yozora : "dark",
+				pan_layout_yozora        : "horizontal",
+				pan_custom_css_yozora    : "",
 
 				// #endregion
 
@@ -459,6 +461,7 @@ Retrieves when needed to apply on components
 				sr_locking_fscroll      : false,
 				idbSaveLedgers          : true,
 				forwardConsoleOutput    : false,
+				settings_theme          : "dark",
 
 				// #endregion
 			};

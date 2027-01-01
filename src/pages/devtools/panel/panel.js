@@ -101,11 +101,18 @@
     root.dataset.host = KC3GameTab.host;
     Vue.watchEffect(() => {
       const { isFluid, isMoon } = themes.current();
-      const { hasSmallFont, hasLighting } = store.options;
+      const { variant, isVertical, hasSmallFont, hasLighting } = store.options;
       root.className = isFluid ? "fluid" : "float";
       root.classList.toggle("moon", isMoon);
       root.classList.toggle("has_lighting", !!hasLighting);
+      root.classList.toggle("is_vertical", !!isVertical);
       root.dataset.theme = store.theme;
+      // On the page root, because the theme variables there are also for the tooltips
+      if (variant) {
+        document.documentElement.dataset.themeVariant = variant;
+      } else {
+        delete document.documentElement.dataset.themeVariant;
+      }
       // The tooltips are outside of the root element
       document.body.classList.toggle("moon_small_font", !!hasSmallFont);
       Object.entries(store.styleVars).forEach(([name, value]) => root.style.setProperty(name, value));

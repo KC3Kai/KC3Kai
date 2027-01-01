@@ -1,12 +1,18 @@
 @charset "utf-8";
 
-/* Yozora: 770 x 480 px below the game, dark gray and blue colors.
-   In a smaller DevTools area it shrinks to 760 x 450 px, then it scrolls.
-   This theme uses nested CSS; the build makes it flat. */
+/* Yozora: a panel below the game (horizontal, 560 x 450 to 770 x 480 px), or a high and narrow
+   one (vertical, 470 x 694 to 770 x 724 px). A smaller DevTools area scrolls.
 
-/* #region GLOBAL */
+   - Each part of the panel has one region with all its rules: sizes, vertical layout, states.
+   - The base rules are for the smallest size. `@container ... (width >= ...)` adds the larger ones:
+     `panel` is the width of the panel, `fleet` the size of the ship area. Not media queries,
+     because "Panel Scale" does not change those.
+   - All colors are variables. The light variant only changes variables.
+   - This theme uses nested CSS; the build makes it flat. */
 
-/* The names, groups and order of panel/css/vars.css */
+/* #region VARIABLES */
+
+/* The names, groups and order of panel/css/vars.css, then the variables of this theme */
 :root {
   /* Backgrounds, texts and state colors */
   --theme-base: #1e1f22;
@@ -20,6 +26,8 @@
   --theme-accent: #5865f2;
   --theme-green: #23a55a;
   --theme-yellow: #f0b232;
+  /* For lines and fills: the light variant makes only the yellow texts darker */
+  --theme-yellow-mark: #f0b232;
   --theme-orange: #e67e22;
   --theme-red: #f23f43;
   --theme-blue: #00a8fc;
@@ -65,7 +73,7 @@
 
   /* Battle nodes */
   --theme-node-enemy: var(--theme-red-dark);
-  --theme-node-enemy-combined: #6d1b1b;
+  --theme-node-enemy-combined: var(--theme-red);
   --theme-node-resource: var(--theme-green-dark);
   --theme-node-maelstrom: #9b84ee;
   --theme-node-avoid: #0f8a88;
@@ -86,8 +94,8 @@
   --theme-quest-filter-arsenal: #996600;
   --theme-quest-filter-others: #ae76fa;
   --theme-quest-text: var(--theme-text);
-  --theme-quest-active: #30375a;
-  --theme-quest-completed: #22603f;
+  --theme-quest-active: #4752c4;
+  --theme-quest-completed: #248046;
   --theme-quest-memo: #9cdcf0;
 
   /* Line at the bottom of the expedition timers */
@@ -95,12 +103,113 @@
   --theme-timer-running: #78a9da;
   --theme-timer-done: var(--theme-green);
 
+  /* Parts that need an own color in the light variant */
+  --theme-shadow: #000;
+  --theme-icon-filter: brightness(0) invert(0.75);
+  --theme-gear-box: var(--theme-base);
+  --theme-gear-star: var(--theme-blue);
+  --theme-morale-text: var(--theme-base);
+  --theme-supply-box: var(--theme-dark);
+  --theme-goal-shadow: #000;
+  --theme-node-none: var(--theme-raised);
+  --theme-node-empty: var(--theme-page);
+  --theme-balloon: var(--theme-text);
+  --theme-action-waiting: var(--theme-hover);
+  --theme-tooltip: var(--theme-dark);
+  --theme-tooltip-capped: #f47fff;
+  --theme-tooltip-level: #3ec0bf;
+
+  /* Outline of white text on images and bars */
+  --theme-text-outline: 0 0 2px #000, 0 0 2px #000;
+
   /* Time of the color and bar changes */
   --theme-transition: 200ms;
+
+  /* Time of the ship box slide, and of the fade-in of new boxes */
+  --theme-transition-appear: 150ms;
+
+  /* More time for each row after the first, when a ship box slides over more than one row */
+  --theme-transition-appear-row: 20ms;
+
+  /* Time of the change to another node in the battle tab: its view and the corners */
+  --theme-transition-battle: 100ms;
 
   /* For the sliding text in the ship tooltip, set by the page */
   --maxOverflow: 0;
 }
+
+/* Only the colors that change, in the same order */
+:root[data-theme-variant="light"] {
+  --theme-base: #e3e5e8;
+  --theme-box: #fff;
+  --theme-page: #f2f3f5;
+  --theme-raised: #e3e5e8;
+  --theme-hover: #d0d3d8;
+  --theme-text: #313338;
+  --theme-text-strong: #060607;
+  --theme-text-muted: #5c5e66;
+  --theme-green: #1f7a42;
+  --theme-yellow: #9a5b00;
+  --theme-orange: #b85300;
+  --theme-red: #d22d31;
+  --theme-blue: #0068b8;
+
+  --theme-dark: #c4c9ce;
+  --theme-danger: #d83c3e;
+  --theme-box-red: #fbdcdd;
+  --theme-lilac: #4752c4;
+
+  --theme-ship-repairing: #d9e8f8;
+  --theme-ship-akashi: #dcf0e2;
+  --theme-ship-nosaki: #f8ead8;
+  --theme-ship-special: #c9cdfb;
+  --theme-ship-married: #b8266b;
+
+  --theme-hp-green: #23a55a;
+  --theme-hp-yellow: #f2c500;
+  --theme-hp-orange: #e67e22;
+  --theme-hp-red: #f23f43;
+  --theme-hp-blue: #00a8fc;
+
+  --theme-morale-orange: #e67e22;
+  --theme-morale-red: #f23f43;
+
+  --theme-node-boss: #0091cf;
+
+  --theme-quest-daily: #3f8fe8;
+  --theme-quest-weekly: #16aebf;
+  --theme-quest-monthly: #1fae4b;
+  --theme-quest-quarterly: #f07a24;
+  --theme-quest-other: #d9b400;
+  --theme-quest-active: #c9cdfb;
+  --theme-quest-completed: #bfe8cd;
+  --theme-quest-memo: #0b6b86;
+
+  --theme-timer-idle: #b5bac1;
+
+  --theme-shadow: rgb(0 0 0 / 30%);
+  --theme-icon-filter: brightness(0) invert(0.3);
+  /* Dark, because many gear icons are pale and partly transparent */
+  --theme-gear-box: #4e5058;
+  --theme-gear-star: #4cc3ff;
+  --theme-morale-text: #1e1f22;
+  /* White text needs a darker box */
+  --theme-supply-box: #80848e;
+  --theme-goal-shadow: #fff;
+  --theme-node-none: #80848e;
+  --theme-node-empty: #b5bac1;
+  --theme-balloon: #dbdee1;
+  --theme-action-waiting: #80848e;
+  --theme-tooltip: var(--theme-box);
+  --theme-tooltip-capped: #a626b5;
+  --theme-tooltip-level: #0b7f7e;
+  /* The other themes and the dark variant use the gray of the script */
+  --theme-tooltip-absent: var(--theme-text-muted);
+}
+
+/* #endregion */
+
+/* #region SHARED */
 
 body {
   background: var(--theme-base);
@@ -112,34 +221,7 @@ body {
   cursor: pointer;
 }
 
-/* The panel follows the height of the page. Not in the game page: there the frame
-   takes its height from the panel. In percent, because "Panel Scale" also zooms vh. */
-html,
-body,
-#app:not([data-host="embed"]),
-#app:not([data-host="embed"]) > .width-wrapper {
-  height: 100%;
-}
-
-#app[data-host="embed"] .wrapper {
-  height: 480px;
-}
-
-/* The modules fill the left column, then they wrap to the right one */
 .wrapper {
-  display: flex;
-  flex-flow: column wrap;
-  align-content: flex-start;
-  gap: 4px;
-  box-sizing: border-box;
-  width: clamp(760px, 100%, 770px);
-  height: clamp(450px, 100%, 480px);
-  margin: 0 auto;
-  padding: 4px;
-  overflow: hidden;
-  position: relative;
-  background: var(--theme-base);
-
   & *,
   & *::before,
   & *::after {
@@ -152,63 +234,211 @@ body,
     display: none;
   }
 
+  /* `--icon` on the box of an image sets the size of that image */
+  img {
+    display: block;
+    width: var(--icon, auto);
+    height: var(--icon, auto);
+    object-fit: contain;
+  }
+
+  /* Images in a line of text */
+  :is(
+    .battle_cond_value,
+    .expres_img,
+    .fit_profile_level,
+    .remodel_slot_star,
+    .remodel_slot_reqs,
+    .owned_item
+  ) img {
+    display: inline;
+  }
+
+  /* These images are dark, for a light background */
+  :is(
+    .base_stat_icon,
+    .control_btn,
+    .dayPower,
+    .equipStatIcon,
+    .fit_day,
+    .fit_night,
+    .modifiers,
+    .nightPower,
+    .statsBox,
+    .status_support .status_icon,
+    .summary_icon
+  ) img {
+    filter: var(--theme-icon-filter);
+  }
+
+  /* Texts that get "..." if they are too long */
+  :is(
+    .admiral_comm,
+    .admiral_name,
+    .base_name,
+    .base_plane_name,
+    .base_stat_value,
+    .battle_cond_value,
+    .dropdown_title,
+    .equipName,
+    .expres_amt,
+    .expres_num,
+    .expres_status,
+    .fit_profile_name,
+    .mod_ship_name,
+    .pvp_admiral_comment,
+    .pvp_admiral_exp,
+    .pvp_admiral_rank,
+    .pvp_create_kind,
+    .pvp_enemy_comment,
+    .pvp_enemy_name,
+    .pvp_enemy_rank,
+    .pvp_fleet_name,
+    .pvp_fleet_ship_name,
+    .pvp_prediction .l10n,
+    .quest_text,
+    .quest_track,
+    .remodel_slot_name,
+    .ship_name,
+    .status_text,
+    .summary_text,
+    .timer-time
+  ) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* #endregion */
+
+/* #region LAYOUT */
+
+/* The panel follows the height of the page. Not in the game page: there the frame
+   takes its height from the panel. In percent, because "Panel Scale" also zooms vh. */
+html,
+body,
+#app:not([data-host="embed"]),
+#app:not([data-host="embed"]) > .width-wrapper {
+  height: 100%;
+}
+
+.width-wrapper {
+  container: panel / inline-size;
+}
+
+/* Horizontal: the modules fill the left column, then they wrap to the right one.
+   The fleet is more important, so the left column gives its width first. */
+.wrapper {
+  --left: 210px;
+  --width-min: 560px;
+  --height-min: 450px;
+  --height-max: 480px;
+  display: flex;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  gap: 4px;
+  box-sizing: border-box;
+  width: clamp(var(--width-min), 100%, 770px);
+  height: clamp(var(--height-min), 100%, var(--height-max));
+  margin: 0 auto;
+  padding: 4px;
+  overflow: hidden;
+  position: relative;
+  background: var(--theme-base);
+
+  @container panel (width >= 760px) {
+    --left: 238px;
+  }
+
+  [data-host="embed"] & {
+    height: var(--height-max);
+  }
+
+  [data-host="embed"].is_vertical & {
+    height: 724px;
+  }
+
   > .module {
-    width: calc(100% - 242px);
+    width: calc(100% - var(--left) - 4px);
     min-height: 0;
     border-radius: 6px;
     background: var(--theme-box);
   }
 
   > :is(.admiral, .activity, .quests) {
-    width: 238px;
-  }
-
-  img {
-    object-fit: contain;
+    width: var(--left);
   }
 }
 
-/* panel.css sets these with the #app id, so they need it here too */
-#app.fluid .wrapper > .module {
-  :is(
-    .shiplist,
-    .activity_box,
-    .abyss_combined
-  ) {
-    display: grid;
+/* Vertical: the ships are below the rest. They keep the height of the horizontal layout,
+   and the quest box has the height for 8 quests. */
+.is_vertical .wrapper {
+  --width-min: 470px;
+  --height-min: 712px;
+  --height-max: 742px;
+  display: grid;
+  grid-template:
+    "activity admiral" 34px
+    "activity quests" 156px
+    "activity status" 80px
+    "controls controls" 36px
+    "summary summary" 42px
+    "fleet fleet" minmax(0, 1fr)
+    / var(--left) minmax(0, 1fr);
+
+  > .module {
+    width: auto;
   }
 
-  .abyss_combined .abyss_ships {
+  > .admiral {
+    grid-area: admiral;
+  }
+
+  > .activity {
+    grid-area: activity;
+  }
+
+  > .quests {
+    grid-area: quests;
+  }
+
+  > .controls {
+    grid-area: controls;
+  }
+
+  > .summary {
+    grid-area: summary;
+  }
+
+  > .fleet {
+    grid-area: fleet;
+  }
+
+  /* No summary: the land bases start in its row */
+  &.is_lbas > .fleet {
+    grid-row: summary / fleet;
+  }
+
+  > .status {
+    grid-area: status;
+  }
+}
+
+/* panel.css shows these boxes with the #app id, but as blocks */
+#app.fluid .wrapper {
+  :is(
+    .abyss_combined,
+    .abyss_combined .abyss_ships,
+    .activity_box,
+    .shiplist
+  ) {
     display: grid;
   }
 
   .battle_flag .smoke_screen {
     display: flex;
   }
-
-  .activity_tab,
-  .activity_body {
-    background: none;
-  }
-
-  .activity_tab:hover {
-    background: var(--theme-raised);
-  }
-
-  .activity_tab.active {
-    background: var(--theme-accent);
-  }
-}
-
-/* These images are dark, for a light background */
-.wrapper :is(
-  .control_btn,
-  .summary_icon,
-  .base_stat_icon,
-  .equipStatIcon,
-  .statsBox
-) img {
-  filter: brightness(0) invert(0.75);
 }
 
 /* #endregion */
@@ -218,7 +448,10 @@ body,
 .module.admiral {
   flex: 0 0 34px;
   display: grid;
-  grid-template: 17px 13px / minmax(0, 1fr) auto auto;
+  grid-template:
+    "name level level" 17px
+    "comment next rank" 13px
+    / minmax(0, 1fr) auto auto;
   column-gap: 6px;
   padding: 1px 7px 0;
   position: relative;
@@ -230,17 +463,21 @@ body,
   }
 
   .admiral_name,
-  .admiral_comm {
-    grid-column: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .admiral_name {
-    grid-row: 1;
+  .admiral_lvtxt {
     font-size: 13px;
     font-weight: 700;
     color: var(--theme-text-strong);
+  }
+
+  .admiral_comm,
+  .admiral_lvnext,
+  .admiral_rank {
+    font-size: 10.5px;
+    color: var(--theme-text-muted);
+  }
+
+  .admiral_name {
+    grid-area: name;
 
     &.censor {
       color: transparent;
@@ -248,29 +485,17 @@ body,
     }
   }
 
-  .admiral_comm {
-    grid-row: 2;
-    font-size: 10.5px;
-    color: var(--theme-text-muted);
-  }
-
   .admiral_lvtxt {
-    grid-area: 1 / 2 / 2 / 4;
+    grid-area: level;
     text-align: right;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--theme-text-strong);
   }
 
-  .admiral_lvnext,
-  .admiral_rank {
-    grid-row: 2;
-    font-size: 10.5px;
-    color: var(--theme-text-muted);
+  .admiral_comm {
+    grid-area: comment;
   }
 
   .admiral_lvnext {
-    grid-column: 2;
+    grid-area: next;
 
     /* The HQ exp of the sortie: above the HQ exp, at the left of the HQ level */
     &::after {
@@ -286,22 +511,18 @@ body,
   }
 
   .admiral_rank {
-    grid-column: 3;
+    grid-area: rank;
   }
 
-  /* The bar has a width of 58 px in the template: scale it to the full box */
   .admiral_lvbox {
     position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 58px;
+    inset: auto 0 0;
     height: 3px;
     background: var(--theme-base);
-    transform: scaleX(calc(238 / 58));
-    transform-origin: left;
   }
 
   .admiral_lvbar {
+    width: calc(var(--exp-ratio) * 100%);
     height: 100%;
     background: var(--theme-green);
   }
@@ -314,35 +535,47 @@ body,
 .module.activity {
   flex: 0 0 278px;
   display: grid;
-  grid-template-rows: 20px minmax(0, 1fr);
-  gap: 4px;
-  padding: 5px;
+  grid-template: 24px minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 2px;
+  padding: 4px 5px;
 
   .activity_tabs {
     display: flex;
     gap: 2px;
   }
 
+  /* panel.css uses `--pan-box-bg` for the tabs and the body */
   .activity_tab {
+    --pan-box-bg: none;
     flex: 1 1 auto;
-    padding: 0 4px;
+    padding: 0 1px;
     border-radius: 4px;
     overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
     text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: 11px;
     font-weight: 700;
-    line-height: 20px;
+    line-height: 24px;
     color: var(--theme-text-muted);
 
+    @container panel (width >= 760px) {
+      padding: 0 4px;
+    }
+
     &:hover {
+      --pan-box-bg: var(--theme-raised);
       color: var(--theme-text);
     }
 
     &.active {
+      --pan-box-bg: var(--theme-accent);
       color: #fff;
     }
+  }
+
+  .activity_body {
+    --pan-box-bg: none;
   }
 
   .activity_body,
@@ -354,11 +587,11 @@ body,
 
   .activity_box {
     grid-template-columns: minmax(0, 1fr);
-  }
 
-  .activity_box.disabled {
-    opacity: 0.3;
-    pointer-events: none;
+    &.disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
   }
 }
 
@@ -367,11 +600,12 @@ body,
 /* #region ACTIVITY: BASIC */
 
 .module.activity .activity_basic {
-  display: grid;
   grid-template-rows: 85px auto minmax(0, 1fr);
   gap: 5px;
 
   .consumables {
+    --page: 1;
+    --pages: 4;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-auto-rows: 23px;
@@ -379,48 +613,35 @@ body,
     position: relative;
     cursor: pointer;
 
-    /* Page dots: 4 pages, and one more during food events */
+    /* Page dots: the dot of this page above a row of dots */
     &::after {
       content: "";
       position: absolute;
-      left: calc(50% - 23px);
+      left: calc(50% - var(--pages) * 6px + 1px);
       bottom: 1px;
-      width: 46px;
+      width: calc(var(--pages) * 12px - 2px);
       height: 4px;
-      --dot: radial-gradient(circle closest-side, var(--theme-hover) 90%, transparent);
-      --dot-on: radial-gradient(circle closest-side, var(--theme-accent) 90%, transparent);
       background:
-        var(--dot-1, var(--dot)) 0 0 / 8px 4px no-repeat,
-        var(--dot-2, var(--dot)) 12px 0 / 8px 4px no-repeat,
-        var(--dot-3, var(--dot)) 24px 0 / 8px 4px no-repeat,
-        var(--dot-4, var(--dot)) 36px 0 / 8px 4px no-repeat;
+        radial-gradient(circle 2px at 4px 2px, var(--theme-accent) 90%, transparent) calc((var(--page) - 1) * 12px) 0 / 8px 4px no-repeat,
+        radial-gradient(circle 2px at 4px 2px, var(--theme-hover) 90%, transparent) 0 0 / 12px 4px;
     }
 
-    &:has(.page1)::after {
-      --dot-1: var(--dot-on);
+    &.at_page2 {
+      --page: 2;
     }
 
-    &:has(.page2)::after {
-      --dot-2: var(--dot-on);
+    &.at_page3 {
+      --page: 3;
     }
 
-    &:has(.page3)::after {
-      --dot-3: var(--dot-on);
+    &.at_page4 {
+      --page: 4;
     }
 
-    &:has(.page4)::after {
-      --dot-4: var(--dot-on);
-    }
-
-    &:has(.page5)::after {
-      left: calc(50% - 29px);
-      width: 56px;
-      background:
-        var(--dot) 0 0 / 8px 4px no-repeat,
-        var(--dot) 12px 0 / 8px 4px no-repeat,
-        var(--dot) 24px 0 / 8px 4px no-repeat,
-        var(--dot) 36px 0 / 8px 4px no-repeat,
-        var(--dot-on) 48px 0 / 8px 4px no-repeat;
+    /* Only during food events */
+    &.at_page5 {
+      --page: 5;
+      --pages: 5;
     }
   }
 
@@ -433,28 +654,36 @@ body,
     padding: 0 5px;
     border-radius: 4px;
     background: var(--theme-base);
-    font-weight: 700;
     white-space: nowrap;
+    font-weight: 700;
     color: var(--theme-text-strong);
 
     &:is(.itemPage, .column3) {
       grid-column: span 2;
     }
 
+    /* 3 boxes in a row, with up to 6 digits */
+    &.column3 {
+      @container panel (width < 760px) {
+        grid-template-columns: 16px minmax(0, 1fr);
+        column-gap: 2px;
+        padding: 0 3px;
+        font-size: 11px;
+      }
+    }
+
     /* Count and max have fixed columns, so "/" is in line */
-    &:has(.consumable_max) {
+    &.has_max {
       grid-template-columns: 18px minmax(0, 1fr) 36px;
       column-gap: 0;
     }
   }
 
   .consumable_icon {
-    height: 18px;
     text-align: center;
 
     img {
-      display: block;
-      width: 18px;
+      width: 100%;
       height: 18px;
     }
   }
@@ -493,6 +722,7 @@ body,
   .timer_boxes {
     display: grid;
     gap: 4px;
+    min-height: 0;
   }
 
   .expeditions {
@@ -501,103 +731,27 @@ body,
 
   .timers {
     grid-template-rows: repeat(2, minmax(0, 1fr));
-    min-height: 0;
   }
 
   .timer_boxes {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    min-height: 0;
   }
 
   .expedition,
   .timer_box {
+    display: grid;
     border-radius: 4px;
-    background: var(--theme-base);
-    white-space: nowrap;
     overflow: hidden;
+    white-space: nowrap;
     font-size: 11px;
-  }
-
-  .expedition {
-    display: grid;
-    grid-template: 1fr 1fr / 26px minmax(0, 1fr);
-    align-items: center;
-    column-gap: 2px;
-    height: 36px;
-    padding: 2px 0 2px 2px;
-    /* State line; a shadow does not change the height */
-    box-shadow: inset 0 -3px 0 var(--theme-timer-idle);
-
-    &.timer_running {
-      box-shadow: inset 0 -3px 0 var(--theme-timer-running);
-    }
-
-    &.timer_done {
-      box-shadow: inset 0 -3px 0 var(--theme-timer-done);
-    }
-
-    &:has(.locked) {
-      box-shadow: none;
-    }
-
-    .timer-time {
-      font-size: 9px;
-    }
-
-    .timer-img,
-    .timer-img img {
-      width: 26px;
-      height: 32px;
-    }
-
-    .timer-img {
-      grid-row: 1 / 3;
-    }
-  }
-
-  .repairs {
-    --dock-icon: url("/assets/img/client/bucket.png");
-  }
-
-  .builds {
-    --dock-icon: url("/assets/img/client/ibuild.png");
-  }
-
-  .timer_box {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) 14px;
-    justify-items: center;
-    padding: 2px 0 1px;
-
-    /* No time below the lock or the icon of an empty dock, so it is in the middle of the box */
-    &:has(.timer-time:empty) {
-      grid-template-rows: minmax(0, 1fr);
-      align-items: center;
-      padding: 0;
-    }
-
-    .timer-time:empty {
-      display: none;
-    }
-
-    &:has(.timer-time:empty) .timer-img:not(.locked) {
-      width: 24px;
-      height: 24px;
-      background: var(--dock-icon) center / contain no-repeat;
-      filter: grayscale(1);
-      opacity: 0.35;
-    }
+    background: var(--theme-base);
   }
 
   .timer-img {
-    width: 32px;
-    height: 32px;
     border-radius: 4px;
     position: relative;
 
     img {
-      width: 32px;
-      height: 32px;
       border-radius: 4px;
       object-fit: cover;
     }
@@ -616,6 +770,45 @@ body,
     }
   }
 
+  /* The image is narrower in a small panel, for "Complete!" and "00:00:00" */
+  .expedition {
+    --state: var(--theme-timer-idle);
+    grid-template: 1fr 1fr / 22px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1px;
+    height: 36px;
+    padding: 2px 0 2px 2px;
+    /* State line; a shadow does not change the height */
+    box-shadow: inset 0 -3px var(--state);
+
+    @container panel (width >= 760px) {
+      grid-template-columns: 26px minmax(0, 1fr);
+      column-gap: 2px;
+    }
+
+    &.timer_running {
+      --state: var(--theme-timer-running);
+    }
+
+    &.timer_done {
+      --state: var(--theme-timer-done);
+    }
+
+    &.is_locked {
+      box-shadow: none;
+    }
+
+    .timer-img {
+      grid-row: 1 / 3;
+    }
+
+    .timer-img,
+    img {
+      width: 100%;
+      height: 32px;
+    }
+  }
+
   .timer-expnum {
     font-size: 12px;
     font-weight: 700;
@@ -627,10 +820,57 @@ body,
   }
 
   .timer-time {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 10px;
     max-width: 100%;
+    font-size: 8.5px;
+    letter-spacing: -0.2px;
+
+    @container panel (width >= 760px) {
+      font-size: 9px;
+      letter-spacing: normal;
+    }
+  }
+
+  .timer_box {
+    grid-template-rows: minmax(0, 1fr) 14px;
+    justify-items: center;
+    padding: 2px 0 1px;
+
+    .timer-img {
+      --icon: 32px;
+      width: 32px;
+      height: 32px;
+    }
+
+    .timer-time {
+      font-size: 10px;
+    }
+
+    /* Only a lock, or the gray icon of an empty dock, in the middle of the box */
+    &.is_idle {
+      grid-template-rows: minmax(0, 1fr);
+      align-items: center;
+      padding: 0;
+
+      .timer-time {
+        display: none;
+      }
+
+      .timer-img:not(.locked) {
+        width: 24px;
+        height: 24px;
+        background: var(--dock-icon) center / contain no-repeat;
+        filter: grayscale(1);
+        opacity: 0.35;
+      }
+    }
+  }
+
+  .repairs {
+    --dock-icon: url("/assets/img/client/bucket.png");
+  }
+
+  .builds {
+    --dock-icon: url("/assets/img/client/ibuild.png");
   }
 }
 
@@ -639,9 +879,10 @@ body,
 /* #region ACTIVITY: BATTLE */
 
 .module.activity .activity_battle {
-  display: grid;
   grid-template-rows: 16px 20px minmax(0, 1fr);
   gap: 3px;
+
+  /* Map */
 
   .map_info {
     display: grid;
@@ -655,12 +896,13 @@ body,
         color: var(--theme-red);
       }
 
-      &.noBlink .map_gauge {
-        background: var(--theme-danger);
+      .map_gauge {
+        animation: yozora-gauge 0.25s infinite alternate;
       }
 
-      &:not(.noBlink) .map_gauge {
-        animation: yozora-gauge 0.25s infinite alternate;
+      &.noBlink .map_gauge {
+        background: var(--theme-danger);
+        animation: none;
       }
     }
   }
@@ -669,6 +911,22 @@ body,
     font-size: 13px;
     font-weight: 700;
     color: var(--theme-text-strong);
+    position: relative;
+    /* Keeps the click zone behind the text, but above the box */
+    isolation: isolate;
+
+    /* A larger click zone: up to the box edge, the gauge and the nodes */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -4px -5px -3px -6px;
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    &:hover::before {
+      background: var(--theme-hover);
+    }
 
     &.debuffed {
       color: var(--theme-orange);
@@ -702,26 +960,42 @@ body,
     color: var(--theme-text-muted);
   }
 
+  /* Nodes: 9 fit with this gap, and 10 with a smaller one */
+
   .sortie_nodes {
     display: flex;
-    gap: 5px;
-    align-items: center;
     justify-content: flex-end;
-    width: 225px;
-    /* The script moves the box by the width of the other themes */
-    left: 0 !important;
+    align-items: center;
+    gap: 2px;
+    width: calc(var(--left) - 13px);
+    left: 0;
+    /* Keeps the boss image, which is behind its circle, above the box */
+    isolation: isolate;
 
-    &:has(.sortie_node_10) {
-      gap: 2px;
+    @container panel (width >= 760px) {
+      gap: 5px;
     }
 
-    /* 9 nodes between the arrows; the padding is for the ring of the boss node */
-    &:has(.node_arrow) {
+    &.has_many {
+      gap: 0;
+
+      @container panel (width >= 760px) {
+        gap: 2px;
+      }
+    }
+
+    /* 9 nodes between the arrows; the padding is for the boss image and the corners of the selected node */
+    &.has_arrows {
       justify-content: flex-start;
-      width: 226px;
-      margin: -2px 0;
-      padding: 2px 0;
+      gap: 2px;
+      width: calc(var(--left) - 12px);
+      margin: -5px 0 -4px;
+      padding: 5px 0 4px;
       overflow: hidden;
+
+      .sortie_node {
+        flex-shrink: 0;
+      }
     }
   }
 
@@ -736,6 +1010,7 @@ body,
     z-index: 1;
 
     &::before {
+      content: "◀";
       display: block;
       height: 20px;
       border-radius: 4px;
@@ -761,10 +1036,6 @@ body,
 
   .node_arrow_left {
     left: 0;
-
-    &::before {
-      content: "◀";
-    }
   }
 
   .node_arrow_right {
@@ -776,71 +1047,105 @@ body,
   }
 
   .sortie_node {
-    flex: 0 0 20px;
+    --type: var(--theme-node-none);
+    flex: 0 1 20px;
     height: 20px;
     border-radius: 50%;
-    background: var(--theme-raised);
+    background: var(--type);
     text-align: center;
     font-size: 11px;
     font-weight: 700;
     line-height: 20px;
     color: #fff;
+    /* Keeps the letter clear on the shapes of the node types */
+    text-shadow: 0 0 2px rgb(0 0 0 / 80%), 0 0 2px rgb(0 0 0 / 80%);
 
     &:empty {
-      background: var(--theme-page);
+      --type: var(--theme-node-empty);
       opacity: 0.5;
     }
 
-    &.nc_battle,
-    &.nc_air_battle,
-    &.nc_air_raid,
-    &.nc_long_range_raid,
-    &.nc_air_support_sub,
-    &.nc_enemy_combined {
-      background: var(--theme-node-enemy);
+    &:is(
+      .nc_battle,
+      .nc_air_battle,
+      .nc_air_raid,
+      .nc_long_range_raid,
+      .nc_air_support_sub,
+      .nc_enemy_combined
+    ) {
+      --type: var(--theme-node-enemy);
     }
 
-    &.nc_air_battle,
-    &.nc_air_raid,
+    /* The shapes of the other themes, in the colors of this one */
+    &.nc_air_battle {
+      background:
+        linear-gradient(to top right, var(--theme-red) 50%, transparent 50%) 10px 0 / 10px 10px no-repeat,
+        linear-gradient(to bottom left, var(--theme-node-night) 50%, transparent 50%) 0 10px / 10px 10px no-repeat,
+        var(--type);
+    }
+
+    &.nc_air_raid {
+      background:
+        linear-gradient(to top right, var(--theme-red) 50%, transparent 50%) 4px 2px / 14px 14px no-repeat,
+        var(--type);
+    }
+
     &.nc_long_range_raid {
-      background: linear-gradient(135deg, var(--theme-orange) 35%, var(--theme-node-enemy) 35%);
-    }
-
-    &.nc_enemy_combined {
-      background: linear-gradient(90deg, var(--theme-node-enemy) 50%, var(--theme-node-enemy-combined) 50%);
+      background:
+        linear-gradient(135deg, transparent 10px, var(--theme-orange) 10px) 0 0 / 20px 14px no-repeat,
+        var(--type);
     }
 
     &.nc_air_support_sub {
-      background: linear-gradient(135deg, var(--theme-blue) 35%, var(--theme-node-enemy) 35%);
+      background:
+        linear-gradient(to top right, var(--theme-red) 50%, transparent 50%) 5px 2px / 13px 13px no-repeat,
+        var(--type);
+      box-shadow: inset 0 0 4px 2px var(--theme-node-night);
+    }
+
+    /* One dot for each quarter */
+    &.nc_enemy_combined {
+      background:
+        radial-gradient(circle at 5px 5px, var(--theme-node-enemy-combined) 2px, transparent 3px) 0 0 / 10px 10px,
+        var(--type);
     }
 
     &.nc_resource {
-      background: var(--theme-node-resource);
+      --type: var(--theme-node-resource);
     }
 
     &.nc_maelstrom {
-      background: var(--theme-node-maelstrom);
+      --type: var(--theme-node-maelstrom);
     }
 
     &.nc_select {
-      background: var(--theme-text);
+      --type: var(--theme-text);
       color: var(--theme-base);
+      text-shadow: none;
     }
 
     &.nc_avoid {
-      background: var(--theme-node-avoid);
+      --type: var(--theme-node-avoid);
     }
 
     &.nc_night_battle {
-      background: var(--theme-node-night);
+      --type: var(--theme-node-night);
     }
 
     &.nc_night_to_day {
-      background: linear-gradient(135deg, var(--theme-node-night) 50%, var(--theme-node-enemy) 50%);
+      background: linear-gradient(105deg, var(--theme-node-night) 52%, var(--theme-node-enemy) 52%);
     }
 
     &.nc_boss {
-      box-shadow: 0 0 0 2px var(--theme-red);
+      position: relative;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -5px 0 5px;
+        background: url("/assets/img/client/boss.png") center / cover;
+        z-index: -1;
+      }
     }
 
     &.long_name {
@@ -855,7 +1160,13 @@ body,
     &.smoke_screen {
       box-shadow: 0 0 0 2px var(--theme-text-muted);
     }
+
+    .node_selected {
+      border-color: var(--theme-yellow-mark);
+    }
   }
+
+  /* Enemy fleets */
 
   .node_types {
     min-height: 0;
@@ -878,22 +1189,22 @@ body,
     display: contents;
   }
 
-  :is(.abyss_combined, .abyss_single) .abyss_ships {
+  .abyss_ships {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 2px;
   }
 
   .abyss_ship {
+    --icon: 34px;
     display: grid;
     justify-items: center;
     gap: 2px;
     position: relative;
 
     > img {
-      width: 34px;
-      height: 34px;
       border-radius: 50%;
+      box-shadow: var(--ring, none);
       object-fit: cover;
     }
 
@@ -901,39 +1212,20 @@ body,
       opacity: 0.4;
     }
 
-    &.boss > img {
-      box-shadow: 0 0 0 1px var(--theme-node-boss);
-    }
-
-    &.kai > img {
-      box-shadow: 0 0 0 1px var(--theme-blue);
-    }
-
-    &.flagship > img {
-      box-shadow: 0 0 0 1px var(--theme-yellow);
-    }
-
-    &.elite > img {
-      box-shadow: 0 0 0 1px var(--theme-red);
-    }
-
-    /* Not the HP bar: it has this class too */
+    /* Sunk or damaged mark. Not the HP bar: it has this class too. */
     .sunk:not(.abyss_hp) {
+      --icon: 15px;
       display: none;
       position: absolute;
       right: 1px;
       bottom: 5px;
       z-index: 1;
 
-      &.shown,
-      &.debuff {
+      &:is(.shown, .debuff) {
         display: block;
       }
 
       img {
-        display: block;
-        width: 15px;
-        height: 15px;
         border-radius: 50%;
         object-fit: cover;
       }
@@ -950,16 +1242,31 @@ body,
   }
 
   .abyss_combined .abyss_ship {
+    --icon: 25px;
     gap: 1px;
-
-    > img {
-      width: 25px;
-      height: 25px;
-    }
 
     .sunk:not(.abyss_hp) {
       right: 3px;
       bottom: 3px;
+    }
+  }
+
+  /* Class of an enemy ship, also in the previous encounters */
+  :is(.abyss_ship, .encounter_ship) {
+    &.boss {
+      --ring: 0 0 0 1px var(--theme-node-boss);
+    }
+
+    &.kai {
+      --ring: 0 0 0 1px var(--theme-blue);
+    }
+
+    &.flagship {
+      --ring: 0 0 0 1px var(--theme-yellow-mark);
+    }
+
+    &.elite {
+      --ring: 0 0 0 1px var(--theme-red);
     }
   }
 
@@ -976,14 +1283,16 @@ body,
     border-radius: 2px;
   }
 
+  /* Formation, support and other images. They are black, so the box is lighter than the other boxes. */
+
   .battle_flags {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 3px;
   }
 
-  /* The battle images are black, so the box is lighter than the other boxes */
   .battle_flag {
+    --icon: 28px;
     display: grid;
     place-items: center;
     height: 34px;
@@ -991,36 +1300,33 @@ body,
     position: relative;
     background: var(--theme-icon-box);
 
-    > img {
-      width: 28px;
-      height: 28px;
-
-      &.rounded {
-        width: 32px;
-        height: 32px;
-        border-radius: 4px;
-        object-fit: cover;
-      }
+    > img.rounded {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      object-fit: cover;
     }
 
     &.new_ship {
       box-shadow: 0 0 0 2px var(--theme-green);
     }
 
-    /* The script turns the box: turn only the image */
-    &.battle_eformation {
-      transform: none !important;
+    /* Turn only the image, not the box */
+    &.battle_eformation.is_rotated {
+      transform: none;
 
-      &[style*="rotate"] > img {
+      > img {
         transform: rotate(-90deg);
       }
     }
   }
 
+  /* Small marks in the corners of an image */
   .support_exped,
   .support_lbas,
   .support_balloon,
-  .battle_flag .smoke_screen {
+  .smoke_screen:not(.sortie_node) {
+    --icon: 13px;
     position: absolute;
     min-width: 13px;
     height: 13px;
@@ -1035,66 +1341,66 @@ body,
   }
 
   .support_exped {
-    top: -1px;
-    left: -1px;
+    inset: -1px auto auto -1px;
     background: var(--theme-accent);
   }
 
   .support_lbas {
-    top: -1px;
-    right: -1px;
+    inset: -1px -1px auto auto;
     background: var(--theme-green-dark);
   }
 
   .support_balloon {
-    bottom: -1px;
-    left: -1px;
+    inset: auto auto -1px -1px;
     padding: 0;
-    background: var(--theme-text);
+    background: var(--theme-balloon);
 
     &.deployed {
-      background: var(--theme-yellow);
-    }
-
-    img {
-      display: block;
-      width: 13px;
-      height: 13px;
+      background: var(--theme-yellow-mark);
     }
   }
 
-  .battle_flag .smoke_screen {
-    display: flex;
-    bottom: -1px;
-    right: -1px;
+  .smoke_screen:not(.sortie_node) {
+    inset: auto -1px -1px auto;
     background: var(--theme-base);
+  }
 
-    .smoke_icon {
-      width: 13px;
-      height: 13px;
-      opacity: 0.6;
+  .smoke_icon {
+    opacity: 0.6;
 
-      &.triggered {
-        opacity: 1;
-      }
+    &.triggered {
+      opacity: 1;
     }
   }
 
-  .battle_conditions {
+  /* Engagement, contact and planes */
+
+  .battle_conditions,
+  .battle_planes {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 3px;
   }
 
-  .battle_condition {
+  .battle_condition,
+  .plane_count {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 4px;
     height: 19px;
-    padding: 0 5px;
     border-radius: 4px;
     background: var(--theme-base);
+  }
+
+  /* Small, for "NO vs NO" */
+  .battle_condition {
+    justify-content: space-between;
+    gap: 2px;
+    padding: 0 3px;
+
+    @container panel (width >= 760px) {
+      gap: 4px;
+      padding: 0 5px;
+    }
   }
 
   .battle_cond_icon {
@@ -1107,11 +1413,15 @@ body,
   }
 
   .battle_cond_value {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 11px;
+    --icon: 16px;
+    font-size: 10px;
     font-weight: 700;
+    letter-spacing: -0.2px;
+
+    @container panel (width >= 760px) {
+      font-size: 11px;
+      letter-spacing: normal;
+    }
 
     &:is(.good, .better, .best) {
       color: var(--theme-green);
@@ -1121,18 +1431,14 @@ body,
       color: var(--theme-red);
     }
 
+    /* The contact plane must not make the line higher, because that moves the text */
     img {
-      width: 16px;
-      height: 16px;
-      vertical-align: middle;
+      margin: -5px 0 -3px;
     }
   }
 
   .battle_planes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-flow: dense;
-    gap: 3px;
   }
 
   .plane_label {
@@ -1143,13 +1449,8 @@ body,
   }
 
   .plane_count {
-    display: flex;
-    align-items: center;
     gap: 5px;
-    height: 19px;
     padding: 0 6px;
-    border-radius: 4px;
-    background: var(--theme-base);
 
     &:is(.fighter_ally, .bomber_ally) {
       grid-column: 1;
@@ -1160,10 +1461,8 @@ body,
     }
   }
 
-  .plane_icon img {
-    display: block;
-    width: 17px;
-    height: 17px;
+  .plane_icon {
+    --icon: 17px;
   }
 
   .plane_text {
@@ -1214,11 +1513,11 @@ body,
     }
   }
 
-  .node_res_icon img {
-    display: block;
-    width: 26px;
-    height: 26px;
+  .node_res_icon {
+    --icon: 26px;
   }
+
+  /* Previous encounters of a node */
 
   .node_type_prev_encounters {
     display: grid;
@@ -1252,18 +1551,19 @@ body,
     }
   }
 
-  .encounter_formation img {
-    display: block;
-    width: 26px;
-    height: 26px;
-    border-radius: 4px;
-    background: var(--theme-icon-box);
-    transform: rotate(-90deg);
+  .encounter_formation {
+    --icon: 26px;
+
+    img {
+      border-radius: 4px;
+      background: var(--theme-icon-box);
+      transform: rotate(-90deg);
+    }
   }
 
   .encounter_ships {
     display: grid;
-    grid-template-columns: repeat(6, 28px);
+    grid-template-columns: repeat(6, minmax(0, 28px));
     gap: 3px;
 
     &.is_preview {
@@ -1273,29 +1573,13 @@ body,
 
   .encounter_ship {
     border-radius: 50%;
+    box-shadow: var(--ring, none);
 
     img {
-      display: block;
-      width: 28px;
-      height: 28px;
+      width: 100%;
+      aspect-ratio: 1;
       border-radius: 50%;
       object-fit: cover;
-    }
-
-    &.boss {
-      box-shadow: 0 0 0 1px var(--theme-node-boss);
-    }
-
-    &.kai {
-      box-shadow: 0 0 0 1px var(--theme-blue);
-    }
-
-    &.flagship {
-      box-shadow: 0 0 0 1px var(--theme-yellow);
-    }
-
-    &.elite {
-      box-shadow: 0 0 0 1px var(--theme-red);
     }
   }
 }
@@ -1305,7 +1589,6 @@ body,
 /* #region ACTIVITY: QUEST LIST */
 
 .module.activity .activity_quest {
-  display: grid;
   grid-template: 24px minmax(0, 1fr) / minmax(0, 1fr) 24px;
   gap: 4px;
 
@@ -1313,11 +1596,11 @@ body,
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 4px;
-  }
 
-  /* With a selected category, the others are dim */
-  .quest_filters:has(.active) .quest_filter_button:not(.active, :hover) {
-    opacity: 0.3;
+    /* With a selected category, the others are dim */
+    &.has_active .quest_filter_button:not(.active, :hover) {
+      opacity: 0.3;
+    }
   }
 
   /* The same colors as in the game and in the other themes */
@@ -1396,6 +1679,12 @@ body,
       color: var(--theme-text-strong);
     }
 
+    &::after {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--theme-lilac);
+    }
+
     &.percent50::after {
       content: "50%";
     }
@@ -1403,25 +1692,58 @@ body,
     &.percent80::after {
       content: "80%";
     }
-
-    &::after {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--theme-lilac);
-    }
   }
 }
 
 /* #endregion */
 
-/* #region ACTIVITY: EXPEDITION PLANNER */
+/* #region ACTIVITY: EXPEDITION PLANNER AND RESULT */
+
+/* 4 resources, the same boxes in the two tabs */
+.module.activity :is(.activity_expeditionPlanner, .activity_expedition) {
+  white-space: nowrap;
+
+  .expres_resos {
+    display: grid;
+    gap: 3px;
+  }
+
+  .expres_divHF {
+    display: contents;
+
+    /* Not a grid item (panel.css sets its display) */
+    .clear {
+      position: absolute;
+    }
+  }
+
+  .expres_reso {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--theme-text-strong);
+    background: var(--theme-base);
+  }
+
+  .expres_icon {
+    --icon: 15px;
+  }
+}
 
 .module.activity .activity_expeditionPlanner {
-  grid-template: 24px 18px 47px minmax(0, 1fr) / minmax(0, 1fr) auto;
-  align-content: start;
+  grid-template:
+    "menu" 24px
+    "time" 18px
+    "income" 47px
+    "checks" minmax(0, 1fr)
+    / minmax(0, 1fr);
   gap: 4px;
   position: relative;
-  white-space: nowrap;
 
   .expPlanner_text {
     font-size: 10.5px;
@@ -1440,7 +1762,7 @@ body,
      So the way of the mouse is short, and each item is large. */
 
   .expPlan_dropdown_menu {
-    grid-area: 1 / 1 / 2 / 3;
+    grid-area: menu;
   }
 
   .expPlan_dropdown_title {
@@ -1450,8 +1772,8 @@ body,
 
     ul {
       display: none;
-      position: absolute;
       gap: 2px;
+      position: absolute;
       top: 26px;
       left: 0;
       width: 100%;
@@ -1460,17 +1782,13 @@ body,
       border-radius: 4px;
       list-style: none;
       background: var(--theme-dark);
-      box-shadow: 0 0 0 1px var(--theme-hover), 0 4px 10px #000;
+      box-shadow: 0 0 0 1px var(--theme-hover), 0 4px 10px var(--theme-shadow);
       z-index: 10;
     }
 
     ul ul {
       top: 100%;
-    }
-
-    &.open > .expPlan_dropdown_topEntry {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      z-index: 11;
     }
 
     /* The list is as wide as the button, so it needs no triangle */
@@ -1478,45 +1796,20 @@ body,
       content: none;
     }
 
-    .expPlan_world {
-      height: 30px;
-      border-radius: 4px;
-      text-align: center;
-      line-height: 30px;
-      background: var(--theme-box);
-
-      &:hover {
-        background: var(--theme-hover);
-      }
-
-      &.open {
-        background: var(--theme-accent);
-        color: #fff;
-      }
+    &.open > .expPlan_dropdown_topEntry {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .open > .expPlan_entries {
       grid-template: none / repeat(5, minmax(0, 1fr));
       grid-auto-flow: row;
       grid-auto-rows: 32px;
-      z-index: 11;
-    }
-
-    .expedition_entry {
-      font-size: 13px;
-      line-height: 32px;
-
-      /* After 8 numbers, the expeditions with a letter start in a new row */
-      &:nth-child(9) {
-        grid-column-start: 1;
-      }
     }
   }
 
   .dropdown_title {
     padding: 0 4px;
-    overflow: hidden;
-    text-overflow: ellipsis;
     border-radius: 4px;
     text-align: center;
     font-size: 13px;
@@ -1529,10 +1822,34 @@ body,
     }
   }
 
-  .expedition_entry {
+  .expPlan_dropdown_title .expPlan_world {
+    height: 30px;
+    border-radius: 4px;
     text-align: center;
-    font-weight: 600;
+    line-height: 30px;
     background: var(--theme-box);
+
+    &:hover {
+      background: var(--theme-hover);
+    }
+
+    &.open {
+      background: var(--theme-accent);
+      color: #fff;
+    }
+  }
+
+  .expPlan_dropdown_title .expedition_entry {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 32px;
+    background: var(--theme-box);
+
+    /* After 8 numbers, the expeditions with a letter start in a new row */
+    &:nth-child(9) {
+      grid-column-start: 1;
+    }
 
     &:hover {
       background: var(--theme-hover);
@@ -1547,8 +1864,10 @@ body,
     }
   }
 
+  /* Time and income: fuel above ammo, steel above bauxite, then the button in the two rows */
+
   .expPlanner_timer {
-    grid-area: 2 / 1 / 3 / 3;
+    grid-area: time;
     display: flex;
     justify-content: center;
     align-items: baseline;
@@ -1566,13 +1885,10 @@ body,
     display: none;
   }
 
-  /* Fuel above ammo, steel above bauxite, then the button in the two rows */
   .expres_resos {
-    grid-area: 3 / 1 / 4 / 3;
-    display: grid;
+    grid-area: income;
     grid-template: repeat(2, 22px) / repeat(2, minmax(0, 1fr)) 44px;
     grid-auto-flow: column;
-    gap: 3px;
   }
 
   .expres_amt {
@@ -1588,16 +1904,17 @@ body,
     align-items: center;
     border-radius: 4px;
     background: var(--theme-base);
+
+    img {
+      width: 36px;
+      height: 31px;
+    }
   }
 
-  .expres_greatbtn img {
-    display: block;
-    width: 36px;
-    height: 31px;
-  }
+  /* Checks: the values at the top, the supply state at the bottom */
 
   .expPlanner_requirements {
-    grid-area: 4 / 1 / 5 / 3;
+    grid-area: checks;
     align-self: start;
     display: flex;
     flex-direction: column;
@@ -1629,22 +1946,17 @@ body,
     font-weight: 700;
     background: var(--theme-base);
 
-    &:empty {
+    &:is(.is_unused, :empty) {
       display: none;
     }
-  }
-
-  /* A value that the expedition does not need: only a space is in the box */
-  .requirements:not(:has(.requirements_textbox)) {
-    display: none;
   }
 
   .canister_criterias {
     align-self: center;
   }
 
-  /* At the right of the supply bar: the button does not move the other values.
-     The line height puts it on the text line of the bar. */
+  /* At the right of the supply state: the button does not move the other values.
+     The line height puts it on the text line of the supply state. */
   .row_gsrate {
     position: absolute;
     right: 0;
@@ -1677,7 +1989,8 @@ body,
   }
 
   .expPlanner_checker {
-    grid-area: 4 / 1 / 5 / 3;
+    --icon: 15px;
+    grid-area: checks;
     align-self: end;
     display: flex;
     align-items: center;
@@ -1687,49 +2000,162 @@ body,
     border-radius: 4px;
     font-weight: 700;
     background: var(--theme-base);
-
-    img {
-      display: block;
-      width: 15px;
-      height: 15px;
-    }
   }
 }
 
-/* 4 resources in one row: planner and expedition result */
-.module.activity :is(.activity_expeditionPlanner, .activity_expedition) {
-  .expres_divHF {
-    display: contents;
+/* In a small panel, the items take the width that the HQ exp does not need */
+.module.activity .activity_expedition {
+  grid-template:
+    "image image" 32px
+    "number number" 16px
+    "status status" 16px
+    "income income" 22px
+    "items exp" 28px
+    "ships ships" minmax(0, 1fr)
+    / minmax(0, 1fr) auto;
+  gap: 5px;
+  cursor: pointer;
 
-    /* Not a grid item (panel.css sets its display) */
-    .clear {
-      position: absolute;
+  @container panel (width >= 760px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .expres_img {
+    grid-area: image;
+    text-align: center;
+  }
+
+  .expres_num,
+  .expres_status {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 16px;
+  }
+
+  .expres_num {
+    grid-area: number;
+    color: var(--theme-text-strong);
+  }
+
+  .expres_status {
+    grid-area: status;
+
+    &:is(.exp_status0, .exp_status1) {
+      color: var(--theme-red);
+    }
+
+    &.exp_status2 {
+      color: var(--theme-green);
+    }
+
+    &.exp_status3 {
+      color: var(--theme-yellow);
     }
   }
 
-  .expres_reso {
+  .expres_resos {
+    grid-area: income;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* For 4 digits */
+  @container panel (width < 760px) {
+    .expres_reso {
+      gap: 2px;
+      padding: 0 2px;
+    }
+
+    .expres_icon img {
+      width: 14px;
+    }
+  }
+
+  .expres_items,
+  .expres_hqexp {
     display: flex;
     align-items: center;
     gap: 4px;
-    height: 22px;
-    padding: 0 5px;
+    min-width: 0;
+    padding: 0 4px;
     border-radius: 4px;
+    /* One size for the labels and the values, so they stand on the same line */
     font-size: 11px;
     font-weight: 700;
-    color: var(--theme-text-strong);
     background: var(--theme-base);
+
+    @container panel (width >= 760px) {
+      gap: 6px;
+      padding: 0 6px;
+    }
   }
 
-  .expres_icon img {
-    display: block;
-    width: 15px;
-    height: 15px;
+  .expres_get,
+  .expres_hqexp_lbl {
+    font-weight: 400;
+    color: var(--theme-text-muted);
   }
 
-  .expres_amt {
+  .expres_item {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+
+    img {
+      width: 16px;
+      height: 18px;
+
+      @container panel (width >= 760px) {
+        width: 18px;
+      }
+    }
+  }
+
+  .expres_ships {
+    grid-area: ships;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 44px;
+    gap: 4px;
+  }
+
+  .expres_ship {
+    display: flex;
+    align-items: center;
+    gap: 3px;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    padding: 3px 2px;
+    border-radius: 4px;
+    font-size: 10px;
+    background: var(--theme-base);
+
+    @container panel (width >= 760px) {
+      gap: 4px;
+      padding: 3px;
+      font-size: 10.5px;
+    }
+
+    img {
+      width: 25px;
+      height: 38px;
+      border-radius: 4px;
+      object-fit: cover;
+
+      @container panel (width >= 760px) {
+        width: 28px;
+      }
+    }
+  }
+
+  .expres_ship_exp {
+    min-width: 0;
+    white-space: normal;
+    line-height: 13px;
+
+    .value {
+      font-weight: 700;
+      color: var(--theme-text-strong);
+    }
   }
 }
 
@@ -1740,9 +2166,11 @@ body,
 .module.activity .activity_pvp {
   white-space: nowrap;
 
+  /* List of the opponents */
+
   .pvpList {
     display: grid;
-    grid-template-rows: 16px minmax(0, 1fr);
+    grid-template: 16px minmax(0, 1fr) / minmax(0, 1fr);
     gap: 3px;
     height: 100%;
   }
@@ -1759,8 +2187,6 @@ body,
   }
 
   .pvp_create_kind {
-    overflow: hidden;
-    text-overflow: ellipsis;
     font-size: 10.5px;
     color: var(--theme-text-muted);
   }
@@ -1772,10 +2198,14 @@ body,
     min-height: 0;
   }
 
-  /* Medals and rating have their own columns, also if one is empty */
+  /* Medals and state have their own columns, also if one is empty */
   .pvpEnemyInfo {
     display: grid;
-    grid-template: repeat(3, 13px) / 36px 20px minmax(0, 1fr) 32px 28px;
+    grid-template:
+      "image name name medals state" 13px
+      "image level rank medals state" 13px
+      "image comment comment medals state" 13px
+      / 36px 20px minmax(0, 1fr) 32px 28px;
     align-content: center;
     align-items: center;
     column-gap: 5px;
@@ -1784,18 +2214,16 @@ body,
     background: var(--theme-base);
 
     &.friend {
-      box-shadow: inset 3px 0 var(--theme-yellow);
+      box-shadow: inset 3px 0 var(--theme-yellow-mark);
     }
   }
 
   .pvp_enemy_pic {
-    grid-area: 1 / 1 / 4 / 2;
+    --icon: 36px;
+    grid-area: image;
     cursor: pointer;
 
     img {
-      display: block;
-      width: 36px;
-      height: 36px;
       border-radius: 4px;
       object-fit: cover;
     }
@@ -1805,14 +2233,8 @@ body,
     display: contents;
   }
 
-  :is(.pvp_enemy_name, .pvp_enemy_rank, .pvp_enemy_comment) {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
   .pvp_enemy_name {
-    grid-area: 1 / 2 / 2 / 4;
+    grid-area: name;
     font-weight: 700;
     line-height: 13px;
     color: var(--theme-text-strong);
@@ -1828,41 +2250,32 @@ body,
   }
 
   .pvp_enemy_level {
-    grid-area: 2 / 2;
+    grid-area: level;
     font-weight: 700;
   }
 
   .pvp_enemy_rank {
-    grid-area: 2 / 3;
+    grid-area: rank;
   }
 
   .pvp_enemy_comment {
-    grid-area: 3 / 2 / 4 / 4;
+    grid-area: comment;
   }
 
   .pvp_enemy_medals {
-    grid-area: 1 / 4 / 4 / 5;
+    --icon: 15px;
+    grid-area: medals;
     display: grid;
     grid-template-columns: 15px minmax(0, 1fr);
-    column-gap: 2px;
     align-items: center;
+    column-gap: 2px;
     font-size: 11px;
     font-weight: 700;
-
-    img {
-      width: 15px;
-      height: 15px;
-    }
   }
 
   .pvp_enemy_state {
-    grid-area: 1 / 5 / 4 / 6;
-
-    img {
-      display: block;
-      width: 28px;
-      height: 28px;
-    }
+    --icon: 28px;
+    grid-area: state;
   }
 
   /* Fleet of one opponent */
@@ -1880,12 +2293,17 @@ body,
     color: var(--theme-text-muted);
   }
 
+  /* The last 2 rows are 3 numbers below their labels */
   .pvp_admiral {
     display: grid;
-    grid-template: 15px 16px 20px 13px / repeat(3, minmax(0, 1fr));
-    column-gap: 6px;
-    row-gap: 1px;
+    grid-template:
+      "name name level" 15px
+      "rank exp comment" 16px
+      ". . ." 20px
+      "ships gears furniture" 13px
+      / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
+    gap: 1px 6px;
   }
 
   .pvp_admiral_name,
@@ -1902,34 +2320,34 @@ body,
   }
 
   .pvp_admiral_name {
-    grid-area: 1 / 1 / 2 / 3;
+    grid-area: name;
   }
 
   .pvp_admiral_level {
-    grid-area: 1 / 3;
+    grid-area: level;
     justify-content: flex-end;
   }
 
+  .pvp_admiral_rank,
+  .pvp_admiral_exp,
+  .pvp_admiral_comment {
+    font-size: 10.5px;
+    line-height: 16px;
+  }
+
   .pvp_admiral_rank {
-    grid-area: 2 / 1;
+    grid-area: rank;
   }
 
   .pvp_admiral_exp {
-    grid-area: 2 / 2;
+    grid-area: exp;
   }
 
   .pvp_admiral_comment {
-    grid-area: 2 / 3;
+    grid-area: comment;
     padding: 0 5px;
     border-radius: 3px;
     background: var(--theme-base);
-  }
-
-  :is(.pvp_admiral_rank, .pvp_admiral_exp, .pvp_admiral_comment) {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 10.5px;
-    line-height: 16px;
   }
 
   .pvp_admiral_label {
@@ -1939,30 +2357,29 @@ body,
     line-height: 10px;
   }
 
-  :is(.pvp_admiral_ships, .pvp_admiral_gears, .pvp_admiral_furniture) {
-    grid-row: 4;
+  .pvp_admiral_ships,
+  .pvp_admiral_gears,
+  .pvp_admiral_furniture {
     font-size: 11px;
     font-weight: 700;
     line-height: 13px;
   }
 
   .pvp_admiral_ships {
-    grid-column: 1;
+    grid-area: ships;
   }
 
   .pvp_admiral_gears {
-    grid-column: 2;
+    grid-area: gears;
   }
 
   .pvp_admiral_furniture {
-    grid-column: 3;
+    grid-area: furniture;
   }
 
   .pvp_fleet_name {
     padding: 0 6px;
     border-radius: 4px;
-    overflow: hidden;
-    text-overflow: ellipsis;
     font-weight: 700;
     line-height: 18px;
     color: var(--theme-text-strong);
@@ -1996,7 +2413,6 @@ body,
   }
 
   .pvp_fleet_ship_icon img {
-    display: block;
     width: 20px;
     height: 18px;
     border-radius: 3px;
@@ -2005,9 +2421,6 @@ body,
 
   .pvp_fleet_ship_name {
     flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
     font-weight: 600;
     color: var(--theme-text-strong);
   }
@@ -2023,6 +2436,7 @@ body,
   }
 
   .pvp_prediction {
+    --icon: 18px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 4px;
@@ -2037,12 +2451,6 @@ body,
       background: var(--theme-base);
     }
 
-    .l10n {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     .value {
       margin-left: auto;
       font-size: 11px;
@@ -2050,139 +2458,8 @@ body,
     }
 
     img {
-      width: 18px;
-      height: 18px;
       border-radius: 3px;
       background: var(--theme-icon-box);
-    }
-  }
-}
-
-/* #endregion */
-
-/* #region ACTIVITY: EXPEDITION RESULT */
-
-.module.activity .activity_expedition {
-  grid-template: 32px 16px 16px 22px 28px minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
-  gap: 5px;
-  white-space: nowrap;
-  cursor: pointer;
-
-  .expres_img {
-    grid-area: 1 / 1 / 2 / 3;
-    text-align: center;
-  }
-
-  .expres_status {
-    grid-area: 3 / 1 / 4 / 3;
-    text-align: center;
-    font-size: 13px;
-    line-height: 16px;
-    font-weight: 700;
-
-    &.exp_status0,
-    &.exp_status1 {
-      color: var(--theme-red);
-    }
-
-    &.exp_status2 {
-      color: var(--theme-green);
-    }
-
-    &.exp_status3 {
-      color: var(--theme-yellow);
-    }
-  }
-
-  .expres_num {
-    grid-area: 2 / 1 / 3 / 3;
-    text-align: center;
-    font-size: 13px;
-    line-height: 16px;
-    font-weight: 700;
-    color: var(--theme-text-strong);
-  }
-
-  :is(.expres_num, .expres_status) {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .expres_resos {
-    grid-area: 4 / 1 / 5 / 3;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 3px;
-  }
-
-  .expres_items,
-  .expres_hqexp {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-    padding: 0 6px;
-    border-radius: 4px;
-    /* One size for the labels and the values, so they stand on the same line */
-    font-size: 11px;
-    font-weight: 700;
-    background: var(--theme-base);
-  }
-
-  .expres_get,
-  .expres_hqexp_lbl {
-    font-weight: 400;
-    color: var(--theme-text-muted);
-  }
-
-  .expres_item {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-
-    img {
-      display: block;
-      width: 18px;
-      height: 18px;
-    }
-  }
-
-  .expres_ships {
-    grid-area: 6 / 1 / 7 / 3;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: 44px;
-    gap: 4px;
-  }
-
-  .expres_ship {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-width: 0;
-    padding: 3px;
-    border-radius: 4px;
-    font-size: 10.5px;
-    background: var(--theme-base);
-
-    img {
-      display: block;
-      width: 28px;
-      height: 38px;
-      border-radius: 4px;
-      object-fit: cover;
-    }
-  }
-
-  .expres_ship_exp {
-    min-width: 0;
-    white-space: normal;
-    line-height: 13px;
-
-    .value {
-      font-weight: 700;
-      color: var(--theme-text-strong);
     }
   }
 }
@@ -2192,7 +2469,6 @@ body,
 /* #region ACTIVITY: CRAFTING */
 
 .module.activity .activity_crafting {
-  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 5px;
   cursor: pointer;
@@ -2208,40 +2484,38 @@ body,
   .equipItem {
     flex: none;
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
-    column-gap: 7px;
+    grid-template:
+      "image name"
+      "image note"
+      "stats stats"
+      / 34px minmax(0, 1fr);
     align-items: center;
+    column-gap: 7px;
     padding: 5px 7px;
     border-radius: 4px;
     background: var(--theme-base);
   }
 
   .equipIcon {
-    grid-row: 1 / 3;
-
-    img {
-      display: block;
-      width: 34px;
-      height: 34px;
-    }
+    --icon: 34px;
+    grid-area: image;
   }
 
   .equipName {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    grid-area: name;
     white-space: nowrap;
     font-weight: 700;
     color: var(--theme-text-strong);
   }
 
   .equipNote {
-    grid-column: 2;
+    grid-area: note;
     font-size: 10.5px;
     color: var(--theme-text-muted);
   }
 
   .equipStats {
-    grid-column: 1 / 3;
+    grid-area: stats;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
@@ -2249,16 +2523,11 @@ body,
   }
 
   .equipStat {
+    --icon: 16px;
     display: flex;
     align-items: center;
     gap: 5px;
     font-weight: 700;
-
-    img {
-      display: block;
-      width: 16px;
-      height: 16px;
-    }
   }
 
   .equipResources {
@@ -2268,6 +2537,7 @@ body,
   }
 
   .equipResource {
+    --icon: 15px;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -2287,15 +2557,10 @@ body,
     &:nth-child(4) {
       order: 2;
     }
-
-    img {
-      display: block;
-      width: 15px;
-      height: 15px;
-    }
   }
 
   .equipFooter {
+    --icon: 15px;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -2304,11 +2569,6 @@ body,
     border-radius: 4px;
     font-weight: 700;
     background: var(--theme-base);
-
-    img {
-      width: 15px;
-      height: 15px;
-    }
   }
 
   .multiCount {
@@ -2323,12 +2583,13 @@ body,
 
 /* The 7 stats share the height between the ship and the note */
 .module.activity .activity_modernization {
-  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 4px;
   white-space: nowrap;
   cursor: pointer;
 
   .mod_ship {
+    --icon: 40px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -2337,9 +2598,6 @@ body,
     background: var(--theme-base);
 
     img {
-      display: block;
-      width: 40px;
-      height: 40px;
       border-radius: 4px;
       object-fit: cover;
     }
@@ -2350,8 +2608,6 @@ body,
   }
 
   .mod_ship_name {
-    overflow: hidden;
-    text-overflow: ellipsis;
     font-size: 13px;
     font-weight: 700;
     color: var(--theme-text-strong);
@@ -2370,6 +2626,7 @@ body,
   }
 
   .mod_result_stat {
+    --icon: 18px;
     display: grid;
     grid-template-columns: 22px 38px minmax(0, 1fr) auto;
     align-items: center;
@@ -2377,22 +2634,16 @@ body,
     padding: 0 8px;
     border-radius: 4px;
     background: var(--theme-base);
-
-    img {
-      display: block;
-      width: 18px;
-      height: 18px;
-    }
   }
 
-  .mod_result_old {
+  .mod_result_old,
+  .mod_result_plus {
     font-size: 13px;
     font-weight: 700;
     color: var(--theme-text-strong);
   }
 
   .mod_result_plus {
-    font-weight: 700;
     color: var(--theme-green);
   }
 
@@ -2413,12 +2664,13 @@ body,
 /* #region ACTIVITY: GEAR EFFECTS */
 
 .module.activity .activity_gunfit {
-  grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
   gap: 4px;
   cursor: pointer;
 
+  /* Ship and gear */
+
   .fit_profile {
-    flex: none;
     display: grid;
     grid-template-columns: 30px minmax(0, 1fr) auto;
     align-items: center;
@@ -2430,11 +2682,9 @@ body,
   }
 
   .fit_profile_pic img {
-    display: block;
     width: 30px;
     height: 26px;
     border-radius: 4px;
-    object-fit: contain;
   }
 
   .fit_ship_pic img {
@@ -2442,20 +2692,14 @@ body,
   }
 
   .fit_profile_name {
-    overflow: hidden;
-    text-overflow: ellipsis;
     font-weight: 700;
     color: var(--theme-text-strong);
   }
 
   .fit_profile_level {
+    --icon: 11px;
     font-size: 11px;
     color: var(--theme-text-muted);
-
-    img {
-      width: 11px;
-      height: 11px;
-    }
   }
 
   .fit_gear_level {
@@ -2481,6 +2725,8 @@ body,
     background: var(--theme-base);
   }
 
+  /* Gun fit and OASW: the label has its own line */
+
   .fit_value {
     flex: none;
     flex-wrap: wrap;
@@ -2490,7 +2736,6 @@ body,
     padding: 3px 7px;
   }
 
-  /* The label has its own line */
   .fit_current {
     display: contents;
   }
@@ -2511,19 +2756,16 @@ body,
     font-weight: 700;
   }
 
+  :is(.fit_day, .fit_night, .dayPower, .nightPower, .modifiers) {
+    --icon: 16px;
+  }
+
   .fit_bonus {
     color: var(--theme-green);
   }
 
   .fit_penalty {
     color: var(--theme-red);
-  }
-
-  /* These two images are dark */
-  :is(.fit_day, .fit_night, .dayPower, .nightPower, .modifiers) img {
-    width: 16px;
-    height: 16px;
-    filter: brightness(0) invert(0.75);
   }
 
   .fit_label,
@@ -2551,6 +2793,8 @@ body,
     color: var(--theme-green);
   }
 
+  /* Anti-air cut-ins and powers against land enemies */
+
   .aaciList,
   .landingList {
     display: grid;
@@ -2558,13 +2802,17 @@ body,
     gap: 3px;
   }
 
-  .aaciPattern {
+  .aaciPattern,
+  .landingInfo {
     display: grid;
-    grid-template-columns: 20px 24px minmax(0, 1fr) auto auto;
     align-items: center;
-    column-gap: 6px;
     height: 25px;
     padding: 0 7px;
+  }
+
+  .aaciPattern {
+    grid-template-columns: 20px 24px minmax(0, 1fr) auto auto;
+    column-gap: 6px;
     font-size: 11px;
 
     &.triggerable {
@@ -2573,29 +2821,41 @@ body,
     }
   }
 
+  .landingInfo {
+    grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+
+  .landing {
+    flex: none;
+  }
+
+  .landingList {
+    flex: 1;
+  }
+
   .apiId {
     font-weight: 700;
     color: var(--theme-text-strong);
   }
 
-  .shipIcon img {
-    display: block;
-    width: 23px;
-    height: 23px;
-    border-radius: 4px;
-    object-fit: cover;
-  }
-
-  .equipIcons {
-    display: flex;
-    align-items: center;
-    gap: 2px;
+  .shipIcon {
+    --icon: 23px;
 
     img {
-      width: 20px;
-      height: 20px;
+      border-radius: 4px;
+      object-fit: cover;
     }
   }
+
+  .power {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+  }
+
+  /* Gear bonuses */
 
   .equip {
     display: flex;
@@ -2609,7 +2869,15 @@ body,
     padding: 2px 7px;
   }
 
+  .equipIcons {
+    --icon: 20px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
   .statsBox {
+    --icon: 15px;
     flex: 1;
     display: flex;
     flex-wrap: wrap;
@@ -2622,35 +2890,6 @@ body,
       gap: 3px;
       font-weight: 700;
     }
-
-    img {
-      width: 15px;
-      height: 15px;
-    }
-  }
-
-  .landing {
-    flex: none;
-  }
-
-  .landingList {
-    flex: 1;
-  }
-
-  .landingInfo {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 8px;
-    height: 25px;
-    padding: 0 7px;
-  }
-
-  .power {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-weight: 700;
   }
 }
 
@@ -2677,18 +2916,19 @@ body,
     padding: 2px 4px 2px 7px;
     border-radius: 4px;
     background: var(--theme-base);
-
-    .recipe_title span {
-      color: var(--theme-blue);
-    }
   }
 
-  :is(.recipe_title, .result_title) {
+  .recipe_title,
+  .result_title {
     min-width: 0;
     overflow: hidden;
-    line-height: 14px;
     font-weight: 700;
+    line-height: 14px;
     color: var(--theme-text-strong);
+  }
+
+  .remodel_header .recipe_title span {
+    color: var(--theme-blue);
   }
 
   .result_title {
@@ -2699,15 +2939,17 @@ body,
     }
   }
 
-  .assistant_ship img {
-    display: block;
-    width: 28px;
-    height: 28px;
-    border-radius: 4px;
-    object-fit: cover;
+  .assistant_ship {
+    --icon: 28px;
+
+    img {
+      border-radius: 4px;
+      object-fit: cover;
+    }
   }
 
-  :is(.remodel_slotlist, .remodel_scrollable) {
+  .remodel_slotlist,
+  .remodel_scrollable {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -2715,6 +2957,8 @@ body,
     min-height: 0;
     overflow: hidden auto;
   }
+
+  /* One gear of the list */
 
   .remodelSlotItem {
     flex: none;
@@ -2731,18 +2975,13 @@ body,
     }
 
     &.sptype2 {
-      box-shadow: inset 0 0 0 1px var(--theme-yellow);
+      box-shadow: inset 0 0 0 1px var(--theme-yellow-mark);
     }
   }
 
-  .remodel_slot_itemon {
-    flex: 0 0 34px;
-
-    img {
-      display: block;
-      width: 34px;
-      height: 42px;
-    }
+  .remodel_slot_itemon img {
+    width: 34px;
+    height: 42px;
   }
 
   .remodel_slot_desc {
@@ -2756,30 +2995,21 @@ body,
     gap: 4px;
   }
 
-  .remodel_slot_icon img {
-    display: block;
-    width: 20px;
-    height: 20px;
+  .remodel_slot_icon {
+    --icon: 20px;
   }
 
   .remodel_slot_name {
     flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
     font-weight: 700;
     color: var(--theme-text-strong);
   }
 
   .remodel_slot_star {
+    --icon: 11px;
     font-size: 11px;
     font-weight: 700;
     color: var(--theme-blue);
-
-    img {
-      width: 11px;
-      height: 11px;
-    }
   }
 
   .remodel_slot_success {
@@ -2789,14 +3019,13 @@ body,
 
   /* 4 resources, then the 2 kits in the second line */
   .remodel_slot_reqs {
+    --icon: 12px;
     display: flex;
     flex-wrap: wrap;
     gap: 1px 7px;
     font-size: 10.5px;
 
     img {
-      width: 12px;
-      height: 12px;
       margin-right: 2px;
       vertical-align: -2px;
     }
@@ -2816,7 +3045,10 @@ body,
     flex: 0 0 100%;
   }
 
-  :is(.consume_title, .remodel_upgrade_title) {
+  /* Gear and items that the remodel uses */
+
+  .consume_title,
+  .remodel_upgrade_title {
     font-size: 10.5px;
     font-weight: 700;
     color: var(--theme-text-muted);
@@ -2851,6 +3083,7 @@ body,
   }
 
   .owned_item {
+    --icon: 13px;
     align-items: center;
     padding: 1px 6px;
     border-radius: 4px;
@@ -2858,8 +3091,6 @@ body,
     background: var(--theme-raised);
 
     img {
-      width: 13px;
-      height: 13px;
       vertical-align: -2px;
     }
 
@@ -2874,6 +3105,7 @@ body,
   }
 
   .remodel_footer {
+    --icon: 16px;
     flex: none;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2890,11 +3122,6 @@ body,
       font-weight: 700;
       background: var(--theme-base);
     }
-
-    img {
-      width: 16px;
-      height: 16px;
-    }
   }
 }
 
@@ -2902,6 +3129,7 @@ body,
 
 /* #region QUESTS */
 
+/* One quest, also in the quest list */
 .wrapper .quest {
   display: flex;
   align-items: center;
@@ -2917,7 +3145,7 @@ body,
     width: 14px;
     height: 14px;
     border-radius: 2px;
-    border-right: 2px solid transparent;
+    border-right: 2px solid var(--period, transparent);
     position: relative;
     overflow: visible;
     font-size: 0;
@@ -2930,38 +3158,36 @@ body,
     }
 
     &.label_daily {
-      border-right-color: var(--theme-quest-daily);
+      --period: var(--theme-quest-daily);
     }
 
     &.label_weekly {
-      border-right-color: var(--theme-quest-weekly);
+      --period: var(--theme-quest-weekly);
     }
 
     &.label_monthly {
-      border-right-color: var(--theme-quest-monthly);
+      --period: var(--theme-quest-monthly);
     }
 
     &.label_quarterly {
-      border-right-color: var(--theme-quest-quarterly);
+      --period: var(--theme-quest-quarterly);
     }
 
     &.label_yearly {
-      border-right-color: var(--theme-quest-yearly);
+      --period: var(--theme-quest-yearly);
     }
 
     &.label_other {
-      border-right-color: var(--theme-quest-other);
+      --period: var(--theme-quest-other);
     }
   }
 
   .quest_text {
     flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 }
 
+/* The box of the active quests */
 .module.quests {
   /* The smallest height for 8 quests, then it fills the column */
   flex: 1 1 122px;
@@ -2971,38 +3197,34 @@ body,
   overflow: hidden;
 
   .quest {
+    --count: var(--theme-quest-text);
     flex: 0 1 18px;
     min-height: 14px;
     border-radius: 3px;
 
+    &.percent50 {
+      --count: var(--theme-yellow);
+    }
+
+    &.percent80 {
+      --count: var(--theme-green);
+    }
+
     &.complete {
+      --count: var(--theme-text-strong);
       background: var(--theme-quest-completed);
     }
 
     &.untracked .quest_track {
       display: none;
     }
-
-    &.percent50 .quest_track {
-      color: var(--theme-yellow);
-    }
-
-    &.percent80 .quest_track {
-      color: var(--theme-green);
-    }
-
-    &.complete .quest_track {
-      color: var(--theme-text-strong);
-    }
   }
 
   .quest_track {
     flex: none;
     max-width: 100px;
-    overflow: hidden;
-    text-overflow: ellipsis;
     font-weight: 700;
-    color: var(--theme-quest-text);
+    color: var(--count);
   }
 }
 
@@ -3011,11 +3233,17 @@ body,
 /* #region CONTROLS */
 
 .module.controls {
+  --gap: 3px;
   flex: 0 0 36px;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 0 5px;
+  gap: var(--gap);
+  padding: 0 4px;
+
+  @container panel (width >= 720px) {
+    --gap: 4px;
+    padding: 0 5px;
+  }
 
   .control {
     flex: none;
@@ -3033,15 +3261,12 @@ body,
     }
 
     img {
-      display: block;
       height: 18px;
     }
   }
 
+  /* Fleet buttons: the states from the least to the most important */
   :is(.fleet_num, .fleet_rengo, .fleet_lbas) {
-    min-width: 32px;
-    padding: 0 6px;
-
     &.preSortieCheck {
       box-shadow: inset 0 0 0 2px var(--theme-orange);
     }
@@ -3063,30 +3288,53 @@ body,
       color: #fff;
     }
 
-    &.active,
-    &.active:hover {
+    &:is(.active, .active:hover) {
       background: var(--theme-accent);
       color: #fff;
     }
   }
 
+  /* Only the number buttons give some of their width when the row is full */
+  .fleet_num {
+    flex: 0 1 28px;
+
+    @container panel (width >= 720px) {
+      flex-basis: 32px;
+    }
+  }
+
+  :is(.fleet_rengo, .fleet_lbas) {
+    width: 38px;
+  }
+
+  /* The plane is small in its image */
+  .fleet_lbas img {
+    width: 26px;
+    height: 26px;
+  }
+
   .control_menu_row {
-    gap: 4px;
+    gap: var(--gap);
     margin-left: auto;
   }
 
   .control_btn {
     width: 30px;
 
+    /* While the game tab takes the screenshot */
+    &:is(.active, .active:hover) {
+      background: var(--theme-accent);
+      color: #fff;
+    }
+
     img {
       width: 20px;
       height: 20px;
     }
-  }
 
-  .btn_mute.alert_playing,
-  .btn_mute.alert_playing:hover {
-    background: var(--theme-danger);
+    &.alert_playing:is(.btn_alert_toggle, .btn_alert_toggle:hover) {
+      background: var(--theme-danger);
+    }
   }
 
   .btn_more {
@@ -3097,12 +3345,17 @@ body,
     background: var(--theme-hover);
   }
 
+  .control_group.is_kept .btn_more {
+    background: var(--theme-accent);
+    color: #fff;
+  }
+
   .control_menu {
     gap: 4px;
     padding: 5px;
     border-radius: 6px;
     background: var(--theme-box);
-    box-shadow: 0 0 0 1px var(--theme-base), 0 4px 14px #000;
+    box-shadow: 0 0 0 1px var(--theme-base), 0 4px 14px var(--theme-shadow);
 
     .control_btn:hover {
       background: var(--theme-accent);
@@ -3121,38 +3374,114 @@ body,
 /* #region SUMMARY */
 
 .module.summary {
-  flex: 0 0 24px;
-  display: grid;
-  /* Fixed columns in the proportions of Natsuiro: the icons do not move when a value changes */
-  grid-template-columns: minmax(0, 61fr) minmax(0, 65fr) minmax(0, 89fr) minmax(0, 54fr) minmax(0, 70fr);
-  align-items: center;
-  padding: 0 6px 0 16px;
+  flex: 0 0 42px;
+  display: flex;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-text-strong);
 
-  &.disabled {
-    opacity: 0.3;
-    pointer-events: none;
+  .summary_column {
+    display: grid;
+    grid-template-rows: repeat(2, 21px);
+    align-items: center;
+    column-gap: 5px;
+    padding: 0 6px;
+    position: relative;
+
+    @container panel (width >= 720px) {
+      padding: 0 9px;
+    }
+
+    & + .summary_column::before {
+      content: "";
+      position: absolute;
+      inset: 5px auto 5px 0;
+      width: 1px;
+      background: var(--theme-raised);
+    }
   }
 
   .summary_box {
     display: flex;
     align-items: center;
     gap: 5px;
-    position: relative;
-    white-space: nowrap;
-    font-weight: 600;
-    color: var(--theme-text-strong);
-  }
-
-  .summary_icon img {
-    display: block;
-    width: 17px;
-    height: 17px;
-  }
-
-  .summary_text {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    position: relative;
+  }
+
+  /* Each row takes half of the cell, up to its edges */
+  .summary_rows {
+    padding: 0;
+
+    .summary_box {
+      height: 100%;
+      padding: 0 6px;
+
+      @container panel (width >= 720px) {
+        padding-inline: 9px;
+      }
+    }
+  }
+
+  /* The full cell or row has the tooltip and takes the click */
+  :is(.summary_box, .summary_transport, .summary_sight):hover {
+    border-radius: 4px;
+    background: var(--theme-hover);
+  }
+
+  .summary_icon {
+    --icon: 16px;
+  }
+
+  /* The icon of a column, left of its two lines */
+  .summary_column_icon {
+    grid-row: 1 / 3;
+  }
+
+  /* The next columns do not move when a value gets one more digit */
+  :is(.summary-level, .summary-speed) .summary_text {
+    min-width: 32px;
+  }
+
+  .summary_transport {
+    --icon: 20px;
+  }
+
+  .summary_points {
+    --icon: 14px;
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 40px;
+  }
+
+  .summary_sight {
+    grid-template-columns: repeat(3, auto);
+    column-gap: 7px;
+  }
+
+  .summary_factor {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 44px;
+
+    &.active {
+      color: var(--theme-lilac);
+    }
+  }
+
+  .summary_factor_label {
+    font-weight: 400;
+    color: var(--theme-text-muted);
+  }
+
+  .summary_air {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .summary_sub {
@@ -3164,32 +3493,160 @@ body,
     line-height: 12px;
     color: var(--theme-text-muted);
   }
+
+  .summary-airfp .summary_icon {
+    margin-right: 3px;
+  }
+
+  /* The icon opens the list, and the rest of the row has the tooltip: together they fill the row */
+  .summary_rows .summary-antiair {
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+
+    > .summary_icon {
+      display: flex;
+      align-items: center;
+      padding: 0 3px 0 6px;
+
+      @container panel (width >= 720px) {
+        padding-left: 9px;
+      }
+    }
+  }
+
+  .formation_value {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    padding: 0 2px 0 5px;
+
+    .summary_text {
+      flex: none;
+    }
+  }
+
+  .formation_name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--theme-text-muted);
+  }
+
+  .formation_menu {
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    display: flex;
+    /* The list starts below the icon. One that is too wide goes out on the left, not at the panel edge */
+    flex-direction: row-reverse;
+    pointer-events: none;
+
+    /* The mouse can go from the icon to the list */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -4px 0 100%;
+      pointer-events: auto;
+    }
+  }
+
+  .formation_list {
+    flex: none;
+    margin-right: auto;
+    padding: 4px;
+    border-radius: 6px;
+    pointer-events: auto;
+    background: var(--theme-box);
+    box-shadow: 0 0 0 1px var(--theme-base), 0 4px 14px var(--theme-shadow);
+  }
+
+  .formation_item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 7px;
+    align-items: center;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 4px;
+
+    &:hover {
+      background: var(--theme-hover);
+    }
+
+    &.active {
+      background: var(--theme-accent);
+      color: #fff;
+
+      img {
+        filter: brightness(0) invert(1);
+      }
+    }
+  }
+
+  .formation_antiair {
+    min-width: 24px;
+    text-align: right;
+  }
+}
+
+/* Narrow horizontal: the large values need the room of these icons */
+@container panel (width < 720px) {
+  #app:not(.is_vertical) .module.summary {
+    .summary_column {
+      column-gap: 4px;
+      padding: 0 5px;
+    }
+
+    .summary_rows {
+      padding: 0;
+    }
+
+    .summary_column_icon {
+      display: none;
+    }
+
+    .summary_points {
+      grid-column: 1;
+    }
+
+    .summary_sight {
+      grid-template-columns: repeat(2, auto);
+      column-gap: 8px;
+    }
+  }
 }
 
 /* #endregion */
 
-/* #region SHIPS */
+/* #region FLEET */
 
-.wrapper > .module.fleet {
+.module.fleet {
   flex: 1 1 0;
   border-radius: 0;
   background: none;
   overflow: hidden;
   container: fleet / size;
-}
 
-.module.fleet {
   .shiplist {
-    display: grid;
     gap: 4px;
+    position: relative;
     height: 100%;
     min-height: 0;
+    /* A sliding box must not make the panel scroll */
+    overflow-x: clip;
   }
 
   .shiplist_single {
     grid-template-rows: repeat(6, minmax(0, 1fr));
 
-    &:has(.seven) {
+    &.has_seven {
       grid-template-rows: repeat(7, minmax(0, 1fr));
     }
   }
@@ -3202,13 +3659,21 @@ body,
     display: grid;
     grid-template-rows: repeat(6, minmax(0, 1fr));
     gap: 4px;
+    position: relative;
     min-height: 0;
   }
 }
 
+/* #endregion */
+
+/* #region SHIP */
+
+/* One ship box. Its parts have the names of their grid areas here; the regions SINGLE FLEET and
+   COMBINED FLEET put these areas in place for each size. */
 .module.fleet .lship {
   /* Color of the HP state, for the left edge */
   --state: var(--theme-hp-green);
+  --gear: 24px;
   display: grid;
   min-width: 0;
   min-height: 0;
@@ -3220,28 +3685,37 @@ body,
   box-shadow: inset 3px 0 var(--state);
 
   /* The boxes of the template are only groups here */
-  :is(.lship-image, .lship-details, .ship_img, .ship_gears) {
+  :is(
+    .lship-image,
+    .lship-details,
+    .ship_img,
+    .ship_gears,
+    .ship_col1,
+    .ship_col2
+  ) {
     display: contents;
   }
 
-  &:has(.hp_shouha) {
+  /* States, later ones win */
+
+  &.state_shouha {
     --state: var(--theme-hp-yellow);
   }
 
-  &:has(.hp_chuuha) {
+  &.state_chuuha {
     --state: var(--theme-hp-orange);
   }
 
-  &:has(.hp_taiha) {
+  &.state_taiha {
     --state: var(--theme-hp-red);
     background: var(--theme-ship-taiha);
   }
 
-  &:has(.hp_repairing) {
+  &.state_repairing {
     --state: var(--theme-hp-blue);
   }
 
-  &:has(.hp_fcf) {
+  &.state_fcf {
     --state: var(--theme-hp-gray);
     opacity: 0.6;
   }
@@ -3258,7 +3732,6 @@ body,
     background: var(--theme-ship-repairing);
   }
 
-  /* 65 % of the accent color on the box color */
   &.special_cutin {
     background: var(--theme-ship-special);
   }
@@ -3273,10 +3746,10 @@ body,
 
   &.ship-stamp::after {
     content: attr(title);
-    position: absolute;
-    inset: 20% 30%;
     display: grid;
     place-items: center;
+    position: absolute;
+    inset: 20% 30%;
     border: 1px solid var(--theme-red);
     border-radius: 4px;
     background: rgb(122 34 38 / 85%);
@@ -3290,10 +3763,6 @@ body,
 
   .ship_no_lock {
     display: none;
-  }
-
-  &.sLock .ship_no_lock {
-    display: block;
     position: absolute;
     inset: auto 0 0;
     text-align: center;
@@ -3301,6 +3770,10 @@ body,
     color: #fff;
     z-index: 6;
     animation: yozora-blink 0.5s steps(5, start) infinite;
+  }
+
+  &.sLock .ship_no_lock {
+    display: block;
   }
 
   /* Picture and marks */
@@ -3325,27 +3798,20 @@ body,
   }
 
   .mvp_icon {
-    top: 0;
-    left: 4px;
+    --icon: 20px;
+    top: -2px;
+    left: 2px;
     /* Above the ribbon */
     z-index: 2;
-
-    img {
-      display: block;
-      width: 20px;
-      height: 15px;
-    }
   }
 
   .ribbon {
-    grid-area: image;
     top: -1px;
     left: 3px;
     opacity: 0.85;
     transform: rotate(34deg);
 
     img {
-      display: block;
       width: 12px;
       height: 38px;
     }
@@ -3362,9 +3828,8 @@ body,
   }
 
   .locktag {
-    grid-area: image;
-    top: -2px;
-    right: -3px;
+    top: 1px;
+    left: 33px;
     min-width: 14px;
     height: 14px;
     border: 0;
@@ -3374,15 +3839,13 @@ body,
     font-weight: 700;
     line-height: 14px;
     color: #fff;
-    text-shadow: 0 0 2px #000, 0 0 2px #000;
+    text-shadow: var(--theme-text-outline);
   }
 
-  /* Name, level and HP */
+  /* Name, type and level */
 
   .ship_name {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    grid-area: name;
     font-weight: 600;
     color: var(--theme-text-strong);
   }
@@ -3390,14 +3853,25 @@ body,
   .ship_type,
   .ship_level {
     font-size: 10px;
-    color: var(--theme-text-muted);
+    color: var(--theme-text-strong);
   }
 
-  .ship_level .goaled {
-    color: var(--theme-green);
+  .ship_type {
+    grid-area: type;
   }
+
+  .ship_level {
+    grid-area: level;
+
+    .goaled {
+      color: var(--theme-green);
+    }
+  }
+
+  /* HP */
 
   .ship_hp_text {
+    grid-area: hptext;
     text-align: right;
     font-size: 11px;
   }
@@ -3413,6 +3887,7 @@ body,
   }
 
   .ship_hp_box {
+    grid-area: hp;
     height: 11px;
     border-radius: 3px;
     position: relative;
@@ -3437,20 +3912,16 @@ body,
   /* No position: the loss text is in the middle of the box, not of the bar */
   .ship_hp_bar {
     height: 100%;
-    border-radius: 3px;
-
-    &.hp_sunk {
-      background: var(--theme-hover);
-    }
   }
 
   .ship_hp_prediction {
     position: absolute;
     inset: 0 auto 0 0;
-    border-radius: 3px;
   }
 
-  :is(.ship_hp_bar:not(.hp_sunk), .ship_hp_prediction) {
+  :is(.ship_hp_bar, .ship_hp_prediction) {
+    border-radius: 3px;
+
     &.hp_normal {
       background: var(--theme-hp-green);
     }
@@ -3473,6 +3944,11 @@ body,
 
     &.hp_fcf {
       background: var(--theme-hp-gray);
+    }
+
+    /* The present HP behind a prediction */
+    &.hp_sunk {
+      background: var(--theme-hover);
     }
   }
 
@@ -3500,9 +3976,9 @@ body,
   /* Akashi repair, on hover */
   .ship_repair_data {
     display: none;
+    justify-content: space-around;
     position: absolute;
     inset: 0;
-    justify-content: space-around;
     font-size: 10px;
     line-height: 11px;
     background: var(--theme-base);
@@ -3521,15 +3997,15 @@ body,
     }
   }
 
-  /* Morale */
+  /* Morale and exp */
 
   .ship_morale {
+    grid-area: morale;
     border-radius: 4px;
     text-align: center;
     font-size: 11px;
     font-weight: 700;
-    line-height: 17px;
-    color: var(--theme-base);
+    color: var(--theme-morale-text);
 
     /* The glow of Murasaki: from 53, 58 and 71 */
     &.glowing {
@@ -3553,16 +4029,12 @@ body,
     }
   }
 
-  .ship_exp_label,
   .ship_exp_next {
-    font-size: 10px;
+    grid-area: exp;
     color: var(--theme-text-muted);
   }
 
-  .ship_exp_label {
-    position: relative;
-  }
-
+  /* Reached the level goal */
   .expNotice {
     position: absolute;
     top: -14px;
@@ -3570,15 +4042,13 @@ body,
     font-size: 13px;
     font-weight: 700;
     color: var(--theme-yellow);
-    text-shadow: 0 0 4px #000, 0 0 4px #000;
+    text-shadow: 0 0 4px var(--theme-goal-shadow), 0 0 4px var(--theme-goal-shadow);
     z-index: 2;
   }
 
   .ship_exp_box {
     position: absolute;
-    left: 3px;
-    right: 0;
-    bottom: 0;
+    inset: auto 0 0 3px;
     height: 2px;
   }
 
@@ -3589,52 +4059,64 @@ body,
     background: var(--theme-bar-exp);
   }
 
-  /* Gear: 5 columns, and the last one for the ex-slot */
+  /* Gear. The numbers are small in a small box, so the icon stays visible. */
 
   .ship_gear,
   .ex_item {
     align-self: center;
-    width: 26px;
-    height: 26px;
+    width: var(--gear);
+    height: var(--gear);
     border-radius: 4px;
     position: relative;
-    background: var(--theme-base);
+    background: var(--theme-gear-box);
   }
 
   .ship_gear {
     visibility: hidden;
 
-    &:is(.equipped, .empty, .is_open) {
-      visibility: visible;
-    }
-
-    /* Opened, but the gear list does not have it yet */
-    &:not(.equipped, .empty):has(.ship_gear_icon) {
+    &:is(.equipped, .empty, .is_open, .is_unknown) {
       visibility: visible;
     }
   }
 
+  .ship_gear_1 {
+    grid-area: g1;
+  }
+
+  .ship_gear_2 {
+    grid-area: g2;
+  }
+
+  .ship_gear_3 {
+    grid-area: g3;
+  }
+
+  .ship_gear_4 {
+    grid-area: g4;
+  }
+
+  .ship_gear_5 {
+    grid-area: g5;
+  }
+
+  /* A line and not a lighter background, which changes the color of the partly transparent icons */
   .ex_item {
     grid-area: ex;
-    background: var(--theme-raised);
+    box-shadow: inset 0 0 0 1px var(--theme-hover);
   }
 
   :is(.ship_gear_icon, .gear_icon) {
+    --icon: 21px;
     display: grid;
     place-items: center;
     width: 100%;
     height: 100%;
     border-radius: 4px;
     box-shadow: none;
-
-    img {
-      width: 21px;
-      height: 21px;
-    }
   }
 
   .goddess {
-    box-shadow: 0 0 0 1px var(--theme-yellow);
+    box-shadow: 0 0 0 1px var(--theme-yellow-mark);
   }
 
   .item_being_used {
@@ -3645,22 +4127,22 @@ body,
     position: absolute;
     top: -2px;
     left: 1px;
-    font-size: 9px;
+    font-size: 8px;
     font-weight: 700;
-    line-height: 11px;
-    color: var(--theme-blue);
-    text-shadow: 0 0 2px #000, 0 0 2px #000;
+    line-height: 9px;
+    color: var(--theme-gear-star);
+    text-shadow: var(--theme-text-outline);
     z-index: 1;
   }
 
   .ship_gear_ace {
     position: absolute;
     top: 0;
-    right: 0;
+    /* The image has empty sides */
+    right: -4px;
 
     img {
-      display: block;
-      width: 10px;
+      width: 17px;
       height: 10px;
     }
   }
@@ -3669,9 +4151,9 @@ body,
     position: absolute;
     right: 1px;
     bottom: -1px;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 700;
-    line-height: 11px;
+    line-height: 9px;
     color: #fff;
     text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 2px #000;
 
@@ -3692,13 +4174,19 @@ body,
     }
   }
 
-  /* Fuel and ammo */
+  /* Fuel and ammo. The box fills its area, so the tooltip does not need a hover on the thin bars. */
+
+  .ship_supplies {
+    grid-area: supply;
+    display: grid;
+    gap: 3px;
+  }
 
   .ship_supply {
     border-radius: 3px;
     position: relative;
     overflow: hidden;
-    background: var(--theme-dark);
+    background: var(--theme-supply-box);
   }
 
   .ship_supply_bar {
@@ -3713,132 +4201,219 @@ body,
   .ship_supply_text {
     position: absolute;
     inset: 0;
-    padding-right: 5px;
-    background: url("/assets/img/client/fuel.png") 3px center / 12px no-repeat;
-    text-align: right;
+    text-align: center;
     font-size: 11px;
     font-weight: 700;
     color: #fff;
-    text-shadow: 0 0 2px #000, 0 0 2px #000;
-  }
-
-  .ship_ammo .ship_supply_text {
-    background-image: url("/assets/img/client/ammo.png");
+    text-shadow: var(--theme-text-outline);
   }
 }
 
-/* One ship of a single fleet */
+/* #endregion */
+
+/* #region SINGLE FLEET */
+
+/* Smallest: the gear in 2 rows of 3, the supply bars below the image.
+   The empty column keeps the HP away from the glow of the morale. */
 .module.fleet .shiplist_single .lship {
   grid-template:
-    "image col1 col2 g1 g2 g3 g4 g5 ex supply" minmax(0, 1fr)
-    / 46px minmax(0, 1fr) 46px 26px 26px 26px 26px 26px 26px 56px;
-  column-gap: 4px;
+    "image name name name . morale g1 g2 g3" minmax(0, 1fr)
+    "image name name name . morale g1 g2 g3" minmax(0, 1fr)
+    "image type level hptext . morale g1 g2 g3" minmax(0, 1fr)
+    "image type level hptext . exp g4 g5 ex" minmax(0, 1fr)
+    "image hp hp hp . exp g4 g5 ex" minmax(0, 1fr)
+    "supply hp hp hp . exp g4 g5 ex" minmax(0, 1fr)
+    / 44px 20px minmax(0, 1fr) auto 2px 32px 24px 24px 24px;
   align-items: center;
-  padding: 3px 5px 3px 7px;
+  gap: 0 4px;
+  padding: 3px 4px 4px 7px;
 
   .ship_img > img {
-    max-height: 46px;
-  }
-
-  .locktag {
-    top: 1px;
-    right: auto;
-    left: 33px;
-  }
-
-  .ship_col1 {
-    grid-area: col1;
-    display: grid;
-    grid-template: 15px 13px 14px / auto minmax(0, 1fr) 42px;
-    align-items: center;
-    column-gap: 4px;
-    margin-right: 6px;
+    max-height: 40px;
   }
 
   .ship_name {
-    grid-column: 1 / -1;
     font-size: 12.5px;
     line-height: 15px;
   }
 
-  .ship_level {
-    grid-column: 2 / -1;
-  }
-
-  .ship_hp_box {
-    grid-area: 3 / 1 / 4 / 3;
-  }
-
-  .ship_hp_text {
-    grid-area: 3 / 3;
-  }
-
-  .ship_col2 {
-    grid-area: col2;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    /* The glow of the morale does not reach the number below */
-    gap: 7px 0;
-  }
-
-  .ship_morale {
-    grid-column: 1 / -1;
-  }
-
-  /* Without its text: the box is only for the notice of the level goal */
+  /* Only for the notice of the level goal, which needs more room */
   .ship_exp_label {
-    font-size: 0;
-  }
-
-  .ship_exp_next {
-    /* A larger area for the tooltip, the number does not move */
-    margin: -7px 0 -8px;
-    padding: 7px 0 8px;
-    font-size: 9px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-align: right;
-  }
-
-  .ship_supplies {
-    grid-area: supply;
-    display: grid;
-    gap: 3px;
-    padding-left: 4px;
-  }
-
-  .ship_supply {
-    height: 17px;
-    line-height: 17px;
-  }
-}
-
-/* One ship of a combined fleet */
-.module.fleet .shiplist_combined .lship {
-  grid-template:
-    "image name name name name name type morale" 15px
-    "image hp hp hp hp hp hptext hptext" 13px
-    "supply g1 g2 g3 g4 g5 ex ex" minmax(0, 1fr)
-    / 46px 24px 24px 24px 24px 24px minmax(0, 1fr) 30px;
-  gap: 1px 3px;
-  padding: 3px 5px 2px 7px;
-
-  .ship_col1,
-  .ship_col2 {
-    display: contents;
-  }
-
-  .ship_level,
-  .ship_exp_label,
-  .ship_exp_next {
     display: none;
   }
 
-  .ship_type {
-    grid-area: type;
-    margin-right: 4px;
-    text-align: right;
+  /* The glow of the morale does not reach the number below */
+  .ship_morale {
+    align-self: end;
     line-height: 15px;
+  }
+
+  .ship_exp_next {
+    align-self: start;
+    padding: 5px 0 2px;
+    overflow: hidden;
+    text-align: right;
+    text-overflow: ellipsis;
+    font-size: 9px;
+  }
+
+  .ship_gear,
+  .ex_item {
+    height: 22px;
+  }
+
+  .ship_supplies {
+    align-content: end;
+    gap: 1px;
+  }
+
+  .ship_supply {
+    height: 3px;
+  }
+
+  .ship_supply_text {
+    display: none;
+  }
+
+  /* All parts in one row */
+  @container fleet (width >= 454px) {
+    --gear: 26px;
+    grid-template:
+      "image col1 col2 g1 g2 g3 g4 g5 ex supply" minmax(0, 1fr)
+      / 46px minmax(0, 1fr) 32px 26px 26px 26px 26px 26px 26px 40px;
+    padding: 3px 5px 3px 7px;
+
+    .ship_img > img {
+      max-height: 46px;
+    }
+
+    .ribbon,
+    .locktag {
+      grid-area: image;
+    }
+
+    /* A fixed first column: the levels of all ships start at the same position */
+    .ship_col1 {
+      grid-area: col1;
+      display: grid;
+      grid-template:
+        "name name name" 15px
+        "type level hptext" 13px
+        "hp hp hp" 14px
+        / 20px minmax(0, 1fr) 42px;
+      align-items: center;
+      column-gap: 4px;
+      margin-right: 6px;
+    }
+
+    /* The box of the label is only for the notice of the level goal, without its text */
+    .ship_col2 {
+      grid-area: col2;
+      display: grid;
+      grid-template:
+        "morale morale"
+        "label exp"
+        / auto minmax(0, 1fr);
+      row-gap: 7px;
+    }
+
+    .ship_morale {
+      align-self: auto;
+      line-height: 17px;
+    }
+
+    .ship_exp_label {
+      grid-area: label;
+      display: block;
+      position: relative;
+      font-size: 0;
+    }
+
+    /* A larger area for the tooltip, the number does not move */
+    .ship_exp_next {
+      align-self: auto;
+      margin: -7px 0 -8px;
+      padding: 7px 0 8px;
+    }
+
+    .ship_gear,
+    .ex_item {
+      height: 26px;
+    }
+
+    .ship_gear_star {
+      font-size: 9px;
+      line-height: 11px;
+    }
+
+    .ship_gear_slot {
+      font-size: 10px;
+      line-height: 11px;
+    }
+
+    .ship_supplies {
+      align-content: normal;
+      gap: 3px;
+      padding-left: 4px;
+    }
+
+    .ship_supply {
+      height: 17px;
+      line-height: 17px;
+    }
+
+    .ship_supply_text {
+      display: block;
+    }
+  }
+
+  /* More room for the morale, and for an icon in the supply boxes */
+  @container fleet (width >= 505px) {
+    grid-template-columns: 46px minmax(0, 1fr) 46px repeat(6, 26px) 56px;
+
+    .ship_col1 {
+      grid-template-columns: 24px minmax(0, 1fr) 42px;
+    }
+
+    .ship_supply_text {
+      padding-right: 5px;
+      background: url("/assets/img/client/fuel.png") 3px center / 12px no-repeat;
+      text-align: right;
+    }
+
+    .ship_ammo .ship_supply_text {
+      background-image: url("/assets/img/client/ammo.png");
+    }
+  }
+}
+
+/* #endregion */
+
+/* #region COMBINED FLEET */
+
+/* Small: the gear in a row below the image, the supply bars below the HP bar.
+   The image ends in the middle of the 2nd slot, so that slot has 2 columns. */
+.module.fleet .shiplist_combined .lship {
+  --gear: 21px;
+  grid-template:
+    "image image name name name name name name" 15px
+    "image image hp hp hp hp hp hp" 11px
+    "image image supply supply supply supply supply supply" 4px
+    "g1 g2 g2 g3 g4 g5 ex type" minmax(0, 1fr)
+    / 21px 11px 8px 21px 21px 21px 21px minmax(0, 1fr);
+  gap: 0 2px;
+  padding: 2px 4px 3px 7px;
+
+  .ship_level,
+  .ship_exp_label,
+  .ship_exp_next,
+  .ship_supply_text,
+  .ribbon {
+    display: none;
+  }
+
+  .ribbon img {
+    height: 29px;
   }
 
   .ship_img > img {
@@ -3846,42 +4421,21 @@ body,
     object-position: center 20%;
   }
 
-  .locktag {
-    top: 1px;
-    right: auto;
-    left: 33px;
-  }
-
-  .ribbon img {
-    height: 29px;
-  }
+  /* The morale and the HP text are at the end of these two rows */
 
   .ship_name {
-    grid-area: name;
+    margin-right: 33px;
     line-height: 15px;
   }
 
-  .ship_hp_box {
-    grid-area: hp;
-    align-self: center;
-    /* Into the free part of the text column: 3-digit HP needs only 41px */
-    margin-right: -19px;
-  }
-
-  .ship_hp_text {
-    grid-area: hptext;
-    line-height: 13px;
-    /* Above the glow of the morale */
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Lower than its row and with a smaller glow, because the HP text is directly below */
   .ship_morale {
-    grid-area: morale;
+    grid-area: name;
+    justify-self: end;
     align-self: start;
+    width: 30px;
     line-height: 13px;
 
+    /* A smaller glow, because the HP text is directly below */
     &.glowing {
       box-shadow: 0 0 5px 1px var(--theme-morale-sparkle);
     }
@@ -3895,69 +4449,157 @@ body,
     }
   }
 
-  .ship_gear,
-  .ex_item {
-    width: 24px;
-    height: 24px;
+  .ship_hp_box {
+    align-self: center;
+    height: 9px;
+    margin-right: 38px;
   }
 
-  /* Directly after the 5th slot */
+  .ship_hp_text {
+    grid-area: hp;
+    justify-self: end;
+    font-size: 10px;
+    line-height: 11px;
+    /* Above the glow of the morale */
+    position: relative;
+    z-index: 1;
+  }
+
+  .ship_type {
+    align-self: center;
+    text-align: right;
+    font-size: 9px;
+    line-height: 11px;
+  }
+
+  .ship_gear,
   .ex_item {
-    justify-self: start;
+    align-self: end;
+    height: 20px;
   }
 
   .ship_supplies {
-    grid-area: supply;
-    /* The box fills the cell, so the tooltip does not need a hover on the thin bars */
-    display: grid;
-    align-content: center;
-    gap: 3px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: end;
   }
 
   .ship_supply {
-    height: 5px;
+    height: 3px;
   }
 
-  .ship_supply_text {
-    display: none;
-  }
-
-  /* 366px is the height in the full panel */
-  @container fleet (height < 365px) {
-    grid-template-rows: 15px 12px minmax(0, 1fr);
-    row-gap: 0;
-    padding-block: 1px 0;
+  /* Large: the gear at the right of the supply bars, below the HP bar */
+  @container fleet (width >= 505px) {
+    --gear: 24px;
+    grid-template:
+      "image name name name name name type morale" 15px
+      "image hp hp hp hp hp hptext hptext" 12px
+      "supply g1 g2 g3 g4 g5 ex ex" minmax(0, 1fr)
+      / 46px 24px 24px 24px 24px 24px minmax(0, 1fr) 30px;
+    gap: 0 3px;
+    padding: 1px 5px 0 7px;
 
     .ship_img > img {
       height: 27px;
     }
 
-    /* Above the exp bar */
+    .ribbon,
+    .locktag {
+      grid-area: image;
+    }
+
+    .ribbon {
+      display: block;
+    }
+
+    .ship_name {
+      margin-right: 0;
+    }
+
+    .ship_morale {
+      grid-area: morale;
+      justify-self: auto;
+      width: auto;
+    }
+
+    /* Into the free part of the text column: 3-digit HP needs only 41px */
+    .ship_hp_box {
+      height: 11px;
+      margin-right: -19px;
+    }
+
+    .ship_hp_text {
+      grid-area: hptext;
+      justify-self: auto;
+      font-size: 11px;
+      line-height: 13px;
+    }
+
+    .ship_type {
+      align-self: auto;
+      margin-right: 4px;
+      font-size: 10px;
+      line-height: 15px;
+    }
+
+    .ship_gear,
+    .ex_item {
+      align-self: center;
+      height: 24px;
+    }
+
+    .ship_gear_star {
+      font-size: 9px;
+      line-height: 11px;
+    }
+
+    .ship_gear_slot {
+      font-size: 10px;
+      line-height: 11px;
+    }
+
+    .ship_supplies {
+      grid-template-columns: none;
+      align-content: center;
+    }
+
+    .ship_supply {
+      height: 5px;
+    }
+  }
+
+  /* More space between the rows, if the panel has its full height */
+  @container fleet (width >= 505px) and (height >= 365px) {
+    grid-template-rows: 15px 13px minmax(0, 1fr);
+    row-gap: 1px;
+    padding-block: 3px 2px;
+
+    .ship_img > img {
+      height: 29px;
+    }
+  }
+
+  /* Above the exp bar */
+  @container fleet (height < 365px) {
     .ship_gear_slot {
       translate: 0 -2px;
     }
   }
-}
 
-.module.fleet .lship {
-  .ship_gear_1 {
-    grid-area: g1;
+  /* Lowest panel: the gear must not cover the HP bar */
+  @container fleet (height < 330px) {
+    padding-block: 1px 2px;
+
+    :is(.ship_gear, .ex_item) {
+      height: 19px;
+    }
   }
 
-  .ship_gear_2 {
-    grid-area: g2;
-  }
+  @container fleet (width >= 505px) and (height < 330px) {
+    padding-block: 1px 0;
 
-  .ship_gear_3 {
-    grid-area: g3;
-  }
-
-  .ship_gear_4 {
-    grid-area: g4;
-  }
-
-  .ship_gear_5 {
-    grid-area: g5;
+    :is(.ship_gear, .ex_item) {
+      height: 22px;
+    }
   }
 }
 
@@ -3972,44 +4614,60 @@ body,
 
   .airbase {
     display: grid;
-    grid-template-columns: 148px minmax(0, 1fr);
+    grid-template-columns: 114px minmax(0, 1fr);
     gap: 4px;
     min-height: 0;
     padding: 4px;
     border-radius: 6px;
     background: var(--theme-box);
     white-space: nowrap;
+
+    @container fleet (width >= 505px) {
+      grid-template-columns: 148px minmax(0, 1fr);
+    }
   }
 
   .airbase_infos {
     display: grid;
-    grid-template: 18px minmax(0, 1fr) / auto minmax(0, 1fr) auto;
-    column-gap: 5px;
+    grid-template:
+      "map name action" 18px
+      "stats stats stats" minmax(0, 1fr)
+      / auto minmax(0, 1fr) auto;
     align-items: center;
-    padding-left: 4px;
+    column-gap: 3px;
+    padding-left: 2px;
     cursor: pointer;
+
+    @container fleet (width >= 505px) {
+      column-gap: 5px;
+      padding-left: 4px;
+    }
   }
 
   .base_map {
+    grid-area: map;
     font-size: 13px;
     font-weight: 700;
     color: var(--theme-text-strong);
   }
 
   .base_name {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    grid-area: name;
   }
 
   .base_action {
-    grid-area: 1 / 3;
-    padding: 0 5px;
+    grid-area: action;
+    padding: 0 3px;
     border-radius: 3px;
     font-size: 10px;
     font-weight: 700;
     line-height: 15px;
     background: var(--theme-accent);
     color: #fff;
+
+    @container fleet (width >= 505px) {
+      padding: 0 5px;
+    }
 
     &[data-action="Sortie"] {
       background: var(--theme-red);
@@ -4024,15 +4682,21 @@ body,
     }
 
     &[data-action="Waiting"] {
-      background: var(--theme-hover);
+      background: var(--theme-action-waiting);
     }
   }
 
+  /* The level and the range are short, so they share the small column, and the powers the wide one */
   .base_stats {
-    grid-area: 2 / 1 / 3 / 4;
+    grid-area: stats;
     display: grid;
-    grid-template-columns: 80px minmax(0, 1fr);
+    grid-template: repeat(2, auto) / 36px minmax(0, 1fr);
+    grid-auto-flow: column;
     row-gap: 1px;
+
+    @container fleet (width >= 505px) {
+      grid-template-columns: 52px minmax(0, 1fr);
+    }
   }
 
   .base_stat {
@@ -4044,35 +4708,45 @@ body,
     font-weight: 600;
   }
 
-  .base_stat_icon img {
-    display: block;
-    width: 13px;
-    height: 13px;
+  .base_stat_icon {
+    --icon: 13px;
   }
 
-  .base_stat_value {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  /* Planes */
 
   .base_planes {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
+    gap: 3px;
     min-height: 0;
+
+    @container fleet (width >= 400px) {
+      gap: 4px;
+    }
   }
 
-  /* Each value has its own column, so an empty one keeps its place.
-     The columns between them share the free width. */
   .airbase_plane {
     display: grid;
-    grid-template: 20px 13px minmax(0, 1fr) / 20px minmax(0, 1fr) 10px minmax(0, 1fr) 10px minmax(0, 1fr) 15px;
+    grid-template:
+      "icon rank . cond" 20px
+      "name name name name" 13px
+      "count count count count" minmax(0, 1fr)
+      / 18px 10px minmax(0, 1fr) 12px;
     align-items: center;
     min-width: 0;
-    padding: 1px 4px;
+    padding: 1px 2px;
     border-radius: 4px;
     background: var(--theme-base);
+
+    /* The free width is before and after the star, and after the rank */
+    @container fleet (width >= 400px) {
+      grid-template:
+        "icon icon icon . rank . cond" 20px
+        "name name name name name name name" 13px
+        "count count count count count count count" minmax(0, 1fr)
+        / 20px minmax(0, 1fr) 10px minmax(0, 1fr) 10px minmax(0, 1fr) 15px;
+      padding: 1px 4px;
+    }
 
     &.moving {
       opacity: 0.5;
@@ -4083,34 +4757,47 @@ body,
     display: none;
   }
 
+  /* Icon and star. In a small box, the star is on the corner of the icon. */
   .base_plane_icon {
-    grid-area: 1 / 1 / 2 / 4;
+    --icon: 18px;
+    grid-area: icon;
     display: grid;
-    grid-template-columns: 20px 10px;
-    justify-content: space-between;
+    grid-template: "icon" / 18px;
     align-items: center;
 
+    @container fleet (width >= 400px) {
+      --icon: 20px;
+      grid-template: "icon star" / 20px 10px;
+      justify-content: space-between;
+    }
+
     img {
-      grid-area: 1 / 1;
-      display: block;
-      width: 20px;
-      height: 20px;
+      grid-area: icon;
     }
   }
 
   .base_plane_star {
-    grid-area: 1 / 2;
+    grid-area: icon;
+    place-self: end;
     text-align: center;
     font-size: 10px;
     font-weight: 700;
+    line-height: 9px;
     color: var(--theme-blue);
+    text-shadow: var(--theme-text-outline);
+
+    @container fleet (width >= 400px) {
+      grid-area: star;
+      place-self: auto;
+      line-height: inherit;
+      text-shadow: none;
+    }
   }
 
   .base_plane_chevs {
-    grid-area: 1 / 5;
+    grid-area: rank;
 
     img {
-      display: block;
       width: 18px;
       height: 14px;
       /* The image has empty sides */
@@ -4119,25 +4806,22 @@ body,
   }
 
   .base_plane_cond {
-    grid-area: 1 / 7;
+    --icon: 12px;
+    grid-area: cond;
 
-    img {
-      display: block;
-      width: 15px;
-      height: 15px;
+    @container fleet (width >= 400px) {
+      --icon: 15px;
     }
   }
 
   .base_plane_name {
-    grid-area: 2 / 1 / 3 / -1;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    grid-area: name;
     font-size: 10px;
     line-height: 14px;
   }
 
   .base_plane_count {
-    grid-area: 3 / 1 / 4 / -1;
+    grid-area: count;
     font-size: 11px;
     font-weight: 700;
     line-height: 13px;
@@ -4161,9 +4845,9 @@ body,
     .base_plane_name {
       grid-row: 2 / 4;
       align-self: start;
+      max-height: 24px;
       white-space: normal;
       line-height: 12px;
-      max-height: 24px;
     }
 
     .base_plane_count {
@@ -4176,16 +4860,26 @@ body,
 
 /* #region STATUS */
 
-.wrapper > .module.status {
-  flex: 0 0 34px;
+.module.status {
+  flex: 0 0 50px;
   display: grid;
-  /* The boxes do not move when a text changes: the 2 timers have a fixed width for "100:00:00",
-     and the other 4 share the rest, by their longest English texts */
-  grid-template-columns: repeat(2, minmax(0, 92fr)) repeat(2, minmax(0, 85fr)) repeat(2, 67px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   background: none;
 
+  /* One row. The boxes do not move when a text changes: the 2 timers have a fixed width for
+     "100:00:00", and the other 4 share the rest, by their longest English texts. */
+  @container panel (width >= 720px) {
+    flex-basis: 34px;
+    grid-template-columns: repeat(2, minmax(0, 92fr)) repeat(2, minmax(0, 85fr)) repeat(2, 67px);
+  }
+
+  .is_vertical & {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .status_box {
+    --icon: 15px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -4194,32 +4888,42 @@ body,
     padding: 0 1px;
     border-radius: 6px;
     background: var(--theme-box);
-    box-shadow: inset 0 -2px var(--theme-hover);
+    box-shadow: inset 0 -2px var(--state, var(--theme-hover));
 
-    &:has(.good) {
-      box-shadow: inset 0 -2px var(--theme-green);
+    &.state_good {
+      --state: var(--theme-green);
     }
 
-    &:has(.slotsWarn) {
-      box-shadow: inset 0 -2px var(--theme-yellow);
+    &.state_slotsWarn {
+      --state: var(--theme-yellow-mark);
     }
 
-    &:has(.bad) {
+    &.state_bad {
+      --state: var(--theme-red);
       background: var(--theme-box-red);
-      box-shadow: inset 0 -2px var(--theme-red);
     }
   }
 
-  .status_icon img {
-    display: block;
-    width: 15px;
-    height: 15px;
+  .status_text {
+    white-space: nowrap;
+    font-size: 10.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--state, var(--theme-text-strong));
   }
 
-  /* Order: combined type (or the support power in its place), supply, HP, the others */
+  /* Order: combined type (or the support power in its place), supply, HP, morale, the 2 timers.
+     Vertical, in rows of 2: combined type and morale, supply and HP, the 2 timers. */
+
   .status_butai,
   .status_support {
-    order: -3;
+    order: -4;
+  }
+
+  .status_morale {
+    .is_vertical & {
+      order: -3;
+    }
   }
 
   .status_supply {
@@ -4228,33 +4932,6 @@ body,
 
   .status_repair {
     order: -1;
-  }
-
-  .status_support .status_icon img {
-    filter: brightness(0) invert(0.75);
-  }
-
-  .status_text {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 10.5px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--theme-text-strong);
-
-    &.good {
-      color: var(--theme-green);
-    }
-
-    &.slotsWarn {
-      color: var(--theme-yellow);
-    }
-
-    &.bad {
-      color: var(--theme-red);
-    }
   }
 }
 
@@ -4282,6 +4959,7 @@ body,
 
 /* #region MESSAGES */
 
+/* Taiha alert */
 #critical {
   box-shadow: inset 0 0 20px rgb(242 63 67 / 60%);
 
@@ -4291,10 +4969,10 @@ body,
 }
 
 .modalBox {
-  position: absolute;
-  inset: 0;
   justify-content: center;
   align-items: center;
+  position: absolute;
+  inset: 0;
   z-index: 102;
 
   .blackFilter {
@@ -4314,7 +4992,7 @@ body,
     border-radius: 8px;
     position: relative;
     background: var(--theme-page);
-    box-shadow: 0 0 0 1px var(--theme-hover), 0 8px 24px #000;
+    box-shadow: 0 0 0 1px var(--theme-hover), 0 8px 24px var(--theme-shadow);
   }
 
   .clear {
@@ -4346,7 +5024,8 @@ body,
     }
   }
 
-  .description {
+  .description,
+  .download {
     grid-column: 1 / -1;
   }
 
@@ -4355,7 +5034,6 @@ body,
   }
 
   .download {
-    grid-column: 1 / -1;
     padding: 6px;
     border-radius: 4px;
     text-align: center;
@@ -4366,31 +5044,36 @@ body,
 }
 
 #app .panel_notice {
-  background: var(--theme-accent);
+  --notice-color: var(--theme-accent);
+
+  &.is_failed {
+    --notice-color: var(--theme-danger);
+  }
 }
 
 /* #endregion */
 
 /* #region TOOLTIP */
 
-.ui-tooltip {
+/* `body`, because jQuery UI sets the width of the border that way */
+body .ui-tooltip {
   max-width: 500px;
   padding: 3px 7px;
-  border: 1px solid var(--theme-hover) !important;
+  border: 1px solid var(--theme-hover);
   border-radius: 5px;
   font-family: inherit;
   font-size: 12px;
-  background: var(--theme-dark);
+  background: var(--theme-tooltip);
   color: var(--theme-text);
-  box-shadow: 0 4px 12px #000;
+  box-shadow: 0 4px 12px var(--theme-shadow);
 
   img {
     object-fit: cover;
   }
 
-  /* Dark images; the ship tooltip has its own rule */
-  :is(.stats_icon_img, img[src*="/stats/"]) {
-    filter: brightness(0) invert(0.75);
+  /* Dark images */
+  :is(.stats_icon_img, .stat_icon img, img[src*="/stats/"]) {
+    filter: var(--theme-icon-filter);
   }
 
   hr {
@@ -4402,29 +5085,49 @@ body,
     margin: 0;
   }
 
-  .monofont {
-    font-family: Consolas, "Courier New", monospace;
+  .power_capped {
+    color: var(--theme-tooltip-capped);
   }
 
-  .power_capped {
-    color: #f47fff;
+  /* The sizes are inline styles: zoom makes the text larger, and the minimum the ship images */
+  .speed_tip {
+    zoom: 1.2;
+    padding-top: 4px;
+
+    > div {
+      row-gap: 4px;
+    }
+
+    img {
+      min-width: 22px;
+      min-height: 22px;
+      border-radius: 3px;
+      vertical-align: middle;
+    }
   }
 }
 
+/* Ship: lines of boxes with a fixed width */
 .ui-tooltip .ship_face_tooltip {
   display: flex;
   flex-flow: row wrap;
+  gap: 0;
   width: 252px;
   height: 314px;
   padding: 0;
-  gap: 0;
 
   > div {
     height: 17px;
-    line-height: 17px;
     overflow: hidden;
     white-space: nowrap;
+    line-height: 17px;
   }
+
+  .l10n {
+    color: var(--theme-text-muted);
+  }
+
+  /* Name, level, exp, morale and HP */
 
   .ship_full_name {
     flex: 0 0 208px;
@@ -4455,10 +5158,6 @@ body,
   .ship_level {
     flex: 0 0 42px;
 
-    .l10n {
-      color: var(--theme-text-muted);
-    }
-
     .married {
       color: var(--theme-ship-married);
     }
@@ -4475,10 +5174,6 @@ body,
   .ship_exp_next {
     flex: 0 0 75px;
     font-size: 11px;
-
-    .l10n {
-      color: var(--theme-text-muted);
-    }
   }
 
   .ship_morale {
@@ -4498,6 +5193,8 @@ body,
     text-align: right;
   }
 
+  /* Stats: an icon with a name, and a value */
+
   > :is(.ship_stats_col, .ship_stats_row) {
     display: flex;
     height: auto;
@@ -4515,23 +5212,22 @@ body,
 
   :is(.stat_icon, .stat_value, .aa_col) {
     height: 19px;
+    border: 1px solid var(--theme-dark);
     overflow: hidden;
     white-space: nowrap;
     line-height: 18px;
-    border: 1px solid var(--theme-dark);
     background: var(--theme-box);
   }
 
   .stat_icon {
-    display: flex;
     flex: 0 0 52px;
+    display: flex;
     align-items: center;
     gap: 2px;
 
     img {
       max-width: 19px;
       height: 16px;
-      filter: brightness(0) invert(0.75);
     }
   }
 
@@ -4550,22 +5246,17 @@ body,
       display: inline;
     }
 
-    .equip,
-    .mod,
-    .level,
-    .luck,
-    .sp {
+    :is(.equip, .mod, .level, .luck, .sp) {
       margin-left: 1px;
       font-size: 10px;
     }
 
-    .equip,
-    .mod {
+    :is(.equip, .mod) {
       color: var(--theme-text-muted);
     }
 
     .level {
-      color: #3ec0bf;
+      color: var(--theme-tooltip-level);
     }
 
     .luck {
@@ -4632,10 +5323,6 @@ body,
   .text_left {
     text-align: left;
   }
-
-  .text_right {
-    text-align: right;
-  }
 }
 
 /* #endregion */
@@ -4645,18 +5332,18 @@ body,
 /* Hover, active and state colors. Only colors: with `all`, boxes would also move. */
 .wrapper :is(
   .activity_tab,
+  .closebtn,
+  .control,
+  .dropdown_title,
+  .expPlan_world,
+  .expedition,
+  .expedition_entry,
+  .lship,
   .quest,
   .quest_filter_button,
   .quest_scrolltop_button,
-  .dropdown_title,
-  .expPlan_world,
-  .expedition_entry,
-  .expedition,
-  .control,
-  .lship,
   .ship_morale,
-  .status_box,
-  .closebtn
+  .status_box
 ),
 .wrapper .node_arrow::before {
   transition: var(--theme-transition) ease-out;
@@ -4666,15 +5353,86 @@ body,
 /* A new fleet has new elements, so its bars do not slide from the old ships */
 .wrapper :is(
   .admiral_lvbar,
-  .nowhp,
   .curhp,
+  .nowhp,
+  .ship_exp_bar,
   .ship_hp_bar,
   .ship_hp_prediction,
-  .ship_supply_bar,
-  .ship_exp_bar
+  .ship_supply_bar
 ) {
   transition: var(--theme-transition) ease-out;
   transition-property: width, background-color;
+}
+
+/* Vue adds these classes: a ship box goes to its new place, a new one comes in, a removed one goes out */
+.module.fleet .lship {
+  /* No fade-in of panel.css, which also starts again when a box changes its place */
+  animation: none;
+
+  &:is(.ship-move, .ship-enter-active, .ship-leave-active) {
+    transition: calc(var(--theme-transition-appear) + (var(--move-rows, 1) - 1) * var(--theme-transition-appear-row)) ease-out;
+    transition-property: transform, opacity;
+  }
+
+  &:is(.ship-enter-from, .ship-leave-to) {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+
+  /* A different fleet only fades in */
+  &.ship-appear-from {
+    opacity: 0;
+  }
+
+  /* Stays in its old row, but the other boxes can already move up */
+  &.ship-leave-active {
+    position: absolute;
+    inset: 0;
+    grid-row: var(--row) / calc(var(--row) + 1);
+    pointer-events: none;
+  }
+}
+
+/* The same for the gear of a ship: it slides to its new slot, and new gear fades in */
+.module.fleet .ship_gear {
+  &:is(.gear-move, .gear-enter-active) {
+    transition: var(--theme-transition-appear) ease-out;
+    transition-property: transform, opacity;
+  }
+
+  &:is(.gear-enter-from, .gear-leave-active) {
+    opacity: 0;
+  }
+}
+
+/* Another node in the battle tab: its view is a new element, so the animation starts */
+.activity_battle .node_types {
+  &:is(.slide_next, .slide_previous) {
+    animation: yozora-battle-slide var(--theme-transition-battle) ease-out;
+  }
+
+  &.slide_previous {
+    --slide-from: -10px;
+  }
+}
+
+/* Each node has its own corners; nodes.js sets the distance from the old ones */
+.activity_battle .node_selected {
+  animation: yozora-glide var(--theme-transition-battle) ease-out;
+}
+
+@keyframes yozora-glide {
+  from {
+    transform: translateX(var(--glide-from, 0));
+  }
+}
+
+/* Not from 0: the full box would be empty for a moment, which looks slow */
+@keyframes yozora-battle-slide {
+  from {
+    opacity: 0.4;
+    transform: translateX(var(--slide-from, 10px));
+  }
 }
 
 @keyframes yozora-gauge {

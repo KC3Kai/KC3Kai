@@ -1,4 +1,4 @@
-<div class="consumable" :title="title">
+<div class="consumable" :class="{ has_max: slots }" :title="title">
   <div class="consumable_icon"><template v-if="box.isSum">=</template><img v-else :src="icon"></div>
   <template v-if="slots">
     <div class="consumable_text" :class="['count_' + box.name, { danger: slots.isDanger, fulled: slots.isFull }]">{{ slots.count }}</div>

@@ -68,6 +68,7 @@ KC3PanelApp.timers = (() => {
       timeTitle: endText(timer),
       expedNumber: timer.active && timer.expedNum > 0 ? String(KC3Master.missionDispNo(timer.expedNum)) : "",
       faceId,
+      rosterId: hasFace && timer.rosterId > 0 ? timer.rosterId : null,
       faceTitle: hasFace ? KC3Meta.shipName(faceId) : null,
       icon,
       isLocked: !hasFace && isLocked,

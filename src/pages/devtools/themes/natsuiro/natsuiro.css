@@ -152,7 +152,7 @@
 }
 
 .module.admiral .admiral_lvbar {
-  width: 58px;
+  width: var(--exp-width);
   height: 12px;
   background: #0f0;
 }
@@ -1903,7 +1903,7 @@
   height: 24px;
 }
 
-.module.controls .btn_mute.alert_playing {
+.module.controls .btn_alert_toggle.alert_playing {
   background: #ff4444;
 }
 

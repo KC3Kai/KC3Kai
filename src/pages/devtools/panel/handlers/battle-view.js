@@ -56,6 +56,7 @@ KC3PanelApp.battleView = (() => {
     // "battle", "encounters", "resource", "text", or empty for none
     mode: "",
     isPvP: false,
+    isAirRaid: false,
     enemy: { isCombined: false, ships: [] },
     formation: { icon: `${UI_PATH}empty.png`, title: "", isRotated: false },
     support: { icon: flagIcon("support", true), tip: KC3Meta.term("BattleSupportExped") },
@@ -372,6 +373,7 @@ KC3PanelApp.battleView = (() => {
    */
   const airRaidView = (node) => Object.assign(empty(), {
     mode: "battle",
+    isAirRaid: true,
     enemy: enemyView(node, { isCombined: false, hasHp: false }),
     formation: formationView(node),
     detection: defenseView(node),

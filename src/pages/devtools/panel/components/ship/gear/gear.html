@@ -1,6 +1,6 @@
-<div class="ship_gear" :class="['ship_gear_' + (gear.slot + 1), { equipped: gear.gearId, empty: gear.isEmpty, is_open: gear.isOpen && !gear.isUnknown }]">
+<div class="ship_gear" :class="['ship_gear_' + (gear.slot + 1), { equipped: gear.gearId, empty: gear.isEmpty, is_open: gear.isOpen && !gear.isUnknown, is_unknown: gear.isUnknown }]">
   <div v-if="gear.stars" class="ship_gear_star">{{ gear.stars }}</div>
-  <div v-if="gear.isOpen" class="ship_gear_icon" :class="{ goddess: gear.isGoddess, item_being_used: gear.isUsed }" :data-mst-id="gear.masterId"><gear-icon v-if="gear.icon" :gear="gear" :roster-id="rosterId"></gear-icon></div>
+  <div v-if="gear.isOpen" class="ship_gear_icon" :class="{ goddess: gear.isGoddess, item_being_used: gear.isUsed }" :data-id="gear.gearId" :data-mst-id="gear.masterId"><gear-icon v-if="gear.icon" :gear="gear" :roster-id="rosterId"></gear-icon></div>
   <div v-if="gear.ace && !isAceLast" class="ship_gear_ace"><img :src="'/assets/img/client/achev/' + gear.ace + '.png'"></div>
   <div v-if="gear.isOpen" class="ship_gear_slot" :class="gear.size.classes" :title="gear.size.title">{{ gear.size.text }}</div>
   <div v-if="gear.ace && isAceLast" class="ship_gear_ace"><img :src="'/assets/img/client/achev/' + gear.ace + '.png'"></div>

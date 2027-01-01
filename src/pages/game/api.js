@@ -542,8 +542,8 @@ var interactions = {
 	screenshot :function(request, sender, response){
 		if (isTakingScreenshot) return;
 		isTakingScreenshot = true;
-		(new KCScreenshot()).setCallback(function(){
-			response({success:true});
+		(new KCScreenshot()).setCallback(function(error){
+			response({success: !error});
 			isTakingScreenshot = false;
 		}).start(request.tabId, request.playerName, $(".box-wrap"));
 		return true;

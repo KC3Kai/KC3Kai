@@ -79,9 +79,14 @@ KC3PanelApp.store = Vue.shallowReactive({
   },
   sparkleTimer: null,
   fleet: {
+    /** Number of the fleet in `main`, 1 to 4; 0 before the first data. A change makes new ship boxes, which do not slide */
+    id: 0,
     isCombined: false,
     main: [],
     escort: [],
+    /** Rows of the longest move in the last change of each fleet, for the slide time */
+    moveRowsMain: 1,
+    moveRowsEscort: 1,
   },
   /** Akashi repair progress by ship roster id */
   repairs: {},
@@ -98,6 +103,8 @@ KC3PanelApp.store = Vue.shallowReactive({
   },
   /** Data of the current node, see `KC3PanelApp.battleView.empty` */
   battle: {},
+  /** The shown past view `{ index, isAirRaid }`, or null for the current node, see `KC3PanelApp.battleHistory` */
+  battleSelection: null,
   encounters: [],
   planner: null,
   /** The box of the "activity" tab: `{ id, kind, view }`, see `KC3PanelApp.activity.showResult` */
@@ -111,7 +118,7 @@ KC3PanelApp.store = Vue.shallowReactive({
 
   errorModal: null,
   messageModal: null,
-  notice: "",
+  notice: null,
   isTaihaAlert: false,
   /** The state behind the alert, also if the settings hide the border */
   isAlertActive: false,
@@ -129,8 +136,8 @@ KC3PanelApp.store = Vue.shallowReactive({
   isQuestExtended: false,
   /** Shown state by consumable group */
   consumableGroups: [],
-  /** See `KC3PanelApp.moonSummary` */
-  moonSummary: {},
+  /** See `KC3PanelApp.moonStats` */
+  moonStats: [],
 
   // #endregion MOONLIGHT
 });

@@ -1,4 +1,4 @@
-<div class="status_box">
+<div class="status_box" :class="state ? 'state_' + state : null">
   <div class="status_icon" :class="{ enclose: isEnclosed }" :title="iconTitle"><img :src="icon"></div>
   <div v-tip="tip" class="status_text" :class="state" :style="{ color }" :title="textTitle">{{ text }}</div>
   <div class="clear"></div>

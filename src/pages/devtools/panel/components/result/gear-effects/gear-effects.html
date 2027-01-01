@@ -1,11 +1,11 @@
 <div class="activity_gunfit activity_dismissable" @click="$panel.activity.showTab('basic')">
-  <div class="fit_ship fit_profile">
+  <div class="fit_ship fit_profile" :data-id="view.rosterId" :data-mst-id="view.masterId">
     <div class="fit_ship_pic fit_profile_pic shipiconbox"><img class="border_radius_5" :src="view.icon"></div>
     <div class="fit_ship_name fit_profile_name">{{ view.name }}</div>
     <div class="fit_ship_level fit_profile_level"><span>{{ $t("LevelText") }}</span> <span class="value">{{ view.level }}</span></div>
     <div class="clear"></div>
   </div>
-  <div class="fit_gear fit_profile">
+  <div class="fit_gear fit_profile" :data-id="view.gear.gearId" :data-mst-id="view.gear.masterId">
     <div class="fit_gear_pic fit_profile_pic"><img class="border_radius_5" :src="view.gear.icon"></div>
     <div v-if="theme.isMoon && view.gear.stars > 0" class="fit_gear_level fit_profile_level"><img src="/assets/img/client/eqstar.png">+<span>{{ view.gear.stars }}</span></div>
     <div class="fit_gear_name fit_profile_name" :title="view.gear.name">{{ view.gear.name }}</div>

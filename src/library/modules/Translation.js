@@ -154,6 +154,24 @@
 			return obj;
 		},
 
+		/**
+		 * Extend the English quests with the quests of another language.
+		 * @param {Object} enQuests - English quests by quest ID, this object is changed
+		 * @param {Object} quests - quests of the other language, null if they cannot be loaded
+		 * @return {Object} the changed `enQuests`
+		 */
+		extendQuests: function(enQuests, quests) {
+			this.unoverrideAttr(enQuests, "memo");
+			// A quest with its own text keeps only its own hashes, never the hashes of the en text
+			$.each(quests || {}, (id, quest) => {
+				if (enQuests[id] && quest && (quest.name || quest.desc)) {
+					delete enQuests[id].hash;
+					delete enQuests[id].descHash;
+				}
+			});
+			return $.extend(true, enQuests, quests);
+		},
+
 		getJSONWithOptions: function(repo, filename, extendEnglish,
 									 language, info_force_ship_lang, info_eng_stype,
 									 track_source = false) {
@@ -194,9 +212,6 @@
 
 					if (track_source) {
 						this.addTags(enJSON, "en");
-					}
-					if (filename === "quests") {
-						this.unoverrideAttr(enJSON, "memo");
 					}
 				} catch (e) {
 					console.error("Loading translation failed", filename, e);
@@ -262,14 +277,8 @@
 					throw e;
 				}
 			}
-			// A quest with its own text keeps only its own hashes, never the hashes of the en text
-			if (filename === "quests" && translation) {
-				$.each(translation, (id, quest) => {
-					if (translationBase[id] && quest && (quest.name || quest.desc)) {
-						delete translationBase[id].hash;
-						delete translationBase[id].descHash;
-					}
-				});
+			if (filename === "quests" && enJSON) {
+				return this.extendQuests(enJSON, translation);
 			}
 			return $.extend(true, translationBase, translation);
 		},

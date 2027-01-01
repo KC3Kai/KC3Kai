@@ -4,7 +4,7 @@
 KC3PanelApp.battle = (() => {
   "use strict";
 
-  const { store, handlers, battleView, sortie } = KC3PanelApp;
+  const { store, handlers, battleView, battleHistory, sortie } = KC3PanelApp;
 
   // #region CONSTANTS
 
@@ -25,9 +25,6 @@ KC3PanelApp.battle = (() => {
   // #endregion CONSTANTS
 
   let goalTimer = 0;
-
-  /** The arguments of the enemy tooltips are different for an air raid */
-  let isAirRaid = false;
 
   const update = (values) => {
     store.battle = Object.assign({}, store.battle, values);
@@ -174,13 +171,29 @@ KC3PanelApp.battle = (() => {
     if (!node.battleDestruction || !ConfigManager.info_compass) {
       return;
     }
+    const index = KC3SortieManager.countNodes() - 1;
+    // Read now: a battle on the same node replaces these values
+    const view = battleView.airRaidView(node);
+    const enemy = {
+      ids: node.eships,
+      levels: node.elevels,
+      hpBegin: node.beginHPs.enemy,
+      hpMax: node.maxHPs.enemy,
+      gears: node.eSlot,
+    };
     setTimeout(() => {
-      if (KC3SortieManager.currentNode() !== node) {
+      // A different sortie, or none
+      if (KC3SortieManager.nodes[index] !== node) {
+        return;
+      }
+      battleHistory.keepRaid(index, view, enemy);
+      const isBattleStarted = store.battle.mode === "battle" && !store.battle.isAirRaid;
+      if (KC3SortieManager.currentNode() !== node || isBattleStarted) {
         return;
       }
       KC3PanelApp.tooltips.close(".module.activity");
-      isAirRaid = true;
-      store.battle = battleView.airRaidView(node);
+      store.battle = view;
+      battleHistory.goLive();
     }, node.isHeavyAirBaseRaid ? HEAVY_AIR_RAID_DELAY : AIR_RAID_DELAY);
   };
 
@@ -188,7 +201,7 @@ KC3PanelApp.battle = (() => {
     KC3PanelApp.tooltips.close(".module.activity");
     const node = KC3SortieManager.currentNode();
     const hasDay = !node.startsFromNight || node.isNightToDay;
-    isAirRaid = false;
+    battleHistory.goLive();
     sortie.update({ isDebuffed: !!node.debuffed });
     updateBossGauge(node);
     store.battle = Object.assign(battleView.empty(), {
@@ -209,6 +222,7 @@ KC3PanelApp.battle = (() => {
   handlers.BattleNight = (data) => {
     const node = KC3SortieManager.currentNode();
     const isSafe = !!(data || {}).safeSunk;
+    battleHistory.goLive();
     updateBossGauge(node);
     update(Object.assign(
       {
@@ -235,6 +249,7 @@ KC3PanelApp.battle = (() => {
    */
   handlers.BattleResult = (data) => {
     const node = KC3SortieManager.currentNode();
+    battleHistory.goLive();
     showRank(node);
     updateItemDrop(node.dropUseitem);
     updateShipDrop(node.drop);
@@ -244,6 +259,8 @@ KC3PanelApp.battle = (() => {
     sortie.updateNode({
       isSpecialCutin: Array.isArray(node.sortieSpecialCutins) && node.sortieSpecialCutins.some((value) => !!value),
       isSmokeScreen: node.smokeType > 0,
+      // Kept now, because the next nodes change the fleet
+      log: sortie.battleLog(),
     });
   };
 
@@ -254,7 +271,7 @@ KC3PanelApp.battle = (() => {
   handlers.PvPStart = () => {
     KC3PanelApp.tooltips.close(".module.activity");
     const node = KC3SortieManager.currentNode();
-    isAirRaid = false;
+    battleHistory.goLive();
     sortie.update({
       isActive: true,
       world: KC3Meta.term("BattleMapWorldPvP"),
@@ -301,19 +318,22 @@ KC3PanelApp.battle = (() => {
   // #region ACTIONS
 
   /**
-   * The stats tooltip of an enemy ship.
+   * The stats tooltip of an enemy ship in the shown view.
    * @param {number} index - position in the enemy fleet
    * @returns {string} HTML
    */
   const enemyTip = (index) => {
-    const node = KC3SortieManager.currentNode();
-    if (!isAirRaid) {
+    const nodeIndex = store.battleSelection ? store.battleSelection.index : KC3SortieManager.countNodes() - 1;
+    const node = KC3SortieManager.nodes[nodeIndex];
+    if (!node) {
+      return "";
+    }
+    if (!battleHistory.view().isAirRaid) {
       return node.buildEnemyStatsMessage(index);
     }
+    const { ids, levels, hpBegin, hpMax, gears } = store.sortie.nodes[nodeIndex].raid.enemy;
     return node.buildEnemyStatsMessage(
-      index, node.eships[index], node.elevels[index],
-      node.beginHPs.enemy[index], node.maxHPs.enemy[index],
-      null, node.eSlot[index], false
+      index, ids[index], levels[index], hpBegin[index], hpMax[index], null, gears[index], false
     );
   };
 

@@ -48,7 +48,7 @@
         <div class="eq_icon hover"><img :src="item.icon" :alt="item.id" @click="openGear(item.id, $event)"></div>
         <div class="eq_title">
           <div class="eq_name hover" :title="item.title" @click="openGearList(item.id)">{{ item.name }}</div>
-          <a class="eq_ext" :href="'https://akashi-list.me/#w' + item.id" target="_blank" rel="noopener"
+          <a class="eq_ext" :href="'https://akashi-list.me/#w' + String(item.id).padStart(3, '0')" target="_blank" rel="noopener"
             :title="$t('AkashiListLink')">akashi-list &#x2197;</a>
         </div>
         <div class="eq_ships" :title="item.shipsTitle || null">

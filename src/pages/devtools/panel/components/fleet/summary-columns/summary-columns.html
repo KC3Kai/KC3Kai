@@ -1,0 +1,20 @@
+<div v-if="store.selectedFleet !== $panel.fleetSelect.LBAS" class="module summary">
+  <div class="summary_column summary_rows">
+    <fleet-summary-box v-tip="tips.level" class="summary-level" icon="/assets/img/stats/lv.png" :text="store.summary.level"></fleet-summary-box>
+    <fleet-summary-box v-tip="speedTip" class="summary-speed" icon="/assets/img/stats/sp.png" :text="store.summary.speed"></fleet-summary-box>
+  </div>
+  <div v-tip="$panel.fleetStatus.transportTip" class="summary_column summary_transport">
+    <img class="summary_column_icon" src="/assets/img/items_p2/20.png">
+    <div v-for="{ rank, points } in store.summary.transport" :key="rank" class="summary_points"><img :src="`/assets/img/client/ratings/${rank}.png`">{{ points }}</div>
+  </div>
+  <div v-tip="tips.lineOfSight" class="summary_column summary_sight hover" @click="$panel.fleetSummary.nextLineOfSight">
+    <div class="summary_column_icon summary_icon"><img src="/assets/img/stats/ls.png"></div>
+    <div v-for="{ factor, label, value, isActive } in sights" :key="factor" class="summary_factor" :class="{ active: isActive }"><span class="summary_factor_label">{{ label }}</span>{{ value }}</div>
+  </div>
+  <div class="summary_column summary_rows summary_air">
+    <fleet-summary-box v-tip="tips.air" class="summary-airfp hover" icon="/assets/img/stats/ac.png" :text="store.summary.air" @click="$panel.fleetSummary.nextAir">
+      <div v-if="store.summary.isCombinedAir" class="summary_sub">12</div>
+    </fleet-summary-box>
+    <fleet-formation></fleet-formation>
+  </div>
+</div>

@@ -25,6 +25,8 @@
       return { icon: "/assets/img/ui/empty.png", name: "", stars: 0 };
     }
     return {
+      gearId: gear.itemId,
+      masterId: gear.masterId,
       icon: KC3Meta.itemIcon(gear.master().api_type[3]),
       name: gear.name(),
       stars: gear.stars,
@@ -145,6 +147,7 @@
     // The stats in the event are from before the change
     const newShip = KC3ShipManager.get(ship.rosterId);
     activity.showResult("gear-effects", {
+      rosterId: ship.rosterId,
       masterId: ship.masterId,
       icon: KC3Meta.shipIcon(ship.masterId),
       name: ship.name(),

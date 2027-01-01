@@ -1,14 +1,15 @@
-<div ref="strip" class="sortie_nodes" @scroll.passive="updateEnds" @wheel.passive="hasArrows && onWheel($event)" :style="{ left: nodes.length > NODES_SHOWN ? -20 * (nodes.length - NODES_SHOWN) + 'px' : '' }">
+<div ref="strip" class="sortie_nodes" :class="{ has_arrows: hasArrows, has_many: nodes.length > NODES_SHOWN }" @scroll.passive="updateEnds" @wheel.passive="hasArrows && onNodesWheel($event)" :style="{ '--nodes-left': nodes.length > NODES_SHOWN ? -20 * (nodes.length - NODES_SHOWN) + 'px' : '' }">
   <div v-if="hasArrows" class="node_arrow node_arrow_left" :class="{ disabled: isAtStart }" @click="move(-1)"></div>
   <template v-if="!isHidden">
-    <div v-if="!theme.isFluid && bossIndex >= 0" class="boss_node" :style="{ left: 20 * bossIndex + 'px' }">
+    <div v-if="!theme.isFluid && bossIndex >= 0" class="boss_node" :style="{ left: 20 * bossIndex + 'px' }" @click="$panel.battleHistory.select(bossIndex)">
       <img src="/assets/img/client/boss.png">
-      <div class="sortie_node boss_circle" :class="{ long_name: nodes[bossIndex].isLong }">{{ nodes[bossIndex].letter }}</div>
+      <div class="sortie_node boss_circle" :class="[{ long_name: nodes[bossIndex].isLong }, historyClasses(bossIndex)]">{{ nodes[bossIndex].letter }}<span v-if="isSelected(bossIndex)" class="node_selected"></span></div>
     </div>
     <div
       v-for="number in Math.max(NODES_SHOWN, nodes.length)" :key="number"
-      class="sortie_node" :class="['sortie_node_' + number, nodeClasses(nodes[number - 1])]" :title="(nodes[number - 1] || {}).title"
-    >{{ (nodes[number - 1] || {}).letter }}</div>
+      class="sortie_node" :class="['sortie_node_' + number, nodeClasses(nodes[number - 1]), historyClasses(number - 1)]" :title="nodeTitle(nodes[number - 1])"
+      @click="$panel.battleHistory.select(number - 1)"
+    >{{ (nodes[number - 1] || {}).letter }}<span v-if="isSelected(number - 1)" class="node_selected"></span></div>
   </template>
   <div v-if="hasArrows" class="node_arrow node_arrow_right" :class="{ disabled: isAtEnd }" @click="move(1)"></div>
   <div class="clear"></div>

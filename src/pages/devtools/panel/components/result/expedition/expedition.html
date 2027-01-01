@@ -24,7 +24,7 @@
     <span class="expres_hqexp_amt">+ <span class="value">{{ view.hqExp }}</span><span>{{ $t("ExpedExpUnit") }}</span></span>
   </div>
   <div class="expres_ships">
-    <div v-for="ship in view.ships" :key="ship.rosterId" class="expres_ship">
+    <div v-for="ship in view.ships" :key="ship.rosterId" class="expres_ship" :data-id="ship.rosterId" :data-mst-id="ship.masterId">
       <div class="expres_ship_img shipiconbox"><img :src="ship.icon"></div>
       <div class="expres_ship_exp">+ <span class="value">{{ ship.exp }}</span><span>{{ $t("ExpedExpUnit") }}</span></div>
     </div>
