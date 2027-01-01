@@ -236,12 +236,12 @@ body {
 
 /* A new page of the consumables: its boxes are new elements, so the animation starts */
 .consumables.slide_next .consumable {
-  animation: consumables-slide 120ms ease-out;
+  animation: consumables-slide var(--theme-transition-appear) ease-out;
 }
 
 .consumables.slide_previous .consumable {
   --slide-from: -10px;
-  animation: consumables-slide 120ms ease-out;
+  animation: consumables-slide var(--theme-transition-appear) ease-out;
 }
 
 @keyframes consumables-slide {

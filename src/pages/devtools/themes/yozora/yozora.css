@@ -86,8 +86,8 @@
   --theme-quest-filter-arsenal: #996600;
   --theme-quest-filter-others: #ae76fa;
   --theme-quest-text: var(--theme-text);
-  --theme-quest-active: #30375a;
-  --theme-quest-completed: #22603f;
+  --theme-quest-active: #4752c4;
+  --theme-quest-completed: #248046;
   --theme-quest-memo: #9cdcf0;
 
   /* Line at the bottom of the expedition timers */
@@ -97,6 +97,12 @@
 
   /* Time of the color and bar changes */
   --theme-transition: 200ms;
+
+  /* Time of the ship box slide, and of the fade-in of new boxes */
+  --theme-transition-appear: 150ms;
+
+  /* More time for each row after the first, when a ship box slides over more than one row */
+  --theme-transition-appear-row: 20ms;
 
   /* For the sliding text in the ship tooltip, set by the page */
   --maxOverflow: 0;
@@ -2392,6 +2398,7 @@ body,
   }
 
   .mod_result_plus {
+    font-size: 13px;
     font-weight: 700;
     color: var(--theme-green);
   }
@@ -3180,6 +3187,9 @@ body,
 
 .module.fleet {
   .shiplist {
+    position: relative;
+    /* A sliding box must not make the panel scroll */
+    overflow-x: clip;
     display: grid;
     gap: 4px;
     height: 100%;
@@ -3189,7 +3199,7 @@ body,
   .shiplist_single {
     grid-template-rows: repeat(6, minmax(0, 1fr));
 
-    &:has(.seven) {
+    &:has(.seven:not(.ship-leave-active)) {
       grid-template-rows: repeat(7, minmax(0, 1fr));
     }
   }
@@ -3199,6 +3209,7 @@ body,
   }
 
   .shiplist_combined_fleet {
+    position: relative;
     display: grid;
     grid-template-rows: repeat(6, minmax(0, 1fr));
     gap: 4px;
@@ -3325,15 +3336,15 @@ body,
   }
 
   .mvp_icon {
-    top: 0;
-    left: 4px;
+    top: -2px;
+    left: 2px;
     /* Above the ribbon */
     z-index: 2;
 
     img {
       display: block;
       width: 20px;
-      height: 15px;
+      height: 20px;
     }
   }
 
@@ -3656,11 +3667,12 @@ body,
   .ship_gear_ace {
     position: absolute;
     top: 0;
-    right: 0;
+    /* The image has empty sides */
+    right: -4px;
 
     img {
       display: block;
-      width: 10px;
+      width: 17px;
       height: 10px;
     }
   }
@@ -4675,6 +4687,45 @@ body,
 ) {
   transition: var(--theme-transition) ease-out;
   transition-property: width, background-color;
+}
+
+/* The rules below replace the fade-in of panel.css, which also starts again when a box changes its place */
+.module.fleet .lship {
+  animation: none;
+}
+
+/* Vue adds these classes: a ship box goes to its new place, a new one comes in, a removed one goes out */
+.module.fleet .lship:is(.ship-move, .ship-enter-active, .ship-leave-active) {
+  transition: calc(var(--theme-transition-appear) + (var(--move-rows, 1) - 1) * var(--theme-transition-appear-row)) ease-out;
+  transition-property: transform, opacity;
+}
+
+.module.fleet .lship:is(.ship-enter-from, .ship-leave-to) {
+  opacity: 0;
+  transform: translateX(60px);
+}
+
+/* A different fleet only fades in */
+.module.fleet .lship.ship-appear-from {
+  opacity: 0;
+}
+
+/* Stays in its old row, but the other boxes can already move up */
+.module.fleet .lship.ship-leave-active {
+  position: absolute;
+  inset: 0;
+  grid-row: var(--row) / calc(var(--row) + 1);
+  pointer-events: none;
+}
+
+/* The same for the gear of a ship: it slides to its new slot, and new gear fades in */
+.module.fleet .ship_gear:is(.gear-move, .gear-enter-active) {
+  transition: var(--theme-transition-appear) ease-out;
+  transition-property: transform, opacity;
+}
+
+.module.fleet .ship_gear:is(.gear-enter-from, .gear-leave-active) {
+  opacity: 0;
 }
 
 @keyframes yozora-gauge {

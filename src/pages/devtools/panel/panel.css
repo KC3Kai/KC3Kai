@@ -433,7 +433,7 @@
 .shiplist .lship,
 .shiplist .sship,
 .airbase_list {
-  animation: panel_fade_in 120ms ease-out;
+  animation: panel_fade_in var(--theme-transition-appear) ease-out;
 }
 
 @keyframes panel_fade_in {

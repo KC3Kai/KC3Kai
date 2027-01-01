@@ -79,9 +79,14 @@ KC3PanelApp.store = Vue.shallowReactive({
   },
   sparkleTimer: null,
   fleet: {
+    /** Number of the fleet in `main`, 1 to 4; 0 before the first data. A change makes new ship boxes, which do not slide */
+    id: 0,
     isCombined: false,
     main: [],
     escort: [],
+    /** Rows of the longest move in the last change of each fleet, for the slide time */
+    moveRowsMain: 1,
+    moveRowsEscort: 1,
   },
   /** Akashi repair progress by ship roster id */
   repairs: {},

@@ -19,6 +19,7 @@ KC3PanelApp.constants = (() => {
    * - hasLayout: the wrapper has a layout class, see layout.js
    * - isFluid: grid and flex style, so no float `clear` elements, and bars in %
    * - hasNodeArrows: arrows move the nodes of a long sortie; without them, the first nodes go out
+   * - hasShipAnimation: the ship boxes slide and fade with the `.ship-*` rules of the theme
    * - colors: fixed CSS variables; the color and background settings do not apply then
    * - isMoon: set below, only for `moonlight`, which has the components of `components/moon`
    * - isMurasaki: set below, only for `murasaki`, which has its own item pages
@@ -36,6 +37,7 @@ KC3PanelApp.constants = (() => {
       hasLayout: true,
       isFluid: false,
       hasNodeArrows: false,
+      hasShipAnimation: false,
     },
     moonlight: {
       css: [
@@ -49,6 +51,7 @@ KC3PanelApp.constants = (() => {
       hasLayout: true,
       isFluid: false,
       hasNodeArrows: false,
+      hasShipAnimation: false,
     },
     murasaki: {
       css: [
@@ -61,6 +64,7 @@ KC3PanelApp.constants = (() => {
       hasLayout: false,
       isFluid: true,
       hasNodeArrows: false,
+      hasShipAnimation: false,
     },
     yozora: {
       css: [
@@ -73,6 +77,7 @@ KC3PanelApp.constants = (() => {
       hasLayout: false,
       isFluid: true,
       hasNodeArrows: true,
+      hasShipAnimation: true,
       colors: {
         "--pan-box-bg": "#2b2d31",
         "--pan-shiplist-bg": "transparent",
