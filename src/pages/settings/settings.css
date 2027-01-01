@@ -1,19 +1,78 @@
-/* #region PAGE */
+/* Settings page.
+
+   - Each part of the page has one region with all its rules: sizes, states.
+   - The base rules are for the smallest screen. `@media (width > ...)` adds the larger ones:
+     600 px puts a control next to its label, 900 px shows the sidebar next to the cards.
+   - All colors are variables, the same as in the Yozora panel theme. The light mode only changes variables.
+   - The CSS of this page is nested; the build makes it flat. */
+
+/* #region VARIABLES */
 
 :root {
-  --settings-bg: #15171a;
-  --settings-card: #1e2125;
-  --settings-row: #25292e;
-  --settings-text: #e6e6e6;
-  --settings-muted: #8a9099;
-  --settings-accent: #4db3ff;
-  --settings-line: #30353b;
-  --settings-changed: #f59e0b;
-  --settings-danger: #ff6b6b;
-  --settings-ok: #4c4;
+  /* Backgrounds */
+  --settings-bg: #1e1f22;
+  --settings-card: #2b2d31;
+  --settings-field: #1e1f22;
+  --settings-row: #383a40;
+  --settings-line: #404249;
+
+  /* Texts */
+  --settings-text: #dbdee1;
+  --settings-muted: #949ba4;
+  --settings-accent: #949cf7;
+
+  /* Boxes with white text, and a switch that is off */
+  --settings-fill: #5865f2;
+  --settings-fill-text: #fff;
+  --settings-off: #80848e;
+
+  /* States. Changed settings: dot and filled box, text in the box, text without the box */
+  --settings-changed: #f0b232;
+  --settings-changed-text: #111214;
+  --settings-changed-label: #f0b232;
+  --settings-danger: #f23f43;
+  --settings-ok: #23a55a;
+  --settings-flash: rgb(88 101 242 / 25%);
+
+  /* Words found by the search */
+  --settings-mark: #ffe58a;
+  --settings-mark-text: #000;
+
+  /* Parts above the page */
+  --settings-float: #404249;
+  --settings-float-hover: #4e5058;
+  --settings-tooltip: #111214;
+  --settings-shadow: rgb(0 0 0 / 50%);
+  --settings-shade: rgb(0 0 0 / 47%);
+
   /* Height of the sticky header; the sticky card titles sit below it */
   --settings-header: 58px;
 }
+
+:root[data-theme="light"] {
+  --settings-bg: #e3e5e8;
+  --settings-card: #fff;
+  --settings-field: #f2f3f5;
+  --settings-row: #f2f3f5;
+  --settings-line: #d0d3d8;
+
+  --settings-text: #313338;
+  --settings-muted: #5c5e66;
+  --settings-accent: #4752c4;
+
+  --settings-changed-label: #9a5b00;
+  --settings-danger: #d22d31;
+  --settings-ok: #1f7a42;
+
+  --settings-float: #fff;
+  --settings-float-hover: #d0d3d8;
+  --settings-tooltip: #fff;
+  --settings-shadow: rgb(0 0 0 / 30%);
+}
+
+/* #endregion */
+
+/* #region PAGE */
 
 html {
   scroll-behavior: smooth;
@@ -32,12 +91,13 @@ body {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 16px 40vh;
-}
 
-.settings-page *,
-.settings-page *::before,
-.settings-page *::after {
-  box-sizing: border-box;
+  &,
+  & *,
+  & *::before,
+  & *::after {
+    box-sizing: border-box;
+  }
 }
 
 .settings-main {
@@ -55,13 +115,13 @@ body {
   z-index: 8;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
   height: var(--settings-header);
   background: var(--settings-bg);
 }
 
-.settings-menu-button {
-  display: none;
+.settings-menu-button,
+.settings-theme-button {
   flex: none;
   width: 36px;
   height: 36px;
@@ -73,15 +133,42 @@ body {
   cursor: pointer;
 }
 
+.settings-menu-button {
+  @media (width > 900px) {
+    display: none;
+  }
+}
+
+.settings-theme-button {
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+
+  &:hover {
+    border-color: var(--settings-accent);
+  }
+}
+
 .settings-logo {
+  display: none;
   width: 36px;
   height: 36px;
+  margin-right: 6px;
+
+  @media (width > 900px) {
+    display: inline;
+  }
 }
 
 .settings-title {
+  display: none;
   flex: 1;
   margin: 0;
   font-size: 20px;
+
+  @media (width > 600px) {
+    display: block;
+  }
 }
 
 /* #endregion */
@@ -105,7 +192,7 @@ body {
 
 /* #region SCROLL BUTTONS */
 
-/* Same as SR2 .scroll_toolbar; lighter for the dark page */
+/* Same place and size as SR2 .scroll_toolbar */
 .settings-scroll {
   position: fixed;
   right: 16px;
@@ -114,82 +201,72 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  button {
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px var(--settings-shadow);
+    background: var(--settings-float);
+    color: var(--settings-text);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+      background: var(--settings-float-hover);
+    }
+  }
 }
 
-.settings-scroll button {
-  width: 48px;
-  height: 48px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
-  user-select: none;
-}
+/* #endregion */
 
-.settings-scroll button:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
+/* #region OPEN SIDEBAR */
 
+/* Only a small screen has a sidebar that opens */
 .settings-shade {
   display: none;
+}
+
+.settings-page.is-nav-open {
+  @media (width <= 900px) {
+    .settings-shade {
+      position: fixed;
+      inset: 0;
+      z-index: 19;
+      display: block;
+      background: var(--settings-shade);
+    }
+
+    .settings-scroll {
+      display: none;
+    }
+  }
 }
 
 /* #endregion */
 
 /* #region TOOLTIPS */
 
-/* jQuery UI tooltips live under <body>, out of the page; dark like the page */
+/* jQuery UI tooltips live under <body>, out of the page */
 .ui-tooltip {
   max-width: 420px;
   padding: 6px 10px;
-  border: 1px solid var(--settings-muted);
+  border: 1px solid var(--settings-line);
   border-radius: 6px;
-  box-shadow: 0 4px 16px #000c;
-  background: #0d0f12;
+  box-shadow: 0 4px 16px var(--settings-shadow);
+  background: var(--settings-tooltip);
   color: var(--settings-text);
   font-size: 12px;
   line-height: 1.5;
   /* Clicks go through to the rows under the tooltip */
   pointer-events: none;
-}
 
-/* Stronger than the ui-widget-shadow rule in global.css */
-.ui-tooltip.ui-widget-shadow {
-  border-radius: 6px;
-}
-
-/* #endregion */
-
-/* #region SMALL SCREENS */
-
-@media (max-width: 900px) {
-  .settings-menu-button {
-    display: block;
-  }
-
-  .settings-logo {
-    display: none;
-  }
-
-  .settings-page.is-nav-open .settings-shade {
-    position: fixed;
-    inset: 0;
-    z-index: 19;
-    display: block;
-    background: #0007;
-  }
-
-  .settings-page.is-nav-open .settings-scroll {
-    display: none;
-  }
-}
-
-@media (max-width: 600px) {
-  .settings-title {
-    display: none;
+  /* Stronger than the ui-widget-shadow rule in global.css */
+  &.ui-widget-shadow {
+    border-radius: 6px;
   }
 }
 

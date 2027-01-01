@@ -3,11 +3,21 @@
 .settings-search {
   position: relative;
   display: flex;
+  flex: 1;
   align-items: center;
-  width: 320px;
+  min-width: 0;
   border: 1px solid var(--settings-line);
   border-radius: 8px;
   background: var(--settings-card);
+
+  @media (width > 600px) {
+    flex: 0 1 auto;
+    width: 220px;
+  }
+
+  @media (width > 900px) {
+    width: 320px;
+  }
 }
 
 .settings-search-input {
@@ -28,28 +38,40 @@
   padding: 2px 4px 2px 8px;
   border-radius: 6px;
   background: var(--settings-changed);
-  color: #000;
+  color: var(--settings-changed-text);
   font-size: 12px;
   white-space: nowrap;
+
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
 }
 
-.settings-search-chip button {
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
+/* #endregion */
+
+/* #region RESULTS */
 
 .settings-results {
   position: absolute;
   top: 40px;
-  right: 0;
-  width: 420px;
+  left: 0;
+  /* From the search box, next to the menu button, to the right edge of the page */
+  width: min(420px, calc(100vw - 80px));
   max-height: 400px;
   overflow-y: auto;
   border: 1px solid var(--settings-line);
   border-radius: 8px;
+  box-shadow: 0 6px 20px var(--settings-shadow);
   background: var(--settings-card);
-  box-shadow: 0 6px 20px #0008;
+
+  @media (width > 600px) {
+    right: 0;
+    left: auto;
+    width: 420px;
+  }
 }
 
 .settings-result {
@@ -61,22 +83,22 @@
   color: var(--settings-text);
   text-align: left;
   cursor: pointer;
-}
 
-.settings-result small {
-  display: block;
-  color: var(--settings-muted);
-  font-size: 11px;
-}
+  &:hover,
+  &.is-selected {
+    background: var(--settings-row);
+  }
 
-.settings-result .settings-result-why {
-  color: var(--settings-accent);
-  opacity: 0.8;
-}
+  small {
+    display: block;
+    color: var(--settings-muted);
+    font-size: 11px;
+  }
 
-.settings-result:hover,
-.settings-result.is-selected {
-  background: var(--settings-row);
+  .settings-result-why {
+    color: var(--settings-accent);
+    opacity: 0.8;
+  }
 }
 
 .settings-result-none {
@@ -86,45 +108,28 @@
 
 .settings-page mark {
   border-radius: 2px;
-  background: #ffe58a;
-  color: #000;
+  background: var(--settings-mark);
+  color: var(--settings-mark-text);
 }
+
+/* #endregion */
+
+/* #region CHANGED BUTTON */
 
 .settings-changed-button {
   padding: 7px 10px;
   border: 1px solid var(--settings-line);
   border-radius: 8px;
   background: var(--settings-card);
-  color: var(--settings-changed);
+  color: var(--settings-changed-label);
   font-size: 12px;
   white-space: nowrap;
   cursor: pointer;
-}
 
-.settings-changed-button.is-on {
-  border-color: var(--settings-changed);
-  background: var(--settings-changed);
-  color: #000;
-}
-
-/* #endregion */
-
-/* #region SMALL SCREENS */
-
-@media (max-width: 900px) {
-  .settings-search {
-    width: 220px;
-  }
-
-  .settings-results {
-    width: min(420px, calc(100vw - 32px));
-  }
-}
-
-@media (max-width: 600px) {
-  .settings-search {
-    flex: 1;
-    width: auto;
+  &.is-on {
+    border-color: var(--settings-changed);
+    background: var(--settings-changed);
+    color: var(--settings-changed-text);
   }
 }
 

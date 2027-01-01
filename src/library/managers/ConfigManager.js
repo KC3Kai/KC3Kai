@@ -459,6 +459,7 @@ Retrieves when needed to apply on components
 				sr_locking_fscroll      : false,
 				idbSaveLedgers          : true,
 				forwardConsoleOutput    : false,
+				settings_theme          : "dark",
 
 				// #endregion
 			};
