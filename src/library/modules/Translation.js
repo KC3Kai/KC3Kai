@@ -1,6 +1,15 @@
 (function(){
 	"use strict";
-	
+
+	/** Default fonts of the CJK languages, by language code */
+	const DEFAULT_FONTS = {
+		scn: '"HelveticaNeue-Light","Helvetica Neue Light","Helvetica Neue",Helvetica,"Nimbus Sans L",Arial,"Lucida Grande","Liberation Sans","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB","Wenquanyi Micro Hei","WenQuanYi Zen Hei","ST Heiti",SimHei,"WenQuanYi Zen Hei Sharp",sans-serif',
+		tcn: '"Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", "Microsoft JhengHei UI", "Heiti TC", sans-serif',
+		"tcn-yue": '"Microsoft JhengHei", "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei UI", "Heiti TC", sans-serif',
+		jp: '"Helvetica Neue", "Tahoma", Helvetica, Arial, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "メイリオ", "Meiryo", "Yu Gothic UI Semibold", "ＭＳ Ｐゴシック", "MS PGothic", sans-serif',
+		kr: '"Helvetica Neue", Helvetica, Arial, "AppleGothic", "Malgun Gothic", "GulimChe", "Dotum", "UnDotum", sans-serif',
+	};
+
 	window.KC3Translation = {
 		/* EXECUTE
 		Triggers translations into current page
@@ -71,18 +80,15 @@
 			});
 		},
 
+		/**
+		 * Get the default fonts of a language. Custom CSS can replace them with a variable,
+		 * for example `:root { --lang-kr-font-family: Dotum; }`.
+		 * @param {string} lang - language code
+		 * @return {string} value for `font-family`, empty if the language has no default fonts
+		 */
 		getDefaultFontFamily :function(lang){
-			var fontFamily = "";
-			switch(lang){
-				// Default font family for CJK languages
-				case "scn": fontFamily = '"HelveticaNeue-Light","Helvetica Neue Light","Helvetica Neue",Helvetica,"Nimbus Sans L",Arial,"Lucida Grande","Liberation Sans","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB","Wenquanyi Micro Hei","WenQuanYi Zen Hei","ST Heiti",SimHei,"WenQuanYi Zen Hei Sharp",sans-serif'; break;
-				case "tcn": fontFamily = '"Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", "Microsoft JhengHei UI", "Heiti TC", sans-serif'; break;
-				case "tcn-yue": fontFamily = '"Microsoft JhengHei", "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei UI", "Heiti TC", sans-serif'; break;
-				case "jp": fontFamily = '"Helvetica Neue", "Tahoma", Helvetica, Arial, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "メイリオ", "Meiryo", "Yu Gothic UI Semibold", "ＭＳ Ｐゴシック", "MS PGothic", sans-serif'; break;
-				case "kr": fontFamily = '"Helvetica Neue", Helvetica, Arial, "AppleGothic", "Malgun Gothic", "GulimChe", "Dotum", "UnDotum", sans-serif'; break;
-				default: break;
-			}
-			return fontFamily;
+			const fonts = DEFAULT_FONTS[lang];
+			return fonts ? `var(--lang-${lang}-font-family, ${fonts})` : "";
 		},
 
 		getSubtitleFontFamily :function(config = ConfigManager){
