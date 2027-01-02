@@ -27,21 +27,43 @@
     33,
     34,
   ];
+  // monthly expeditions can not be run repeatedly, so they are not scored by income per hour
+  const scoredExpedIds = () => Expedition.allExpedIds.filter((eId) => !Expedition.getExpedInfo(eId).monthly);
+  // presets of expeditions that might yield these items. (item2 included, without considering GS)
+  const scoredExpedIdsWithItems = (itemIds) => scoredExpedIds().filter((eId) => Expedition.getExpedInfo(eId).winItems
+    .some((winItem) => itemIds.includes(winItem[0])));
+  // the same order with in-game expedition screen: World 7 is between World 3 and 4
+  const worldOrder = (world) => (world === 7 ? 3.5 : world);
   const PRESETS = [
     {
       name: "all",
       label: "All",
-      ids: () => Expedition.allExpedIds,
+      ids: () => scoredExpedIds(),
     },
     {
       name: "recommended",
       label: "Recommended",
-      ids: () => Expedition.allExpedIds.filter((x) => !RECOMMENDED_BLACKLIST.includes(x)),
+      ids: () => scoredExpedIds().filter((x) => !RECOMMENDED_BLACKLIST.includes(x)),
     },
     {
       name: "buckets",
       label: "Buckets",
-      ids: () => [2, 4, 9, 10, 11, 13, 14, 18, 24, 26, 36, 39, 40],
+      ids: () => scoredExpedIdsWithItems([1]),
+    },
+    {
+      name: "devmats",
+      label: "Dev Mats",
+      ids: () => scoredExpedIdsWithItems([3]),
+    },
+    {
+      name: "torches",
+      label: "Torches",
+      ids: () => scoredExpedIdsWithItems([2]),
+    },
+    {
+      name: "boxes",
+      label: "Coin Boxes",
+      ids: () => scoredExpedIdsWithItems([10, 11, 12]),
     },
     {
       name: "none",
@@ -60,7 +82,7 @@
     }
    */
   const loadUserSelections = () => KC3Strategy2.utils.loadSettings("srExpedscorer", {
-    candidates: Expedition.enumFromTo(1, 40),
+    candidates: scoredExpedIds(),
     priority: [5, 5, 5, 5],
     afkTime: 0,
     fleetCount: 3,
@@ -95,12 +117,13 @@
       },
       computed: {
         worlds() {
-          const ExpedInfo = PS["KanColle.Expedition.New.Info"];
-          return Expedition.enumFromTo(1, 5).map((world) => ({
+          const infos = scoredExpedIds().map((eId) => Expedition.getExpedInfo(eId));
+          return [...new Set(infos.map((info) => info.world))].sort((a, b) => worldOrder(a) - worldOrder(b)).map((world) => ({
             world,
-            expeds: Expedition.enumFromTo(8 * world - 7, 8 * world).map((eId) => ({
-              id: eId,
-              time: (ExpedInfo.getInformation(eId).timeInMin * 60).toString().toHHMMSS().substring(0, 5),
+            expeds: infos.filter((info) => info.world === world).map((info) => ({
+              id: info.id,
+              name: info.name,
+              time: (info.timeInMin * 60).toString().toHHMMSS().substring(0, 5),
             })),
           }));
         },
@@ -168,8 +191,8 @@
 
         computeResults() {
           this.outOfSync = false;
-          const ExpedInfo = PS["KanColle.Expedition.New.Info"];
-          const candidateIds = this.candidates.slice().sort((a, b) => a - b);
+          const scoredIds = scoredExpedIds();
+          const candidateIds = this.candidates.filter((eId) => scoredIds.includes(eId)).sort((a, b) => a - b);
           const resourceWeight = Object.assign({}, this.priority);
           // get afk time, and write back normalized values
           const afkHH = parseInt(this.afkHH, 10);
@@ -186,8 +209,9 @@
           // only compute income table for selected elements
           const infoTable = {};
           candidateIds.forEach((eId) => {
-            const info = ExpedInfo.getInformation(eId);
+            const info = Expedition.getExpedInfo(eId);
             infoTable[eId] = Expedition.computeNetIncome(config[eId], eId);
+            infoTable[eId].name = info.name;
             infoTable[eId].timeInMin = Math.max(afkTimeInMin, info.timeInMin);
           });
           // mark score on income
@@ -201,6 +225,7 @@
             .map((expedSet) => {
               const retVal = {
                 set: expedSet,
+                names: expedSet.map((eId) => infoTable[eId].name).join(","),
                 fuel: 0,
                 ammo: 0,
                 steel: 0,
