@@ -56,6 +56,8 @@
   --theme-hp-red: var(--theme-red);
   --theme-hp-blue: var(--theme-blue);
   --theme-hp-gray: var(--theme-text-muted);
+  /* The HP that the ship loses in the battle */
+  --theme-hp-lost: #b5bac1;
 
   /* Morale. The yellow of the other themes: `--theme-yellow` looks like the orange state. */
   --theme-morale-sparkle: #ffff00;
@@ -170,6 +172,7 @@
   --theme-hp-orange: #e67e22;
   --theme-hp-red: #f23f43;
   --theme-hp-blue: #00a8fc;
+  --theme-hp-lost: #949ba4;
 
   --theme-morale-orange: #e67e22;
   --theme-morale-red: #f23f43;
@@ -3948,7 +3951,7 @@ body,
 
     /* The present HP behind a prediction */
     &.hp_sunk {
-      background: var(--theme-hover);
+      background: var(--theme-hp-lost);
     }
   }
 

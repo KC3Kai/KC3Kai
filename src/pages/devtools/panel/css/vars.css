@@ -46,6 +46,8 @@
   --theme-hp-red: #ff0000;
   --theme-hp-blue: #aaccee;
   --theme-hp-gray: #ffffff;
+  /* The HP that the ship loses in the battle */
+  --theme-hp-lost: #cccccc;
 
   /* Morale */
   --theme-morale-sparkle: #ffff00;
