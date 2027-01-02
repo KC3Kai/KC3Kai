@@ -6,11 +6,9 @@ KC3PanelApp.startup = (() => {
 
   const store = KC3PanelApp.store;
 
+  const { LANG_URL, QUEST_META_URL } = KC3PanelApp.constants;
+
   // #region CONSTANTS
-
-  const LANG_URL = "https://raw.githubusercontent.com/KC3Kai/kc3-translations/master/data/";
-
-  const QUEST_META_URL = "https://raw.githubusercontent.com/KC3Kai/KC3Kai/develop/src/data/quests_meta.json";
 
   /** Seconds to wait for the game sound: there is no sound until the game is loaded */
   const MUTE_WAIT_MAX = 70;
