@@ -71,6 +71,14 @@
     assert.equal(themes.customCss("moonlight", window.ConfigManager), ".c{}");
   });
 
+  QUnit.test("custom css can still use the old ship IDs", (assert) => {
+    const convert = (css) => themes.customCss("natsuiro", { pan_custom_css: css });
+    assert.equal(convert("#ShipBox12 .a, .b#ShipBox3{}"), "#ship-12 .a, .b#ship-3{}");
+    const unchanged = "#ship-1, #ShipBox, #ShipBoxes, .ShipBox1, [id='ShipBox1']{}";
+    assert.equal(convert(unchanged), unchanged);
+    assert.equal(convert(undefined), "");
+  });
+
   QUnit.test("yozora has fixed colors and its own custom css", async (assert) => {
     const config = window.ConfigManager;
     assert.ok(themes.isSupported("yozora"));

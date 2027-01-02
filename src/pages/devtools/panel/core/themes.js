@@ -104,7 +104,11 @@ KC3PanelApp.themes = (() => {
    * @param {Object} config - ConfigManager
    * @returns {string}
    */
-  const customCss = (id, config) => config["pan_custom_css" + list[id].suffix] || "";
+  const customCss = (id, config) => {
+    const css = config["pan_custom_css" + list[id].suffix] || "";
+    // Before 35.10.0 the ID of a ship was `ShipBox123`, now it is `ship-123`
+    return css.replace(/#ShipBox(?=\d)/g, "#ship-");
+  };
 
   /**
    * Page background from the settings, the same keys for all themes.
