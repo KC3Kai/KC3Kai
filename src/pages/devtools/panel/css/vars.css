@@ -103,17 +103,21 @@
   --theme-gear-star: var(--theme-blue);
   --theme-morale-text: var(--theme-base);
 
+  /* Factor for the times below: 0 is no motion, 0.5 is faster, 2 is slower.
+     The page sets 0 when "Animations" is off in the settings. */
+  --theme-motion: 1;
+
   /* Time of the color and bar changes */
-  --theme-transition: 200ms;
+  --theme-transition: calc(200ms * var(--theme-motion));
 
   /* Time of the slide of ships, gear and consumables pages, and of the fade-in of new boxes */
-  --theme-transition-appear: 150ms;
+  --theme-transition-appear: calc(150ms * var(--theme-motion));
 
   /* More time for each row after the first, when a ship box slides over more than one row */
-  --theme-transition-appear-row: 20ms;
+  --theme-transition-appear-row: calc(20ms * var(--theme-motion));
 
   /* Time of the change to another node in the battle tab: its view and the corners */
-  --theme-transition-battle: 100ms;
+  --theme-transition-battle: calc(100ms * var(--theme-motion));
 }
 
 /* Not in the list, because the page sets them on the root element:

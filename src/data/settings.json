@@ -574,6 +574,14 @@
             "options": {}
           },
           {
+            "id": "pan_animation",
+            "name": "SettingsPanelAnimation",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsPanelAnimationTip"
+            }
+          },
+          {
             "id": "pan_reloadreminder_start",
             "name": "SettingsPanelReloadReminderStart",
             "type": "small_text",

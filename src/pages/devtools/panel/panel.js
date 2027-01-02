@@ -101,7 +101,7 @@
     root.dataset.host = KC3GameTab.host;
     Vue.watchEffect(() => {
       const { isFluid, isMoon } = themes.current();
-      const { variant, isVertical, hasSmallFont, hasLighting } = store.options;
+      const { variant, isVertical, hasAnimation, hasSmallFont, hasLighting } = store.options;
       root.className = isFluid ? "fluid" : "float";
       root.classList.toggle("moon", isMoon);
       root.classList.toggle("has_lighting", !!hasLighting);
@@ -113,6 +113,8 @@
       } else {
         delete document.documentElement.dataset.themeVariant;
       }
+      // Also on the page root, where vars.css calculates the times. Empty: the value of the CSS files counts
+      document.documentElement.style.setProperty("--theme-motion", hasAnimation ? "" : "0");
       // The tooltips are outside of the root element
       document.body.classList.toggle("moon_small_font", !!hasSmallFont);
       Object.entries(store.styleVars).forEach(([name, value]) => root.style.setProperty(name, value));

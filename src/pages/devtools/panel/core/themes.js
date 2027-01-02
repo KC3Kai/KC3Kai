@@ -155,6 +155,7 @@ KC3PanelApp.themes = (() => {
     return Object.assign({
       variant: config["pan_theme_variant" + list[id].suffix] || "",
       isVertical: config["pan_layout" + list[id].suffix] === "vertical",
+      hasAnimation: !!config.pan_animation,
       hasHpMetrics: isOn("pan_hp_bar_metrics"),
       isCompactQuests: isOn("pan_compact_quests"),
       hasWideBases: isOn("pan_wider_lbas"),

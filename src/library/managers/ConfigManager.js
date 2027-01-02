@@ -129,6 +129,7 @@ Retrieves when needed to apply on components
 				pan_embed_dock            : "bottom",
 				pan_theme                 : "natsuiro",
 				pan_scale                 : 1,
+				pan_animation             : true,
 				pan_reloadreminder_start  : 120,
 				pan_reloadreminder_repeat : 0,
 				pan_bg_color              : "#def",
