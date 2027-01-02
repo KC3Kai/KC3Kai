@@ -54,7 +54,7 @@ Used by SortieManager
 				this.eventId = nodeData.api_event_id;
 				this.eventColorNo = nodeData.api_color_no;
 				this.gaugeDamage = 0; // calculate this on result screen. make it fair :D
-				this.nodeDesc = ["", "",
+				this.buildNodeDesc = () => ["", "",
 					KC3Meta.term("BattleKindNightStart"),
 					KC3Meta.term("BattleKindNightStart"),
 					KC3Meta.term("BattleKindAirBattleOnly"),
@@ -62,11 +62,13 @@ Used by SortieManager
 					KC3Meta.term("BattleKindAirDefendOnly"),
 					KC3Meta.term("BattleKindNightToDay"),
 					KC3Meta.term("BattleKindLongRangeRaid")][this.eventKind];
+				this.nodeDesc = this.buildNodeDesc();
 				this.nodeExtraClass = KC3Node.knownNodeExtraClasses(true)[this.eventKind] || "";
 				// Antisub battle with aerial support node since Spring 2023
 				// cannot be indentified by eventKind, so it's KindFake
 				if(this.eventColorNo === 15) {
-					this.nodeDesc = KC3Meta.term("BattleKindFakeAirSupportSub");
+					this.buildNodeDesc = () => KC3Meta.term("BattleKindFakeAirSupportSub");
+					this.nodeDesc = this.buildNodeDesc();
 					this.nodeExtraClass = "nc_air_support_sub";
 				}
 			}
@@ -119,6 +121,22 @@ Used by SortieManager
 		return resourceDescs.join("\n");
 	};
 	
+	/**
+	 * Make the kept texts again, after a language change.
+	 * The other battle texts are parts of the lists in KC3Meta, which change in place.
+	 */
+	KC3Node.prototype.updateTexts = function(){
+		if(this.buildNodeDesc) {
+			this.nodeDesc = this.buildNodeDesc();
+		}
+		if(this.isLongRangeRaid) {
+			this.detection = this.longRangeRaidDetection();
+		}
+	};
+
+	KC3Node.prototype.longRangeRaidDetection = () =>
+		["\u2212\u221a\u2212", KC3Meta.detection(3)[1], KC3Meta.term("BattleKindLongRangeRaid")];
+
 	KC3Node.prototype.defineAsResource = function( nodeData ){
 		this.type = "resource";
 		this.item = [];
@@ -126,7 +144,8 @@ Used by SortieManager
 		this.amount = [];
 		const itemgetArr = Array.isArray(nodeData.api_itemget) ? nodeData.api_itemget :
 			nodeData.api_itemget && nodeData.api_itemget.api_id ? [nodeData.api_itemget] : [];
-		this.nodeDesc = this.buildItemNodeDesc( itemgetArr );
+		this.buildNodeDesc = () => this.buildItemNodeDesc( itemgetArr );
+		this.nodeDesc = this.buildNodeDesc();
 		itemgetArr.forEach(itemget => {
 			const icon_id = itemget.api_icon_id;
 			const getcount = itemget.api_getcount;
@@ -156,11 +175,12 @@ Used by SortieManager
 				[self.item - 1]
 			)+".png";
 		};
-		this.nodeDesc = this.buildItemNodeDesc([
+		this.buildNodeDesc = () => this.buildItemNodeDesc([
 			{ api_icon_id: nodeData.api_itemget_eo_comment.api_id,
 				api_getcount: nodeData.api_itemget_eo_comment.api_getcount
 			}
 		]);
+		this.nodeDesc = this.buildNodeDesc();
 		this.amount = nodeData.api_itemget_eo_comment.api_getcount;
 		KC3SortieManager.materialGain[this.item-1] += this.amount;
 		
@@ -201,7 +221,8 @@ Used by SortieManager
 				[nodeData.api_happening.api_icon_id - 1]
 			)+".png";
 		};
-		this.nodeDesc = this.buildItemNodeDesc( [nodeData.api_happening] );
+		this.buildNodeDesc = () => this.buildItemNodeDesc( [nodeData.api_happening] );
+		this.nodeDesc = this.buildNodeDesc();
 		this.amount = nodeData.api_happening.api_count;
 		this.reduceFleetRscOnMaelstrom(nodeData);
 		return this;
@@ -552,7 +573,7 @@ Used by SortieManager
 		if((battleData.api_name || "").includes("ld_shooting") || battleData.api_search === undefined) {
 			this.isLongRangeRaid = true;
 			// use special detection values instead if api_search not existed
-			this.detection = ["\u2212\u221a\u2212", KC3Meta.detection(3)[1], KC3Meta.term("BattleKindLongRangeRaid")];
+			this.detection = this.longRangeRaidDetection();
 		}
 		
 		// LBAS attack phase, including jet plane assault

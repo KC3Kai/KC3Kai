@@ -13,6 +13,7 @@ Instantiate-able class to represent one player
 			this.nameId = "-1";
 			this.desc = "";
 			this.rank = "";
+			this.rankId = 0;
 			this.level = 1;
 			this.exp = [0,0,0,0];
 			this.server = 0;
@@ -58,6 +59,7 @@ Instantiate-able class to represent one player
 		
 		this.desc = data.desc;
 		this.rank = KC3Meta.rank(data.rank);
+		this.rankId = data.rank;
 		
 		this.fleetSlots = data.fleetCount;
 		this.repairSlots = data.repairSlots;
@@ -223,6 +225,7 @@ Instantiate-able class to represent one player
 			this.name = playerInfo.name;
 			this.desc = playerInfo.desc;
 			this.rank = playerInfo.rank;
+			this.rankId = playerInfo.rankId || 0;
 			this.level = playerInfo.level;
 			this.exp = playerInfo.exp;
 			this.server = playerInfo.server;

@@ -121,8 +121,10 @@ KC3PanelApp.startup = (() => {
     if (!ConfigManager.checkLiveQuests) {
       return Promise.resolve();
     }
-    return fetchQuests(ConfigManager.language)
-      .then(applyQuests)
+    const language = ConfigManager.language;
+    return fetchQuests(language)
+      // The user can change the language before the answer comes
+      .then((liveQuests) => (ConfigManager.language === language ? applyQuests(liveQuests) : null))
       .catch((error) => console.warn("Live quest texts", error));
   };
 

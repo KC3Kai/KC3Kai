@@ -45,6 +45,7 @@
         return;
       }
       ConfigManager.load();
+      KC3PanelApp.language.applyConfig();
       KC3PanelApp.layout.applyScale();
       KC3PanelApp.layout.update();
       themes.applyAppearance();
@@ -84,7 +85,8 @@
     const properties = app.config.globalProperties;
     properties.store = store;
     properties.$panel = KC3PanelApp;
-    properties.$t = (key) => KC3Meta.term(key);
+    // Reads the tick, so each component with a term renders again after a language change
+    properties.$t = (key) => (store.languageTick >= 0 ? KC3Meta.term(key) : key);
     Object.defineProperty(properties, "theme", { get: themes.current });
     app.directive("tip", KC3PanelApp.tooltips.directive);
     Object.entries(KC3PanelApp.components).forEach(([name, component]) => {
@@ -125,6 +127,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     KC3PanelApp.startup.initManagers();
+    KC3PanelApp.language.init();
     KC3PanelApp.startup.updateQuestTexts();
     KC3PanelApp.layout.init();
     followTheme();

@@ -35,6 +35,11 @@ KC3PanelApp.sortie = (() => {
 
   // #endregion CONSTANTS
 
+  /** Functions that made the world text and the gauge. A language change calls them again. */
+  let makeWorld = () => "";
+
+  let makeGauge = (gauge) => gauge;
+
   // #region STATE
 
   const emptyGauge = () => ({ text: "", title: "", now: 0, current: 0, isFinisher: false, minimap: "" });
@@ -43,11 +48,25 @@ KC3PanelApp.sortie = (() => {
     store.sortie = Object.assign({}, store.sortie, values);
   };
 
+  /** @param {Function} make - returns the world text */
+  const setWorld = (make) => {
+    makeWorld = make;
+    update({ world: make() });
+  };
+
+  /** @param {Function} make - gets the shown gauge, returns the new one */
+  const setGauge = (make) => {
+    makeGauge = make;
+    update({ gauge: make(store.sortie.gauge) });
+  };
+
   /** Remove all data of the last sortie. */
   const clear = () => {
     KC3PanelApp.tooltips.close(".module.activity");
-    store.sortie = { isActive: false, world: "", isDebuffed: false, nodes: [], areNodesHidden: false, gauge: emptyGauge() };
-    store.battle = battleView.empty();
+    store.sortie = { isActive: false, isDebuffed: false, nodes: [], areNodesHidden: false };
+    setWorld(() => "");
+    setGauge(emptyGauge);
+    battleHistory.setLive(battleView.empty);
     battleHistory.goLive();
     store.encounters = [];
     store.hq = Object.assign({}, store.hq, { expGain: "" });
@@ -100,19 +119,17 @@ KC3PanelApp.sortie = (() => {
   };
 
   /**
-   * Show the map gauge.
-   * @param {number|boolean} [damage] - gauge damage of the battle
-   * @param {boolean} [isKilled] - the boss flagship sinks
-   * @param {boolean} [isWithoutBoss] - the gauge also goes down at this node, which is no boss
+   * @param {Object} map - data of the map
+   * @param {string} mapId
+   * @param {Object} options
+   * @param {boolean} options.isBoss
+   * @param {boolean} options.hasMinimap
+   * @param {number|boolean} [options.damage] - see `updateGauge`, also the next two
+   * @param {boolean} [options.isKilled]
+   * @param {boolean} [options.isWithoutBoss]
+   * @returns {Object} see `emptyGauge`
    */
-  const updateGauge = (damage, isKilled, isWithoutBoss) => {
-    const map = KC3SortieManager.getCurrentMapData();
-    if (!Object.notEmpty(map)) {
-      update({ gauge: Object.assign({}, store.sortie.gauge, { title: "", text: KC3Meta.term("BattleMapNoHpGauge") }) });
-      return;
-    }
-    const mapId = KC3SortieManager.getSortieMap().join("");
-    const isBoss = KC3SortieManager.currentNode().isValidBoss();
+  const gaugeView = (map, mapId, { isBoss, hasMinimap, damage, isKilled, isWithoutBoss }) => {
     const canDeplete = isBoss || !!isWithoutBoss;
     const gauge = emptyGauge();
     if (map.clear && !map.killsRequired) {
@@ -126,10 +143,33 @@ KC3PanelApp.sortie = (() => {
       gauge.title = gauge.text;
       gauge.text = KC3Meta.term("StrategyEvents1HP");
     }
-    if (!KC3SortieManager.isPvP() && !KC3Meta.isEventWorld(KC3SortieManager.map_world)) {
+    if (hasMinimap) {
       gauge.minimap = minimapHtml(mapId);
     }
-    update({ gauge });
+    return gauge;
+  };
+
+  /**
+   * Show the map gauge.
+   * @param {number|boolean} [damage] - gauge damage of the battle
+   * @param {boolean} [isKilled] - the boss flagship sinks
+   * @param {boolean} [isWithoutBoss] - the gauge also goes down at this node, which is no boss
+   */
+  const updateGauge = (damage, isKilled, isWithoutBoss) => {
+    const map = KC3SortieManager.getCurrentMapData();
+    if (!Object.notEmpty(map)) {
+      setGauge((gauge) => Object.assign({}, gauge, { title: "", text: KC3Meta.term("BattleMapNoHpGauge") }));
+      return;
+    }
+    const mapId = KC3SortieManager.getSortieMap().join("");
+    const options = {
+      isBoss: KC3SortieManager.currentNode().isValidBoss(),
+      hasMinimap: !KC3SortieManager.isPvP() && !KC3Meta.isEventWorld(KC3SortieManager.map_world),
+      damage,
+      isKilled,
+      isWithoutBoss,
+    };
+    setGauge(() => gaugeView(map, mapId, options));
   };
 
   /**
@@ -227,7 +267,8 @@ KC3PanelApp.sortie = (() => {
 
   KC3PanelApp.handlers.SortieStart = () => {
     clear();
-    update({ isActive: true, world: worldText() });
+    update({ isActive: true });
+    setWorld(worldText);
     updateGauge();
     KC3PanelApp.activity.showTab("battle");
   };
@@ -248,19 +289,38 @@ KC3PanelApp.sortie = (() => {
         node.nodeExtraClass || "",
       ],
       title: node.nodeDesc || "",
+      makeTitle: () => {
+        node.updateTexts();
+        return node.nodeDesc || "";
+      },
     });
     updateNodeGauge(node);
     // This setting hides the nodes and all battle data
     const isShown = !!ConfigManager.info_compass;
     update({ areNodesHidden: !isShown });
     store.encounters = [];
-    store.battle = Object.assign(battleView.empty(), isShown ? nodeView(node) : {});
+    battleHistory.setLive(() => Object.assign(battleView.empty(), isShown ? nodeView(node) : {}));
     if (store.battle.mode === "encounters") {
       KC3PanelApp.encounters.load(node);
     }
   };
 
   // #endregion EVENTS
+
+  /** Make the texts of the sortie again, after a language change. */
+  const updateTexts = () => {
+    const { withNewTexts } = KC3PanelApp.language;
+    const { world, gauge, nodes } = store.sortie;
+    update({
+      world: world && makeWorld(),
+      gauge: withNewTexts(gauge, makeGauge(gauge)),
+      nodes: nodes.map((node) => (node.makeTitle ? Object.assign({}, node, { title: node.makeTitle() }) : node)),
+    });
+    battleHistory.updateTexts();
+    if (store.battle.mode === "encounters") {
+      KC3PanelApp.encounters.load(KC3SortieManager.currentNode());
+    }
+  };
 
   // #region ACTIONS
 
@@ -313,7 +373,10 @@ KC3PanelApp.sortie = (() => {
   return {
     clear,
     update,
+    setWorld,
+    setGauge,
     updateNode,
+    updateTexts,
     updateGauge,
     updateGaugeOf,
     battleLog,
