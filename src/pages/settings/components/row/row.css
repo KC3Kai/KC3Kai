@@ -271,7 +271,7 @@
   flex-wrap: wrap;
   gap: 4px;
 
-  button {
+  & button {
     min-width: 90px;
     padding: 6px 14px;
     border: 1px solid var(--settings-line);
@@ -308,9 +308,9 @@
 /* #region FIELDS */
 
 .settings-control {
-  input,
-  select,
-  textarea {
+  & input,
+  & select,
+  & textarea {
     padding: 4px 8px;
     border: 1px solid var(--settings-line);
     border-radius: 6px;
@@ -319,13 +319,13 @@
     font: inherit;
   }
 
-  select {
+  & select {
     flex: 1;
     min-width: 0;
     padding: 6px 8px;
   }
 
-  textarea {
+  & textarea {
     width: 100%;
     min-height: 90px;
     font: 12px/1.4 Consolas, monospace;

@@ -4,7 +4,8 @@
    - The base rules are for the smallest screen. `@media (width > ...)` adds the larger ones:
      600 px puts a control next to its label, 900 px shows the sidebar next to the cards.
    - All colors are variables, the same as in the Yozora panel theme. The light mode only changes variables.
-   - The CSS of this page is nested; the build makes it flat. */
+   - The CSS of this page is nested; the build makes it flat. Write `& img`, not `img`, for a nested
+     element: Chrome before 120 does not read a nested rule that starts with an element name. */
 
 /* #region VARIABLES */
 
@@ -202,7 +203,7 @@ body {
   flex-direction: column;
   gap: 8px;
 
-  button {
+  & button {
     width: 48px;
     height: 48px;
     border: 0;
