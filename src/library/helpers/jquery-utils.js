@@ -21,11 +21,6 @@
      */
     $.trim = (text) => String(text ?? "").trim();
 
-    // jQuery UI has its own slider, so bootstrap-slider only adds `bootstrapSlider`
-    if ($.fn.bootstrapSlider) {
-      $.fn.slider = $.fn.bootstrapSlider;
-    }
-
     /**
      * Default display values by tag name, see `$.fn.show` below.
      * @type {Object<string, string>}
