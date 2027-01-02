@@ -3,8 +3,7 @@
   /* global Vue, KC3Settings, KC3SettingsData, KC3SettingsSearch, IntersectionObserver, cancelAnimationFrame, performance, getComputedStyle */
 
   ConfigManager.load();
-  KC3Meta.init("../../data/");
-  KC3Translation.execute();
+  KC3Settings.initLanguage();
 
   /** Time a row found by the search flashes, in ms. */
   const FLASH_TIME = 1600;
@@ -48,12 +47,7 @@
     + window.scrollY
     - (parseFloat(getComputedStyle(element).scrollMarginTop) || 0);
 
-  /**
-   * Term lookup for the page.
-   * @param {string} key - term key
-   * @returns {string}
-   */
-  const term = (key) => KC3Meta.term(key);
+  const term = KC3Settings.store.term;
 
   /**
    * Styled tooltips for the `[title]` elements under `root`, made on the first hover, like SR2:
@@ -146,10 +140,7 @@
     },
 
     data() {
-      const groups = prepareGroups(this.data);
       return {
-        groups,
-        index: KC3SettingsSearch.buildIndex(this.data, term),
         /** Setting objects by config key. */
         settingsById: Object.fromEntries(
           KC3SettingsData.allSettings(this.data).map((setting) => [setting.id, setting])
@@ -162,6 +153,16 @@
     },
 
     computed: {
+      /** @returns {Object[]} page model of settings.json, in the current language */
+      groups() {
+        return prepareGroups(this.data);
+      },
+
+      /** @returns {Object[]} search index, in the current language */
+      index() {
+        return KC3SettingsSearch.buildIndex(this.data, term);
+      },
+
       /** @returns {boolean} true in the light mode */
       isLight() {
         return KC3Settings.store.valueOf("settings_theme") === "light";
@@ -285,7 +286,7 @@
     ...componentNames.map((name) => KC3Settings.components[name]),
   ]).then(([template, data, ...components]) => {
     const vueApp = Vue.createApp(Object.assign({ template }, app), { data });
-    vueApp.config.globalProperties.$t = (key) => KC3Meta.term(key);
+    vueApp.config.globalProperties.$t = term;
     componentNames.forEach((name, position) => vueApp.component(name, components[position]));
     vueApp.mount("#app");
   });

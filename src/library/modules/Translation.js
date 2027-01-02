@@ -21,6 +21,24 @@
 		},
 
 		/**
+		 * Load the translation files again and apply them to the page, after the language setting changed.
+		 */
+		reload :function(){
+			KC3Meta.loadTranslations();
+			if(dateFormat && dateFormat.l10n) {
+				dateFormat.l10n.locale = "";
+			}
+			// Put the term keys back, so `applyWords` translates them again
+			$(".l10n").each(function(){
+				const key = $(this).data("term");
+				if(key) {
+					$(this).text(key).removeClass("l10n").addClass("i18n");
+				}
+			});
+			this.execute();
+		},
+
+		/**
 		 * Initialize localized global weekday and month names via Date.prototype.toLocaleString
 		 */
 		lazyInitDateNames :function(lang){
@@ -64,7 +82,8 @@
 		applyWords :function(){
 			// Interchange element contents with translations
 			$(".i18n").each(function(){
-				$(this).html( KC3Meta.term( $(this).text() ) );
+				const key = $(this).text();
+				$(this).data("term", key).html( KC3Meta.term( key ) );
 				// To avoid dupelicatedly applying 
 				$(this).removeClass("i18n").addClass("l10n");
 			});
@@ -101,22 +120,21 @@
 		applyHTML :function(){
 			// Apply specialized global fonts
 			var fontFamily = this.getDefaultFontFamily(ConfigManager.language);
-			if(fontFamily){
-				$("body").css("font-family", fontFamily);
-			}
 			// Can be also defined in terms
 			var fontFamilyInTerm = KC3Meta.term("BodyFontFamily");
 			if(!!fontFamilyInTerm && fontFamilyInTerm !== "BodyFontFamily"){
 				fontFamily = fontFamilyInTerm;
 			}
-			if(fontFamily){ $("body").css("font-family", fontFamily); }
+			// Empty removes the font of the language before
+			$("body").css("font-family", fontFamily);
 			
 			// Apply HTML language code, here needs ISO 639-1 abbr code
 			$("html").attr("lang", this.getLocale(ConfigManager.language));
 			
 			// Apply custom CSS for language specifics in terms, lower priority
 			var cssInTerm = KC3Meta.term("LangCustomCSS");
-			if(!!cssInTerm && cssInTerm !== "LangCustomCSS" && !$("#langCustomCSS").length){
+			$("#langCustomCSS").remove();
+			if(!!cssInTerm && cssInTerm !== "LangCustomCSS"){
 				var customCSS = document.createElement("style");
 				customCSS.id = "langCustomCSS";
 				customCSS.type = "text/css";
