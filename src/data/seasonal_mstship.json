@@ -11526,146 +11526,154 @@
 	},
 	"6440": {
 		"api_id": 6440,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "クリスマス早波改二",
+		"api_yomi": "はやなみ",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6441": {
 		"api_id": 6441,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "Xmas浜波改二",
+		"api_yomi": "はまなみ",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6442": {
 		"api_id": 6442,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "Xmas狭霧改二",
+		"api_yomi": "さぎり",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6443": {
 		"api_id": 6443,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
-		"api_slot_num": 2
+		"api_name": "クリスマスBéarn",
+		"api_yomi": "ベアルン",
+		"api_stype": 11,
+		"api_soku": 5,
+		"api_slot_num": 3
 	},
 	"6444": {
 		"api_id": 6444,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
-		"api_slot_num": 2
+		"api_name": "クリスマスBéarn改",
+		"api_yomi": "ベアルン",
+		"api_stype": 11,
+		"api_soku": 5,
+		"api_slot_num": 4
 	},
 	"6445": {
 		"api_id": 6445,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
-		"api_slot_num": 2
+		"api_name": "クリスマスBéarn amélioration",
+		"api_yomi": "ベアルン",
+		"api_stype": 11,
+		"api_soku": 5,
+		"api_slot_num": 4
 	},
 	"6446": {
 		"api_id": 6446,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
+		"api_name": "クリスマス平戸",
+		"api_yomi": "ひらと",
+		"api_stype": 1,
+		"api_soku": 5,
 		"api_slot_num": 2
 	},
 	"6447": {
 		"api_id": 6447,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
+		"api_name": "クリスマス日枝丸",
+		"api_yomi": "ひえまる",
+		"api_stype": 20,
+		"api_soku": 5,
 		"api_slot_num": 2
 	},
 	"6448": {
 		"api_id": 6448,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
-		"api_slot_num": 2
+		"api_name": "クリスマス日枝丸改",
+		"api_yomi": "ひえまる",
+		"api_stype": 20,
+		"api_soku": 5,
+		"api_slot_num": 3
 	},
 	"6449": {
 		"api_id": 6449,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
+		"api_name": "クリスマスNorge",
+		"api_yomi": "ノルゲ",
+		"api_stype": 1,
+		"api_soku": 5,
 		"api_slot_num": 2
 	},
 	"6450": {
 		"api_id": 6450,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
+		"api_name": "クリスマスEidsvold",
+		"api_yomi": "アイツヴォル",
+		"api_stype": 1,
+		"api_soku": 5,
 		"api_slot_num": 2
 	},
 	"6451": {
 		"api_id": 6451,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "クリスマスVautour",
+		"api_yomi": "ヴァトール",
 		"api_stype": 2,
 		"api_soku": 10,
 		"api_slot_num": 2
 	},
 	"6452": {
 		"api_id": 6452,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "クリスマスVautour改",
+		"api_yomi": "ヴァトール",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6453": {
 		"api_id": 6453,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "クリスマス陽炎",
+		"api_yomi": "かげろう",
 		"api_stype": 2,
 		"api_soku": 10,
 		"api_slot_num": 2
 	},
 	"6454": {
 		"api_id": 6454,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
+		"api_name": "クリスマス陽炎改二",
+		"api_yomi": "かげろう",
 		"api_stype": 2,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	},
 	"6455": {
 		"api_id": 6455,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
-		"api_slot_num": 2
+		"api_name": "クリスマス南海",
+		"api_yomi": "のさき",
+		"api_stype": 22,
+		"api_soku": 5,
+		"api_slot_num": 1
 	},
 	"6456": {
 		"api_id": 6456,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
-		"api_soku": 10,
+		"api_name": "クリスマス野埼",
+		"api_yomi": "のさき",
+		"api_stype": 22,
+		"api_soku": 5,
 		"api_slot_num": 2
 	},
 	"6457": {
 		"api_id": 6457,
-		"api_name": "【保留】",
-		"api_yomi": "n/a",
-		"api_stype": 2,
+		"api_name": "クリスマス野埼改",
+		"api_yomi": "のさき",
+		"api_stype": 22,
+		"api_soku": 5,
+		"api_slot_num": 3
+	},
+	"6458": {
+		"api_id": 6458,
+		"api_name": "秋の私服川内改二",
+		"api_yomi": "せんだい",
+		"api_stype": 3,
 		"api_soku": 10,
-		"api_slot_num": 2
+		"api_slot_num": 3
 	}
 }

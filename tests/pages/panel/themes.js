@@ -125,6 +125,13 @@
     assert.equal(themes.bodyStyle("murasaki", window.ConfigManager).backgroundColor, "");
   });
 
+  QUnit.test("the animation setting is the same for all themes", (assert) => {
+    Object.keys(themes.list).forEach((id) => {
+      assert.strictEqual(themes.options(id, { pan_animation: true }).hasAnimation, true, id);
+      assert.strictEqual(themes.options(id, { pan_animation: false }).hasAnimation, false, id);
+    });
+  });
+
   QUnit.test("change swaps the CSS file and the colors", async (assert) => {
     assert.ok(await themes.change("natsuiro"));
     assert.ok(await themes.change("murasaki"));

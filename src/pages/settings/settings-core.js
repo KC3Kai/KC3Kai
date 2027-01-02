@@ -13,11 +13,50 @@
     "json",
   ];
 
+  /** Settings that change the texts of this page. */
+  const LANGUAGE_KEYS = [
+    "language",
+    "info_troll",
+  ];
+
   /**
    * Shared state: `tick` goes up after each save, so values read from ConfigManager render again;
+   * `languageTick` goes up after a language change, so the texts render again;
    * `changedOnly` hides the settings at their default.
    */
-  const state = Vue.reactive({ tick: 0, changedOnly: false });
+  const state = Vue.reactive({ tick: 0, languageTick: 0, changedOnly: false });
+
+  /** Values of `LANGUAGE_KEYS` that the page shows now. */
+  let languageShown = "";
+
+  const languageOf = (config) => JSON.stringify(LANGUAGE_KEYS.map((key) => config[key]));
+
+  /**
+   * Text of a term; a render that reads it follows the language.
+   * @param {string} key - term key
+   * @returns {string}
+   */
+  const term = (key) => (state.languageTick >= 0 ? KC3Meta.term(key) : key);
+
+  /** Load the texts for the first time. */
+  const initLanguage = () => {
+    languageShown = languageOf(ConfigManager);
+    KC3Meta.init("../../data/");
+    KC3Translation.execute();
+  };
+
+  /** Load the texts again and render them, if the saved language is a different one. */
+  const followLanguage = () => {
+    const language = languageOf(ConfigManager);
+    if (language === languageShown) {
+      return;
+    }
+    languageShown = language;
+    // jQuery UI puts tooltips on body, with the old texts
+    $("body > .ui-tooltip").remove();
+    KC3Translation.reload();
+    state.languageTick += 1;
+  };
 
   /**
    * Play the sound of an alert type after its setting changed, like the old page.
@@ -87,6 +126,7 @@
     ConfigManager[id] = value;
     ConfigManager.save();
     state.tick += 1;
+    followLanguage();
     playAlertSound(id);
     return true;
   };
@@ -103,6 +143,7 @@
       ConfigManager.save();
     }
     state.tick += 1;
+    followLanguage();
   };
 
   /** Reset every hotkey to its default. */
@@ -117,20 +158,16 @@
   };
 
   /**
-   * Read the config again when another page saves it, so the page shows its values;
-   * a new language reloads the page. This page gets no event for its own saves.
+   * Read the config again when another page saves it, so the page shows its values.
+   * This page gets no event for its own saves.
    */
   window.addEventListener("storage", (event) => {
     if (event.key !== ConfigManager.keyName()) {
       return;
     }
-    const language = ConfigManager.language;
     ConfigManager.load();
-    if (ConfigManager.language !== language) {
-      window.location.reload();
-      return;
-    }
     state.tick += 1;
+    followLanguage();
   });
 
   /**
@@ -147,8 +184,10 @@
     /** Component name → Promise of its options, filled by components/*.js. */
     components: {},
     loadComponent,
+    initLanguage,
     store: {
       state,
+      term,
       valueOf,
       textOf,
       isChanged,

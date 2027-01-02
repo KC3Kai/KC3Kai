@@ -59,6 +59,13 @@
 
   // #endregion EVENTS
 
+  /** Make all shown quests again, after their texts changed. */
+  KC3PanelApp.updateQuestViews = () => {
+    KC3PanelApp.handlers.Quests();
+    store.questList = store.questList.map((view) =>
+      Object.assign(questView(KC3QuestManager.get(view.id)), { category: view.category }));
+  };
+
   /**
    * Change a quest between complete and in progress.
    * @param {number} id

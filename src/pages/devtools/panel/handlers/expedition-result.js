@@ -99,7 +99,7 @@ KC3PanelApp.expedition = (() => {
    */
   KC3PanelApp.handlers.ExpedResult = ({ expedNum, params, response }) => {
     isFocusKept = true;
-    KC3PanelApp.activity.showResult("expedition", resultView(response, expedNum));
+    KC3PanelApp.activity.showResult("expedition", () => resultView(response, expedNum));
     // Players usually send the fleet to the same expedition again
     if (expedNum) {
       KC3PanelApp.planner.saveFleetExpedition(params.api_deck_id, expedNum);

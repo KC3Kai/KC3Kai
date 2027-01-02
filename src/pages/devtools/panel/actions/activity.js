@@ -17,6 +17,9 @@ KC3PanelApp.activity = (() => {
 
   let resultCount = 0;
 
+  /** Makes the view of `store.result`, see `showResult` */
+  let makeResultView = null;
+
   /**
    * The tabs that the user can see.
    * @returns {Object[]} entries of `TABS`
@@ -50,12 +53,23 @@ KC3PanelApp.activity = (() => {
   /**
    * Show the result of a game action in the "activity" tab.
    * @param {string} kind - component name without `result-`
-   * @param {Object} view - plain values for the component
+   * @param {Function} makeView - returns plain values for the component. A language change calls it again:
+   *   read the values that can change later before this call, not in the function.
    */
-  const showResult = (kind, view) => {
+  const showResult = (kind, makeView) => {
     resultCount += 1;
-    store.result = { id: resultCount, kind, view };
+    makeResultView = makeView;
+    store.result = { id: resultCount, kind, view: makeView() };
     showTab("activity");
+  };
+
+  /** Make the texts of the shown result again, after a language change. */
+  const updateTexts = () => {
+    if (!store.result) {
+      return;
+    }
+    const view = KC3PanelApp.language.withNewTexts(store.result.view, makeResultView());
+    store.result = Object.assign({}, store.result, { view });
   };
 
   /** Leave the quest tab if the setting hides it. */
@@ -70,6 +84,7 @@ KC3PanelApp.activity = (() => {
     showTab,
     stepTab,
     showResult,
+    updateTexts,
     checkQuestTab,
   };
 })();

@@ -16,7 +16,7 @@ KC3PanelApp.define("controls-button", {
     },
     title() {
       const { term, hotkey } = this.button;
-      const text = KC3Meta.term(term);
+      const text = this.$t(term);
       return hotkey ? ConfigManager.hotkeyTitle(text, this.store.options.hotkeys[hotkey]) : text;
     },
     tipOptions() {

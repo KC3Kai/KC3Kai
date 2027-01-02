@@ -37,8 +37,8 @@
   });
 
   QUnit.test("every setting is kept once", (assert) => {
-    assert.strictEqual(ids().length, 242);
-    assert.strictEqual(new Set(ids()).size, 242);
+    assert.strictEqual(ids().length, 243);
+    assert.strictEqual(new Set(ids()).size, 243);
   });
 
   QUnit.test("every setting has a default", (assert) => {

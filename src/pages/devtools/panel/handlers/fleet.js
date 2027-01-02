@@ -129,6 +129,26 @@
 
   // #endregion BUTTONS
 
+  // #region SUMMARY
+
+  /** The fleets of the shown summary. The land base view keeps the summary of the last fleet view. */
+  let summaryFleets = [];
+
+  const updateSummary = () => {
+    summaryFleets = fleetSelect.fleets();
+    store.summary = keepEqual(store.summary, KC3PanelApp.fleetSummary.view(summaryFleets));
+  };
+
+  /** Make the texts of the summary again, after a language change. */
+  KC3PanelApp.updateSummaryTexts = () => {
+    if (!summaryFleets.length) {
+      return;
+    }
+    store.summary = KC3PanelApp.language.withNewTexts(store.summary, KC3PanelApp.fleetSummary.view(summaryFleets));
+  };
+
+  // #endregion SUMMARY
+
   // #region EVENTS
 
   /**
@@ -153,11 +173,10 @@
     KC3PanelApp.handlers.UpdateExpeditionPlanner();
 
     updateShips();
-    const fleets = fleetSelect.fleets();
-    store.summary = keepEqual(store.summary, KC3PanelApp.fleetSummary.view(fleets));
+    updateSummary();
     KC3PanelApp.moonStats.update();
     store.status = ConfigManager.info_fleetstat
-      ? keepEqual(store.status, KC3PanelApp.fleetStatus.view(fleets))
+      ? keepEqual(store.status, KC3PanelApp.fleetStatus.view(summaryFleets))
       : null;
     KC3PanelApp.timers.update();
   };

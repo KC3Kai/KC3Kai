@@ -25,13 +25,13 @@
   border-radius: 10px 10px 0 0;
   background: var(--settings-card);
 
-  h2 {
+  & h2 {
     flex: 1;
     margin: 0;
     color: var(--settings-accent);
     font-size: 16px;
 
-    small {
+    & small {
       display: block;
       margin-top: 2px;
       color: var(--settings-muted);
@@ -52,7 +52,7 @@
   font-weight: 600;
   scroll-margin-top: calc(var(--settings-header) + 44px);
 
-  span {
+  & span {
     flex: 1;
   }
 }

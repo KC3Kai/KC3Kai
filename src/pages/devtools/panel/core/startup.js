@@ -6,11 +6,9 @@ KC3PanelApp.startup = (() => {
 
   const store = KC3PanelApp.store;
 
+  const { LANG_URL, QUEST_META_URL } = KC3PanelApp.constants;
+
   // #region CONSTANTS
-
-  const LANG_URL = "https://raw.githubusercontent.com/KC3Kai/kc3-translations/master/data/";
-
-  const QUEST_META_URL = "https://raw.githubusercontent.com/KC3Kai/KC3Kai/develop/src/data/quests_meta.json";
 
   /** Seconds to wait for the game sound: there is no sound until the game is loaded */
   const MUTE_WAIT_MAX = 70;
@@ -38,7 +36,12 @@ KC3PanelApp.startup = (() => {
     KC3QuestSync.init();
   };
 
-  const fetchJson = (url) => fetch(url).then((response) => {
+  /**
+   * Get the newest version of a JSON file, never the cached one.
+   * @param {string} url
+   * @returns {Promise<Object>}
+   */
+  const fetchJson = (url) => fetch(`${url}?v=${Date.now()}`).then((response) => {
     if (!response.ok) {
       throw new Error(`${response.status} ${url}`);
     }
@@ -46,32 +49,83 @@ KC3PanelApp.startup = (() => {
   });
 
   /**
-   * Get the newest quest texts of the current language, if the setting is on.
+   * Keep the old title hash of each quest whose text did not change.
+   * The game uses quest IDs again: the newest hash can be for a quest that is not translated yet.
+   * @param {Object} newMeta - newest quest meta by quest ID, this object is changed
+   * @param {Object} oldQuests - quest texts before the update, by quest ID
+   * @param {Object} newQuests - newest quest texts by quest ID
+   */
+  const keepOldHashes = (newMeta, oldQuests, newQuests) => {
+    const oldMeta = KC3Meta._questsMeta;
+    Object.keys(oldMeta).forEach((id) => {
+      const oldQuest = oldQuests[id];
+      const newQuest = newQuests[id];
+      if (!oldMeta[id].hash || !newMeta[id] || !oldQuest || !newQuest) {
+        return;
+      }
+      if (oldQuest.name !== newQuest.name || oldQuest.desc !== newQuest.desc) {
+        return;
+      }
+      newMeta[id].hash = oldMeta[id].hash;
+    });
+  };
+
+  /**
+   * Get the newest quest texts.
    * English is always the base, for quests without a translation.
+   * @param {string} language
+   * @returns {Promise<Object>} quest texts by quest ID
+   */
+  const fetchQuests = (language) => {
+    const enRequest = fetchJson(`${LANG_URL}en/quests.json`);
+    if (language === "en") {
+      return enRequest;
+    }
+    return Promise.all([
+      enRequest,
+      fetchJson(`${LANG_URL}${language}/quests.json`),
+    ]).then(([enQuests, ownQuests]) => KC3Translation.extendQuests(enQuests, ownQuests));
+  };
+
+  /**
+   * Use the newest quest meta.
+   * @param {Object} oldQuests - quest texts before the update, by quest ID
+   * @returns {Promise}
+   */
+  const updateQuestMeta = (oldQuests) => fetchJson(QUEST_META_URL).then((newMeta) => {
+    keepOldHashes(newMeta, oldQuests, KC3Meta._quests);
+    KC3Meta._questsMeta = newMeta;
+  });
+
+  /**
+   * Use the newest quest texts, and get the meta only if a text changed.
+   * @param {Object} liveQuests - quest texts by quest ID
+   * @returns {?Promise}
+   */
+  const applyQuests = (liveQuests) => {
+    const oldQuests = KC3Meta._quests;
+    // A quest that is only in the local files stays
+    const newQuests = Object.assign({}, oldQuests, liveQuests);
+    if (JSON.stringify(newQuests) === JSON.stringify(oldQuests)) {
+      return null;
+    }
+    KC3Meta._quests = newQuests;
+    return updateQuestMeta(oldQuests);
+  };
+
+  /**
+   * Update the quest texts of the current language, if the setting is on.
    * @returns {Promise}
    */
   const updateQuestTexts = () => {
     if (!ConfigManager.checkLiveQuests) {
       return Promise.resolve();
     }
-    const version = "?v=" + Date.now();
-    const fetchQuests = (language) => fetchJson(`${LANG_URL}${language}/quests.json${version}`);
-    const { language } = ConfigManager;
-    return Promise.all([
-      fetchQuests("en"),
-      language === "en" ? null : fetchQuests(language),
-    ]).then(([enQuests, ownQuests]) => {
-      const liveQuests = ownQuests ? KC3Translation.extendQuests(enQuests, ownQuests) : enQuests;
-      // A quest that is only in the local files stays
-      const newQuests = Object.assign({}, KC3Meta._quests, liveQuests);
-      if (JSON.stringify(newQuests) === JSON.stringify(KC3Meta._quests)) {
-        return null;
-      }
-      KC3Meta._quests = newQuests;
-      return fetchJson(QUEST_META_URL + version).then((newMeta) => {
-        KC3Meta._questsMeta = newMeta;
-      });
-    }).catch((error) => console.warn("Live quest texts", error));
+    const language = ConfigManager.language;
+    return fetchQuests(language)
+      // The user can change the language before the answer comes
+      .then((liveQuests) => (ConfigManager.language === language ? applyQuests(liveQuests) : null))
+      .catch((error) => console.warn("Live quest texts", error));
   };
 
   // #endregion MANAGERS

@@ -45,6 +45,7 @@
         return;
       }
       ConfigManager.load();
+      KC3PanelApp.language.applyConfig();
       KC3PanelApp.layout.applyScale();
       KC3PanelApp.layout.update();
       themes.applyAppearance();
@@ -84,7 +85,8 @@
     const properties = app.config.globalProperties;
     properties.store = store;
     properties.$panel = KC3PanelApp;
-    properties.$t = (key) => KC3Meta.term(key);
+    // Reads the tick, so each component with a term renders again after a language change
+    properties.$t = (key) => (store.languageTick >= 0 ? KC3Meta.term(key) : key);
     Object.defineProperty(properties, "theme", { get: themes.current });
     app.directive("tip", KC3PanelApp.tooltips.directive);
     Object.entries(KC3PanelApp.components).forEach(([name, component]) => {
@@ -101,7 +103,7 @@
     root.dataset.host = KC3GameTab.host;
     Vue.watchEffect(() => {
       const { isFluid, isMoon } = themes.current();
-      const { variant, isVertical, hasSmallFont, hasLighting } = store.options;
+      const { variant, isVertical, hasAnimation, hasSmallFont, hasLighting } = store.options;
       root.className = isFluid ? "fluid" : "float";
       root.classList.toggle("moon", isMoon);
       root.classList.toggle("has_lighting", !!hasLighting);
@@ -113,6 +115,8 @@
       } else {
         delete document.documentElement.dataset.themeVariant;
       }
+      // Also on the page root, where vars.css calculates the times. Empty: the value of the CSS files counts
+      document.documentElement.style.setProperty("--theme-motion", hasAnimation ? "" : "0");
       // The tooltips are outside of the root element
       document.body.classList.toggle("moon_small_font", !!hasSmallFont);
       Object.entries(store.styleVars).forEach(([name, value]) => root.style.setProperty(name, value));
@@ -123,6 +127,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     KC3PanelApp.startup.initManagers();
+    KC3PanelApp.language.init();
     KC3PanelApp.startup.updateQuestTexts();
     KC3PanelApp.layout.init();
     followTheme();

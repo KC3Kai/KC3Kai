@@ -413,10 +413,8 @@
   }
 }
 
-/* A new tab, fleet or land base list: its boxes are new elements, so the animation starts */
+/* A new tab or land base list: its boxes are new elements, so the animation starts */
 .activity_box,
-.shiplist .lship,
-.shiplist .sship,
 .airbase_list {
   animation: panel_fade_in var(--theme-transition-appear) ease-out;
 }
@@ -424,6 +422,121 @@
 @keyframes panel_fade_in {
   from {
     opacity: 0;
+  }
+}
+
+/* Hover, active and state colors. Only colors: with `all`, boxes would also move.
+   No `filter`: the tabs of Natsuiro have one, and its transition makes the full panel flicker. */
+.wrapper :is(
+  .activity_tab,
+  .closebtn,
+  .control,
+  .dropdown_title,
+  .expPlan_world,
+  .expedition,
+  .expedition_entry,
+  .lship,
+  .quest,
+  .quest_filter_button,
+  .quest_scrolltop_button,
+  .ship_morale,
+  .sship,
+  .status_box
+),
+.wrapper .node_arrow::before {
+  transition: var(--theme-transition) ease-out;
+  transition-property: color, background-color, box-shadow, opacity;
+}
+
+/* A new fleet has new elements, so its bars do not slide from the old ships */
+.wrapper :is(
+  .admiral_lvbar,
+  .curhp,
+  .nowhp,
+  .ship_bar,
+  .ship_exp_bar,
+  .ship_hp_bar,
+  .ship_hp_prediction,
+  .ship_supply_bar
+) {
+  transition: var(--theme-transition) ease-out;
+  transition-property: width, background-color;
+}
+
+/* Vue adds these classes: a ship box goes to its new place, a new one comes in, a removed one goes out */
+.module.fleet :is(.lship, .sship):is(.ship-move, .ship-enter-active, .ship-leave-active) {
+  transition: calc(var(--theme-transition-appear) + (var(--move-rows, 1) - 1) * var(--theme-transition-appear-row)) ease-out;
+  transition-property: transform, opacity;
+}
+
+.module.fleet :is(.lship, .sship):is(.ship-enter-from, .ship-leave-to) {
+  opacity: 0;
+  transform: translateX(60px);
+}
+
+/* No scrollbar while a ship box slides over the edge of the panel */
+.wrapper {
+  overflow-x: clip;
+}
+
+/* A different fleet only fades in */
+.module.fleet :is(.lship, .sship).ship-appear-from {
+  opacity: 0;
+}
+
+/* Out of the list, so the other boxes can already move up; fleet.js sets its old place */
+.module.fleet :is(.lship, .sship).ship-leave-active {
+  position: absolute;
+  top: var(--old-top);
+  left: 0;
+  right: 0;
+  height: var(--old-height);
+  pointer-events: none;
+}
+
+.module.fleet :is(.shiplist_single, .shiplist_combined_fleet) {
+  position: relative;
+}
+
+/* The same for the gear of a ship: it slides to its new slot, and new gear fades in */
+.module.fleet .ship_gear:is(.gear-move, .gear-enter-active) {
+  transition: var(--theme-transition-appear) ease-out;
+  transition-property: transform, opacity;
+}
+
+.module.fleet .ship_gear:is(.gear-enter-from, .gear-leave-active) {
+  opacity: 0;
+}
+
+.module.fleet .ship_gear.gear-leave-active {
+  position: absolute;
+}
+
+/* Another node in the battle tab: its view is a new element, so the animation starts */
+.activity_battle .node_types:is(.slide_next, .slide_previous) {
+  animation: panel_battle_slide var(--theme-transition-battle) ease-out;
+}
+
+.activity_battle .node_types.slide_previous {
+  --slide-from: -10px;
+}
+
+/* Each node has its own corners; nodes.js sets the distance from the old ones */
+.activity_battle .node_selected {
+  animation: panel_glide var(--theme-transition-battle) ease-out;
+}
+
+@keyframes panel_glide {
+  from {
+    transform: translateX(var(--glide-from, 0));
+  }
+}
+
+/* Not from 0: the full box would be empty for a moment, which looks slow */
+@keyframes panel_battle_slide {
+  from {
+    opacity: 0.4;
+    transform: translateX(var(--slide-from, 10px));
   }
 }
 

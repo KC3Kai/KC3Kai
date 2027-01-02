@@ -13,6 +13,33 @@ KC3PanelApp.battleHistory = (() => {
     "text",
   ];
 
+  /** Functions that made the live view, in the order of the events. A language change calls them again. */
+  let liveSteps = [];
+
+  // #region LIVE
+
+  /**
+   * Show a new live view.
+   * @param {Function} make - returns the view, see `battleView.empty`
+   */
+  const setLive = (make) => {
+    liveSteps = [
+      make,
+    ];
+    store.battle = make();
+  };
+
+  /**
+   * Change a part of the live view.
+   * @param {Function} make - gets the view, returns the changed values
+   */
+  const updateLive = (make) => {
+    liveSteps = liveSteps.concat(make);
+    store.battle = Object.assign({}, store.battle, make(store.battle));
+  };
+
+  // #endregion LIVE
+
   // #region KEEP
 
   const updateNode = (index, values) => {
@@ -32,17 +59,36 @@ KC3PanelApp.battleHistory = (() => {
     updateNode(index, {
       // The simulator uses the current fleet, so it is wrong for a past battle
       battle: Object.assign({}, battle, { night: Object.assign({}, battle.night, { canSimulate: false }) }),
+      battleSteps: liveSteps,
     });
   };
 
   /**
    * @param {number} index - position of the node in the sortie
-   * @param {Object} view - see `battleView.airRaidView`
+   * @param {Function} make - returns the view, see `battleView.airRaidView`
    * @param {Object} enemy - data for the tooltips; a battle on the same node replaces it in KC3Node
    */
-  const keepRaid = (index, view, enemy) => updateNode(index, { raid: { view, enemy } });
+  const keepRaid = (index, make, enemy) => updateNode(index, { raid: { view: make(), make, enemy } });
 
   // #endregion KEEP
+
+  // #region TEXTS
+
+  const withNewTexts = (view, steps) => KC3PanelApp.language.withNewTexts(
+    view, steps.reduce((values, make) => Object.assign({}, values, make(values)), {})
+  );
+
+  /** Make the texts of the live view and of all kept views again, after a language change. */
+  const updateTexts = () => {
+    store.battle = withNewTexts(store.battle, liveSteps);
+    const nodes = store.sortie.nodes.map((node) => Object.assign({}, node,
+      node.battle ? { battle: withNewTexts(node.battle, node.battleSteps) } : {},
+      node.raid ? { raid: Object.assign({}, node.raid, { view: withNewTexts(node.raid.view, [node.raid.make]) }) } : {}
+    ));
+    store.sortie = Object.assign({}, store.sortie, { nodes });
+  };
+
+  // #endregion TEXTS
 
   // #region VIEWS
 
@@ -162,8 +208,11 @@ KC3PanelApp.battleHistory = (() => {
   // #endregion SELECT
 
   return {
+    setLive,
+    updateLive,
     keepBattle,
     keepRaid,
+    updateTexts,
     shownStep,
     view,
     pastNode,

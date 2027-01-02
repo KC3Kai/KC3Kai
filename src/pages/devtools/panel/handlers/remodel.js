@@ -165,10 +165,10 @@
   /** All these events get `remodelRecipes` of Kcsapi.js. */
 
   handlers.GearRemodelList = (data) => {
-    const weekday = data.today.toLocaleDateString(KC3Translation.getLocale(), { weekday: "long" });
-    activity.showResult("remodel-list", Object.assign(commonView(data.shipId), {
+    const weekday = () => data.today.toLocaleDateString(KC3Translation.getLocale(), { weekday: "long" });
+    activity.showResult("remodel-list", () => Object.assign(commonView(data.shipId), {
       // This term has HTML
-      title: KC3Meta.term("RemodelItemListTitle").format(weekday),
+      title: KC3Meta.term("RemodelItemListTitle").format(weekday()),
       items: data.currentList.filter((recipe) => recipe.api_slot_id).map((recipe) => itemView(recipe.api_slot_id, {
         recipe,
         stars: recipe.api_max_level > -1 ? recipe.api_max_level : undefined,
@@ -178,7 +178,7 @@
 
   handlers.GearRemodelDetail = (data) => {
     const recipe = data.cachedRecipes[data.recipeId];
-    activity.showResult("remodel-detail", Object.assign(commonView(data.shipId), {
+    activity.showResult("remodel-detail", () => Object.assign(commonView(data.shipId), {
       item: itemView(recipe.api_slot_id, {
         recipe,
         stars: data.rosterId > 0 ? KC3GearManager.get(data.rosterId).stars : undefined,
@@ -191,7 +191,7 @@
   handlers.GearRemodel = (data) => {
     const recipe = data.cachedRecipes[data.recipeId];
     const { api_remodel_flag: isSuccess, api_remodel_id: ids, api_after_slot: after } = data.currentResult;
-    activity.showResult("remodel-result", Object.assign(commonView(data.shipId), {
+    activity.showResult("remodel-result", () => Object.assign(commonView(data.shipId), {
       title: KC3Meta.term(isSuccess ? "RemodelItemResultSuccess" : "RemodelItemResultFailure"),
       isFailure: !isSuccess,
       // The stars before the improvement
@@ -204,18 +204,19 @@
   /** The improvement of a gear is removed. */
   handlers.GearRemodelReset = (data) => {
     const { api_recover_flag: isSuccess, api_after_slot: after } = data.currentResult;
-    let item = null;
+    let makeItem = () => null;
     if (!isSuccess) {
-      item = itemView(KC3GearManager.get(data.rosterId).masterId, { stars: data.lastStars });
+      const { masterId } = KC3GearManager.get(data.rosterId);
+      makeItem = () => itemView(masterId, { stars: data.lastStars });
     } else if (after) {
-      item = itemView(after.api_slotitem_id);
+      makeItem = () => itemView(after.api_slotitem_id);
     }
-    activity.showResult("remodel-result", Object.assign(commonView(data.shipId), {
+    activity.showResult("remodel-result", () => Object.assign(commonView(data.shipId), {
       title: KC3Meta.term(isSuccess ? "RemodelItemResetSuccess" : "RemodelItemResetFailure"),
       isFailure: !isSuccess,
       before: null,
       hasAfterTitle: false,
-      after: item,
+      after: makeItem(),
     }));
   };
 

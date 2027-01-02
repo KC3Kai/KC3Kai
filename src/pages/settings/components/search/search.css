@@ -42,7 +42,7 @@
   font-size: 12px;
   white-space: nowrap;
 
-  button {
+  & button {
     border: 0;
     background: none;
     color: inherit;
@@ -89,7 +89,7 @@
     background: var(--settings-row);
   }
 
-  small {
+  & small {
     display: block;
     color: var(--settings-muted);
     font-size: 11px;
