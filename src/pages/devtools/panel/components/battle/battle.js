@@ -12,9 +12,6 @@ KC3PanelApp.define("battle", {
     /** A new key makes new elements, so the slide starts and the HP bars do not move from the old battle */
     viewKey() {
       const { mode } = this.battle;
-      if (!this.theme.hasAnimation) {
-        return mode;
-      }
       const { index, isAirRaid } = KC3PanelApp.battleHistory.shownStep();
       return [index, isAirRaid ? 0 : 1, mode].join("-");
     },

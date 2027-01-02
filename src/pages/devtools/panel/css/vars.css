@@ -104,10 +104,16 @@
   --theme-morale-text: var(--theme-base);
 
   /* Time of the color and bar changes */
-  --theme-transition: 0s;
+  --theme-transition: 200ms;
 
-  /* Time of the fade-in of new boxes: tabs, ships, land bases, consumables pages; in Yozora also of the ship box slide */
+  /* Time of the slide of ships, gear and consumables pages, and of the fade-in of new boxes */
   --theme-transition-appear: 150ms;
+
+  /* More time for each row after the first, when a ship box slides over more than one row */
+  --theme-transition-appear-row: 20ms;
+
+  /* Time of the change to another node in the battle tab: its view and the corners */
+  --theme-transition-battle: 100ms;
 }
 
 /* Not in the list, because the page sets them on the root element:
