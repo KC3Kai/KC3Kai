@@ -8,6 +8,12 @@ KC3PanelApp.constants = (() => {
     ribbon: 0,
   };
 
+  /** Folder of the newest translations, one folder in it for each language */
+  const LANG_URL = "https://raw.githubusercontent.com/KC3Kai/kc3-translations/master/data/";
+
+  /** Newest quest meta: unlocks, tracking, rewards and title hashes */
+  const QUEST_META_URL = "https://raw.githubusercontent.com/KC3Kai/KC3Kai/develop/src/data/quests_meta.json";
+
   /**
    * Themes of this page. `plain` is a different page, so it is not here.
    * - css: theme style files in load order. `classic.css` has the same rules of Natsuiro and
@@ -19,7 +25,6 @@ KC3PanelApp.constants = (() => {
    * - hasLayout: the wrapper has a layout class, see layout.js
    * - isFluid: grid and flex style, so no float `clear` elements, and bars in %
    * - hasNodeArrows: arrows move the nodes of a long sortie; without them, the first nodes go out
-   * - hasAnimation: the ship boxes, the gear and the battle view slide with the CSS rules of the theme
    * - hasSummaryColumns: the fleet summary has two lines with more values
    * - colors: fixed CSS variables; the color and background settings do not apply then
    * - isMoon: set below, only for `moonlight`, which has the components of `components/moon`
@@ -38,7 +43,6 @@ KC3PanelApp.constants = (() => {
       hasLayout: true,
       isFluid: false,
       hasNodeArrows: false,
-      hasAnimation: false,
       hasSummaryColumns: false,
     },
     moonlight: {
@@ -53,7 +57,6 @@ KC3PanelApp.constants = (() => {
       hasLayout: true,
       isFluid: false,
       hasNodeArrows: false,
-      hasAnimation: false,
       hasSummaryColumns: false,
     },
     murasaki: {
@@ -67,7 +70,6 @@ KC3PanelApp.constants = (() => {
       hasLayout: false,
       isFluid: true,
       hasNodeArrows: false,
-      hasAnimation: false,
       hasSummaryColumns: false,
     },
     yozora: {
@@ -81,7 +83,6 @@ KC3PanelApp.constants = (() => {
       hasLayout: false,
       isFluid: true,
       hasNodeArrows: true,
-      hasAnimation: true,
       hasSummaryColumns: true,
       colors: {
         "--pan-box-bg": "var(--theme-box)",
@@ -108,6 +109,8 @@ KC3PanelApp.constants = (() => {
 
   return {
     DEBUG,
+    LANG_URL,
+    QUEST_META_URL,
     THEMES,
     ICONS_RESOURCE,
   };

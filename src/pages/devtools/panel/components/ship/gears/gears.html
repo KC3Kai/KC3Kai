@@ -1,4 +1,4 @@
-<transition-group :key="store.theme" tag="div" name="gear" :css="theme.hasAnimation" class="ship_gears">
+<transition-group :key="store.theme" tag="div" name="gear" class="ship_gears">
   <ship-gear v-for="gear in ship.gears.slice(0, 5)" :key="gear.gearId || 'slot' + gear.slot" :gear="gear" :roster-id="ship.rosterId" :is-ace-last="isAceLast"></ship-gear>
   <div v-if="!theme.isFluid" class="clear"></div>
 </transition-group>

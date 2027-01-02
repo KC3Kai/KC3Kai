@@ -22,7 +22,7 @@
 
   const raid = (name, isShown) => {
     const view = battleView(name, { isAirRaid: true });
-    battleHistory.keepRaid(store.sortie.nodes.length - 1, view, {});
+    battleHistory.keepRaid(store.sortie.nodes.length - 1, () => view, {});
     if (isShown) {
       store.battle = view;
     }
@@ -172,5 +172,29 @@
     battleHistory.step(-1);
     battleHistory.select(0);
     assert.strictEqual(shown(), "PvP");
+  });
+
+  QUnit.test("a language change makes new texts for all views, but keeps their other values", (assert) => {
+    let word = "old";
+    let count = 7;
+    const make = (values) => () => Object.assign(
+      { mode: "battle", night: {}, rating: { title: word, opacity: 0.5 }, planes: [{ title: word, before: count }] },
+      values
+    );
+    store.sortie = { nodes: [{}] };
+    battleHistory.setLive(make({ enemy: { ships: [1] } }));
+    battleHistory.updateLive(({ rating }) => ({ rating: Object.assign({}, rating, { opacity: 1 }) }));
+    battleHistory.keepRaid(0, make({ isAirRaid: true }), {});
+    nextNode(null);
+    battleHistory.setLive(make({}));
+
+    word = "new";
+    count = 99;
+    battleHistory.updateTexts();
+    const [node] = store.sortie.nodes;
+    assert.deepEqual(node.battle.rating, { title: "new", opacity: 1 }, "kept battle, also its second step");
+    assert.deepEqual(node.battle.enemy.ships, [1]);
+    assert.strictEqual(node.raid.view.rating.title, "new", "air raid");
+    assert.deepEqual(store.battle.planes, [{ title: "new", before: 7 }], "live view: the number stays");
   });
 })();

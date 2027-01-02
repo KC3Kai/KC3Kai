@@ -369,7 +369,19 @@ Provides access to data on built-in JSON files
 			this._eventColle = JSON.parse( $.ajax(repo+'fud_quarterly.json', { async: false }).responseText );
 			this._questsMeta = JSON.parse( $.ajax(repo+'quests_meta.json', { async: false }).responseText );
 			
-			// Load Translations
+			this.loadTranslations(forStrategy);
+			this.updateAircraftTypeIds();
+			return this;
+		},
+		
+		/**
+		 * Load all translation files of the current language. `init` calls it; call it again after a language change.
+		 * @param {boolean} [forStrategy] - also load the terms that only the Strategy Room uses
+		 */
+		loadTranslations :function( forStrategy ){
+			const repo = this.repo;
+			// Combined ship names of the old language
+			this._cache = {};
 			this._ship      = KC3Translation.getJSON(repo, 'ships', true);
 			this._shipAffix = KC3Translation.getJSON(repo, 'ship_affix', true);
 			this._slotitem  = KC3Translation.getJSON(repo, 'items', true);
@@ -380,7 +392,8 @@ Provides access to data on built-in JSON files
 			this._stype     = KC3Translation.getJSON(repo, 'stype', true);
 			this._ctype     = KC3Translation.getJSON(repo, 'ctype', true);
 			this._servers   = KC3Translation.getJSON(repo, 'servers', true);
-			this._battle    = KC3Translation.getJSON(repo, 'battle', true);
+			// Change the lists in place: battle nodes keep parts of them, so they also get the new texts
+			$.extend(true, this._battle, KC3Translation.getJSON(repo, 'battle', true));
 			// troll language always loaded
 			this._terms.troll = JSON.parse( $.ajax(repo+'lang/data/troll/terms.json', { async: false }).responseText );
 			// other language loaded here
@@ -389,8 +402,6 @@ Provides access to data on built-in JSON files
 			if(!!forStrategy){
 				this._terms.extendLang = KC3Translation.getJSON(repo, 'terms_extend', true);
 			}
-			
-			this.updateAircraftTypeIds();
 			return this;
 		},
 		

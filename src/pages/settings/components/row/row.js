@@ -224,11 +224,9 @@
         return (this.options.deprecated || {})[choice];
       },
 
-      /** Save a radio choice; a new language reloads the page. */
+      /** Save a radio choice. */
       choose(value) {
-        if (this.save(value) && this.setting.id === "language") {
-          window.location.reload();
-        }
+        this.save(value);
       },
 
       /** Save a dropdown choice, cast by `options.casting`. */

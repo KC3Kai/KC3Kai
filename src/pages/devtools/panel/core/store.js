@@ -18,6 +18,8 @@ KC3PanelApp.store = Vue.shallowReactive({
   options: {},
   /** False until the game starts: the panel shows the waiting logo */
   isRunning: false,
+  /** Goes up after a language change, so the texts of `$t` render again */
+  languageTick: 0,
   /** "horizontal" or "vertical" (800 px and wider); the user of Moonlight can also select "compact" and "tall" */
   layout: "horizontal",
 

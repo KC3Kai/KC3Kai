@@ -71,6 +71,14 @@
     assert.equal(themes.customCss("moonlight", window.ConfigManager), ".c{}");
   });
 
+  QUnit.test("custom css can still use the old ship IDs", (assert) => {
+    const convert = (css) => themes.customCss("natsuiro", { pan_custom_css: css });
+    assert.equal(convert("#ShipBox12 .a, .b#ShipBox3{}"), "#ship-12 .a, .b#ship-3{}");
+    const unchanged = "#ship-1, #ShipBox, #ShipBoxes, .ShipBox1, [id='ShipBox1']{}";
+    assert.equal(convert(unchanged), unchanged);
+    assert.equal(convert(undefined), "");
+  });
+
   QUnit.test("yozora has fixed colors and its own custom css", async (assert) => {
     const config = window.ConfigManager;
     assert.ok(themes.isSupported("yozora"));
@@ -123,6 +131,13 @@
   QUnit.test("the default background color is ignored only by murasaki", (assert) => {
     assert.equal(themes.bodyStyle("natsuiro", window.ConfigManager).backgroundColor, "#def");
     assert.equal(themes.bodyStyle("murasaki", window.ConfigManager).backgroundColor, "");
+  });
+
+  QUnit.test("the animation setting is the same for all themes", (assert) => {
+    Object.keys(themes.list).forEach((id) => {
+      assert.strictEqual(themes.options(id, { pan_animation: true }).hasAnimation, true, id);
+      assert.strictEqual(themes.options(id, { pan_animation: false }).hasAnimation, false, id);
+    });
   });
 
   QUnit.test("change swaps the CSS file and the colors", async (assert) => {

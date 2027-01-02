@@ -104,7 +104,11 @@ KC3PanelApp.themes = (() => {
    * @param {Object} config - ConfigManager
    * @returns {string}
    */
-  const customCss = (id, config) => config["pan_custom_css" + list[id].suffix] || "";
+  const customCss = (id, config) => {
+    const css = config["pan_custom_css" + list[id].suffix] || "";
+    // Before 35.10.0 the ID of a ship was `ShipBox123`, now it is `ship-123`
+    return css.replace(/#ShipBox(?=\d)/g, "#ship-");
+  };
 
   /**
    * Page background from the settings, the same keys for all themes.
@@ -155,6 +159,7 @@ KC3PanelApp.themes = (() => {
     return Object.assign({
       variant: config["pan_theme_variant" + list[id].suffix] || "",
       isVertical: config["pan_layout" + list[id].suffix] === "vertical",
+      hasAnimation: !!config.pan_animation,
       hasHpMetrics: isOn("pan_hp_bar_metrics"),
       isCompactQuests: isOn("pan_compact_quests"),
       hasWideBases: isOn("pan_wider_lbas"),

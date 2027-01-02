@@ -1,0 +1,18 @@
+/* One line for each ship: the number is the ship ID of your own ship. --name-color is optional. */
+#ship-71 { --name: "大天使響"; --name-color: pink; }
+
+/* Or by master ID: all your ships of this kind. A line with a ship ID has priority. */
+[data-mst-id="147"] { --name: "響"; --name-color: lightblue; }
+
+/* Shows the names from above, and moves the old name out of the box. Do not change. */
+@container style(--name) {
+  #app .ship_name {
+    text-overflow: clip;
+
+    &::before {
+      content: var(--name);
+      margin-right: 100%;
+      color: var(--name-color, inherit);
+    }
+  }
+}

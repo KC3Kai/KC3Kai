@@ -8,7 +8,8 @@
      `panel` is the width of the panel, `fleet` the size of the ship area. Not media queries,
      because "Panel Scale" does not change those.
    - All colors are variables. The light variant only changes variables.
-   - This theme uses nested CSS; the build makes it flat. */
+   - This theme uses nested CSS; the build makes it flat. Write `& img`, not `img`, for a nested
+     element: Chrome before 120 does not read a nested rule that starts with an element name. */
 
 /* #region VARIABLES */
 
@@ -124,18 +125,6 @@
   /* Outline of white text on images and bars */
   --theme-text-outline: 0 0 2px #000, 0 0 2px #000;
 
-  /* Time of the color and bar changes */
-  --theme-transition: 200ms;
-
-  /* Time of the ship box slide, and of the fade-in of new boxes */
-  --theme-transition-appear: 150ms;
-
-  /* More time for each row after the first, when a ship box slides over more than one row */
-  --theme-transition-appear-row: 20ms;
-
-  /* Time of the change to another node in the battle tab: its view and the corners */
-  --theme-transition-battle: 100ms;
-
   /* For the sliding text in the ship tooltip, set by the page */
   --maxOverflow: 0;
 }
@@ -238,7 +227,7 @@ body {
   }
 
   /* `--icon` on the box of an image sets the size of that image */
-  img {
+  & img {
     display: block;
     width: var(--icon, auto);
     height: var(--icon, auto);
@@ -685,7 +674,7 @@ body,
   .consumable_icon {
     text-align: center;
 
-    img {
+    & img {
       width: 100%;
       height: 18px;
     }
@@ -754,7 +743,7 @@ body,
     border-radius: 4px;
     position: relative;
 
-    img {
+    & img {
       border-radius: 4px;
       object-fit: cover;
     }
@@ -806,7 +795,7 @@ body,
     }
 
     .timer-img,
-    img {
+    & img {
       width: 100%;
       height: 32px;
     }
@@ -1228,7 +1217,7 @@ body,
         display: block;
       }
 
-      img {
+      & img {
         border-radius: 50%;
         object-fit: cover;
       }
@@ -1435,7 +1424,7 @@ body,
     }
 
     /* The contact plane must not make the line higher, because that moves the text */
-    img {
+    & img {
       margin: -5px 0 -3px;
     }
   }
@@ -1557,7 +1546,7 @@ body,
   .encounter_formation {
     --icon: 26px;
 
-    img {
+    & img {
       border-radius: 4px;
       background: var(--theme-icon-box);
       transform: rotate(-90deg);
@@ -1578,7 +1567,7 @@ body,
     border-radius: 50%;
     box-shadow: var(--ring, none);
 
-    img {
+    & img {
       width: 100%;
       aspect-ratio: 1;
       border-radius: 50%;
@@ -1773,7 +1762,7 @@ body,
     list-style: none;
     cursor: pointer;
 
-    ul {
+    & ul {
       display: none;
       gap: 2px;
       position: absolute;
@@ -1789,7 +1778,7 @@ body,
       z-index: 10;
     }
 
-    ul ul {
+    & ul ul {
       top: 100%;
       z-index: 11;
     }
@@ -1908,7 +1897,7 @@ body,
     border-radius: 4px;
     background: var(--theme-base);
 
-    img {
+    & img {
       width: 36px;
       height: 31px;
     }
@@ -2104,7 +2093,7 @@ body,
     align-items: center;
     gap: 2px;
 
-    img {
+    & img {
       width: 16px;
       height: 18px;
 
@@ -2138,7 +2127,7 @@ body,
       font-size: 10.5px;
     }
 
-    img {
+    & img {
       width: 25px;
       height: 38px;
       border-radius: 4px;
@@ -2226,7 +2215,7 @@ body,
     grid-area: image;
     cursor: pointer;
 
-    img {
+    & img {
       border-radius: 4px;
       object-fit: cover;
     }
@@ -2460,7 +2449,7 @@ body,
       font-weight: 700;
     }
 
-    img {
+    & img {
       border-radius: 3px;
       background: var(--theme-icon-box);
     }
@@ -2600,7 +2589,7 @@ body,
     border-radius: 4px;
     background: var(--theme-base);
 
-    img {
+    & img {
       border-radius: 4px;
       object-fit: cover;
     }
@@ -2845,7 +2834,7 @@ body,
   .shipIcon {
     --icon: 23px;
 
-    img {
+    & img {
       border-radius: 4px;
       object-fit: cover;
     }
@@ -2945,7 +2934,7 @@ body,
   .assistant_ship {
     --icon: 28px;
 
-    img {
+    & img {
       border-radius: 4px;
       object-fit: cover;
     }
@@ -3028,7 +3017,7 @@ body,
     gap: 1px 7px;
     font-size: 10.5px;
 
-    img {
+    & img {
       margin-right: 2px;
       vertical-align: -2px;
     }
@@ -3093,7 +3082,7 @@ body,
     font-size: 11px;
     background: var(--theme-raised);
 
-    img {
+    & img {
       vertical-align: -2px;
     }
 
@@ -3263,7 +3252,7 @@ body,
       background: var(--theme-hover);
     }
 
-    img {
+    & img {
       height: 18px;
     }
   }
@@ -3330,7 +3319,7 @@ body,
       color: #fff;
     }
 
-    img {
+    & img {
       width: 20px;
       height: 20px;
     }
@@ -3587,7 +3576,7 @@ body,
       background: var(--theme-accent);
       color: #fff;
 
-      img {
+      & img {
         filter: brightness(0) invert(1);
       }
     }
@@ -3814,7 +3803,7 @@ body,
     opacity: 0.85;
     transform: rotate(34deg);
 
-    img {
+    & img {
       width: 12px;
       height: 38px;
     }
@@ -4144,7 +4133,7 @@ body,
     /* The image has empty sides */
     right: -4px;
 
-    img {
+    & img {
       width: 17px;
       height: 10px;
     }
@@ -4774,7 +4763,7 @@ body,
       justify-content: space-between;
     }
 
-    img {
+    & img {
       grid-area: icon;
     }
   }
@@ -4800,7 +4789,7 @@ body,
   .base_plane_chevs {
     grid-area: rank;
 
-    img {
+    & img {
       width: 18px;
       height: 14px;
       /* The image has empty sides */
@@ -5032,7 +5021,7 @@ body,
     grid-column: 1 / -1;
   }
 
-  a {
+  & a {
     color: var(--theme-blue);
   }
 
@@ -5070,7 +5059,7 @@ body .ui-tooltip {
   color: var(--theme-text);
   box-shadow: 0 4px 12px var(--theme-shadow);
 
-  img {
+  & img {
     object-fit: cover;
   }
 
@@ -5079,12 +5068,12 @@ body .ui-tooltip {
     filter: var(--theme-icon-filter);
   }
 
-  hr {
+  & hr {
     margin: 3px 0;
     border-color: var(--theme-hover);
   }
 
-  p {
+  & p {
     margin: 0;
   }
 
@@ -5101,7 +5090,7 @@ body .ui-tooltip {
       row-gap: 4px;
     }
 
-    img {
+    & img {
       min-width: 22px;
       min-height: 22px;
       border-radius: 3px;
@@ -5183,7 +5172,7 @@ body .ui-tooltip {
     flex: 0 0 32px;
     font-size: 11px;
 
-    img {
+    & img {
       width: 13px;
       height: 13px;
       margin-right: 1px;
@@ -5228,7 +5217,7 @@ body .ui-tooltip {
     align-items: center;
     gap: 2px;
 
-    img {
+    & img {
       max-width: 19px;
       height: 16px;
     }
@@ -5245,7 +5234,7 @@ body .ui-tooltip {
     text-align: right;
     font-size: 11px;
 
-    span {
+    & span {
       display: inline;
     }
 
@@ -5332,111 +5321,7 @@ body .ui-tooltip {
 
 /* #region ANIMATIONS */
 
-/* Hover, active and state colors. Only colors: with `all`, boxes would also move. */
-.wrapper :is(
-  .activity_tab,
-  .closebtn,
-  .control,
-  .dropdown_title,
-  .expPlan_world,
-  .expedition,
-  .expedition_entry,
-  .lship,
-  .quest,
-  .quest_filter_button,
-  .quest_scrolltop_button,
-  .ship_morale,
-  .status_box
-),
-.wrapper .node_arrow::before {
-  transition: var(--theme-transition) ease-out;
-  transition-property: color, background-color, box-shadow, opacity, filter;
-}
-
-/* A new fleet has new elements, so its bars do not slide from the old ships */
-.wrapper :is(
-  .admiral_lvbar,
-  .curhp,
-  .nowhp,
-  .ship_exp_bar,
-  .ship_hp_bar,
-  .ship_hp_prediction,
-  .ship_supply_bar
-) {
-  transition: var(--theme-transition) ease-out;
-  transition-property: width, background-color;
-}
-
-/* Vue adds these classes: a ship box goes to its new place, a new one comes in, a removed one goes out */
-.module.fleet .lship {
-  /* No fade-in of panel.css, which also starts again when a box changes its place */
-  animation: none;
-
-  &:is(.ship-move, .ship-enter-active, .ship-leave-active) {
-    transition: calc(var(--theme-transition-appear) + (var(--move-rows, 1) - 1) * var(--theme-transition-appear-row)) ease-out;
-    transition-property: transform, opacity;
-  }
-
-  &:is(.ship-enter-from, .ship-leave-to) {
-    opacity: 0;
-    transform: translateX(60px);
-  }
-
-  /* A different fleet only fades in */
-  &.ship-appear-from {
-    opacity: 0;
-  }
-
-  /* Stays in its old row, but the other boxes can already move up */
-  &.ship-leave-active {
-    position: absolute;
-    inset: 0;
-    grid-row: var(--row) / calc(var(--row) + 1);
-    pointer-events: none;
-  }
-}
-
-/* The same for the gear of a ship: it slides to its new slot, and new gear fades in */
-.module.fleet .ship_gear {
-  &:is(.gear-move, .gear-enter-active) {
-    transition: var(--theme-transition-appear) ease-out;
-    transition-property: transform, opacity;
-  }
-
-  &:is(.gear-enter-from, .gear-leave-active) {
-    opacity: 0;
-  }
-}
-
-/* Another node in the battle tab: its view is a new element, so the animation starts */
-.activity_battle .node_types {
-  &:is(.slide_next, .slide_previous) {
-    animation: yozora-battle-slide var(--theme-transition-battle) ease-out;
-  }
-
-  &.slide_previous {
-    --slide-from: -10px;
-  }
-}
-
-/* Each node has its own corners; nodes.js sets the distance from the old ones */
-.activity_battle .node_selected {
-  animation: yozora-glide var(--theme-transition-battle) ease-out;
-}
-
-@keyframes yozora-glide {
-  from {
-    transform: translateX(var(--glide-from, 0));
-  }
-}
-
-/* Not from 0: the full box would be empty for a moment, which looks slow */
-@keyframes yozora-battle-slide {
-  from {
-    opacity: 0.4;
-    transform: translateX(var(--slide-from, 10px));
-  }
-}
+/* The slides and fades of all themes are in panel.css */
 
 @keyframes yozora-gauge {
   to {

@@ -1,6 +1,15 @@
 (function(){
 	"use strict";
-	
+
+	/** Default fonts of the CJK languages, by language code */
+	const DEFAULT_FONTS = {
+		scn: '"HelveticaNeue-Light","Helvetica Neue Light","Helvetica Neue",Helvetica,"Nimbus Sans L",Arial,"Lucida Grande","Liberation Sans","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB","Wenquanyi Micro Hei","WenQuanYi Zen Hei","ST Heiti",SimHei,"WenQuanYi Zen Hei Sharp",sans-serif',
+		tcn: '"Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", "Microsoft JhengHei UI", "Heiti TC", sans-serif',
+		"tcn-yue": '"Microsoft JhengHei", "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei UI", "Heiti TC", sans-serif',
+		jp: '"Helvetica Neue", "Tahoma", Helvetica, Arial, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "メイリオ", "Meiryo", "Yu Gothic UI Semibold", "ＭＳ Ｐゴシック", "MS PGothic", sans-serif',
+		kr: '"Helvetica Neue", Helvetica, Arial, "AppleGothic", "Malgun Gothic", "GulimChe", "Dotum", "UnDotum", sans-serif',
+	};
+
 	window.KC3Translation = {
 		/* EXECUTE
 		Triggers translations into current page
@@ -9,6 +18,24 @@
 			this.lazyInitDateNames();
 			this.applyWords();
 			this.applyHTML();
+		},
+
+		/**
+		 * Load the translation files again and apply them to the page, after the language setting changed.
+		 */
+		reload :function(){
+			KC3Meta.loadTranslations();
+			if(dateFormat && dateFormat.l10n) {
+				dateFormat.l10n.locale = "";
+			}
+			// Put the term keys back, so `applyWords` translates them again
+			$(".l10n").each(function(){
+				const key = $(this).data("term");
+				if(key) {
+					$(this).text(key).removeClass("l10n").addClass("i18n");
+				}
+			});
+			this.execute();
 		},
 
 		/**
@@ -55,7 +82,8 @@
 		applyWords :function(){
 			// Interchange element contents with translations
 			$(".i18n").each(function(){
-				$(this).html( KC3Meta.term( $(this).text() ) );
+				const key = $(this).text();
+				$(this).data("term", key).html( KC3Meta.term( key ) );
 				// To avoid dupelicatedly applying 
 				$(this).removeClass("i18n").addClass("l10n");
 			});
@@ -71,18 +99,15 @@
 			});
 		},
 
+		/**
+		 * Get the default fonts of a language. Custom CSS can replace them with a variable,
+		 * for example `:root { --lang-kr-font-family: Dotum; }`.
+		 * @param {string} lang - language code
+		 * @return {string} value for `font-family`, empty if the language has no default fonts
+		 */
 		getDefaultFontFamily :function(lang){
-			var fontFamily = "";
-			switch(lang){
-				// Default font family for CJK languages
-				case "scn": fontFamily = '"HelveticaNeue-Light","Helvetica Neue Light","Helvetica Neue",Helvetica,"Nimbus Sans L",Arial,"Lucida Grande","Liberation Sans","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB","Wenquanyi Micro Hei","WenQuanYi Zen Hei","ST Heiti",SimHei,"WenQuanYi Zen Hei Sharp",sans-serif'; break;
-				case "tcn": fontFamily = '"Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", "Microsoft JhengHei UI", "Heiti TC", sans-serif'; break;
-				case "tcn-yue": fontFamily = '"Microsoft JhengHei", "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei UI", "Heiti TC", sans-serif'; break;
-				case "jp": fontFamily = '"Helvetica Neue", "Tahoma", Helvetica, Arial, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "メイリオ", "Meiryo", "Yu Gothic UI Semibold", "ＭＳ Ｐゴシック", "MS PGothic", sans-serif'; break;
-				case "kr": fontFamily = '"Helvetica Neue", Helvetica, Arial, "AppleGothic", "Malgun Gothic", "GulimChe", "Dotum", "UnDotum", sans-serif'; break;
-				default: break;
-			}
-			return fontFamily;
+			const fonts = DEFAULT_FONTS[lang];
+			return fonts ? `var(--lang-${lang}-font-family, ${fonts})` : "";
 		},
 
 		getSubtitleFontFamily :function(config = ConfigManager){
@@ -95,22 +120,21 @@
 		applyHTML :function(){
 			// Apply specialized global fonts
 			var fontFamily = this.getDefaultFontFamily(ConfigManager.language);
-			if(fontFamily){
-				$("body").css("font-family", fontFamily);
-			}
 			// Can be also defined in terms
 			var fontFamilyInTerm = KC3Meta.term("BodyFontFamily");
 			if(!!fontFamilyInTerm && fontFamilyInTerm !== "BodyFontFamily"){
 				fontFamily = fontFamilyInTerm;
 			}
-			if(fontFamily){ $("body").css("font-family", fontFamily); }
+			// Empty removes the font of the language before
+			$("body").css("font-family", fontFamily);
 			
 			// Apply HTML language code, here needs ISO 639-1 abbr code
 			$("html").attr("lang", this.getLocale(ConfigManager.language));
 			
 			// Apply custom CSS for language specifics in terms, lower priority
 			var cssInTerm = KC3Meta.term("LangCustomCSS");
-			if(!!cssInTerm && cssInTerm !== "LangCustomCSS" && !$("#langCustomCSS").length){
+			$("#langCustomCSS").remove();
+			if(!!cssInTerm && cssInTerm !== "LangCustomCSS"){
 				var customCSS = document.createElement("style");
 				customCSS.id = "langCustomCSS";
 				customCSS.type = "text/css";

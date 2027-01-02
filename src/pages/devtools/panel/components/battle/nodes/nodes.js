@@ -99,7 +99,7 @@ KC3PanelApp.define("battle-nodes", {
     nodeTitle(node = {}) {
       return [
         node.title,
-        node.raid ? KC3Meta.term("PanelCostNodeAirRaid") : "",
+        node.raid ? this.$t("PanelCostNodeAirRaid") : "",
       ].filter((line) => !!line).join("\n") || null;
     },
     isSelected(index) {

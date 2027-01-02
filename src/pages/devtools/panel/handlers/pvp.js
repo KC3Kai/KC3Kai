@@ -82,10 +82,10 @@ KC3PanelApp.pvp = (() => {
     if (!ConfigManager.info_pvp_info) {
       return;
     }
-    activity.showResult("pvp-list", {
+    activity.showResult("pvp-list", () => ({
       kind: KC3Meta.term(`PvpListCreateType${data.api_create_kind}`),
       enemies: Object.values(data.api_list).map(enemyView),
-    });
+    }));
   };
 
   // #endregion OPPONENTS
@@ -106,12 +106,20 @@ KC3PanelApp.pvp = (() => {
    * Exp of the battle for the selected fleet.
    * @param {Object} fleet - KC3Fleet of the player
    * @param {Object[]} apiShips - the first two ships of the opponent give the exp
-   * @returns {{expText: string, expTitle: string}}
+   * @returns {{exp: Object, ctBonus: number, ctBonusSub: number}}
    */
-  const expView = (fleet, apiShips) => {
+  const expOf = (fleet, apiShips) => {
     const { ctBonus, ctBonusSub } = fleet.lookupKatoriClassBonus();
     const levels = apiShips.slice(0, 2).map((ship) => (ship.api_id > 0 ? ship.api_level : 0));
     const exp = fleet.estimatePvpBaseExp(levels[0] || 0, levels[1] || 0, ctBonus, ctBonusSub);
+    return { exp, ctBonus, ctBonusSub };
+  };
+
+  /**
+   * @param {Object} values - see `expOf`
+   * @returns {{expText: string, expTitle: string}}
+   */
+  const expView = ({ exp, ctBonus, ctBonusSub }) => {
     const singleText = exp.baseMin < exp.base ? `${exp.rankSingameMin}~${exp.rankSingame}` : exp.rankSingame;
     return {
       expText: exp.rankS || "?",
@@ -136,7 +144,8 @@ KC3PanelApp.pvp = (() => {
     const ships = Object.values(data.api_deck.api_ships);
     const knownShips = ships.filter((ship) => ship.api_id > 0);
     const formation = fleet.predictOpponentFormation(knownShips.map((ship) => ship.api_ship_id));
-    activity.showResult("pvp-fleet", Object.assign({
+    const expValues = expOf(fleet, ships);
+    activity.showResult("pvp-fleet", () => Object.assign({
       name: data.api_nickname,
       level: data.api_level,
       rank: KC3Meta.rank(data.api_rank),
@@ -149,7 +158,7 @@ KC3PanelApp.pvp = (() => {
       ships: knownShips.map(shipView),
       formationIcon: KC3Meta.formationIcon(formation),
       formationText: KC3Meta.formationText(formation),
-    }, expView(fleet, ships)));
+    }, expView(expValues)));
   };
 
   // #endregion OPPONENT FLEET

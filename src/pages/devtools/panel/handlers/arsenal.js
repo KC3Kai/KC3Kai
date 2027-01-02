@@ -32,19 +32,22 @@
     stats: [],
   });
 
-  /** The note is a term with HTML. */
-  const craftedView = (item) => {
+  /**
+   * The note is a term with HTML.
+   * @param {Object} item - result of the API
+   * @param {number} count - number of this gear after the craft
+   */
+  const craftedView = (item, count) => {
     const masterId = item.api_slotitem_id;
     if (!(masterId > 0)) {
       return penguinView();
     }
     const master = KC3Master.slotitem(masterId);
-    const count = KC3GearManager.countByMasterId(masterId);
     return {
       gearId: item.api_id,
       masterId,
       icon: KC3Meta.itemIcon(master.api_type[3]),
-      name: KC3GearManager.get(item.api_id).name(),
+      name: KC3Meta.gearName(master.api_name),
       note: count === 1
         ? KC3Meta.term("CraftEquipNoteFirst")
         : KC3Meta.term("CraftEquipNoteExists").format(count),
@@ -68,9 +71,10 @@
       return;
     }
     const hasItems = Array.isArray(data.items);
-    activity.showResult("crafting", {
+    const counts = (data.items || []).map((item) => KC3GearManager.countByMasterId(item.api_slotitem_id));
+    activity.showResult("crafting", () => ({
       items: !data.failedFlag && hasItems
-        ? data.items.map(craftedView)
+        ? data.items.map((item, index) => craftedView(item, counts[index]))
         : [
           penguinView(),
         ],
@@ -78,7 +82,7 @@
       count: data.multiFlag && hasItems ? data.items.length || 1 : 0,
       resources: data.resourceUsed,
       devmats: data.devmats,
-    });
+    }));
   };
 
   // #endregion CRAFTING
@@ -101,7 +105,7 @@
    */
   handlers.Modernize = (data) => {
     const ship = KC3ShipManager.get(data.rosterId);
-    activity.showResult("modernization", {
+    activity.showResult("modernization", () => ({
       rosterId: ship.rosterId,
       masterId: ship.masterId,
       icon: KC3Meta.shipIcon(ship.masterId),
@@ -114,7 +118,7 @@
         increase: data.increase[index],
         left: KC3Meta.term("ModernizationResultLeft").format(data.left[index]),
       })),
-    });
+    }));
   };
 
   // #endregion MODERNIZATION

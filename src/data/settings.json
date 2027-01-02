@@ -574,6 +574,14 @@
             "options": {}
           },
           {
+            "id": "pan_animation",
+            "name": "SettingsPanelAnimation",
+            "type": "check",
+            "options": {
+              "tooltip": "SettingsPanelAnimationTip"
+            }
+          },
+          {
             "id": "pan_reloadreminder_start",
             "name": "SettingsPanelReloadReminderStart",
             "type": "small_text",
@@ -1305,27 +1313,27 @@
       },
       {
         "section": "Yozora",
-        "title": "Theme: Yozora",
+        "title": "SettingsThemeYozora",
         "contents": [
           {
             "id": "pan_theme_variant_yozora",
-            "name": "Theme Variant",
+            "name": "SettingsPanelVariant",
             "type": "radio",
             "options": {
               "choices": [
-                ["dark", "Dark"],
-                ["light", "Light"]
+                ["dark", "SettingsPanelVariantDark"],
+                ["light", "SettingsPanelVariantLight"]
               ]
             }
           },
           {
             "id": "pan_layout_yozora",
-            "name": "Layout",
+            "name": "SettingsPanelLayout",
             "type": "radio",
             "options": {
               "choices": [
-                ["horizontal", "Horizontal"],
-                ["vertical", "Vertical"]
+                ["horizontal", "SettingsPanelLayoutHorizontal"],
+                ["vertical", "SettingsPanelLayoutVertical"]
               ]
             }
           },

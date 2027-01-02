@@ -39,7 +39,8 @@
 
     return {
       hasPoints: ConfigManager.rankPtsMode === 2,
-      rank: String(hq.rank),
+      // Old saved data has no ID
+      rank: hq.rankId ? KC3Meta.rank(hq.rankId) : String(hq.rank),
       rankTitle: [
         friendFleetTip(),
         tooltips.tableHtml([

@@ -267,10 +267,10 @@ KC3PanelApp.battleView = (() => {
   const airBattleView = (node) =>
     conditionView("BattleAirBattle", node.airbattle[0], node.airbattle[1], node.buildAirPowerMessage());
 
-  /** One side of the contact: the plane, or a text if there is none. */
+  /** One side of the contact: the plane, or a text if there is none. No text without data of the game. */
   const contactSide = (gearId, text) => {
     if (!(gearId > 0)) {
-      return { text };
+      return { text: text && KC3Meta.term("BattleContactNo") };
     }
     const gear = KC3Master.slotitem(gearId);
     return {

@@ -65,6 +65,16 @@
     });
   });
 
+  QUnit.test("an old text keeps its old hash, a new text gets the new hash", (assert) => {
+    KC3Meta._quests = { 801: { name: "二〇二六年" }, 802: { name: "令和八年" } };
+    KC3Meta._questsMeta = { 801: { hash: 2026 }, 802: { hash: 2026 } };
+    files["scn/quests.json"] = { 801: { name: "二〇二六年" }, 802: { name: "令和九年" } };
+    files["quests_meta.json"] = { 801: { hash: 2027, unlock: [802] }, 802: { hash: 2027 } };
+    return startup.updateQuestTexts().then(() => {
+      assert.deepEqual(KC3Meta._questsMeta, { 801: { hash: 2026, unlock: [802] }, 802: { hash: 2027 } });
+    });
+  });
+
   QUnit.test("the local texts stay when a file is missing or the setting is off", (assert) => {
     const quests = { 101: { name: "Local" } };
     KC3Meta._quests = quests;

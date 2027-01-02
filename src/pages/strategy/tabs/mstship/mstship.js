@@ -859,8 +859,7 @@
 				var lowestLevel = RemodelDb.lowestLevel( self.currentShipId );
 				// it seems "ticks" cannot be reset, so we have to
 				// destroy the slider and build a fresh one.
-				// The plugin does not clear its data key when jQuery UI has a slider too
-				self.atLvlSlider.slider('destroy').removeData('bootstrapSlider');
+				self.atLvlSlider.slider('destroy');
 				self.atLvlSlider.slider({
 					tooltip: 'hide',
 					ticks: [lowestLevel, KC3Ship.getMarriedLevel() - 1, KC3Ship.getMaxLevel()]

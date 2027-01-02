@@ -26,9 +26,7 @@ KC3PanelApp.battle = (() => {
 
   let goalTimer = 0;
 
-  const update = (values) => {
-    store.battle = Object.assign({}, store.battle, values);
-  };
+  const { updateLive } = battleHistory;
 
   // #region PREDICTION
 
@@ -78,15 +76,15 @@ KC3PanelApp.battle = (() => {
     const key = PlayerManager.getConsumableById(itemId, true);
     const isShown = !!ConfigManager.info_drop;
     // The game sends no drop if the player has the maximum number of the item
-    const name = KC3Meta.useItemName(itemId)
+    const itemName = () => KC3Meta.useItemName(itemId)
       || (KC3Master.useitem(itemId) || {}).api_name
       || KC3Meta.term("Unknown");
-    update({
+    updateLive(() => ({
       item: {
         icon: isShown ? KC3Meta.useitemIcon(itemId, 1) : "",
-        title: KC3Meta.term("BattleItemDrop") + (key && isShown ? `\n${name}: ${count} +1` : ""),
+        title: KC3Meta.term("BattleItemDrop") + (key && isShown ? `\n${itemName()}: ${count} +1` : ""),
       },
-    });
+    }));
     if (key) {
       PlayerManager.consumables[key] = count + 1;
       PlayerManager.setConsumables();
@@ -96,31 +94,31 @@ KC3PanelApp.battle = (() => {
 
   const updateShipDrop = (masterId) => {
     if (!(masterId > 0)) {
-      update({
+      updateLive(() => ({
         drop: {
           icon: ConfigManager.info_troll ? "/assets/img/ui/jervaited.png" : battleView.flagIcon("shipdrop", false),
           title: "",
         },
-      });
+      }));
       return;
     }
     if (ConfigManager.info_drop) {
-      const slots = KC3Meta.term("BattleSlotRemains").format(
+      const slotsLeft = [
         KC3ShipManager.max - KC3ShipManager.count(),
         // The gears of the new ship are only known for some ships
-        KC3GearManager.max - KC3GearManager.countNonUseitem()
-      );
-      update({
+        KC3GearManager.max - KC3GearManager.countNonUseitem(),
+      ];
+      updateLive(() => ({
         drop: {
           masterId,
           icon: KC3Meta.shipIcon(masterId, undefined, false),
-          title: `${KC3Meta.shipName(masterId)}\n${slots}`,
+          title: `${KC3Meta.shipName(masterId)}\n${KC3Meta.term("BattleSlotRemains").format(...slotsLeft)}`,
           isRounded: true,
           isNew: ConfigManager.info_dex_owned_ship
             ? !PictureBook.isEverOwnedShip(masterId)
             : !KC3ShipManager.masterExists(masterId),
         },
-      });
+      }));
     }
     handlers.ShipSlots();
     handlers.GearSlots();
@@ -158,7 +156,9 @@ KC3PanelApp.battle = (() => {
   /** Real rank and HQ exp, after a sortie battle and after PvP. */
   const showRank = (node) => {
     store.hq = Object.assign({}, store.hq, { expGain: KC3SortieManager.hqExpGained });
-    update({ rating: Object.assign({}, store.battle.rating, { icon: battleView.ratingIcon(node.rating), opacity: 1 }) });
+    updateLive(({ rating }) => ({
+      rating: Object.assign({}, rating, { icon: battleView.ratingIcon(node.rating), opacity: 1 }),
+    }));
   };
 
   // #endregion RESULT
@@ -172,8 +172,9 @@ KC3PanelApp.battle = (() => {
       return;
     }
     const index = KC3SortieManager.countNodes() - 1;
-    // Read now: a battle on the same node replaces these values
-    const view = battleView.airRaidView(node);
+    // A copy: a battle on the same node replaces these values
+    const raidNode = Object.assign(Object.create(Object.getPrototypeOf(node)), node);
+    const makeView = () => battleView.airRaidView(raidNode);
     const enemy = {
       ids: node.eships,
       levels: node.elevels,
@@ -186,13 +187,13 @@ KC3PanelApp.battle = (() => {
       if (KC3SortieManager.nodes[index] !== node) {
         return;
       }
-      battleHistory.keepRaid(index, view, enemy);
+      battleHistory.keepRaid(index, makeView, enemy);
       const isBattleStarted = store.battle.mode === "battle" && !store.battle.isAirRaid;
       if (KC3SortieManager.currentNode() !== node || isBattleStarted) {
         return;
       }
       KC3PanelApp.tooltips.close(".module.activity");
-      store.battle = view;
+      battleHistory.setLive(makeView);
       battleHistory.goLive();
     }, node.isHeavyAirBaseRaid ? HEAVY_AIR_RAID_DELAY : AIR_RAID_DELAY);
   };
@@ -204,14 +205,14 @@ KC3PanelApp.battle = (() => {
     battleHistory.goLive();
     sortie.update({ isDebuffed: !!node.debuffed });
     updateBossGauge(node);
-    store.battle = Object.assign(battleView.empty(), {
+    battleHistory.setLive(() => Object.assign(battleView.empty(), {
       mode: ConfigManager.info_compass ? "battle" : "",
       enemy: battleView.enemyView(node, { isCombined: !!node.enemyCombined, hasHp: true }),
       formation: battleView.formationView(node),
       support: battleView.supportView(node),
       engagement: battleView.engagementView(node),
       contact: battleView.contactView(node),
-    }, hasDay ? dayView(node) : nightStartView(node), dayRating(node));
+    }, hasDay ? dayView(node) : nightStartView(node), dayRating(node)));
     handlers.Fleet();
   };
 
@@ -224,10 +225,10 @@ KC3PanelApp.battle = (() => {
     const isSafe = !!(data || {}).safeSunk;
     battleHistory.goLive();
     updateBossGauge(node);
-    update(Object.assign(
+    updateLive(({ night }) => Object.assign(
       {
         contact: battleView.contactView(node),
-        night: Object.assign({}, store.battle.night, battleView.nightView(node, store.battle.night.title)),
+        night: Object.assign({}, night, battleView.nightView(node, night.title)),
       },
       // Only one enemy fleet fights at night
       ConfigManager.info_battle
@@ -274,13 +275,12 @@ KC3PanelApp.battle = (() => {
     battleHistory.goLive();
     sortie.update({
       isActive: true,
-      world: KC3Meta.term("BattleMapWorldPvP"),
       isDebuffed: false,
       areNodesHidden: false,
-      gauge: Object.assign({}, store.sortie.gauge, { text: KC3Meta.term("BattleMapNoHpGauge") }),
     });
-    const night = battleView.nightChoiceView(node);
-    store.battle = Object.assign(
+    sortie.setWorld(() => KC3Meta.term("BattleMapWorldPvP"));
+    sortie.setGauge((gauge) => Object.assign({}, gauge, { text: KC3Meta.term("BattleMapNoHpGauge") }));
+    battleHistory.setLive(() => Object.assign(
       battleView.empty(),
       dayView(node),
       {
@@ -289,7 +289,7 @@ KC3PanelApp.battle = (() => {
         enemy: battleView.enemyView(node, { isCombined: false, hasHp: true, isSafe: true }),
         formation: battleView.formationView(node),
         night: {
-          icon: node.battleNight ? battleView.flagIcon("yasen", true) : night.icon,
+          icon: node.battleNight ? battleView.flagIcon("yasen", true) : battleView.nightChoiceView(node).icon,
           title: KC3Meta.term("BattleNightNeeded"),
         },
         smoke: null,
@@ -297,7 +297,7 @@ KC3PanelApp.battle = (() => {
         contact: battleView.contactView(node),
       },
       node.predictedRank ? { rating: battleView.ratingView(node.predictedRank, node.predictedDamageGauge) } : {}
-    );
+    ));
     KC3PanelApp.activity.showTab("battle");
     handlers.HQ();
     handlers.ShipSlots();

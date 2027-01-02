@@ -146,7 +146,7 @@
     const ship = effects.shipObj;
     // The stats in the event are from before the change
     const newShip = KC3ShipManager.get(ship.rosterId);
-    activity.showResult("gear-effects", {
+    activity.showResult("gear-effects", () => ({
       rosterId: ship.rosterId,
       masterId: ship.masterId,
       icon: KC3Meta.shipIcon(ship.masterId),
@@ -160,7 +160,7 @@
       antiLand: effects.antiLandPowers
         ? newShip.shipPossibleAntiLandPowers().filter(({ enemy }) => enemy > 0).map(antiLandView)
         : [],
-    });
+    }));
   };
 
   // #endregion EVENTS
